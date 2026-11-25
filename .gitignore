@@ -17,3 +17,7 @@ coverage.out
 .idea/
 .vscode/
 *.swp
+
+# Cloned third-party scanner sources (licence/attribution); reports are tracked
+research/upstream/batch-a/
+research/upstream/batch-b/

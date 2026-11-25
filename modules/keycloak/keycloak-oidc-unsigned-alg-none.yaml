@@ -1,0 +1,42 @@
+id: keycloak-oidc-unsigned-alg-none
+info:
+  name: OIDC discovery advertises unsigned ID tokens (alg none)
+  severity: medium
+  category: misconfig
+  tags: [keycloak, oidc, jwt, misconfig]
+  description: |
+    The realm's OpenID Connect discovery document lists "none" among the
+    id_token_signing_alg_values_supported. Relying parties that accept such a
+    token cannot verify its integrity, enabling JWT alg:none forgery.
+  impact: |
+    A vulnerable relying party could accept forged ID tokens and authenticate
+    an attacker as an arbitrary user.
+  remediation: |
+    Ensure Keycloak/client configuration never permits the "none" signing
+    algorithm for ID tokens; upgrade Keycloak and review client settings.
+  references:
+    - https://openid.net/specs/openid-connect-discovery-1_0.html
+    - https://datatracker.ietf.org/doc/html/rfc7518#section-3.6
+http:
+  - method: GET
+    path: "/realms/{{realm}}/.well-known/openid-configuration"
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: regex
+        part: body
+        regex: ["(?is)\"id_token_signing_alg_values_supported\"[^]]*\"none\""]
+    extractors:
+      - type: json
+        name: issuer
+        path: issuer
+  - method: GET
+    path: "/realms/master/.well-known/openid-configuration"
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: regex
+        part: body
+        regex: ["(?is)\"id_token_signing_alg_values_supported\"[^]]*\"none\""]

@@ -11,6 +11,8 @@ func Modules() []module.Module {
 	out := make([]module.Module, 0, 16)
 	out = append(out, reconModules()...)
 	out = append(out, configModules()...)
+	out = append(out, &adminConfigAudit{})
+	out = append(out, &samlMetadataAudit{})
 	out = append(out, &cveDatabase{})
 	out = append(out, vuln.Modules()...)
 	return out

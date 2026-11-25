@@ -125,3 +125,25 @@ func TestParseRangeInvalid(t *testing.T) {
 		t.Fatal("expected error for garbage range")
 	}
 }
+
+func TestCVE2026117691Range(t *testing.T) {
+	advisory := lookup(t, "CVE-2026-117691")
+	if advisory == nil {
+		t.Fatal("advisory not loaded")
+	}
+	cases := map[string]bool{
+		"26.4.0": true,
+		"26.6.9": true,
+		"26.8.1": true,
+		"26.8.2": false,
+		"26.9.0": false,
+		"26.3.9": false,
+		"1.0.0":  false,
+	}
+	for raw, want := range cases {
+		got := advisory.Affected(version.MustParse(raw))
+		if got != want {
+			t.Fatalf("Affected(%s) = %v, want %v (ranges=%v)", raw, got, want, advisory.ParsedRanges())
+		}
+	}
+}

@@ -1,0 +1,42 @@
+id: keycloak-json-file-exposure
+info:
+  name: Exposed keycloak.json client adapter configuration
+  severity: low
+  category: misconfig
+  tags: [keycloak, exposure, config, files]
+  description: |
+    A Keycloak JavaScript adapter configuration file (keycloak.json) is publicly
+    readable. It can disclose the realm, client id, auth server URL and - for
+    confidential clients - a client secret intended for server-side use only.
+  impact: |
+    Realm/client identity and potentially a client secret can be obtained without
+    authentication, enabling client impersonation or targeted attacks.
+  remediation: |
+    Remove keycloak.json from the web root and serve the adapter configuration
+    from the application build. Never expose confidential client secrets in a
+    browser-delivered file.
+  references:
+    - https://www.keycloak.org/securing-apps/javascript-adapter
+http:
+  - method: GET
+    path: "{{origin}}/keycloak.json"
+    follow_redirects: false
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        part: body
+        words: ["realm", "resource", "auth-server-url"]
+        condition: and
+  - method: GET
+    path: "/keycloak.json"
+    follow_redirects: false
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        part: body
+        words: ["realm", "resource", "auth-server-url"]
+        condition: and

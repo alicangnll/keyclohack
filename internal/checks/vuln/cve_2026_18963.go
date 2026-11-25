@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/url"
+	"regexp"
 	"strings"
 
 	"github.com/hakanyavuz/keyclohack/internal/httpclient"
@@ -61,9 +62,15 @@ type chainOutcome struct {
 	result      chainResult
 	reason      string
 	detail      string
+	executions  string
 	resp        *httpclient.Response
 	clientIssue bool
 }
+
+var (
+	sessionPollRe = regexp.MustCompile(`(?i)startSessionPolling\(\s*['"]([^'"]+)`)
+	sessionExecRe = regexp.MustCompile(`(?i)[?&]execution=([a-f0-9-]+)`)
+)
 
 // Run exercises the safe check path of the public CVE-2026-18963 proof of
 // concept. It never submits a password, never uses a resolving identifier and
@@ -198,12 +205,23 @@ func (m *cve202618963) chain(fl *checkFlow, authEP, redirectURI, clientID string
 	if selectorAction == "" {
 		return chainOutcome{result: chainInconclusive, reason: "the authenticator-selection page has no form action (theme mismatch)", resp: selector}
 	}
+	exec3 := executionID(selectorAction)
 	// Only the username field is submitted here. Including the hidden
 	// authenticationExecution field changes the flow semantics on 26.x and
 	// would hide the defect (verified against a live 26.3.1 instance).
 	username := canaryIdentifier()
-	if _, err := fl.postForm(selectorAction, url.Values{"username": {username}}, true); err != nil {
+	usernameResp, err := fl.postForm(selectorAction, url.Values{"username": {username}}, true)
+	if err != nil {
 		return chainOutcome{result: chainInconclusive, reason: "canary username submission failed: " + err.Error(), resp: selector}
+	}
+	// Some 26.x themes render a polling page after the username step and
+	// require GET /login-actions/restart (startSessionPolling) before the
+	// original reset URL re-renders the selector. Without this step the pivot
+	// would look patched (false negative).
+	if poll := startSessionPollingPath(usernameResp.Text()); poll != "" {
+		if _, err := fl.get(resolveURL(usernameResp.URL, poll), true); err != nil && err != errFlowBudget {
+			return chainOutcome{result: chainInconclusive, reason: "session restart request failed: " + err.Error(), resp: usernameResp}
+		}
 	}
 	reentry, err := fl.get(resetURL, true)
 	if err != nil {
@@ -221,14 +239,17 @@ func (m *cve202618963) chain(fl *checkFlow, authEP, redirectURI, clientID string
 			resp:   reentry,
 		}
 	}
+	exec6 := executionID(reentryAction)
+	executions := fmt.Sprintf("selector_execution=%s reentry_execution=%s", exec3, exec6)
 	if !strings.Contains(strings.ToLower(reentryAction), "reset-credentials") {
 		// A theme/flow difference sent the browser back to the login handler
 		// instead of the reset-credentials handler. Posting there can never prove
 		// or disprove the vulnerability, so do not call the instance safe.
 		return chainOutcome{
-			result: chainInconclusive,
-			reason: "the re-entry page pointed at the login handler instead of the reset-credentials handler, so the decisive step could not be exercised",
-			resp:   reentry,
+			result:     chainInconclusive,
+			reason:     "the re-entry page pointed at the login handler instead of the reset-credentials handler, so the decisive step could not be exercised",
+			executions: executions,
+			resp:       reentry,
 		}
 	}
 	advanced, err := fl.postForm(reentryAction, url.Values{}, false)
@@ -241,11 +262,11 @@ func (m *cve202618963) chain(fl *checkFlow, authEP, redirectURI, clientID string
 	switch {
 	case advanced.Status == 400:
 		return chainOutcome{
-			result: chainAffected,
-			reason: "the reset-email handler ran without an action token and without a resolving user",
-			detail: "empty POST to the re-rendered selector action returned HTTP 400, which on affected builds means the " +
-				"ResetCredentialEmail handler executed with no action token and no resolving user (no password was submitted)",
-			resp: advanced,
+			result:     chainAffected,
+			reason:     "the reset-email handler ran without an action token and without a resolving user",
+			detail:     "empty POST to the re-rendered selector action returned HTTP 400, which on affected builds means the ResetCredentialEmail handler executed with no action token and no resolving user (no password was submitted)",
+			executions: executions,
+			resp:       advanced,
 		}
 	case advanced.Status >= 300 && advanced.Status < 400 && advanced.Location() != "":
 		location := resolveURL(advanced.URL, advanced.Location())
@@ -255,19 +276,25 @@ func (m *cve202618963) chain(fl *checkFlow, authEP, redirectURI, clientID string
 		}
 		if hasPasswordInput(page.Text()) {
 			return chainOutcome{
-				result: chainAffected,
-				reason: "the flow advanced to the update-password required action without an emailed token",
-				detail: "the empty selector POST was redirected to a set-password form, proving the reset-credentials " +
-					"flow advanced without the emailed action token (the scanner stopped before any password input)",
-				resp: advanced,
+				result:     chainAffected,
+				reason:     "the flow advanced to the update-password required action without an emailed token",
+				detail:     "the empty selector POST was redirected to a set-password form, proving the reset-credentials flow advanced without the emailed action token (the scanner stopped before any password input)",
+				executions: executions,
+				resp:       advanced,
 			}
 		}
-		return chainOutcome{result: chainSafe, reason: "the redirect did not reach a set-password form", resp: advanced}
+		return chainOutcome{
+			result:     chainInconclusive,
+			reason:     "the stale selector POST produced a redirect but no set-password form (leak without UPDATE_PASSWORD); this is not clean",
+			executions: executions,
+			resp:       advanced,
+		}
 	default:
 		return chainOutcome{
-			result: chainSafe,
-			reason: fmt.Sprintf("the empty selector POST returned HTTP %d and did not advance the flow", advanced.Status),
-			resp:   advanced,
+			result:     chainInconclusive,
+			reason:     fmt.Sprintf("the stale selector POST returned HTTP %d without reaching UPDATE_PASSWORD (leak without confirmation); this is not clean", advanced.Status),
+			executions: executions,
+			resp:       advanced,
 		}
 	}
 }
@@ -285,6 +312,26 @@ func formAction(form *htmlForm, body, pageURL string) (string, url.Values) {
 		}
 	}
 	return findLoginAction(body, pageURL), fields
+}
+
+func executionID(rawURL string) string {
+	m := sessionExecRe.FindStringSubmatch(rawURL)
+	if len(m) != 2 {
+		return "-"
+	}
+	return m[1]
+}
+
+func startSessionPollingPath(body string) string {
+	m := sessionPollRe.FindStringSubmatch(body)
+	if len(m) != 2 {
+		return ""
+	}
+	return htmlUnescape(m[1])
+}
+
+func htmlUnescape(s string) string {
+	return strings.NewReplacer("&amp;", "&", "&#38;", "&").Replace(s)
 }
 
 func looksLikeAuthError(body string) bool {
@@ -306,6 +353,9 @@ func (m *cve202618963) affected(tc *module.Context, out *chainOutcome) ([]*model
 		f.Evidence = out.detail
 	} else {
 		f.Evidence = out.reason
+	}
+	if out.executions != "" {
+		f.Evidence += " (" + out.executions + ")"
 	}
 	return []*model.Finding{f}, nil
 }

@@ -3,6 +3,7 @@ package module
 import (
 	"context"
 	"fmt"
+	"net/url"
 	"strings"
 
 	"github.com/hakanyavuz/keyclohack/internal/httpclient"
@@ -85,13 +86,24 @@ func baseVars(tc *Context) map[string]string {
 		"realm":       tc.Realm(),
 		"url":         tc.Target.BaseURL,
 		"base_url":    tc.Target.BaseURL,
+		"origin":      originOf(tc.Target.BaseURL),
 		"auth_prefix": tc.Target.AuthPrefix,
 		"client_id":   "account",
+		"username":    "keyclohack-probe-user",
+		"password":    "keyclohack-probe-pass",
 	}
 	if len(tc.Target.Clients) > 0 {
 		vars["client_id"] = tc.Target.Clients[0]
 	}
 	return vars
+}
+
+func originOf(raw string) string {
+	u, err := url.Parse(raw)
+	if err != nil || u.Host == "" {
+		return strings.TrimRight(raw, "/")
+	}
+	return u.Scheme + "://" + u.Host
 }
 
 // substitute replaces {{key}} placeholders with values from vars.

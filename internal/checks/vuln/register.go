@@ -3,10 +3,19 @@ package vuln
 
 import "github.com/hakanyavuz/keyclohack/internal/module"
 
+func newCVE20248883() module.Module   { return &cve20248883{} }
+func newCVE202027838() module.Module  { return &cve202027838{} }
+func newCVE2026117691() module.Module { return &cve2026117691{} }
+func newCVE201814655() module.Module  { return &cve201814655{} }
+
 // Modules returns all native vulnerability modules bundled with keyclohack.
 func Modules() []module.Module {
 	return []module.Module{
 		newCVE202618963(),
+		newCVE20248883(),
+		newCVE202027838(),
+		newCVE2026117691(),
+		newCVE201814655(),
 		newOpenRedirectLogout(),
 		newOpenRedirectPostLogout(),
 		newRedirectURIWildcard(),

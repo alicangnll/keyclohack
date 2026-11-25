@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/url"
 	"os"
+	"regexp"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -20,6 +21,15 @@ var builtinRealms = []string{
 	"master", "admin", "keycloak", "test", "dev", "demo", "app", "internal",
 	"staging", "stage", "prod", "production", "employees", "customers",
 	"default", "sso", "realm", "main", "users", "portal", "api", "security",
+	"auth", "identity", "idp", "iam", "login", "application", "apps", "web",
+	"webapp", "frontend", "backend", "services", "service", "platform", "cloud",
+	"integration", "integrations", "partners", "partner", "external", "internals",
+	"corporate", "staff", "workforce", "customer", "clients", "client", "tenant",
+	"tenants", "licensing", "billing", "payments", "finance", "hr", "crm", "erp",
+	"data", "analytics", "reporting", "monitoring", "ops", "devops", "sandbox",
+	"qa", "uat", "preprod", "preproduction", "nonprod", "production1", "stage1",
+	"demo1", "test1", "dev1", "suppliers", "vendors", "public", "private",
+	"managed", "shared", "banking", "insurance", "government", "gov", "enterprise",
 }
 
 // builtinClients are common OIDC client ids probed during discovery.
@@ -412,8 +422,60 @@ func detectVersion(ctx context.Context, t *Target, opts *config.Options) {
 		}
 	}
 	if t.Version == nil {
+		if v := detectThemeVersion(ctx, t); v != nil {
+			t.SetVersion(v, "theme resources path (unauthenticated)")
+		}
+	}
+	if t.Version == nil {
 		t.VersionHint = detectVersionHints(ctx, t)
 	}
+}
+
+var themeVersionRe = regexp.MustCompile(`(?i)resources/(\d+\.\d+\.\d+(?:[-._a-zA-Z0-9+]*)?)/`)
+
+// detectThemeVersion extracts the Keycloak version from the resource path that
+// Keycloak itself prints in its welcome and login pages. This is a reliable
+// unauthenticated signal because Keycloak uses the running version as the
+// resource version (e.g. /resources/26.8.1/login/...).
+func detectThemeVersion(ctx context.Context, t *Target) *version.Version {
+	pages := []string{
+		strings.TrimRight(t.BaseURL, "/") + "/welcome",
+		strings.TrimRight(t.BaseURL, "/") + "/",
+	}
+	if realm := t.Realm; realm != "" {
+		if authEP := t.Endpoint(realm, "authorization"); authEP != "" {
+			issuer := issuerForRealm(t, realm)
+			q := url.Values{
+				"client_id":     {"account"},
+				"redirect_uri":  {issuer + "/account/"},
+				"response_type": {"code"},
+				"scope":         {"openid"},
+			}
+			pages = append(pages, authEP+"?"+q.Encode())
+		}
+	}
+	seen := map[string]bool{}
+	for _, page := range pages {
+		if page == "" || seen[page] {
+			continue
+		}
+		seen[page] = true
+		resp, err := t.HTTP.Get(ctx, page,
+			httpclient.WithFollowRedirects(true),
+			httpclient.WithNoCache())
+		if err != nil || resp == nil || resp.Status != 200 {
+			continue
+		}
+		for _, match := range themeVersionRe.FindAllStringSubmatch(resp.Text(), -1) {
+			if len(match) != 2 {
+				continue
+			}
+			if v, perr := version.Parse(match[1]); perr == nil {
+				return v
+			}
+		}
+	}
+	return nil
 }
 
 // detectVersionHints gathers behavioural version indicators.

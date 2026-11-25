@@ -17,7 +17,7 @@ embedded CVE database) instead of changing the scanner.
 
 ## Highlights
 
-- **Modular by design** — 35 built-in checks (22 native, 13 YAML), YAML modules loaded at startup, additional
+- **Modular by design** — 46 built-in checks (30 native, 16 YAML), YAML modules loaded at startup, additional
   module directories at runtime, plus an embedded CVE advisory database you can refresh
   with one script.
 - **Real CVE verification where it is safe** — e.g. CVE-2026-18963 (unauthenticated
@@ -25,9 +25,16 @@ embedded CVE database) instead of changing the scanner.
   `--check` chain: no email is sent, no password is set, no account is touched.
 - **Version-based CVE audit** — fingerprints the exact version (via authenticated
   `/admin/serverinfo`, admin credentials or brute-forced credentials) and correlates it
-  against **188 Keycloak CVEs** (GHSA/OSV ranges) with zero exploit traffic.
-- **Built-in credential brute force** — small, rate-limited, opt-in, direct-grant based;
-  recovers weak admin credentials and unlocks authenticated checks.
+  against **189 Keycloak advisories** (GHSA/OSV ranges), including CVE-2026-117691, with zero exploit traffic.
+- **Built-in credential brute force** — small, rate-limited, opt-in; direct-grant modes plus
+  the standard **browser login form** flow (`--brute-mode browser`), including pending-required-action
+  credentials that Keycloak verifies but does not exchange for tokens. Recovers weak admin
+  credentials and unlocks authenticated checks.
+- **Authenticated configuration audit** — when an admin token is available (supplied or
+  brute-forced), reads the Admin REST API and audits realm/client hardening: redirect URI
+  and web-origin hygiene, implicit/ROPC/device/CIBA/token-exchange grants, PKCE, scopes,
+  logout and SAML signature settings, with realm client-policy coverage used to downgrade
+  already-enforced checks.
 - **Keycloak-aware discovery** — context path (`/auth` or root), reverse-proxy prefixes
   (e.g. `/keycloak/auth`), realms, OIDC clients (including SPA client ids extracted from
   the front-end bundle), endpoints, UI theme/version fingerprints, login settings and
@@ -187,7 +194,7 @@ module, or the brute-force attempt counter:
 ~~~text
 [Realm enumeration] [==========          ]  50% 12/24 ETA 2s | found: 2 | last: demo
 [Credential brute force] [====                ]  20% 12/60 ETA 9s | client=admin-cli user=admin attempt=12/60 remaining=48
-[Module scan] [====================] 100% 35/35 ETA 0s | last=core-cve-database | findings=12
+[Module scan] [====================] 100% 46/46 ETA 0s | last=core-cve-database | findings=12
 ~~~
 
 When stderr is not a TTY (CI, redirection, `--quiet`) the bar degrades to
@@ -250,10 +257,14 @@ Two complementary layers:
    CVE-2022-4137 (reflected XSS in DCR/oob error), CVE-2023-6134 / CVE-2023-6927
    (`response_mode=form_post[.jwt]` XSS), CVE-2023-6291/2024-1132/2024-2419 style
    redirect_uri bypasses via wildcard clients, CVE-2024-3656, CVE-2023-0264 and
-   CVE-2025-10939 (admin path bypass).
+   CVE-2025-10939 (admin path bypass), CVE-2024-8883 (localhost redirect_uri open
+   redirect), CVE-2020-27838 (client registration information exposure),
+   CVE-2018-14655 (legacy form_post state XSS) and CVE-2026-117691 (SAML
+   HTTP-Redirect signature bypass; SAML usage confirmed via the authenticated
+   admin API before a critical claim).
 2. **Version-based CVE correlation** (`core-cve-database`): once the exact version is
    known, the scanner reports every applicable CVE from its embedded database
-   (**188 Keycloak advisories**, refreshed from GHSA + OSV) with affected ranges, CVSS,
+   (**189 Keycloak advisories**, refreshed from GHSA + OSV) with affected ranges, CVSS,
    remediation and advisory links. Findings are clearly labelled
    `version-based correlation only, no exploit was attempted`. When an active check
    proves the same CVE, the weaker version-based finding is dropped automatically.
@@ -264,23 +275,33 @@ The database can be refreshed without touching code:
 python3 scripts/update-cve-db.py    # GHSA metadata + OSV version ranges -> internal/cvedb/cves.json
 ~~~
 
-Cheat-sheet CVEs with dedicated active checks: CVE-2026-18963, CVE-2020-10770,
-CVE-2021-20323, CVE-2022-4137, CVE-2023-6134, CVE-2023-6927, CVE-2023-0264,
-CVE-2024-3656. See [docs/COVERAGE.md](docs/COVERAGE.md) for the full matrix.
+Cheat-sheet and upstream-research CVEs with dedicated active checks: CVE-2026-18963,
+CVE-2020-10770, CVE-2020-27838, CVE-2021-20323, CVE-2022-4137, CVE-2023-6134,
+CVE-2023-6927, CVE-2023-0264, CVE-2024-3656, CVE-2024-8883, CVE-2018-14655 and
+CVE-2026-117691. See [docs/COVERAGE.md](docs/COVERAGE.md) for the full matrix.
 
 ### Credential brute force
 
-Off by default. A small, rate-limited direct-grant module:
+Off by default. A small, rate-limited credential checker:
 
 ~~~bash
+# direct-grant (ROPC) modes
 keyclohack scan -u https://sso.example.com --brute
 keyclohack scan -u https://sso.example.com --brute \
   --brute-users admin,keycloak --brute-passwords 'admin,Password1' \
   --brute-rate 3 --brute-max-attempts 20
+
+# standard browser login form flow (works when direct grants are disabled)
+keyclohack scan -u https://sso.example.com --brute --brute-mode browser \
+  --brute-users admin --brute-passwords 'admin,Password1'
 ~~~
 
 - Modes: `combo` (users x passwords), `spray` (one password across users),
-  `user-enum` (compare error signatures, tentative results only).
+  `user-enum` (compare error signatures, tentative results only) and
+  `browser` (authorization endpoint -> `kc-form-login` POST -> 302; credentials
+  are submitted exactly like a user at the login page, opt-in and rate-limited).
+- A verified password with pending required actions (`invalid_grant` / "Account is
+  not fully set up") is reported as valid credentials rather than discarded.
 - Embedded wordlists: 25 usernames / 30 passwords; override with `--brute-users`,
   `--brute-passwords` or wordlist files. Repo copies live in `wordlists/`.
 - Stops on success (unless `--brute-continue`), honours `429 Retry-After`, detects
@@ -374,6 +395,22 @@ formats: [console, html, json]
 output: reports
 fail_on: high
 ~~~
+
+## Upstream research and parity
+
+v1.8.0 was informed by a review of four Keycloak scanners, KeySniper, the
+foxcornlab SAML advisory scanner, the Phase Two client checker and the
+ProjectDiscovery Keycloak nuclei templates. Full feature matrices, licence
+constraints and gap analyses are kept in
+[research/upstream/batch-a.md](research/upstream/batch-a.md) and
+[research/upstream/batch-b.md](research/upstream/batch-b.md); fetched nuclei
+templates are under [research/upstream/nuclei/](research/upstream/nuclei/).
+
+Deliberately **not** ported: KeySniper's password-changing takeover step and
+post-ATO shell, anonymous DCR create/delete proofs, SAML attack traffic
+(crafted SAMLResponse/XSW), client-secret retrieval and local `kc.sh` execution.
+The read-only parts of those ideas are covered by the authenticated audit,
+SAML metadata and CVE-2026-117691 grading, and the existing non-destructive checks.
 
 ## Adding checks (modularity)
 

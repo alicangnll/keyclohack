@@ -1,0 +1,76 @@
+id: keycloak-admin-console-config-disclosure
+info:
+  name: Keycloak admin console configuration disclosure
+  severity: low
+  category: misconfig
+  tags: [keycloak, exposure, disclosure, admin]
+  description: |
+    The Keycloak admin console serves its client configuration at
+    /admin/<realm>/console/config (or /auth/admin/... on legacy deployments)
+    without authentication, exposing the realm name, client id, auth server URL
+    and SSL requirements.
+  impact: |
+    Enables unauthenticated reconnaissance and targeted authentication attacks
+    against the admin console.
+  remediation: |
+    Restrict /admin and the admin console to trusted networks/VPN and keep
+    Keycloak patched. The config endpoint should not be reachable anonymously.
+  references:
+    - https://www.keycloak.org/docs/latest/server_admin/
+http:
+  - method: GET
+    path: "{{origin}}/admin/master/console/config"
+    follow_redirects: true
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: header
+        key: Content-Type
+        regex: ["json"]
+      - type: word
+        part: body
+        words: ["\"auth-server-url\"", "\"realm\""]
+        condition: and
+  - method: GET
+    path: "/admin/master/console/config"
+    follow_redirects: true
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: header
+        key: Content-Type
+        regex: ["json"]
+      - type: word
+        part: body
+        words: ["\"auth-server-url\"", "\"realm\""]
+        condition: and
+  - method: GET
+    path: "/admin/{{realm}}/console/config"
+    follow_redirects: true
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: header
+        key: Content-Type
+        regex: ["json"]
+      - type: word
+        part: body
+        words: ["\"auth-server-url\"", "\"realm\""]
+        condition: and
+  - method: GET
+    path: "{{origin}}/auth/admin/master/console/config"
+    follow_redirects: true
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: header
+        key: Content-Type
+        regex: ["json"]
+      - type: word
+        part: body
+        words: ["\"auth-server-url\"", "\"realm\""]
+        condition: and

@@ -6,8 +6,12 @@
     "score": 5.3,
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
     "summary": "Keycloak: blind SSRF via OIDC request_uri parameter",
-    "ranges": ["< 13.0.0"],
-    "cwes": ["CWE-918"],
+    "ranges": [
+      "< 13.0.0"
+    ],
+    "cwes": [
+      "CWE-918"
+    ],
     "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-jh7q-5mwf-qvhw",
     "description": "A blind server-side request forgery is possible through the request_uri parameter of the OpenID Connect authorization endpoint in Keycloak before 13.0.0."
   },
@@ -17,8 +21,12 @@
     "severity": "medium",
     "score": 6.1,
     "summary": "Keycloak: open redirect on the account page via referrer parameters",
-    "ranges": ["< 24.0.7"],
-    "cwes": ["CWE-601"],
+    "ranges": [
+      "< 24.0.7"
+    ],
+    "cwes": [
+      "CWE-601"
+    ],
     "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-g4gc-rh26-m3p5",
     "description": "An open redirect is possible on the Keycloak account page through the referrer and referrer_uri parameters before 24.0.7."
   },
@@ -28,9 +36,29 @@
     "severity": "low",
     "score": 3.1,
     "summary": "Keycloak: insufficient session expiry in the account manager",
-    "ranges": ["< 9.0.2"],
-    "cwes": ["CWE-613"],
+    "ranges": [
+      "< 9.0.2"
+    ],
+    "cwes": [
+      "CWE-613"
+    ],
     "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-8xj2-47xw-q78c",
     "description": "A flaw was found in Keycloak before 9.0.2 where a user may see data from a previous session in the account manager on a shared browser."
+  },
+  {
+    "ghsa": "GHSA-c85j-3hq2-q6wj",
+    "cve": "CVE-2026-117691",
+    "severity": "critical",
+    "score": 9.1,
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "summary": "Keycloak: SAML HTTP-Redirect binding signature bypass",
+    "ranges": [
+      ">=26.4.0 <26.8.2"
+    ],
+    "cwes": [
+      "CWE-347"
+    ],
+    "url": "https://github.com/advisories/GHSA-c85j-3hq2-q6wj",
+    "description": "Keycloak processes percent-encoded SAML parameter names while signature verification only checks literal names, allowing an unauthenticated attacker to inject an unsigned SAML message before a legitimately signed one and take over federated users. Fixed in 26.8.2; the 26.6.9 and 26.4.18 backports do not contain the fix."
   }
 ]

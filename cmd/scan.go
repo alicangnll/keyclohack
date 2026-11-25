@@ -195,7 +195,7 @@ func registerScanFlags(cmd *cobra.Command, f *scanFlagValues) {
 	fl.StringVar(&f.oobURL, "oob-url", "", "out-of-band interaction URL you control (SSRF confirmation)")
 
 	fl.BoolVar(&f.brute, "brute", false, "enable the built-in credential brute forcer")
-	fl.StringVar(&f.bruteMode, "brute-mode", "", "brute mode: combo, spray or user-enum")
+	fl.StringVar(&f.bruteMode, "brute-mode", "", "brute mode: combo, spray, user-enum or browser (form login flow)")
 	fl.StringSliceVar(&f.bruteUsers, "brute-users", nil, "usernames for brute force")
 	fl.StringSliceVar(&f.brutePasswords, "brute-passwords", nil, "passwords for brute force")
 	fl.StringVar(&f.bruteUserWordlist, "brute-user-wordlist", "", "username wordlist file")

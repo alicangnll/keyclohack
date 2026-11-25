@@ -52,18 +52,19 @@ var defaultAllowedClients = []string{"admin-cli", "account", "security-admin-con
 
 // Result is the outcome of a brute force run.
 type Result struct {
-	Success      bool
-	Username     string
-	Password     string
-	ClientID     string
-	Realm        string
-	AccessToken  string
-	RefreshToken string
-	Attempts     int
-	Locked       bool
-	RateLimited  bool
-	Finding      *model.Finding
-	Notes        []string
+	Success       bool
+	Username      string
+	Password      string
+	ClientID      string
+	Realm         string
+	AccessToken   string
+	RefreshToken  string
+	Attempts      int
+	Locked        bool
+	RateLimited   bool
+	PendingAction string // set when credentials are valid but a required action blocks token issuance
+	Finding       *model.Finding
+	Notes         []string
 }
 
 // action tells the orchestration loops how to react to one probe.
@@ -110,11 +111,6 @@ func Run(ctx context.Context, tc *module.Context, opts config.BruteOptions) (*Re
 	realm := resolveRealm(opts, tc)
 	res.Realm = realm
 
-	tokenURL := strings.TrimSpace(tc.Target.Endpoint(realm, "token"))
-	if tokenURL == "" {
-		return res, fmt.Errorf("brute: no token endpoint known for realm %q", realm)
-	}
-
 	users, passwords, err := loadWordlists(opts)
 	if err != nil {
 		return res, err
@@ -124,6 +120,15 @@ func Run(ctx context.Context, tc *module.Context, opts config.BruteOptions) (*Re
 	log := tc.Log
 	if log == nil {
 		log = slog.Default()
+	}
+
+	if mode == ModeBrowser {
+		return runBrowser(ctx, tc, opts, res, realm, users, passwords, clients, log)
+	}
+
+	tokenURL := strings.TrimSpace(tc.Target.Endpoint(realm, "token"))
+	if tokenURL == "" {
+		return res, fmt.Errorf("brute: no token endpoint known for realm %q", realm)
 	}
 
 	p := &prober{
@@ -355,8 +360,10 @@ func normalizeMode(mode string) (string, error) {
 		return ModeSpray, nil
 	case ModeUserEnum, "user_enum", "userenum", "enum", "username-enumeration":
 		return ModeUserEnum, nil
+	case ModeBrowser, "form", "form-login", "browser-flow", "login":
+		return ModeBrowser, nil
 	default:
-		return "", fmt.Errorf("brute: unknown mode %q (valid: combo, spray, user-enum)", mode)
+		return "", fmt.Errorf("brute: unknown mode %q (valid: combo, spray, user-enum, browser)", mode)
 	}
 }
 

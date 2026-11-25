@@ -69,6 +69,43 @@ func newCredentialFinding(realm, client, username, password, tokenURL string, re
 	return f
 }
 
+// newPendingActionFinding reports credentials that Keycloak verified but did
+// not exchange for tokens because a required action (for example
+// UPDATE_PASSWORD or CONFIGURE_TOTP) is pending.
+func newPendingActionFinding(realm, client, username, password, tokenURL, action string, resp *httpclient.Response) *model.Finding {
+	info := module.Info{
+		ID:          moduleID + "-pending-action",
+		Name:        "Valid credentials found (pending required action)",
+		Severity:    model.Critical,
+		Category:    "auth",
+		Tags:        []string{"auth", "brute-force", "credentials"},
+		Description: fmt.Sprintf("The Keycloak token endpoint for realm %q and client %q verified username %q and password %q, but refused token issuance because a required action is pending (%q). The password is valid.", realm, client, username, password, action),
+		Impact:      "An attacker who knows a valid password can often complete or bypass the pending required action (for example by configuring MFA) and take over the account, or reuse the credential against other services.",
+		Remediation: "Rotate the guessed password, enforce strong password and MFA policies, enable brute-force detection, and review why the account still has pending required actions.",
+		References: []string{
+			"https://www.keycloak.org/docs/latest/server_admin/#requiring-user-actions",
+			"https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/",
+		},
+	}
+	f := module.NewFinding(info)
+	f.Confidence = model.Certain
+	f.Realm = realm
+	f.Endpoint = tokenURL
+	if resp != nil {
+		f.Request, f.Response = resp.Evidence()
+		f.Response = redactTokenEvidence(f.Response)
+	}
+	f.Evidence = fmt.Sprintf("realm=%q client_id=%q username=%q password=%q required_action=%q", realm, client, username, password, action)
+	f.Extracted = map[string]string{
+		"realm":           realm,
+		"client_id":       client,
+		"username":        username,
+		"password":        password,
+		"required_action": action,
+	}
+	return f
+}
+
 // newEnumFinding builds the low/info finding for a username enumeration signal.
 // It reports only distinguishable responses; callers must not use it when the
 // token endpoint responds uniformly.

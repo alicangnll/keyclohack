@@ -13,16 +13,19 @@ Module kinds:
 | Native vulnerability checks | `core-` | `internal/checks/vuln/` |
 | Declarative modules | `keycloak-` | `modules/keycloak/*.yaml` (embedded) |
 
-All checks are non-destructive: no passwords are submitted, no users, clients or
-realms are created, no email is sent and no data is modified. Modules that could
-theoretically change state are marked `unsafe` and skipped unless `--unsafe` is
-given; no bundled module currently needs that flag.
+All vulnerability/configuration checks are non-destructive: no users, clients or
+realms are created, no email is sent and no data is modified (the SAML audit sends
+no SAML messages). Credential brute force is off by default; when enabled it does
+submit credentials (`--brute`, opt-in and rate-limited) and the browser flow only
+renders/submits the normal login form. Modules that could change state are marked
+`unsafe` and skipped unless `--unsafe` is given; no bundled module currently needs
+that flag.
 
 ---
 
 ## 1. Module inventory
 
-### 1.1 Native vulnerability checks (12)
+### 1.1 Native vulnerability checks (16)
 
 | Module id | Severity | CVE / class | Active or version-based |
 |-----------|----------|-------------|--------------------------|
@@ -38,15 +41,21 @@ given; no bundled module currently needs that flag.
 | `core-broken-access-cve-2024-3656` | medium | CVE-2024-3656 admin REST authorization gap | version-gated + endpoint existence |
 | `core-session-hijack-cve-2023-0264` | low | CVE-2023-0264 session hijack | version-based only, no exploitation |
 | `core-admin-path-bypass` | high | admin console path-normalization bypass, CVE-2025-10939 family | active |
+| `core-cve-2024-8883` | medium | CVE-2024-8883 open redirect via localhost redirect_uri | active (benign canary host) |
+| `core-cve-2020-27838` | medium | CVE-2020-27838 client-registration information exposure | active (read-only) |
+| `core-cve-2026-117691` | critical | CVE-2026-117691 SAML HTTP-Redirect signature bypass | version-gated; SAML usage confirmed via admin API before a critical claim |
+| `core-cve-2018-14655` | medium | CVE-2018-14655 legacy form_post state XSS | active with strict executable-reflection check |
 
-### 1.2 Native core checks (10, owned by the core workstream)
+### 1.2 Native core checks (13)
 
 `core-keycloak-detected`, `core-oidc-discovery`, `core-client-enumeration`,
 `core-version-fingerprint`, `core-admin-console-reachable`, `core-open-registration`,
 `core-forgot-password-enabled`, `core-direct-grant-enabled`,
-`core-security-headers`, `core-cve-database`.
+`core-security-headers`, `core-cve-database`, `core-spa-keycloak-config`,
+`core-authenticated-config-audit` (admin token only; read-only) and
+`core-saml-metadata-audit` (public IdP/SP descriptor).
 
-### 1.3 Declarative YAML modules (13)
+### 1.3 Declarative YAML modules (16)
 
 | Module id | Severity | Fires on a default healthy instance | Purpose |
 |-----------|----------|-------------------------------------|---------|
@@ -63,6 +72,9 @@ given; no bundled module currently needs that flag.
 | `keycloak-account-console-exposed` | info | yes (intended recon) | account console enabled |
 | `keycloak-legacy-auth-prefix-detected` | info | no (404) | legacy /auth context path also served |
 | `keycloak-legacy-admin-console-theme` | info | no (v2 theme) | legacy admin console theme |
+| `keycloak-json-file-exposure` | low | no (404) | exposed keycloak.json adapter configuration |
+| `keycloak-admin-console-config-disclosure` | low | no (404) | admin console configuration disclosure |
+| `keycloak-oidc-unsigned-alg-none` | medium | no | discovery advertises unsigned (alg=none) ID tokens |
 
 The eight modules that fire on a healthy default installation are deliberately
 informational exposure/fingerprint observations, worded that way in their
@@ -198,6 +210,28 @@ additional CVEs are relevant and covered as follows.
 | Remaining 84+ GHSA advisories in `research/findings.md` | `core-cve-database` correlates the detected version with the full embedded advisory table (188 Keycloak advisory entries) and reports version-based findings with confidence `firm`, dropped automatically when an active module covers the same CVE. |
 
 ---
+
+## 3.1 Upstream-parity additions (v1.8.0)
+
+Informed by [research/upstream/batch-a.md](../research/upstream/batch-a.md),
+[research/upstream/batch-b.md](../research/upstream/batch-b.md) and the
+ProjectDiscovery Keycloak nuclei templates (saved under
+`research/upstream/nuclei/`):
+
+| Area | Added in v1.8.0 | Source |
+|------|-----------------|--------|
+| Browser login flow credential testing | `--brute-mode browser` (kc-form-login -> POST -> 302), required-action detection, lockout handling | kcbrute, neuronaddict |
+| ROPC pending required action | `invalid_grant` + "Account is not fully set up" reported as valid credential | keyclaw, kcbrute |
+| Authenticated configuration audit | realm brute-force/SSL/password policy; client redirect/web-origin/grant/PKCE/scope/logout/SAML hardening; simple client-policy coverage downgrade | Phase Two client checker |
+| SAML metadata audit | public IdP/SP descriptor: certificate expiry, SHA-1, HTTP SSO/ACS/SLO, signing requirements | foxcornlab SAML scanner + Phase Two |
+| CVE-2026-117691 | version-gated grading with SAML usage confirmation through the admin API; below-26.4 ungraded note | foxcornlab SAML scanner |
+| Unauthenticated exact version | theme `resources/<version>/` fingerprint from `/welcome`, `/` and login page — best effort: some builds use a resource hash instead of the version (verified on 26.3.1 dev), never overrides authenticated serverinfo | foxcornlab SAML scanner |
+| Legacy/nuclei checks | CVE-2024-8883, CVE-2020-27838, CVE-2018-14655, exposed keycloak.json, admin console config disclosure, OIDC alg=none advertising | nuclei-templates, neuronaddict |
+| Recon wordlist | realm list expanded from 23 to 82 names | KeySniper |
+
+Not ported: password-changing takeover and post-ATO shell (KeySniper), anonymous
+DCR create/delete proof, SAML attack traffic, client-secret retrieval and local
+`kc.sh` execution; see the research reports for the safety rationale.
 
 ## 4. Deliberately not implemented
 

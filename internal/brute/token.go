@@ -218,7 +218,7 @@ func (p *prober) interpretCredential(out *probeOutcome, client, username, passwo
 		return actStopRun, nil
 	}
 	if out.Token.Error != "" {
-		return p.handleOAuthError(out, client)
+		return p.handleOAuthError(out, client, username, password)
 	}
 	switch {
 	case out.Status == http.StatusOK:
@@ -236,11 +236,22 @@ func (p *prober) interpretCredential(out *probeOutcome, client, username, passwo
 }
 
 // handleOAuthError maps a structured token endpoint error to control flow.
-func (p *prober) handleOAuthError(out *probeOutcome, client string) (action, error) {
+func (p *prober) handleOAuthError(out *probeOutcome, client, username, password string) (action, error) {
 	code := strings.ToLower(strings.TrimSpace(out.Token.Error))
 	desc := strings.TrimSpace(out.Token.ErrorDescription)
 	switch code {
 	case "invalid_grant":
+		// Keycloak verifies the password before enforcing pending required
+		// actions. "Account is not fully set up" therefore proves the password
+		// is correct even though no token is issued (matches KeySniper/keyclaw
+		// required-action handling).
+		if isPendingRequiredAction(desc) {
+			p.recordPendingAction(out, client, username, password, desc)
+			if p.opts.ContinueOnSuccess {
+				return actContinue, nil
+			}
+			return actStopRun, nil
+		}
 		// Wrong credentials. This is the expected outcome for most attempts;
 		// do not add a note per attempt to avoid noisy reports.
 		p.bulkFailures++
@@ -369,4 +380,26 @@ func retryBackoff(attempt int) time.Duration {
 		d = retryBackoffMax
 	}
 	return d
+}
+
+// isPendingRequiredAction reports the exact Keycloak signal that the password
+// was correct but the account must complete a required action before it can
+// obtain tokens.
+func isPendingRequiredAction(desc string) bool {
+	return strings.Contains(strings.ToLower(desc), "account is not fully set up")
+}
+
+func (p *prober) recordPendingAction(out *probeOutcome, client, username, password, desc string) {
+	if p.res.Success {
+		return
+	}
+	p.res.Success = true
+	p.res.PendingAction = desc
+	p.res.Username = username
+	p.res.Password = password
+	p.res.ClientID = client
+	p.res.Realm = p.realm
+	p.res.Finding = newPendingActionFinding(p.realm, client, username, password, p.tokenURL, desc, out.Response)
+	p.note(fmt.Sprintf("valid credentials (pending required action) found: realm=%q client=%q username=%q password=%q action=%q",
+		p.realm, client, username, password, desc))
 }
