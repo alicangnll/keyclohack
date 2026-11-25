@@ -93,7 +93,8 @@ conditions; out of scope = not a server-side configuration/behaviour test.
 ## Reading notes
 
 All 23 URLs were requested. Medium returned 403 for direct scripted fetches;
-the web fetch path succeeded for 19 articles. Six pages were member-only,
-410/redirected, or truncated (1, 4, 8, 9, 15, 20, 21, 22); those scenarios were
-cross-checked against the available preview, CVE/NVD/vendor descriptions and
-the existing keyclohack checks rather than inventing content.
+the web fetch path succeeded for 18 articles. Pages 1, 4, 8, 9 and 15 could not
+be retrieved (403/410/redirect loops); pages 5, 11, 20, 21 and 22 were
+member-only/truncated. Those scenarios were cross-checked against available
+previews, CVE/NVD/vendor descriptions and the existing keyclohack checks rather
+than inventing content.
