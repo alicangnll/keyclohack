@@ -140,12 +140,6 @@ func selectKcwardenAuditors(names []string) (map[string]bool, error) {
 	if len(names) == 0 {
 		return nil, nil
 	}
-	byClass := map[string]bool{}
-	byID := map[string]bool{}
-	for _, spec := range kcwarden.AuditorSpecs() {
-		byClass[spec.Class] = true
-		byID[spec.ID] = true
-	}
 	selected := map[string]bool{}
 	for _, raw := range names {
 		for _, name := range strings.Split(raw, ",") {
@@ -165,8 +159,6 @@ func selectKcwardenAuditors(names []string) (map[string]bool, error) {
 			}
 		}
 	}
-	_ = byClass
-	_ = byID
 	return selected, nil
 }
 

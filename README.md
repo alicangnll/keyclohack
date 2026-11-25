@@ -17,7 +17,7 @@ embedded CVE database) instead of changing the scanner.
 
 ## Highlights
 
-- **Modular by design** — 104 built-in checks (87 native, 17 YAML), YAML modules loaded at startup, additional
+- **Modular by design** — 106 built-in checks (89 native, 17 YAML), YAML modules loaded at startup, additional
   module directories at runtime, plus an embedded CVE advisory database you can refresh
   with one script.
 - **Real CVE verification where it is safe** — e.g. CVE-2026-18963 (unauthenticated
@@ -28,6 +28,7 @@ embedded CVE database) instead of changing the scanner.
   against **361 Keycloak/dependency advisories** (GHSA/OSV + public CVE research), including CVE-2026-117691 and CVE-2026-11800, with zero exploit traffic.
 - **CVE coverage matrix** — 381 publicly known Keycloak CVEs with min/max affected versions, category, severity, DB/module coverage and public-PoC status; filterable HTML, Markdown, CSV and JSON under `reports/`.
 - **kcwarden configuration audit** — all 53 kcwarden auditors and 8 monitors reimplemented in Go: client/realm/IDP/scope hardening, custom monitors, auditor allowlists, download/audit/review CLI, live `kcw-*` modules with a shared realm-export fetch. See [docs/KCWARDEN.md](docs/KCWARDEN.md).
+- **OAuth/OIDC attack surface** — discovery capability matrix (grants, response types/modes, PKCE methods, client auth methods, DCR/PAR/device/CIBA), authorization-endpoint client enumeration, active `redirect_uri` bypass matrix, token-endpoint CORS, and absolute-form request-line proxy SSRF with local-canary confirmation. See [docs/OAUTH-OIDC-SSRF.md](docs/OAUTH-OIDC-SSRF.md).
 - **Built-in credential brute force** — small, rate-limited, opt-in; direct-grant modes plus
   the standard **browser login form** flow (`--brute-mode browser`), including pending-required-action
   credentials that Keycloak verifies but does not exchange for tokens. Recovers weak admin
@@ -524,6 +525,41 @@ keyclohack generate-config-template -o kcwarden.yaml
 ```
 
 Full mapping, differences and caveats: [docs/KCWARDEN.md](docs/KCWARDEN.md).
+
+## OAuth/OIDC and proxy SSRF checks
+
+- **Recon capability matrix** — per realm: OIDC + OAuth authorization-server
+  metadata, WebFinger probe, scopes, claims, grants, response types/modes,
+  token/auth methods, PKCE methods, DCR/PAR/device/CIBA endpoints, and
+  discovery hardening flags. `discover --json` exposes the same fields.
+- **Discovery hardening** — dynamic client registration, legacy grants,
+  device/CIBA/PAR exposure and token-endpoint CORS are reported by
+  `core-oidc-discovery-audit`.
+- **Client enumeration** — token-endpoint oracle plus authorization-endpoint
+  error differential, so clients with disabled grants / redirect mismatches are
+  not missed.
+- **Active redirect URI bypass** — `core-oauth-redirect-uri-bypass` (admin
+  token) tests host suffix, userinfo, query, traversal, downgrade, wildcard and
+  fragment variants against a rejected control URI. Only `.invalid` reserved
+  hosts are used; no login/code exchange.
+- **Absolute-form proxy SSRF** — `core-absolute-url-request-line-ssrf` sends
+  raw `GET http://... HTTP/1.1` probes. It reports proxy-style errors as
+  tentative and can **confirm** forwarding with a temporary localhost canary
+  when the target is local; `--oob-url` turns it into a non-confirming Info
+  probe for remote targets.
+
+```bash
+# See OAuth/OIDC capabilities
+keyclohack discover -u https://sso.example.com --json
+
+# Active checks need an admin token; SSRF can also use an OOB listener
+keyclohack scan -u https://sso.example.com --admin-user admin --admin-password '...'
+keyclohack scan -u https://sso.example.com --oob-url https://your-listener.example
+```
+
+See [docs/OAUTH-OIDC-SSRF.md](docs/OAUTH-OIDC-SSRF.md) for the full article
+mapping, safe boundaries and deliberately excluded client-side/credentialed
+attacks.
 
 ## Adding checks (modularity)
 

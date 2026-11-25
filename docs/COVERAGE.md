@@ -296,6 +296,25 @@ Full mapping, CLI differences and caveats: [KCWARDEN.md](KCWARDEN.md).
 Upstream: iteratec/kcwarden (Apache-2.0); attribution in
 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
+## 3.5 OAuth/OIDC enumeration and proxy-SSRF features
+
+Added from the Pentest Book OIDC/OAuth pages and the HackTricks SSRF
+absolute-form request-line section:
+
+- OIDC/OAuth capability extraction in recon (claims, response types/modes,
+  client auth methods, PKCE methods, DCR/PAR/device/CIBA, WebFinger).
+- Discovery hardening findings for DCR, legacy grants, device/CIBA/PAR
+  exposure and token-endpoint CORS.
+- Authorization-endpoint client-enumeration oracle in addition to the token
+  endpoint oracle.
+- Active `core-oauth-redirect-uri-bypass` matrix (admin token, rejected control
+  required, only `.invalid` hosts, no login/code exchange).
+- `core-absolute-url-request-line-ssrf` raw absolute-form probe with forced
+  loopback canary confirmation and optional `--oob-url` probe.
+
+Details and excluded client-side/credentialed attacks:
+[OAUTH-OIDC-SSRF.md](OAUTH-OIDC-SSRF.md).
+
 ## 4. Deliberately not implemented
 
 These are excluded for safety, DoS or victim-interaction reasons. Do not add them

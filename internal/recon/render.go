@@ -153,7 +153,7 @@ func RenderConsole(w io.Writer, rep *Report, opts RenderOptions) error {
 	for _, realm := range rep.Realms {
 		fmt.Fprintf(&b, "  %s\n", paint(realm.Name, ansiBold, opts.Color))
 		tw = tabwriter.NewWriter(&b, 0, 4, 2, ' ', 0)
-		keys := []string{"issuer", "authorization", "token", "logout", "registration", "userinfo", "jwks", "device", "introspection", "revocation", "par"}
+		keys := []string{"issuer", "authorization", "token", "logout", "registration", "userinfo", "jwks", "device", "introspection", "revocation", "par", "ciba"}
 		for _, key := range keys {
 			if value, ok := realm.Endpoints[key]; ok {
 				fmt.Fprintf(tw, "    %-14s\t%s\n", key, value)
@@ -165,6 +165,24 @@ func RenderConsole(w io.Writer, rep *Report, opts RenderOptions) error {
 		}
 		if len(realm.GrantTypes) > 0 {
 			fmt.Fprintf(&b, "    grant types    %s\n", strings.Join(realm.GrantTypes, ", "))
+		}
+		if len(realm.ResponseTypes) > 0 {
+			fmt.Fprintf(&b, "    response types %s\n", strings.Join(realm.ResponseTypes, ", "))
+		}
+		if len(realm.AuthMethods) > 0 {
+			fmt.Fprintf(&b, "    client auth    %s\n", strings.Join(realm.AuthMethods, ", "))
+		}
+		if len(realm.PKCEMethods) > 0 {
+			fmt.Fprintf(&b, "    PKCE methods   %s\n", strings.Join(realm.PKCEMethods, ", "))
+		}
+		if len(realm.ResponseModes) > 0 {
+			fmt.Fprintf(&b, "    response modes %s\n", strings.Join(realm.ResponseModes, ", "))
+		}
+		if realm.OAuthMetadata != "" {
+			fmt.Fprintf(&b, "    OAuth metadata %s\n", realm.OAuthMetadata)
+		}
+		if realm.WebFinger != "" {
+			fmt.Fprintf(&b, "    WebFinger      %s\n", realm.WebFinger)
 		}
 	}
 

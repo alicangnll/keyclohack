@@ -26,12 +26,20 @@ type OIDCConfig struct {
 	RevocationEndpoint                 string         `json:"revocation_endpoint"`
 	DeviceAuthorizationEndpoint        string         `json:"device_authorization_endpoint"`
 	PushedAuthorizationRequestEndpoint string         `json:"pushed_authorization_request_endpoint"`
+	BackchannelAuthenticationEndpoint  string         `json:"backchannel_authentication_endpoint"`
 	JWKSURI                            string         `json:"jwks_uri"`
 	ScopesSupported                    []string       `json:"scopes_supported"`
+	ClaimsSupported                    []string       `json:"claims_supported"`
 	ResponseTypesSupported             []string       `json:"response_types_supported"`
+	ResponseModesSupported             []string       `json:"response_modes_supported"`
 	GrantTypesSupported                []string       `json:"grant_types_supported"`
 	TokenEndpointAuthMethodsSupported  []string       `json:"token_endpoint_auth_methods_supported"`
 	CodeChallengeMethodsSupported      []string       `json:"code_challenge_methods_supported"`
+	RequestParameterSupported          bool           `json:"request_parameter_supported"`
+	RequestURIParameterSupported       bool           `json:"request_uri_parameter_supported"`
+	RequireRequestURIRegistration      bool           `json:"require_request_uri_registration"`
+	RequirePushedAuthorizationRequests bool           `json:"require_pushed_authorization_requests"`
+	AuthorizationResponseISSParam      bool           `json:"authorization_response_iss_parameter_supported"`
 	Raw                                map[string]any `json:"-"`
 }
 
@@ -61,6 +69,8 @@ func (c *OIDCConfig) Endpoint(key string) string {
 		return c.DeviceAuthorizationEndpoint
 	case "pushed_authorization_request", "par":
 		return c.PushedAuthorizationRequestEndpoint
+	case "backchannel_authentication", "ciba":
+		return c.BackchannelAuthenticationEndpoint
 	case "jwks", "jwks_uri":
 		return c.JWKSURI
 	}
@@ -75,6 +85,7 @@ var standardPaths = map[string]string{
 	"userinfo":      "protocol/openid-connect/userinfo",
 	"oob":           "protocol/openid-connect/oauth/oob",
 	"registration":  "clients-registrations/default",
+	"ciba":          "protocol/openid-connect/ext/ciba/auth",
 	"registrations": "clients-registrations/openid-connect",
 	"account":       "account/",
 	"admin_console": "/admin/console/",
@@ -154,6 +165,17 @@ func (t *Target) RealmPath(realm, suffix string) string {
 // WellKnownURL returns the OIDC discovery URL of a realm.
 func (t *Target) WellKnownURL(realm string) string {
 	return t.RealmPath(realm, ".well-known/openid-configuration")
+}
+
+// OAuthMetadataURL returns the RFC 8414 authorization-server metadata URL of a
+// realm. Keycloak serves it under the realm's .well-known path.
+func (t *Target) OAuthMetadataURL(realm string) string {
+	return t.RealmPath(realm, ".well-known/oauth-authorization-server")
+}
+
+// WebFingerURL returns the WebFinger endpoint used for email/account discovery.
+func (t *Target) WebFingerURL() string {
+	return t.URL("/.well-known/webfinger")
 }
 
 // AdminConsoleURL returns the admin console URL.

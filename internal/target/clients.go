@@ -80,6 +80,17 @@ func EnumerateClients(ctx context.Context, t *Target, realm string, opts *config
 			tracker.SetDetail("client=%s | found=%d | %d/%d", id, len(out), index+1, len(candidates))
 		}
 		exists, public, evidence := clientExistence(ctx, t, tokenURL, authEP, issuer, id)
+		// Secondary oracle: the token endpoint can return invalid_client for a
+		// client that exists but has a disabled grant or a redirect-URI mismatch.
+		// The authorization endpoint error differential (Client not found vs
+		// Invalid parameter: redirect_uri) reveals those clients.
+		if !exists && tokenURL != "" && authEP != "" {
+			if authExists, known, authEvidence := clientExistsViaAuth(ctx, t, authEP, issuer, id); authExists && known {
+				exists = true
+				public = false
+				evidence = "authorization-endpoint oracle: " + authEvidence
+			}
+		}
 		if !exists {
 			if tracker != nil {
 				tracker.Advance(1)

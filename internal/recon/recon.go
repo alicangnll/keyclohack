@@ -55,6 +55,13 @@ type Realm struct {
 	Endpoints      map[string]string   `json:"endpoints,omitempty"`
 	Scopes         []string            `json:"scopes,omitempty"`
 	GrantTypes     []string            `json:"grant_types,omitempty"`
+	ResponseTypes  []string            `json:"response_types,omitempty"`
+	ResponseModes  []string            `json:"response_modes,omitempty"`
+	AuthMethods    []string            `json:"token_endpoint_auth_methods,omitempty"`
+	PKCEMethods    []string            `json:"code_challenge_methods,omitempty"`
+	Claims         []string            `json:"claims_supported,omitempty"`
+	OAuthMetadata  string              `json:"oauth_authorization_server_metadata,omitempty"`
+	WebFinger      string              `json:"webfinger,omitempty"`
 	Registration   string              `json:"registration"`
 	ForgotPassword string              `json:"forgot_password"`
 	AccountConsole string              `json:"account_console"`
@@ -115,6 +122,13 @@ func Gather(ctx context.Context, t *target.Target, opts *config.Options) (*Repor
 			Endpoints:      endpoints(d),
 			Scopes:         d.ScopesSupported,
 			GrantTypes:     d.GrantTypesSupported,
+			ResponseTypes:  d.ResponseTypesSupported,
+			ResponseModes:  d.ResponseModesSupported,
+			AuthMethods:    d.TokenEndpointAuthMethodsSupported,
+			PKCEMethods:    d.CodeChallengeMethodsSupported,
+			Claims:         d.ClaimsSupported,
+			OAuthMetadata:  probeOAuthMetadata(ctx, t, name),
+			WebFinger:      probeWebFinger(ctx, t),
 			Registration:   probeRegistration(ctx, t, name, d.Issuer),
 			ForgotPassword: probeForgotPassword(ctx, t, name),
 			AccountConsole: probeAccountConsole(ctx, t, name),
@@ -167,6 +181,7 @@ func endpoints(d *target.OIDCConfig) map[string]string {
 	set("introspection", d.IntrospectionEndpoint)
 	set("revocation", d.RevocationEndpoint)
 	set("par", d.PushedAuthorizationRequestEndpoint)
+	set("ciba", d.BackchannelAuthenticationEndpoint)
 	return out
 }
 
@@ -361,4 +376,29 @@ func RenderJSON(w io.Writer, rep *Report) error {
 	enc := json.NewEncoder(w)
 	enc.SetIndent("", "  ")
 	return enc.Encode(rep)
+}
+
+// probeOAuthMetadata checks RFC 8414 metadata for capability inventory.
+func probeOAuthMetadata(ctx context.Context, t *target.Target, realm string) string {
+	resp, err := t.HTTP.Get(ctx, t.OAuthMetadataURL(realm), httpclient.WithNoCache(), httpclient.WithFollowRedirects(true))
+	if err != nil || resp == nil || resp.Status != 200 || !resp.IsJSON() {
+		return ""
+	}
+	return "available: " + strings.TrimSpace(t.OAuthMetadataURL(realm))
+}
+
+// probeWebFinger checks whether email/account discovery is exposed.
+func probeWebFinger(ctx context.Context, t *target.Target) string {
+	q := url.Values{"resource": {"acct:keyclohack@example.invalid"}}
+	resp, err := t.HTTP.Get(ctx, t.WebFingerURL()+"?"+q.Encode(), httpclient.WithNoCache(), httpclient.WithFollowRedirects(true))
+	if err != nil || resp == nil {
+		return ""
+	}
+	switch resp.Status {
+	case 200:
+		return "enabled (HTTP 200)"
+	case 400, 404:
+		return "not exposed (HTTP " + strings.TrimSpace(fmt.Sprint(resp.Status)) + ")"
+	}
+	return ""
 }

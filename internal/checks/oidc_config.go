@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"net/http"
 	"net/url"
 	"strings"
 
@@ -96,6 +97,9 @@ func (m *oidcDiscoveryAudit) Run(ctx context.Context, tc *module.Context) ([]*mo
 			plain := containsFold(methods, "plain")
 			add("pkce-weak", "PKCE does not advertise S256", model.Medium,
 				"PKCE is advertised without S256, so authorization-code interception protection is weak or absent.", "code_challenge_methods_supported="+strings.Join(methods, ",")+" plain="+fmt.Sprint(plain), model.Certain)
+		case containsFold(methods, "plain"):
+			add("pkce-plain", "PKCE plain code-challenge method is advertised", model.Low,
+				"The provider accepts PKCE with the plain code-challenge method in addition to S256. An intercepted authorization code can be exchanged with the plain verifier, weakening PKCE; require S256 for public clients and reject plain in client policies.", "code_challenge_methods_supported="+strings.Join(methods, ","), model.Certain)
 		}
 		// Implicit response types.
 		responseTypes := stringList(doc, "response_types_supported")
@@ -191,8 +195,101 @@ func (m *oidcDiscoveryAudit) Run(ctx context.Context, tc *module.Context) ([]*mo
 					"The provider accepts request objects by reference without requiring request_uri registration, widening the SSRF/redirect attack surface.", "require_request_uri_registration is false/absent", model.Certain)
 			}
 		}
+		// OAuth 2.1 / attack-surface capabilities advertised by the provider.
+		if registration, _ := doc["registration_endpoint"].(string); registration != "" {
+			add("dynamic-client-registration", "Dynamic client registration endpoint is advertised", model.Low,
+				"The provider advertises an RFC 7591 dynamic client registration endpoint. If it permits unauthenticated or weakly authenticated registration, an attacker can create clients with attacker-controlled redirect URIs and names, enabling consent phishing and authorization-code interception. Verify the registration policy and require initial access tokens/trusted registration.",
+				"registration_endpoint="+registration, model.Certain)
+		}
+		if device, _ := doc["device_authorization_endpoint"].(string); device != "" {
+			add("device-flow-enabled", "Device authorization grant endpoint is enabled", model.Info,
+				"The device authorization grant is enabled. Device-code phishing can trick a victim into approving an attacker's device login; keep user-code verification and consent explicit and monitor device grants.", "device_authorization_endpoint="+device, model.Certain)
+		}
+		if ciba, _ := doc["backchannel_authentication_endpoint"].(string); ciba != "" {
+			add("ciba-enabled", "CIBA backchannel authentication endpoint is enabled", model.Info,
+				"CIBA permits out-of-band authentication initiated by a client. A compromised or malicious client can spam authentication requests; require signed authentication requests and user consent for sensitive scopes.", "backchannel_authentication_endpoint="+ciba, model.Certain)
+		}
+		if par, _ := doc["pushed_authorization_request_endpoint"].(string); par != "" {
+			add("par-enabled", "Pushed authorization request endpoint is enabled", model.Info,
+				"PAR is a hardening feature, but the endpoint extends the pre-authentication attack surface and must enforce client authentication, request_uri single use and size limits.", "pushed_authorization_request_endpoint="+par, model.Certain)
+		}
+		grants := stringList(doc, "grant_types_supported")
+		var legacyGrants []string
+		for _, grant := range grants {
+			switch strings.ToLower(strings.TrimSpace(grant)) {
+			case "implicit", "password":
+				legacyGrants = append(legacyGrants, grant)
+			}
+		}
+		if len(legacyGrants) > 0 {
+			add("legacy-grants", "Legacy OAuth grant types are advertised", model.Low,
+				"The provider advertises implicit and/or resource-owner-password grants, both deprecated by OAuth 2.1. They expose tokens to the browser/URL fragment or collect user passwords directly; require authorization code + PKCE instead.", "grant_types_supported="+strings.Join(legacyGrants, ","), model.Certain)
+		}
+		// Token-endpoint CORS: browser JS must not be able to read token endpoint
+		// responses from arbitrary origins.
+		tokenEndpoint, _ := doc["token_endpoint"].(string)
+		if tokenEndpoint != "" {
+			if severity, evidence, ok := probeTokenEndpointCORS(ctx, tc, tokenEndpoint); ok {
+				add("token-endpoint-cors", "Token endpoint allows cross-origin reads", severity,
+					"The token endpoint returns CORS headers that allow browser JavaScript from an arbitrary origin to read responses. Combined with a stolen authorization code or client credentials, this enables token theft from the browser; restrict CORS to trusted first-party origins.", evidence, model.Firm)
+			}
+		}
 	}
 	return findings, nil
+}
+
+// probeTokenEndpointCORS checks whether the token endpoint reflects an
+// arbitrary Origin in Access-Control-Allow-Origin. It uses OPTIONS and a
+// deliberately invalid token POST; no token is minted.
+func probeTokenEndpointCORS(ctx context.Context, tc *module.Context, tokenEndpoint string) (model.Severity, string, bool) {
+	const origin = "https://keyclohack.invalid"
+	check := func(resp *httpclient.Response) (model.Severity, string, bool) {
+		if resp == nil || resp.Header == nil {
+			return model.Info, "", false
+		}
+		acao := strings.TrimSpace(resp.Header.Get("Access-Control-Allow-Origin"))
+		acac := strings.EqualFold(strings.TrimSpace(resp.Header.Get("Access-Control-Allow-Credentials")), "true")
+		if acao == "" {
+			return model.Info, "", false
+		}
+		if acao == "*" {
+			return model.Low, "Access-Control-Allow-Origin=* credentials=" + fmt.Sprint(acac), true
+		}
+		if acao != origin {
+			return model.Info, "", false
+		}
+		if acac {
+			return model.Medium, "Access-Control-Allow-Origin=" + acao + " Access-Control-Allow-Credentials=true", true
+		}
+		return model.Low, "Access-Control-Allow-Origin=" + acao, true
+	}
+	resp, err := tc.HTTP.Do(ctx, http.MethodOptions, tokenEndpoint,
+		httpclient.WithNoCache(),
+		httpclient.WithFollowRedirects(false),
+		httpclient.WithHeader("Origin", origin),
+		httpclient.WithHeader("Access-Control-Request-Method", "POST"))
+	if err == nil {
+		if severity, evidence, ok := check(resp); ok {
+			return severity, "OPTIONS " + evidence, true
+		}
+	}
+	form := url.Values{
+		"grant_type":   {"authorization_code"},
+		"code":         {"keyclohack-cors-probe"},
+		"client_id":    {"account"},
+		"redirect_uri": {"https://keyclohack.invalid/callback"},
+	}
+	resp, err = tc.HTTP.PostForm(ctx, tokenEndpoint, form,
+		httpclient.WithNoCache(),
+		httpclient.WithFollowRedirects(false),
+		httpclient.WithHeader("Origin", origin),
+		httpclient.WithHeader("Accept", "application/json"))
+	if err == nil {
+		if severity, evidence, ok := check(resp); ok {
+			return severity, "POST " + evidence, true
+		}
+	}
+	return model.Info, "", false
 }
 
 func fetchJSONObject(ctx context.Context, tc *module.Context, endpoint string) (map[string]any, *httpclient.Response, bool) {

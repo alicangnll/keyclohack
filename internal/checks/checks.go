@@ -14,6 +14,8 @@ func Modules() []module.Module {
 	out = append(out, &adminConfigAudit{})
 	out = append(out, &samlMetadataAudit{})
 	out = append(out, &oidcDiscoveryAudit{})
+	out = append(out, &oauthRedirectURIBypass{})
+	out = append(out, &ssrfAbsolute{})
 	out = append(out, &jwksAudit{})
 	out = append(out, &jwtSelfTest{})
 	out = append(out, &cveDatabase{})
