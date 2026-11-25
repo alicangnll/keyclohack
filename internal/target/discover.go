@@ -436,7 +436,11 @@ func detectVersion(ctx context.Context, t *Target, opts *config.Options) {
 func detectVersionHints(ctx context.Context, t *Target) string {
 	var hints []string
 	if t.AuthPrefix != "" {
-		hints = append(hints, "legacy context path "+t.AuthPrefix+" (pre-17 style deployment)")
+		if strings.EqualFold(strings.TrimRight(t.AuthPrefix, "/"), "/auth") {
+			hints = append(hints, "context path /auth (WildFly-era deployments often used /auth; not conclusive)")
+		} else {
+			hints = append(hints, "reverse-proxy context path "+t.AuthPrefix+" (not itself a version signal)")
+		}
 	}
 	if logoutURL := t.Endpoint(t.Realm, "logout"); logoutURL != "" {
 		u := logoutURL

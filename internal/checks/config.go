@@ -18,6 +18,7 @@ func configModules() []module.Module {
 		&forgotPassword{},
 		&directGrant{},
 		&securityHeaders{},
+		&edgeWAF{},
 	}
 }
 
@@ -218,6 +219,62 @@ func (m *directGrant) Run(ctx context.Context, tc *module.Context) ([]*model.Fin
 		findings = append(findings, f)
 	}
 	return findings, nil
+}
+
+type edgeWAF struct{ module.Base }
+
+func (m *edgeWAF) Info() module.Info {
+	return module.Info{
+		ID:          "core-edge-waf-blocked",
+		Name:        "Edge firewall blocks exploit-like probes (negative CVE results may be incomplete)",
+		Description: "A web application firewall or edge gateway rejected an exploit-like probe with HTTP 403. Active vulnerability checks that rely on payload reflection or malformed requests may therefore be blocked, and their negative results should not be treated as proof that the target is patched.",
+		Severity:    model.Info,
+		Category:    "recon",
+		Tags:        []string{"keycloak", "waf", "limitations", "recon"},
+		Remediation: "Re-run active checks from an allow-listed source network or with the scanner user-agent allowed, or validate the blocked scenarios manually. Do not rely on an edge WAF as the only protection for application-layer vulnerabilities.",
+		Source:      "native",
+	}
+}
+
+func (m *edgeWAF) Run(ctx context.Context, tc *module.Context) ([]*model.Finding, error) {
+	authEP := tc.Target.Endpoint(tc.Realm(), "authorization")
+	if authEP == "" {
+		return nil, nil
+	}
+	q := url.Values{
+		"client_id":     {"account"},
+		"redirect_uri":  {"javascript:alert(1)"},
+		"response_mode": {"form_post"},
+		"response_type": {"code"},
+		"scope":         {"openid"},
+		"state":         {"keyclohack-waf-probe"},
+	}
+	resp, err := tc.HTTP.Get(ctx, authEP+"?"+q.Encode(),
+		httpclient.WithNoCache(),
+		httpclient.WithFollowRedirects(false))
+	if err != nil || resp == nil || resp.Status != 403 {
+		return nil, nil
+	}
+	body := strings.ToLower(resp.Text())
+	server := strings.ToLower(resp.Header.Get("Server"))
+	markers := []string{"application-gateway", "web application firewall", "cloudflare", "akamai", "imperva", "incapsula", "sucuri", "aws waf", "azure application gateway"}
+	blocked := false
+	for _, marker := range markers {
+		if strings.Contains(server, marker) || strings.Contains(body, marker) {
+			blocked = true
+			break
+		}
+	}
+	if !blocked {
+		return nil, nil
+	}
+	f := tc.NewFinding(m.Info())
+	f.Realm = tc.Realm()
+	f.Endpoint = authEP
+	f.Confidence = model.Certain
+	f.Request, f.Response = resp.Evidence()
+	f.Evidence = "exploit-like probe was blocked with HTTP 403 by the edge: server=" + resp.Header.Get("Server") + "; active CVE checks that need payload reflection may be inconclusive"
+	return []*model.Finding{f}, nil
 }
 
 type securityHeaders struct{ module.Base }

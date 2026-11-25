@@ -5,10 +5,12 @@ info:
   category: recon
   tags: [keycloak, account-console, recon]
   description: |
-    The realm account console redirects anonymous visitors to the login page,
-    which means the self-service account management UI is enabled. This is the
-    default for realms created from the built-in template, so treat it as an
-    informational exposure.
+    The realm account console is served to anonymous visitors: either it
+    redirects to the login page (classic account UI) or it returns the account
+    console single page application (newer UI). Either response means the
+    self-service account management UI is enabled. This is the default for
+    realms created from the built-in template, so treat it as an informational
+    exposure.
   impact: |
     Users can change their own profile data in the account console. Depending
     on the realm settings this enables profile data abuse, email based
@@ -31,3 +33,13 @@ http:
       - type: header
         key: Location
         regex: ["protocol/openid-connect/auth"]
+  - method: GET
+    path: "/realms/{{realm}}/account/"
+    follow_redirects: false
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        part: body
+        words: ["Keycloak Account Management"]

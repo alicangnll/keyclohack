@@ -221,6 +221,16 @@ func (m *cve202618963) chain(fl *checkFlow, authEP, redirectURI, clientID string
 			resp:   reentry,
 		}
 	}
+	if !strings.Contains(strings.ToLower(reentryAction), "reset-credentials") {
+		// A theme/flow difference sent the browser back to the login handler
+		// instead of the reset-credentials handler. Posting there can never prove
+		// or disprove the vulnerability, so do not call the instance safe.
+		return chainOutcome{
+			result: chainInconclusive,
+			reason: "the re-entry page pointed at the login handler instead of the reset-credentials handler, so the decisive step could not be exercised",
+			resp:   reentry,
+		}
+	}
 	advanced, err := fl.postForm(reentryAction, url.Values{}, false)
 	if err != nil {
 		if err == errFlowBudget {

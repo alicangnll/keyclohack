@@ -427,6 +427,10 @@ need no network access.
 - Active checks are deliberately limited to non-destructive, unauthenticated (or
   canary-OOB) probes. Authenticated-only CVEs (e.g. broker/SAML/admin-API issues) are
   covered by version correlation, not exploitation.
+- An edge WAF can block exploit-like probes (HTTP 403). When this is detected the scan
+  reports `core-edge-waf-blocked` and notes that negative active CVE results from that
+  network vantage are inconclusive, not proof of patching. Re-test from an allow-listed
+  source or validate manually.
 - Advisory range data can differ between GHSA, OSV and vendor errata; findings cite the
   advisory and are labelled as version-based correlation.
 - Roadmap: ZAP/Burp export, interactive TUI, GitHub Advisory auto-refresh at runtime,
