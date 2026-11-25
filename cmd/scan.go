@@ -54,11 +54,13 @@ type scanFlagValues struct {
 	maxRedirects     int
 	cacheTTL         int
 
-	adminUser     string
-	adminPassword string
-	adminToken    string
-	adminClientID string
-	oobURL        string
+	adminUser      string
+	adminPassword  string
+	adminToken     string
+	adminClientID  string
+	kcwardenConfig string
+	kcwardenIgnore bool
+	oobURL         string
 
 	brute                 bool
 	bruteMode             string
@@ -192,6 +194,8 @@ func registerScanFlags(cmd *cobra.Command, f *scanFlagValues) {
 	fl.StringVar(&f.adminPassword, "admin-password", "", "admin password for authenticated checks")
 	fl.StringVar(&f.adminToken, "admin-token", "", "admin bearer token for authenticated checks")
 	fl.StringVar(&f.adminClientID, "admin-client-id", "", "client id used for admin login (default admin-cli)")
+	fl.StringVar(&f.kcwardenConfig, "kcwarden-config", "", "kcwarden-compatible YAML config for live configuration audit")
+	fl.BoolVar(&f.kcwardenIgnore, "kcwarden-ignore-disabled-clients", false, "skip disabled clients in the kcwarden live audit")
 	fl.StringVar(&f.oobURL, "oob-url", "", "out-of-band interaction URL you control (SSRF confirmation)")
 
 	fl.BoolVar(&f.brute, "brute", false, "enable the built-in credential brute forcer")
@@ -323,6 +327,12 @@ func buildScanOptions(cmd *cobra.Command, f *scanFlagValues) (config.Options, er
 	}
 	if changed("admin-client-id") {
 		opts.AdminClientID = f.adminClientID
+	}
+	if changed("kcwarden-config") {
+		opts.KcwardenConfig = f.kcwardenConfig
+	}
+	if changed("kcwarden-ignore-disabled-clients") {
+		opts.KcwardenIgnoreDisabledClients = f.kcwardenIgnore
 	}
 	if changed("oob-url") {
 		opts.OOBURL = f.oobURL

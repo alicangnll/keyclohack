@@ -23,9 +23,9 @@
 
 Severity mix: critical=6, high=30, medium=70, low=7.
 
-Category mix: other=25, auth-bypass=25, takeover=16, dos=12, info-disclosure=10, jwt=8, saml=6, rce=5, path-traversal=4, xss=2.
+Category mix: auth-bypass=37, takeover=17, other=16, dos=12, info-disclosure=10, saml=6, rce=5, path-traversal=4, jwt=4, xss=2.
 
-Auth mix (heuristic): unknown=54, admin=36, none=14, user=9.
+Auth mix (heuristic): unknown=55, admin=35, none=14, user=9.
 
 ## 1. Sources and provenance
 
@@ -61,7 +61,7 @@ Target: https://www.ox.security/ox-radar/bitnami/keycloak/
 |---|---|
 | GET package page (curl + web_fetch tool, browser UA) | **HTTP 403** cf-mitigated: challenge - Cloudflare managed challenge, 5.7 KB interstitial, no CVE data |
 | GET /ox-radar/ root, /ox-radar/cves/, /ox-radar/vulnerabilities/, /ox-radar/cve/CVE-... | HTTP 403 Cloudflare challenge (all HTML routes) |
-| GET /ox-radar/sitemap.xml and child sitemaps | HTTP 200 (sitemaps are CF-exempt): 110,598 CVE pages + 14,453 package pages exist, but URL lists carry no CVE/package content |
+| GET /ox-radar/sitemap.xml and child sitemaps | HTTP 200 (sitemaps are CF-exempt): 110,598 CVE pages + 14,453 package pages exist, but URL lists carry no CVE/package content. The target URL is present in sitemap-vulnpkg.xml with lastmod 2026-11-16T14:19:46Z (evidence: raw/ox-cloudiam/ox-radar-blocked-evidence.json) |
 | OX WordPress REST API (/wp-json/) | HTTP 200; exposed routes cover OX product APIs (ox/v1/threat-intel/...) not the Radar package/CVE dataset; package lookup returned found=false |
 
 **Decision:** the OX Radar page could not be read without defeating its bot challenge, which this task explicitly does not do. Per the task fallback instruction, NVD/CVEProject are the sanctioned fallback corpora - and that fallback is already covered exhaustively by teammate task-11 (research/cve/exploitdb-nvd.json, 166 dossiers: NVD keywordSearch=keycloak 406 CVEs + CPE sets + CVEProject raw JSON). No separate NVD rows were added here to avoid duplicating that dossier; **the JSON therefore contains no OX-Radar-specific rows.** If the parent wants OX Radar coverage it needs either an OX API/gate credential or the NVD fallback rows from task-11.
@@ -72,12 +72,12 @@ Target: https://www.ox.security/ox-radar/bitnami/keycloak/
 2. Parsed release sections, dependency groups (simple-git, jackson-databind), CVE rows (li[data-cve]), severity, CVSS score, GHSA link, component tag, explanation/title, workaround; kept release dates, 'Fixes N CVEs', severity counts and release-announcement URLs.
 3. Enriched every row that has a GHSA ID with the raw advisory JSON from raw.githubusercontent.com/github/advisory-database/... (probing unreviewed/github-reviewed year/month paths around the fix release; 110 GHSAs fetched). Used: full details, CVSS vector, CWE ids, NVD/Red Hat references, publish date.
 4. Dedupe/normalisation: record snapshot of internal/cvedb/{cves.json,extras.json}; overlap notes vs the three peer dossiers present in research/cve/; fixed-release + GHSA + release-announcement URLs in source_urls.
-5. Classification: category/auth are deterministic keyword heuristics over the page explanation + GHSA details (section 5). Dependency CVEs got a manual category review (19 overrides) because their page rows are title-less.
+5. Classification: category/auth are deterministic keyword heuristics over the page explanation + GHSA details (section 5). All 20 dependency CVEs got a manual category review (their page rows are title-less), plus 6 manual review overrides for admin/permission CVEs.
 
 ## 3. Data-quality caveats / blockers (READ BEFORE MERGE)
 
 1. **No explicit vulnerable ranges on the Cloud-IAM page.** It lists the release that fixes each CVE, not a version interval. Therefore affected states 'fixed in Keycloak X.Y.Z' and min_version/max_version stay null unless a trustworthy range came from (a) the embedded DB snapshot for already-tracked CVEs or (b) a peer dossier (explicitly labelled 'range from peer dossier ...' in notes). Nothing was guessed.
-2. **GHSA raw enrichment does not provide Keycloak ranges.** The 2026 Red Hat-assigned GHSAs are github_reviewed: false and carry an empty affected array; they do provide details, CVSS vector, CWE and references (NVD/Red Hat errata/Bugzilla). Package ranges only appear for dependency CVEs (e.g. jackson-databind), and those are component ranges, not Keycloak ranges.
+2. **GHSA raw enrichment does not provide Keycloak version ranges.** The 2026 Red Hat-assigned GHSAs are mostly github_reviewed: false and carry an empty affected array; they do provide details, CVSS vector, CWE and references (NVD/Red Hat errata/Bugzilla). Package ranges only appear for dependency CVEs (e.g. jackson-databind, simple-git), and those are component ranges, not Keycloak server ranges.
 3. **20 dependency CVEs** (brotli4j, simple-git, jackson-databind, bc-fips, owasp-java-html-sanitizer, netty-codec-http, api-ldap-client-api, opentelemetry-api) are not Keycloak server CVEs. They are listed because the release notes fix them; their affected field is dependency-scoped and min_version/max_version are null. Do not match these against a detected Keycloak server version. They are flagged in notes with 'DEPENDENCY CVE:' and in the table (Dep column = yes).
 4. **Cloud-IAM fixes are per latest release.** The page only covers 7 releases (26.7.2-26.8.2). A CVE fixed in e.g. 26.8.2 may have backports on maintained 26.4/26.6 lines that the page does not enumerate - do not derive max_version from the fix release without an advisory range.
 5. **Severity/CVSS are the page numbers.** Page severity is a bucket from the CVSS score shown; GHSA database_specific.severity may differ (e.g. Red Hat Moderate vs GitHub MEDIUM/HIGH). cvss is null only where the page shows no score.
@@ -94,7 +94,7 @@ Target: https://www.ox.security/ox-radar/bitnami/keycloak/
 
 ## 5. Classification heuristics
 
-category (first match): path-traversal; rce (RCE/arbitrary code execution/command injection/OOB write/memory corruption/template or argument injection); ssrf; xss; open-redirect; saml (SAML + signature/assertion/binding wording); takeover (account/session takeover, impersonation); auth-bypass (bypass + auth/login/permission wording); dos (DoS/infinite loop/memory/CPU/disk/crash); info-disclosure; jwt (JWT/introspection/token-exchange/claim wording); saml; other. The 19 dependency CVEs were manually reviewed.
+category (first match): path-traversal; rce (RCE/arbitrary code execution/command injection/OOB write/memory corruption/template or argument injection); ssrf; xss; open-redirect; saml (SAML + signature/assertion/binding wording); takeover (account/session takeover, impersonation, full account access); info-disclosure (disclose/leak/expose/PII/cache poisoning); auth-bypass (bypass + auth/login/permission wording, privilege/role escalation, missing/incorrect authorization, unauthorized access); dos (DoS/infinite loop/memory/CPU/disk/crash/hang/deadlock); jwt (JWT/introspection/token-exchange/claim wording); saml; other. All 20 dependency CVEs were manually reviewed.
 
 auth (first match): none if 'unauthenticated'; admin for administrator/manage-*-role/delegated-admin/impersonation-role wording; user for 'authenticated attacker/user'; else unknown. Short page titles for medium/low CVEs often carry no auth wording, hence many unknown values - treat as 'not stated on source'.
 
@@ -110,7 +110,7 @@ poc: vendor-advisory when a GHSA advisory exists (poc_url = GHSA), else unknown.
 | CVE-2026-102827 | high | 8.1 | 26.8.1 | rce | unknown | yes | dep | - | - | GHSA-858h-whjf-mvg5 |
 | CVE-2026-102828 | critical | 9.2 | 26.8.1 | rce | unknown | yes | dep | - | - | GHSA-x6jw-m9v5-85vh |
 | CVE-2026-102829 | critical | 9.2 | 26.8.1 | rce | unknown | yes | dep | - | - | GHSA-v5rq-49vh-5v5c |
-| CVE-2026-103112 | high | 7.5 | 26.8.2 | other | user | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-vv23-h6x5-hjjh |
+| CVE-2026-103112 | high | 7.5 | 26.8.2 | takeover | user | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-vv23-h6x5-hjjh |
 | CVE-2026-103884 | medium | 6.5 | 26.8.1 | path-traversal | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-xfh5-8fx4-3crm |
 | CVE-2026-105305 | medium | 5.4 | 26.8.2 | auth-bypass | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-ggxp-hq23-v84f |
 | CVE-2026-107121 | medium | 6.5 | 26.8.1 | other | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-4276-jw29-xwhr |
@@ -139,26 +139,26 @@ poc: vendor-advisory when a GHSA advisory exists (poc_url = GHSA), else unknown.
 | CVE-2026-16093 | medium | 5.4 | 26.7.3 | auth-bypass | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-jmhg-9c54-p575 |
 | CVE-2026-16103 | medium | 4.3 | 26.7.5 | auth-bypass | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-v7m3-vpqr-6m6p |
 | CVE-2026-16104 | medium | 4.3 | 26.7.3 | info-disclosure | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-qh48-wwv4-fmr8 |
-| CVE-2026-16105 | medium | 4.9 | 26.7.3 | other | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-w32v-46r7-99r7 |
+| CVE-2026-16105 | medium | 4.9 | 26.7.3 | auth-bypass | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-w32v-46r7-99r7 |
 | CVE-2026-16106 | medium | 4.9 | 26.7.3 | auth-bypass | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-78mv-phq4-25fv |
 | CVE-2026-16108 | medium | 4.3 | 26.7.3 | info-disclosure | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-mvwh-6438-3v8w |
 | CVE-2026-17048 | medium | 5.5 | 26.7.2 | info-disclosure | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-p3wj-5684-x596 |
 | CVE-2026-17059 | medium | 6.5 | 26.7.3 | info-disclosure | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-4w3x-69m8-478c |
 | CVE-2026-17526 | high | 7.2 | 26.7.4 | takeover | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-j7cq-x5cp-qpcx |
-| CVE-2026-18201 | medium | 5.5 | 26.7.3 | other | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-fvjx-r757-3r6r |
+| CVE-2026-18201 | medium | 5.5 | 26.7.3 | auth-bypass | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-fvjx-r757-3r6r |
 | CVE-2026-18203 | medium | 6.5 | 26.7.5 | auth-bypass | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-wx5m-whr8-48h5 |
-| CVE-2026-18206 | low | 3.7 | 26.7.5 | other | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-2w88-g477-cxmj |
+| CVE-2026-18206 | low | 3.7 | 26.7.5 | auth-bypass | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-2w88-g477-cxmj |
 | CVE-2026-18207 | medium | 6.5 | 26.7.5 | other | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-rfxv-6gx8-3fm6 |
-| CVE-2026-18208 | medium | 6.5 | 26.7.5 | jwt | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-jg59-c35g-76r8 |
+| CVE-2026-18208 | medium | 6.5 | 26.7.5 | auth-bypass | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-jg59-c35g-76r8 |
 | CVE-2026-18209 | low | 3.4 | 26.7.3 | other | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-c8xx-fr3x-6m5w |
 | CVE-2026-18211 | medium | 4.2 | 26.7.5 | auth-bypass | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-6j79-4gfx-fm6f |
 | CVE-2026-18212 | high | 7.5 | 26.7.4 | dos | none | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-wgrv-cjmx-4vfw |
 | CVE-2026-18214 | medium | 6.8 | 26.7.3 | jwt | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-wmhp-w67v-6jm5 |
-| CVE-2026-18215 | medium | 6.8 | 26.7.3 | jwt | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-v8h5-7wp9-qxxv |
+| CVE-2026-18215 | medium | 6.8 | 26.7.3 | auth-bypass | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-v8h5-7wp9-qxxv |
 | CVE-2026-18217 | low | 3.4 | 26.7.5 | saml | user | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-82v3-6227-jc8x |
 | CVE-2026-18218 | medium | 4.2 | 26.7.3 | other | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-vhxw-j6h3-48jm |
 | CVE-2026-18569 | low | 3.7 | 26.8.1 | other | unknown | - | yes | yes | exploitdb-nvd,opencve-feedly,vulmon-github | GHSA-pcf4-9g97-7cpf |
-| CVE-2026-18570 | medium | 5.4 | 26.7.3 | other | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-r6f5-hj4x-7mq7 |
+| CVE-2026-18570 | medium | 5.4 | 26.7.3 | auth-bypass | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-r6f5-hj4x-7mq7 |
 | CVE-2026-18571 | medium | 6.6 | 26.7.3 | auth-bypass | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-5vmc-qhfj-qxc3 |
 | CVE-2026-18572 | medium | 6.5 | 26.7.3 | auth-bypass | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-mcjq-c4g7-wcfh |
 | CVE-2026-18573 | medium | 6.5 | 26.7.3 | auth-bypass | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-wm3j-jpqg-fwv2 |
@@ -166,7 +166,7 @@ poc: vendor-advisory when a GHSA advisory exists (poc_url = GHSA), else unknown.
 | CVE-2026-19032 | medium | 5.3 | 26.8.1 | other | unknown | yes | dep | - | - | GHSA-wjgm-6hv5-3cvf |
 | CVE-2026-19607 | medium | 5.3 | 26.7.4 | takeover | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-h87q-rx56-87wm |
 | CVE-2026-19608 | medium | 5.3 | 26.8.0 | auth-bypass | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-qxf7-g44v-fgwh |
-| CVE-2026-19688 | medium | 6.8 | 26.8.2 | jwt | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-5624-rq7x-6m4q |
+| CVE-2026-19688 | medium | 6.8 | 26.8.2 | auth-bypass | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-5624-rq7x-6m4q |
 | CVE-2026-19729 | medium | 4.9 | 26.7.3 | path-traversal | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-g77f-483m-m79j |
 | CVE-2026-35563 | high | 8.8 | 26.7.3 | other | unknown | yes | dep | - | - | GHSA-85rw-g4f4-jprr |
 | CVE-2026-45292 | medium | 5.3 | 26.7.2 | dos | unknown | yes | dep | - | - | GHSA-rcgg-9c38-7xpx |
@@ -183,7 +183,7 @@ poc: vendor-advisory when a GHSA advisory exists (poc_url = GHSA), else unknown.
 | CVE-2026-83557 | medium | 5.6 | 26.8.1 | other | unknown | yes | dep | - | - | GHSA-gx83-3vf8-gh7j |
 | CVE-2026-84939 | critical | 9.1 | 26.7.5 | path-traversal | unknown | yes | dep | - | - | GHSA-27j2-h3m2-8237 |
 | CVE-2026-8798 | high | 8.7 | 26.7.5 | dos | unknown | yes | dep | - | - | GHSA-v6w3-qrh8-qccc |
-| CVE-2026-88770 | medium | 6.5 | 26.7.5 | other | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-q4q6-f3mm-hfmv |
+| CVE-2026-88770 | medium | 6.5 | 26.7.5 | auth-bypass | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-q4q6-f3mm-hfmv |
 | CVE-2026-89298 | medium | 4.9 | 26.7.5 | info-disclosure | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-386r-m7rr-67p4 |
 | CVE-2026-90997 | high | 7.4 | 26.7.4 | auth-bypass | unknown | - | yes | yes | opencve-feedly,vulmon-github | - |
 | CVE-2026-91776 | high | 7.5 | 26.8.1 | dos | unknown | yes | dep | - | - | GHSA-wv8q-qhhj-9h54 |
@@ -198,18 +198,18 @@ poc: vendor-advisory when a GHSA advisory exists (poc_url = GHSA), else unknown.
 | CVE-2026-94001 | medium | 6.5 | 26.8.1 | auth-bypass | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-p353-3p63-7h28 |
 | CVE-2026-94213 | medium | 4.9 | 26.8.1 | info-disclosure | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-7238-mjjf-8jj4 |
 | CVE-2026-94215 | medium | 5.5 | 26.8.1 | info-disclosure | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-v5q7-f26g-qxgh |
-| CVE-2026-94217 | low | 3.5 | 26.8.1 | other | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-2cpw-3v2x-mh42 |
+| CVE-2026-94217 | low | 3.5 | 26.8.1 | auth-bypass | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-2cpw-3v2x-mh42 |
 | CVE-2026-94218 | low | 3.1 | 26.8.1 | auth-bypass | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-rm49-qjx7-5qm5 |
 | CVE-2026-95503 | medium | 6.8 | 26.8.1 | auth-bypass | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-35j3-ccrv-pgvj |
 | CVE-2026-96445 | medium | 6.8 | 26.8.1 | auth-bypass | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-jj9w-64w4-2wcx |
 | CVE-2026-96446 | medium | 4.2 | 26.8.1 | auth-bypass | user | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-j24v-wv3r-fjch |
 | CVE-2026-96447 | medium | 4.2 | 26.8.2 | takeover | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-7frc-6h33-jg59 |
-| CVE-2026-96448 | medium | 6.6 | 26.8.2 | other | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-x6m6-7qg7-7r64 |
-| CVE-2026-96453 | high | 8.0 | 26.8.2 | takeover | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-p934-9hpw-698j |
+| CVE-2026-96448 | medium | 6.6 | 26.8.2 | auth-bypass | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-x6m6-7qg7-7r64 |
+| CVE-2026-96453 | high | 8.0 | 26.8.2 | takeover | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-p934-9hpw-698j |
 | CVE-2026-96457 | high | 7.7 | 26.8.2 | other | admin | - | yes | yes | exploitdb-nvd,opencve-feedly,vulmon-github | - |
 | CVE-2026-96460 | medium | 5.4 | 26.8.2 | jwt | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-pfrc-rpch-683c |
-| CVE-2026-96547 | medium | 6.5 | 26.8.2 | jwt | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-x8ch-fp9w-fgvx |
-| CVE-2026-97174 | medium | 6.8 | 26.8.2 | other | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-42wm-mqj8-5cwr |
+| CVE-2026-96547 | medium | 6.5 | 26.8.2 | auth-bypass | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-x8ch-fp9w-fgvx |
+| CVE-2026-97174 | medium | 6.8 | 26.8.2 | auth-bypass | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-42wm-mqj8-5cwr |
 | CVE-2026-97175 | high | 8.8 | 26.8.2 | takeover | unknown | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-9gcf-99g8-425c |
 | CVE-2026-97177 | medium | 6.6 | 26.8.1 | takeover | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-pgx8-hgcr-q6rq |
 | CVE-2026-97311 | medium | 4.3 | 26.8.1 | info-disclosure | admin | - | yes | yes | exploitdb-nvd,vulmon-github | GHSA-rc25-9gwp-h85r |

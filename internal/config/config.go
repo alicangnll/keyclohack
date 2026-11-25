@@ -75,10 +75,12 @@ type Options struct {
 	MaxBodyBytes    int64    `yaml:"max_body_bytes"`
 
 	// Authenticated scanning
-	AdminUser     string `yaml:"admin_user"`
-	AdminPassword string `yaml:"admin_password"`
-	AdminToken    string `yaml:"admin_token"`
-	AdminClientID string `yaml:"admin_client_id"`
+	AdminUser                     string `yaml:"admin_user"`
+	AdminPassword                 string `yaml:"admin_password"`
+	AdminToken                    string `yaml:"admin_token"`
+	AdminClientID                 string `yaml:"admin_client_id"`
+	KcwardenConfig                string `yaml:"kcwarden_config"`
+	KcwardenIgnoreDisabledClients bool   `yaml:"kcwarden_ignore_disabled_clients"`
 
 	// Out-of-band interaction helper (interactsh/collaborator URL you own)
 	OOBURL string `yaml:"oob_url"`
@@ -267,10 +269,10 @@ func (o Options) Validate() error {
 	if o.TimeoutSeconds < 1 {
 		return fmt.Errorf("timeout_seconds must be positive")
 	}
-	validFormats := map[string]bool{"console": true, "json": true, "markdown": true, "md": true, "html": true, "sarif": true}
+	validFormats := map[string]bool{"console": true, "json": true, "markdown": true, "md": true, "html": true, "sarif": true, "csv": true}
 	for _, f := range o.Formats {
 		if !validFormats[strings.ToLower(f)] {
-			return fmt.Errorf("unknown output format %q (valid: console, json, markdown, html, sarif)", f)
+			return fmt.Errorf("unknown output format %q (valid: console, json, markdown, html, sarif, csv)", f)
 		}
 	}
 	switch strings.ToLower(o.Color) {

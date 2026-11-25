@@ -1,0 +1,1882 @@
+[
+  {
+    "id": "kcw-client-access-token-lifespan-too-long",
+    "module": "kcw-client-access-token-lifespan-too-long",
+    "kcwarden_class": "ClientAccessTokenLifespanTooLong",
+    "kcwarden_file": "kcwarden/auditors/client/client_access_token_lifespan_too_long.py",
+    "name": "Client access token lifespan override too long",
+    "severity": "high",
+    "kcwarden_severity": "High",
+    "kcwarden_severity_value": 7,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ClientAccessTokenLifespanTooLong.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {
+        "max_access_token_lifespan_seconds": 600
+      },
+      "note": "No per-auditor config; all tuning is via allowlist / global --ignore-disabled-clients / --min-severity."
+    },
+    "logic": "IF base_filter AND client.protocol == 'openid-connect': v = int_or_none(client.attributes['access.token.lifespan']); IF v is None: no finding; IF v <= 0 OR v > 600: emit finding with additional_details={client_access_token_lifespan: v, realm_access_token_lifespan: realm.accessTokenLifespan}. Value 0 (or negative) is treated as too long; exactly 600 is allowed.",
+    "consider": [
+      "base_filter",
+      "is_oidc_client()"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].attributes['access.token.lifespan']",
+      "realm.accessTokenLifespan"
+    ],
+    "evidence": {
+      "additional_details": {
+        "client_access_token_lifespan": "int (client override in seconds; may be 0 or negative)",
+        "realm_access_token_lifespan": "int (realm accessTokenLifespan, evidence only)"
+      }
+    },
+    "messages": {
+      "short": "Access token lifespan override too long",
+      "long_summary": "Client-specific access-token lifespan overrides should be at most 10 minutes to limit the impact of token compromise; remove the override or reduce it to 600 seconds or less."
+    },
+    "references": [],
+    "tricky": [
+      "Only the client override is compared; the realm accessTokenLifespan is evidence only and never the trigger.",
+      "0 and negative overrides are flagged (interpreted as unlimited/disabled override); exactly 600 is not flagged (strict >).",
+      "A non-integer or absent attribute yields None -> no finding (silently skipped, no error).",
+      "Realm-level counterpart AccessTokenLifespanTooLong (realm auditor) is a different rule with the same 600 s threshold."
+    ],
+    "tests": [
+      "override None/300/600 -> no finding",
+      "override 601/900/1800/3600/86400 -> finding",
+      "override 0 -> finding",
+      "non-OIDC client ignored",
+      "multiple clients: only OIDC clients with override > 600 or <= 0 produce findings",
+      "evidence contains both override and realm lifespan values"
+    ],
+    "overlaps": [],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-access-token-lifespan. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-client-authentication-via-mtlsor-jwtrecommended",
+    "module": "kcw-client-authentication-via-mtlsor-jwtrecommended",
+    "kcwarden_class": "ClientAuthenticationViaMTLSOrJWTRecommended",
+    "kcwarden_file": "kcwarden/auditors/client/client_authentication_via_mtls_or_jwt_recommended.py",
+    "name": "Client authentication via mTLS or JWT recommended",
+    "severity": "info",
+    "kcwarden_severity": "Info",
+    "kcwarden_severity_value": 0,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ClientAuthenticationViaMTLSOrJWTRecommended.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {
+        "strong_auth_methods": [
+          "federated-jwt",
+          "client-jwt",
+          "client-secret-jwt",
+          "client-x509"
+        ],
+        "hardcoded_exclusions": [
+          "broker",
+          "realm-management"
+        ]
+      },
+      "note": "Upstream docs show allowlisting ['.*'] when client-secret auth cannot be migrated."
+    },
+    "logic": "IF base_filter AND NOT realm_specific_client AND client.protocol == 'openid-connect' AND NOT client.publicClient AND clientId not in {'broker','realm-management'}: IF client.clientAuthenticatorType NOT IN {'federated-jwt','client-jwt','client-secret-jwt','client-x509'}: emit finding with additional_details={client_authenticator_type: value}. Missing/unknown authenticator type is flagged (deny by default).",
+    "consider": [
+      "base_filter",
+      "not is_realm_specific_client()",
+      "is_oidc_client()",
+      "not is_public()",
+      "clientId not in {broker, realm-management}"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].publicClient",
+      "clients[].clientAuthenticatorType",
+      "clients[].clientId"
+    ],
+    "evidence": {
+      "additional_details": {
+        "client_authenticator_type": "string|null (raw clientAuthenticatorType)"
+      }
+    },
+    "messages": {
+      "short": "Client Authentication via Federated JWT, mTLS, or Signed JWT is Recommended",
+      "long_summary": "Confidential clients authenticate with a shared client secret by default; Federated JWT, mTLS or signed JWTs avoid long-lived shared secrets and are recommended instead."
+    },
+    "references": [
+      "https://datatracker.ietf.org/doc/html/rfc9700#section-2.5"
+    ],
+    "tricky": [
+      "broker and realm-management are hardcoded exclusions (kcwarden issue #27): they present as standard-flow-enabled confidential clients but are not real applications.",
+      "Public clients are excluded even though get_client_authenticator_type() would return None for them.",
+      "Keycloak-internal clients (_system, admin-permissions) are already skipped by the base filter.",
+      "A missing clientAuthenticatorType crashes upstream Python (KeyError) only for non-public, non-internal clients; Go should treat it as unknown (flag) and not abort.",
+      "Info severity: it is a recommendation, not a vulnerability; the default Keycloak client-secret auth is still common."
+    ],
+    "tests": [
+      "clientAuthenticatorType client-secret -> finding",
+      "unknown-method -> finding",
+      "federated-jwt/client-jwt/client-secret-jwt/client-x509 -> no finding",
+      "non-OIDC client -> no finding",
+      "public client -> no finding",
+      "multiple clients evaluated independently"
+    ],
+    "overlaps": [],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-mtls-or-jwt-auth. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-client-has-erroneously-configured-wildcard-uri",
+    "module": "kcw-client-has-erroneously-configured-wildcard-uri",
+    "kcwarden_class": "ClientHasErroneouslyConfiguredWildcardURI",
+    "kcwarden_file": "kcwarden/auditors/client/client_has_erroneously_configured_wildcard_uri.py",
+    "name": "Erroneously configured redirect URI allows arbitrary domains for redirects",
+    "severity": "critical",
+    "kcwarden_severity": "Critical",
+    "kcwarden_severity_value": 9,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ClientHasErroneouslyConfiguredWildcardURI.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {}
+    },
+    "logic": "IF base_filter AND NOT realm_specific_client AND client.protocol == 'openid-connect' AND (standardFlowEnabled OR implicitFlowEnabled): FOR EACH uri IN resolved_redirect_uris(client): skip IF global_wildcard(uri) (uri == '*' OR (urlparse(uri).netloc == '*' AND uri ends with '*')); p = urlparse(uri); flag IF (p.scheme in {'http','https'} AND p.netloc endswith '*' AND uri ends with '*') OR (p.scheme == '' AND p.netloc == '' AND '/' not in p.path AND uri != '*' AND p.path endswith '*'). One finding per matching URI, additional_details={redirect_uri: uri, public_client: client.publicClient}.",
+    "consider": [
+      "base_filter",
+      "not is_realm_specific_client()",
+      "is_oidc_client()",
+      "(has_standard_flow_enabled() OR has_implicit_flow_enabled())"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].standardFlowEnabled",
+      "clients[].implicitFlowEnabled",
+      "clients[].redirectUris[]",
+      "clients[].rootUrl",
+      "clients[].publicClient"
+    ],
+    "evidence": {
+      "additional_details": {
+        "redirect_uri": "string (resolved redirect URI that matched)",
+        "public_client": "bool"
+      }
+    },
+    "messages": {
+      "short": "Erroneously configured redirect URI allows arbitrary domains for redirects",
+      "long_summary": "A wildcard placed in the domain part of a redirect URI (e.g. https://example.com*) instead of behind a path slash lets any domain sharing the prefix receive authorization codes; it is almost certainly a misconfiguration."
+    },
+    "references": [],
+    "tricky": [
+      "Keycloak only treats a trailing '*' as wildcard: 'https://example.com*/path' is NOT flagged because the last character is not '*'.",
+      "The scheme-less branch (scheme=='' and netloc=='' and no '/' in path and path endswith '*') catches values like 'example.com*'; the lone '*' is excluded because the global-wildcard rule owns it.",
+      "Global wildcards ('*', 'https://*', '//*') are skipped here and reported by the Critical global-wildcard rule instead.",
+      "Domain wildcards also fire the Info rule ClientShouldNotUseWildcardRedirectURI in upstream kcwarden (duplicate finding across two rules; see MD section 9).",
+      "Userinfo / multiple-asterisk forms ('https://example.com**', 'https://user@example.com*') are flagged by the same predicate.",
+      "Uses resolved URIs: URIs starting with '/' are prefixed with rootUrl before evaluation."
+    ],
+    "tests": [
+      "https://example.com* -> finding",
+      "https://example.com*/path -> no finding",
+      "https://example.com/* -> no finding",
+      "https://example.com/subpath* -> no finding",
+      "https://example.com/subpath/login?* -> no finding",
+      "http://example.com* -> finding",
+      "example.com* -> finding (scheme-less branch)",
+      "'' -> no finding",
+      "https://* -> no finding (global wildcard)",
+      "* -> no finding (global wildcard)",
+      "one finding per bad URI; multiple clients"
+    ],
+    "overlaps": [
+      "no exact admin-audit overlap; redirect-wildcard-all and redirect-wildcard-host do not catch domain-suffix wildcards (gap)"
+    ],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-redirect-domain-wildcard. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-client-has-no-redirect-uris",
+    "module": "kcw-client-has-no-redirect-uris",
+    "kcwarden_class": "ClientHasNoRedirectUris",
+    "kcwarden_file": "kcwarden/auditors/client/client_has_no_redirect_uris.py",
+    "name": "Missing client redirect URIs can cause unexpected behavior",
+    "severity": "medium",
+    "kcwarden_severity": "Medium",
+    "kcwarden_severity_value": 5,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ClientHasNoRedirectUris.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "default_client_exclusions": [
+        "account",
+        "account-console",
+        "admin-cli",
+        "broker",
+        "realm-management",
+        "security-admin-console"
+      ]
+    },
+    "logic": "IF base_filter AND NOT is_default_keycloak_client(clientId) AND NOT realm_specific_client AND client.protocol == 'openid-connect' AND (standardFlowEnabled OR implicitFlowEnabled): IF len(resolved_redirect_uris(client)) == 0: emit one finding with no additional_details.",
+    "consider": [
+      "base_filter",
+      "not is_default_keycloak_client()",
+      "not is_realm_specific_client()",
+      "is_oidc_client()",
+      "(has_standard_flow_enabled() OR has_implicit_flow_enabled())"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].standardFlowEnabled",
+      "clients[].implicitFlowEnabled",
+      "clients[].redirectUris[]",
+      "clients[].rootUrl",
+      "clients[].clientId"
+    ],
+    "evidence": {
+      "additional_details": {}
+    },
+    "messages": {
+      "short": "Missing client redirect URIs can cause unexpected behavior",
+      "long_summary": "An OIDC client that uses redirect flows has an empty redirect-URI allowlist. The Admin UI cannot produce this state (API-only), and authentication with Standard/Implicit flow will fail; it usually indicates drift or a misconfigured automation."
+    },
+    "references": [],
+    "tricky": [
+      "This is the only client rule that excludes the six stock Keycloak clients (account, account-console, admin-cli, broker, realm-management, security-admin-console).",
+      "Empty list is checked before rootUrl handling, so a rootUrl alone never prevents the finding.",
+      "Keycloak's Admin UI cannot set an empty list, hence the Medium severity; the state is reachable via Admin REST API.",
+      "A missing redirectUris key crashes upstream Python (KeyError); Go should treat missing as empty and report.",
+      "The follow-on consequence (login fails) is not a direct vulnerability; severity is deliberate."
+    ],
+    "tests": [
+      "standard flow + empty list -> finding",
+      "implicit flow + empty list -> finding",
+      "non-empty list -> no finding",
+      "non-OIDC -> no finding",
+      "no standard/implicit flow -> no finding",
+      "default Keycloak client -> no finding"
+    ],
+    "overlaps": [
+      "admin-audit redirect-missing (Low, standard-flow only, includes built-in clients) - reconcile severity/exclusions"
+    ],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-no-redirect-uris. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-client-has-undefined-base-domain-and-schema",
+    "module": "kcw-client-has-undefined-base-domain-and-schema",
+    "kcwarden_class": "ClientHasUndefinedBaseDomainAndSchema",
+    "kcwarden_file": "kcwarden/auditors/client/client_has_undefined_base_domain_and_schema.py",
+    "name": "Client redirect URL scheme undefined, cannot be audited",
+    "severity": "info",
+    "kcwarden_severity": "Info",
+    "kcwarden_severity_value": 0,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ClientHasUndefinedBaseDomainAndSchema.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {}
+    },
+    "logic": "IF base_filter AND NOT realm_specific_client AND client.protocol == 'openid-connect' AND (standardFlowEnabled OR implicitFlowEnabled): FOR EACH uri IN resolved_redirect_uris(client): IF urlparse(uri).scheme == '': emit finding with additional_details={redirect_uri: uri}.",
+    "consider": [
+      "base_filter",
+      "not is_realm_specific_client()",
+      "is_oidc_client()",
+      "(has_standard_flow_enabled() OR has_implicit_flow_enabled())"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].standardFlowEnabled",
+      "clients[].implicitFlowEnabled",
+      "clients[].redirectUris[]",
+      "clients[].rootUrl"
+    ],
+    "evidence": {
+      "additional_details": {
+        "redirect_uri": "string (resolved redirect URI with empty scheme)"
+      }
+    },
+    "messages": {
+      "short": "Client redirect URL scheme undefined, cannot be audited",
+      "long_summary": "A redirect URI has no determinable scheme after combining it with the client root URL, so redirect-URI security could not be evaluated. Usually the redirect URI or root URL lacks a fully-qualified https address."
+    },
+    "references": [
+      "https://datatracker.ietf.org/doc/html/rfc9700#section-2.6"
+    ],
+    "tricky": [
+      "Scheme-relative '//example.com/path' is flagged (scheme empty) as well as root-relative '/login' when rootUrl is missing/empty.",
+      "A no-leading-slash relative value such as 'login' is flagged even with a valid rootUrl because only '/'-prefixed URIs are resolved against rootUrl.",
+      "Empty string '' is flagged.",
+      "Custom non-http schemes (myapp:) are NOT flagged here; the custom-scheme rule handles them.",
+      "Informational: it signals inability to audit rather than a confirmed vulnerability."
+    ],
+    "tests": [
+      "https://example.com/path -> no finding",
+      "http://example.com/path -> no finding",
+      "//example.com/path -> finding",
+      "example.com/login -> finding",
+      "one finding per bad URI; multiple clients"
+    ],
+    "overlaps": [],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-redirect-scheme-undefined. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-client-has-undefined-base-domain-and-schema-in-post-logout-redirect-uri",
+    "module": "kcw-client-has-undefined-base-domain-and-schema-in-post-logout-redirect-uri",
+    "kcwarden_class": "ClientHasUndefinedBaseDomainAndSchemaInPostLogoutRedirectUri",
+    "kcwarden_file": "kcwarden/auditors/client/client_has_undefined_base_domain_and_schema_in_post_logout_redirect_uri.py",
+    "name": "Client post-logout redirect URI scheme undefined, cannot be audited",
+    "severity": "info",
+    "kcwarden_severity": "Info",
+    "kcwarden_severity_value": 0,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ClientHasUndefinedBaseDomainAndSchemaInPostLogoutRedirectUri.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {
+        "inherit_sentinel": "+",
+        "attribute_separator": "##"
+      }
+    },
+    "logic": "IF base_filter AND NOT realm_specific_client AND client.protocol == 'openid-connect' (NO flow precondition): FOR EACH uri IN resolved_post_logout_redirect_uris(client): IF uri == '+': skip (inherit sentinel); IF urlparse(uri).scheme == '': emit finding with additional_details={post_logout_redirect_uri: uri}.",
+    "consider": [
+      "base_filter",
+      "not is_realm_specific_client()",
+      "is_oidc_client()"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].attributes['post.logout.redirect.uris']",
+      "clients[].rootUrl"
+    ],
+    "evidence": {
+      "additional_details": {
+        "post_logout_redirect_uri": "string (resolved entry with empty scheme)"
+      }
+    },
+    "messages": {
+      "short": "Client post-logout redirect URI scheme undefined, cannot be audited",
+      "long_summary": "A post-logout redirect URI does not resolve to a fully-qualified address with a scheme; such URIs cannot be used for RP-initiated logout and will silently fail or fall back to an error page."
+    },
+    "references": [
+      "https://openid.net/specs/openid-connect-rpinitiated-1_0.html#RedirectionAfterLogout"
+    ],
+    "tricky": [
+      "Source is the single attribute post.logout.redirect.uris split on '##'; absent/empty attribute -> no findings (Keycloak's default behaves like '+'/inherit).",
+      "The userinfo token '+' is skipped wherever it appears; it means 'inherit the client redirect URIs'.",
+      "No standard/implicit flow precondition (unlike the normal redirect rules).",
+      "Only '/'-prefixed entries get the rootUrl prefix; '/logout' with no rootUrl and 'logout' remain scheme-less and are flagged.",
+      "'+' mixed with a bad URI still reports only the bad URI."
+    ],
+    "tests": [
+      "empty/unset attribute -> no finding",
+      "'+' -> no finding",
+      "https://example.com/logout -> no finding",
+      "//example.com/logout -> finding",
+      "example.com/logout -> finding",
+      "/logout (no rootUrl) -> finding",
+      "'+' mixed with //bad -> one finding",
+      "one finding per bad URI; multiple clients; ## separator parsing"
+    ],
+    "overlaps": [],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-post-logout-scheme-undefined. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-client-must-not-use-global-wildcard-uri",
+    "module": "kcw-client-must-not-use-global-wildcard-uri",
+    "kcwarden_class": "ClientMustNotUseGlobalWildcardURI",
+    "kcwarden_file": "kcwarden/auditors/client/client_must_not_use_global_wildcard_uri.py",
+    "name": "Erroneously configured redirect URI allows any URIs for redirects",
+    "severity": "critical",
+    "kcwarden_severity": "Critical",
+    "kcwarden_severity_value": 9,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ClientMustNotUseGlobalWildcardURI.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {}
+    },
+    "logic": "IF base_filter AND NOT realm_specific_client AND client.protocol == 'openid-connect' AND (standardFlowEnabled OR implicitFlowEnabled): FOR EACH uri IN resolved_redirect_uris(client): flag IF uri == '*' OR (urlparse(uri).netloc == '*' AND uri ends with '*'); additional_details={redirect_uri: uri, public_client: client.publicClient}. One finding per matching URI.",
+    "consider": [
+      "base_filter",
+      "not is_realm_specific_client()",
+      "is_oidc_client()",
+      "(has_standard_flow_enabled() OR has_implicit_flow_enabled())"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].standardFlowEnabled",
+      "clients[].implicitFlowEnabled",
+      "clients[].redirectUris[]",
+      "clients[].rootUrl",
+      "clients[].publicClient"
+    ],
+    "evidence": {
+      "additional_details": {
+        "redirect_uri": "string (resolved redirect URI that matched)",
+        "public_client": "bool"
+      }
+    },
+    "messages": {
+      "short": "Erroneously configured redirect URI allows any URIs for redirects",
+      "long_summary": "A redirect URI is a global wildcard ('*' or scheme://*), so any URI can receive authorization codes; combined with a public client this trivially enables phishing and token theft."
+    },
+    "references": [],
+    "tricky": [
+      "Flags '*', 'https://*', 'http://*', 'tel://*' and the scheme-relative '//*' (netloc '*' plus trailing '*').",
+      "Does NOT flag 'https://*/path' because Keycloak only expands a trailing '*'.",
+      "A whitespace-padded ' * ' is not flagged (netloc is empty, not the exact '*').",
+      "Empty string is not flagged here."
+    ],
+    "tests": [
+      "'*' -> finding",
+      "https://* -> finding",
+      "https://*/path -> no finding",
+      "http://* -> finding",
+      "tel://* -> finding",
+      "//* -> finding",
+      "https://example.com* -> no finding (domain rule owns it)",
+      "https://example.com/* -> no finding (path wildcard rule)",
+      "https://example.com/callback -> no finding",
+      "one finding per bad URI; multiple clients"
+    ],
+    "overlaps": [
+      "admin-audit redirect-wildcard-all catches '*' and '://*' but NOT '//*'; plan to extend it"
+    ],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-redirect-global-wildcard. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-client-must-not-use-unencrypted-nonlocal-redirect-uri",
+    "module": "kcw-client-must-not-use-unencrypted-nonlocal-redirect-uri",
+    "kcwarden_class": "ClientMustNotUseUnencryptedNonlocalRedirectUri",
+    "kcwarden_file": "kcwarden/auditors/client/client_must_not_use_unencrypted_nonlocal_redirect_uri.py",
+    "name": "Authorization Responses MUST NOT be transmitted via unencrypted connections",
+    "severity": "medium",
+    "kcwarden_severity": "Medium",
+    "kcwarden_severity_value": 5,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ClientMustNotUseUnencryptedNonlocalRedirectUri.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {
+        "loopback_hosts": [
+          "localhost",
+          "127.0.0.1",
+          "::1"
+        ]
+      }
+    },
+    "logic": "IF base_filter AND NOT realm_specific_client AND client.protocol == 'openid-connect' AND (standardFlowEnabled OR implicitFlowEnabled): FOR EACH uri IN resolved_redirect_uris(client): p = urlparse(uri); flag IF p.scheme == 'http' AND p.hostname NOT IN {'localhost','127.0.0.1','::1'} (hostname is lowercased by Python; None when absent is also flagged); additional_details={redirect_uri: uri}.",
+    "consider": [
+      "base_filter",
+      "not is_realm_specific_client()",
+      "is_oidc_client()",
+      "(has_standard_flow_enabled() OR has_implicit_flow_enabled())"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].standardFlowEnabled",
+      "clients[].implicitFlowEnabled",
+      "clients[].redirectUris[]",
+      "clients[].rootUrl"
+    ],
+    "evidence": {
+      "additional_details": {
+        "redirect_uri": "string (http non-loopback redirect URI)"
+      }
+    },
+    "messages": {
+      "short": "Authorization Responses MUST NOT be transmitted via unencrypted connections",
+      "long_summary": "Authorization responses carry the OAuth response code; redirect URIs must use HTTPS (or http only for localhost loopback during native/local development)."
+    },
+    "references": [
+      "https://datatracker.ietf.org/doc/html/rfc9700#section-2.6"
+    ],
+    "tricky": [
+      "Only the three exact loopback hosts are exempt; the port is ignored (http://localhost:3000 is allowed).",
+      "127.0.0.2, 127.000.000.001, http://[0:0:0:0:0:0:0:1]/ and localhost.evil.com are flagged.",
+      "Scheme must be literally 'http'; scheme-less/relative URIs are not flagged by this rule (Info rules cover them).",
+      "HTTPS always passes; there is no HSTS/redirect awareness.",
+      "Go note: net/url Hostname() does not lowercase; lowercase it before comparing."
+    ],
+    "tests": [
+      "http://example.com/path -> finding",
+      "https://example.com/path -> no finding",
+      "http://localhost/callback, http://localhost:3000/callback -> no finding",
+      "http://127.0.0.1/callback -> no finding",
+      "http://[::1]/callback, http://[::1]:4200/callback -> no finding",
+      "example.com (no scheme) -> no finding",
+      "one finding per bad URI; multiple clients"
+    ],
+    "overlaps": [
+      "admin-audit redirect-http (same loopback logic; High/non-built-in, downgraded by client-policy coverage)"
+    ],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-redirect-http. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-client-session-idle-timeout-not-set-while-sso-session-idle-timeout-too-long",
+    "module": "kcw-client-session-idle-timeout-not-set-while-sso-session-idle-timeout-too-long",
+    "kcwarden_class": "ClientSessionIdleTimeoutNotSetWhileSsoSessionIdleTimeoutTooLong",
+    "kcwarden_file": "kcwarden/auditors/client/client_session_idle_timeout_not_set_while_sso_session_idle_timeout_too_long.py",
+    "name": "Client inherits long SSO session idle timeout without a client-specific override",
+    "severity": "medium",
+    "kcwarden_severity": "Medium",
+    "kcwarden_severity_value": 5,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ClientSessionIdleTimeoutNotSetWhileSsoSessionIdleTimeoutTooLong.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {
+        "max_sso_session_idle_timeout_seconds": 3600
+      }
+    },
+    "logic": "IF base_filter AND client.protocol == 'openid-connect': sso = realm.ssoSessionIdleTimeout; realmCap = realm.clientSessionIdleTimeout (default 0); override = int(client.attributes['client.session.idle.timeout'] or 0) (non-int -> 0); IF override == 0 AND realmCap > 0: no finding (realm-level cap applies and is covered by the realm auditor); IF sso > 3600 AND (override == 0 OR override >= sso): emit finding with additional_details={realm_sso_session_idle_timeout: sso, realm_client_session_idle_timeout: realmCap, client_session_idle_timeout_override: override}.",
+    "consider": [
+      "base_filter",
+      "is_oidc_client()"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].attributes['client.session.idle.timeout']",
+      "realm.ssoSessionIdleTimeout",
+      "realm.clientSessionIdleTimeout"
+    ],
+    "evidence": {
+      "additional_details": {
+        "realm_sso_session_idle_timeout": "int seconds",
+        "realm_client_session_idle_timeout": "int seconds (0 = unset)",
+        "client_session_idle_timeout_override": "int seconds (0 = unset)"
+      }
+    },
+    "messages": {
+      "short": "Client inherits long SSO session idle timeout without a client-specific override",
+      "long_summary": "The realm SSO session idle timeout exceeds one hour and neither a realm-level client session idle timeout nor a shorter client-specific override caps it, so sessions and refresh tokens stay valid for the full SSO idle timeout."
+    },
+    "references": [
+      "https://www.keycloak.org/docs/latest/server_admin/#_timeouts"
+    ],
+    "tricky": [
+      "Strict > 3600: exactly 3600 is not flagged.",
+      "Early return when override == 0 AND realmCap > 0: the realm-level cap is considered adequate and is audited by the realm counterpart SsoSessionIdleTimeoutExceedsClientSessionIdleTimeout.",
+      "A client override >= sso triggers even when a realm cap exists (the override overrides the cap).",
+      "A negative client override is not flagged by the upstream predicate (override != 0 and override < sso) - edge case to document or harden.",
+      "Non-integer or empty client.session.idle.timeout attribute is coerced to 0.",
+      "realm.ssoSessionIdleTimeout is a required field (KeyError upstream if absent); clientSessionIdleTimeout defaults to 0."
+    ],
+    "tests": [
+      "(3600,0,0) no; (1800,0,0) no; (1800,0,900) no; (1800,0,1800) no; (1800,0,3600) no",
+      "(7200,1800,0) no; (7200,9000,0) no (realm cap applies); (7200,1800,7200) finding",
+      "(7200,0,1800) no; (7200,0,7200) finding; (7200,0,9000) finding",
+      "(3601,0,0) finding; (7200,0,0) finding",
+      "non-OIDC client ignored",
+      "additional details contain all three timeout values"
+    ],
+    "overlaps": [],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-session-idle-timeout-inherited. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-client-should-disable-implicit-grant-flow",
+    "module": "kcw-client-should-disable-implicit-grant-flow",
+    "kcwarden_class": "ClientShouldDisableImplicitGrantFlow",
+    "kcwarden_file": "kcwarden/auditors/client/client_should_disable_implicit_grant_flow.py",
+    "name": "The implicit grant flow should be disabled",
+    "severity": "medium",
+    "kcwarden_severity": "Medium",
+    "kcwarden_severity_value": 5,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ClientShouldDisableImplicitGrantFlow.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {}
+    },
+    "logic": "IF base_filter AND client.protocol == 'openid-connect' AND NOT realm_specific_client: IF client.implicitFlowEnabled == true: emit one finding with no additional_details.",
+    "consider": [
+      "base_filter",
+      "is_oidc_client()",
+      "not is_realm_specific_client()"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].implicitFlowEnabled"
+    ],
+    "evidence": {
+      "additional_details": {}
+    },
+    "messages": {
+      "short": "The 'implicit grant' flow SHOULD NOT be used",
+      "long_summary": "The implicit grant exposes the access token in the URL fragment, enabling leakage/replay; use the authorization-code flow and disable implicit."
+    },
+    "references": [
+      "https://datatracker.ietf.org/doc/html/rfc9700#section-2.1.2"
+    ],
+    "tricky": [
+      "No standard-flow precondition: a client with only implicit enabled is still flagged.",
+      "kcwarden ignores Keycloak client policies (e.g. reject-implicit-grant), so mitigated realms still get a Medium finding.",
+      "No default-client exclusion; stock clients have implicit disabled, so low stock noise.",
+      "SAML clients are excluded by the OIDC filter."
+    ],
+    "tests": [
+      "OIDC + implicitFlowEnabled -> finding",
+      "OIDC without implicit -> no finding",
+      "non-OIDC -> no finding",
+      "multiple clients evaluated independently"
+    ],
+    "overlaps": [
+      "admin-audit flow-implicit (High, downgraded to Low when clientPolicies contain reject-implicit-grant) - reconcile severity/downgrade"
+    ],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-implicit-flow. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-client-should-not-use-wildcard-redirect-uri",
+    "module": "kcw-client-should-not-use-wildcard-redirect-uri",
+    "kcwarden_class": "ClientShouldNotUseWildcardRedirectURI",
+    "kcwarden_file": "kcwarden/auditors/client/client_should_not_use_wildcard_redirect_uri.py",
+    "name": "Clients should not use wildcard redirect URIs",
+    "severity": "info",
+    "kcwarden_severity": "Info",
+    "kcwarden_severity_value": 0,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ClientShouldNotUseWildcardRedirectURI.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {}
+    },
+    "logic": "IF base_filter AND NOT realm_specific_client AND client.protocol == 'openid-connect' AND (standardFlowEnabled OR implicitFlowEnabled): FOR EACH uri IN resolved_redirect_uris(client): skip IF global_wildcard(uri) (uri == '*' OR (urlparse(uri).netloc == '*' AND uri ends with '*')); flag IF uri ends with '*'; additional_details={redirect_uri: uri, public_client: client.publicClient}.",
+    "consider": [
+      "base_filter",
+      "not is_realm_specific_client()",
+      "is_oidc_client()",
+      "(has_standard_flow_enabled() OR has_implicit_flow_enabled())"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].standardFlowEnabled",
+      "clients[].implicitFlowEnabled",
+      "clients[].redirectUris[]",
+      "clients[].rootUrl",
+      "clients[].publicClient"
+    ],
+    "evidence": {
+      "additional_details": {
+        "redirect_uri": "string (resolved redirect URI ending in *)",
+        "public_client": "bool"
+      }
+    },
+    "messages": {
+      "short": "Clients should not use wildcard redirect URIs",
+      "long_summary": "Trailing wildcards in redirect URIs let any matching path or query receive authorization responses; avoid wildcards or make them as specific as possible."
+    },
+    "references": [],
+    "tricky": [
+      "Any trailing '*' counts, including query wildcards (https://example.com/auth?*) and suffix forms (https://example.com/callback*) - broader than admin-audit redirect-wildcard-path which only matches path '*' or suffix '/*'.",
+      "Global wildcards ('*', 'https://*', '//*', 'tel://*') are skipped here; the Critical global-wildcard rule reports them.",
+      "A domain wildcard 'https://example.com*' produces BOTH this Info finding and the Critical domain-wildcard finding from ClientHasErroneouslyConfiguredWildcardURI (intentional upstream duplicate).",
+      "Empty string is not flagged (suffix comparison with '*' fails)."
+    ],
+    "tests": [
+      "https://example.com/callback* -> finding",
+      "https://example.com/callback -> no finding",
+      "https://example.com/call*back -> no finding",
+      "http://localhost/callback/* -> finding",
+      "https://example.com/* -> finding",
+      "https://example.com/auth?* -> finding",
+      "http://::1/auth?* -> finding",
+      "'*' -> no finding (global wildcard)",
+      "one finding per bad URI; multiple clients"
+    ],
+    "overlaps": [
+      "admin-audit redirect-wildcard-path (partial: misses callback* and ?* forms)"
+    ],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-redirect-wildcard. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-client-uses-custom-redirect-uri-scheme",
+    "module": "kcw-client-uses-custom-redirect-uri-scheme",
+    "kcwarden_class": "ClientUsesCustomRedirectUriScheme",
+    "kcwarden_file": "kcwarden/auditors/client/client_uses_custom_redirect_uri_scheme.py",
+    "name": "Client redirect URL scheme uses custom protocol",
+    "severity": "info",
+    "kcwarden_severity": "Info",
+    "kcwarden_severity_value": 0,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ClientUsesCustomRedirectUriScheme.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {}
+    },
+    "logic": "IF base_filter AND NOT realm_specific_client AND client.protocol == 'openid-connect' AND (standardFlowEnabled OR implicitFlowEnabled): FOR EACH uri IN resolved_redirect_uris(client): IF urlparse(uri).scheme NOT IN {'http','https',''}: emit finding with additional_details={redirect_uri: uri}.",
+    "consider": [
+      "base_filter",
+      "not is_realm_specific_client()",
+      "is_oidc_client()",
+      "(has_standard_flow_enabled() OR has_implicit_flow_enabled())"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].standardFlowEnabled",
+      "clients[].implicitFlowEnabled",
+      "clients[].redirectUris[]",
+      "clients[].rootUrl"
+    ],
+    "evidence": {
+      "additional_details": {
+        "redirect_uri": "string (URI with custom scheme)"
+      }
+    },
+    "messages": {
+      "short": "Client redirect URL scheme uses custom protocol",
+      "long_summary": "The redirect URI uses a non-http(s) scheme (e.g. myapp://). Custom schemes are legitimate for native apps but should be closely reviewed; on mobile they can be hijacked by malicious apps."
+    },
+    "references": [],
+    "tricky": [
+      "Flags custom schemes such as myapp://, ftp://, mailto:, javascript:, data:, tel:, urn:.",
+      "Python quirk: host:port-only values ('localhost:8080', 'example.com:8080') parse as scheme + opaque path and are flagged.",
+      "Relative '/path' and scheme-relative '//host/path' are not flagged by this rule (the latter is handled by the undefined-scheme rule).",
+      "Empty string is not flagged (scheme '').",
+      "Informational only: native apps legitimately use custom schemes; the long description points to upstream docs for details."
+    ],
+    "tests": [
+      "myapp://example.com/callback -> finding",
+      "https://example.com/callback -> no finding",
+      "http://localhost/callback -> no finding",
+      "ftp://example.com/data -> finding",
+      "mailto:someone@example.com -> finding",
+      "/relative/path/callback -> no finding",
+      "one finding per bad URI; multiple clients"
+    ],
+    "overlaps": [],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-redirect-custom-scheme. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-client-web-origins-must-be-valid",
+    "module": "kcw-client-web-origins-must-be-valid",
+    "kcwarden_class": "ClientWebOriginsMustBeValid",
+    "kcwarden_file": "kcwarden/auditors/client/client_web_origins_must_be_valid.py",
+    "name": "Client has an invalid webOrigins entry",
+    "severity": "info",
+    "kcwarden_severity": "Info",
+    "kcwarden_severity_value": 0,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ClientWebOriginsMustBeValid.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {
+        "special_values": [
+          "+",
+          "*",
+          ""
+        ]
+      }
+    },
+    "logic": "IF base_filter AND client.protocol == 'openid-connect': FOR EACH origin IN client.webOrigins (default []): valid IF origin IN {'+','*',''} OR (urlparse(origin) has non-empty scheme AND non-empty netloc AND path == '' AND no query AND no fragment); emit one finding per INVALID origin with additional_details={web_origin: origin}.",
+    "consider": [
+      "base_filter",
+      "is_oidc_client()"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].webOrigins[]"
+    ],
+    "evidence": {
+      "additional_details": {
+        "web_origin": "string (invalid webOrigins entry)"
+      }
+    },
+    "messages": {
+      "short": "Client has an invalid webOrigins entry",
+      "long_summary": "A webOrigins entry is not a valid RFC 6454 origin (scheme://host[:port], no path/query/fragment); Keycloak silently ignores invalid entries, which can cause unexpected CORS behaviour."
+    },
+    "references": [
+      "https://datatracker.ietf.org/doc/html/rfc6454#section-3.2"
+    ],
+    "tricky": [
+      "A trailing slash is invalid: 'https://example.com/' has path '/'.",
+      "Path, query or fragment components are invalid; scheme-only 'https://' is invalid; '/*' is invalid.",
+      "'+' (inherit from redirect URIs) and '*' (allow all) are accepted by this rule; '*' is reported by the separate web-origin wildcard rule.",
+      "Empty-string entries are accepted (treated as no value).",
+      "Scheme is not restricted: an ftp://host value passes structural validation (Python parser quirk, not RFC 6454 strictly).",
+      "Go deviation recommended: net/url rejects invalid ports where Python accepts them -> treat parse errors as invalid and report."
+    ],
+    "tests": [
+      "valid: https://example.com, https://example.com:8443, http://localhost, http://localhost:3000, http://127.0.0.1, http://127.0.0.1:8080, +, *, ''",
+      "invalid: https://example.com/, https://example.com/path, https://example.com?foo=bar, https://example.com#anchor, not-a-url, https://, /*",
+      "one finding per invalid origin; no findings when webOrigins is empty"
+    ],
+    "overlaps": [],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-web-origin-invalid. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-client-web-origins-must-not-use-wildcard",
+    "module": "kcw-client-web-origins-must-not-use-wildcard",
+    "kcwarden_class": "ClientWebOriginsMustNotUseWildcard",
+    "kcwarden_file": "kcwarden/auditors/client/client_web_origins_must_not_use_wildcard.py",
+    "name": "Client allows all origins for CORS requests via wildcard",
+    "severity": "medium",
+    "kcwarden_severity": "Medium",
+    "kcwarden_severity_value": 5,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ClientWebOriginsMustNotUseWildcard.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {}
+    },
+    "logic": "IF base_filter AND client.protocol == 'openid-connect': IF '*' IN client.webOrigins: emit exactly one finding per client with no additional_details.",
+    "consider": [
+      "base_filter",
+      "is_oidc_client()"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].webOrigins[]"
+    ],
+    "evidence": {
+      "additional_details": {}
+    },
+    "messages": {
+      "short": "Client allows all origins for CORS requests via wildcard",
+      "long_summary": "webOrigins '*' disables the browser same-origin policy for this client, so any website can send cross-origin requests; list only the legitimate origins instead."
+    },
+    "references": [
+      "https://datatracker.ietf.org/doc/html/rfc6454#section-3.2"
+    ],
+    "tricky": [
+      "Exactly one finding per client even with multiple '*' entries (membership test, not loop).",
+      "'+' (inherit redirect origins) is NOT flagged; invalid entries are handled by the sibling validity rule.",
+      "Not restricted to standard/implicit-flow clients (any OIDC client with webOrigins '*' is flagged).",
+      "SAML clients are excluded by the OIDC filter.",
+      "Upstream is severity-flat Medium and public-client-agnostic; existing admin audit raises public clients to High and applies client-policy downgrade."
+    ],
+    "tests": [
+      "empty webOrigins -> no finding",
+      "https://example.com -> no finding",
+      "'+' -> no finding",
+      "'*' -> finding (Medium)",
+      "'https://example.com', '*' -> one finding",
+      "two clients -> two findings"
+    ],
+    "overlaps": [
+      "admin-audit web-origin-wildcard (High for public clients, downgraded by secure-redirect-uris-enforcer policy)"
+    ],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-web-origin-wildcard. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-client-with-default-offline-access-scope",
+    "module": "kcw-client-with-default-offline-access-scope",
+    "kcwarden_class": "ClientWithDefaultOfflineAccessScope",
+    "kcwarden_file": "kcwarden/auditors/client/client_with_default_offline_access_scope.py",
+    "name": "Client has offline_access scope by default",
+    "severity": "medium",
+    "kcwarden_severity": "Medium",
+    "kcwarden_severity_value": 5,
+    "category": "misconfig",
+    "profile": "client (any protocol)",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ClientWithDefaultOfflineAccessScope.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {
+        "scope": "offline_access"
+      }
+    },
+    "logic": "IF base_filter AND NOT realm_specific_client: IF 'offline_access' IN client.defaultClientScopes AND allows_user_authentication(client) (device OR direct OR standard OR implicit flow) AND use_refresh_tokens(client) (attributes['use.refresh.tokens'] default 'true'): emit finding with additional_details={default_scopes, optional_scopes, client_public, standard_flow_enabled, implicit_flow_enabled, direct_access_grant_enabled, device_flow_enabled}.",
+    "consider": [
+      "base_filter",
+      "not is_realm_specific_client()"
+    ],
+    "keycloak_fields": [
+      "clients[].defaultClientScopes[]",
+      "clients[].optionalClientScopes[]",
+      "clients[].standardFlowEnabled",
+      "clients[].implicitFlowEnabled",
+      "clients[].directAccessGrantsEnabled",
+      "clients[].attributes['oauth2.device.authorization.grant.enabled']",
+      "clients[].attributes['use.refresh.tokens']",
+      "clients[].publicClient"
+    ],
+    "evidence": {
+      "additional_details": {
+        "default_scopes": "string[]",
+        "optional_scopes": "string[]",
+        "client_public": "bool",
+        "standard_flow_enabled": "bool",
+        "implicit_flow_enabled": "bool",
+        "direct_access_grant_enabled": "bool",
+        "device_flow_enabled": "bool"
+      }
+    },
+    "messages": {
+      "short": "Client has offline_access scope by default",
+      "long_summary": "offline_access grants long-lived offline tokens; if the client does not need long-term access, remove it from default scopes, disable refresh tokens, or allowlist the client."
+    },
+    "references": [],
+    "tricky": [
+      "No is_oidc_client() filter: SAML clients whose export shows offline_access plus a user-auth flow flag can false-positive.",
+      "Scope name match is exact lowercase 'offline_access'.",
+      "Requires refresh tokens to be enabled (attribute use.refresh.tokens defaults to 'true' when absent).",
+      "Requires at least one user-authentication flow (device, direct, standard, implicit) - service-account-only clients are not flagged.",
+      "Does not consider consentRequired; existing admin audit downgrades when consent is required.",
+      "Device flow is enabled only when attributes['oauth2.device.authorization.grant.enabled'] is exactly 'true'."
+    ],
+    "tests": [
+      "default scope + any user flow + refresh tokens -> finding",
+      "no offline_access default scope -> no finding",
+      "no user-auth flows -> no finding",
+      "refresh tokens disabled (use.refresh.tokens=false) -> no finding",
+      "mixed clients: only qualifying clients produce findings",
+      "evidence contains scope lists and all flow booleans"
+    ],
+    "overlaps": [
+      "admin-audit scopes-offline-default (Medium/Low-by-consent; lacks flow and refresh-token guards)"
+    ],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-offline-scope-default. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-client-with-full-scope-allowed",
+    "module": "kcw-client-with-full-scope-allowed",
+    "kcwarden_class": "ClientWithFullScopeAllowed",
+    "kcwarden_file": "kcwarden/auditors/client/client_with_full_scope_allowed.py",
+    "name": "Client has full scope allowed set",
+    "severity": "info",
+    "kcwarden_severity": "Info",
+    "kcwarden_severity_value": 0,
+    "category": "misconfig",
+    "profile": "client (any protocol)",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ClientWithFullScopeAllowed.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {}
+    },
+    "logic": "IF base_filter AND NOT realm_specific_client: IF client.fullScopeAllowed == true: emit finding with additional_details={default_scopes: client.defaultClientScopes, optional_scopes: client.optionalClientScopes}.",
+    "consider": [
+      "base_filter",
+      "not is_realm_specific_client()"
+    ],
+    "keycloak_fields": [
+      "clients[].fullScopeAllowed",
+      "clients[].defaultClientScopes[]",
+      "clients[].optionalClientScopes[]"
+    ],
+    "evidence": {
+      "additional_details": {
+        "default_scopes": "string[]",
+        "optional_scopes": "string[]"
+      }
+    },
+    "messages": {
+      "short": "Client has 'full scope allowed' set",
+      "long_summary": "Full Scope Allowed ignores configured scopes and puts every role the user/service account has into the token, producing overprivileged access tokens; prefer least privilege and explicit scopes."
+    },
+    "references": [],
+    "tricky": [
+      "No OIDC filter: SAML clients with fullScopeAllowed=true are also flagged.",
+      "No default-client exclusion; stock Keycloak clients have fullScopeAllowed=false by default, so low noise.",
+      "kcwarden severity Info vs existing admin-audit scopes-full-scope Medium: an explicit severity decision is required.",
+      "Consent-required clients are not treated differently (upstream does not consider it)."
+    ],
+    "tests": [
+      "fullScopeAllowed true -> finding",
+      "false -> no finding",
+      "mixed clients -> findings only for true",
+      "evidence contains default and optional scope lists"
+    ],
+    "overlaps": [
+      "admin-audit scopes-full-scope (Medium, excludes built-in clients)"
+    ],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-full-scope. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-client-with-optional-offline-access-scope",
+    "module": "kcw-client-with-optional-offline-access-scope",
+    "kcwarden_class": "ClientWithOptionalOfflineAccessScope",
+    "kcwarden_file": "kcwarden/auditors/client/client_with_optional_offline_access_scope.py",
+    "name": "Client has offline_access scope as optional scope",
+    "severity": "medium",
+    "kcwarden_severity": "Medium",
+    "kcwarden_severity_value": 5,
+    "category": "misconfig",
+    "profile": "client (any protocol)",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ClientWithOptionalOfflineAccessScope.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {
+        "scope": "offline_access"
+      }
+    },
+    "logic": "IF base_filter AND NOT realm_specific_client: IF 'offline_access' IN client.optionalClientScopes AND allows_user_authentication(client) AND use_refresh_tokens(client): emit finding with additional_details={default_scopes, optional_scopes, client_public, standard_flow_enabled, implicit_flow_enabled, direct_access_grant_enabled, device_flow_enabled}.",
+    "consider": [
+      "base_filter",
+      "not is_realm_specific_client()"
+    ],
+    "keycloak_fields": [
+      "clients[].optionalClientScopes[]",
+      "clients[].defaultClientScopes[]",
+      "clients[].standardFlowEnabled",
+      "clients[].implicitFlowEnabled",
+      "clients[].directAccessGrantsEnabled",
+      "clients[].attributes['oauth2.device.authorization.grant.enabled']",
+      "clients[].attributes['use.refresh.tokens']",
+      "clients[].publicClient"
+    ],
+    "evidence": {
+      "additional_details": {
+        "default_scopes": "string[]",
+        "optional_scopes": "string[]",
+        "client_public": "bool",
+        "standard_flow_enabled": "bool",
+        "implicit_flow_enabled": "bool",
+        "direct_access_grant_enabled": "bool",
+        "device_flow_enabled": "bool"
+      }
+    },
+    "messages": {
+      "short": "Client has offline_access scope as optional scope",
+      "long_summary": "offline_access is available as an optional scope, so a client can request long-lived offline tokens; verify the need and prefer removing the scope or disabling refresh tokens."
+    },
+    "references": [],
+    "tricky": [
+      "HIGH EXPECTED NOISE: Keycloak's default realm lists offline_access in defaultOptionalClientScopes for every client, so a stock realm flags every client with a user flow and refresh tokens (all six built-in clients in the kcwarden fixture).",
+      "The upstream-recommended silencing mechanism is the per-auditor allowlist (e.g. allowed: ['.*'] or per-client regexes).",
+      "No is_oidc_client() filter: same SAML caveat as the default-scope variant.",
+      "Requires refresh tokens enabled and at least one user-auth flow.",
+      "Existing admin audit has no optional-scope counterpart: this fills a gap but needs prominent documentation."
+    ],
+    "tests": [
+      "optional scope + user flow + refresh tokens -> finding",
+      "no optional scope -> no finding",
+      "no flows -> no finding",
+      "refresh tokens disabled -> no finding",
+      "mixed clients"
+    ],
+    "overlaps": [],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-offline-scope-optional. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-client-with-service-account-and-other-flow-enabled",
+    "module": "kcw-client-with-service-account-and-other-flow-enabled",
+    "kcwarden_class": "ClientWithServiceAccountAndOtherFlowEnabled",
+    "kcwarden_file": "kcwarden/auditors/client/client_with_service_account_and_other_flow_enabled.py",
+    "name": "Confidential client with service account and other flow enabled",
+    "severity": "info",
+    "kcwarden_severity": "Info",
+    "kcwarden_severity_value": 0,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ClientWithServiceAccountAndOtherFlowEnabled.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {}
+    },
+    "logic": "IF base_filter AND NOT realm_specific_client AND client.protocol == 'openid-connect' AND NOT client.publicClient AND client.serviceAccountsEnabled: IF allows_user_authentication(client) (device OR direct OR standard OR implicit): emit finding with additional_details={client_public: false, service_account_enabled, standard_flow_enabled, implicit_flow_enabled, direct_access_grant_enabled, device_flow_enabled}.",
+    "consider": [
+      "base_filter",
+      "not is_realm_specific_client()",
+      "is_oidc_client()",
+      "not is_public()",
+      "has_service_account_enabled()"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].publicClient",
+      "clients[].serviceAccountsEnabled",
+      "clients[].standardFlowEnabled",
+      "clients[].implicitFlowEnabled",
+      "clients[].directAccessGrantsEnabled",
+      "clients[].attributes['oauth2.device.authorization.grant.enabled']"
+    ],
+    "evidence": {
+      "additional_details": {
+        "client_public": "bool (always false by precondition)",
+        "service_account_enabled": "bool",
+        "standard_flow_enabled": "bool",
+        "implicit_flow_enabled": "bool",
+        "direct_access_grant_enabled": "bool",
+        "device_flow_enabled": "bool"
+      }
+    },
+    "messages": {
+      "short": "Confidential Client with Service Accounts and other flow enabled",
+      "long_summary": "Clients that exist only for their service account usually only need serviceAccountsEnabled; any interactive/additional flow can be disabled as hygiene and reduces attack surface. Split user-facing and machine-to-machine usage where possible."
+    },
+    "references": [],
+    "tricky": [
+      "Confidential + service-account + ANY user-authentication flow (standard, implicit, direct, device) -> Info finding.",
+      "Public clients are excluded even if serviceAccountsEnabled=true (a separate admin-audit check flags that combination).",
+      "A client also enabling direct access grants will additionally be reported by the confidential direct-grant rule (duplicate across rules is intentional).",
+      "No default-client exclusion; stock clients do not enable service accounts so expected noise is low."
+    ],
+    "tests": [
+      "confidential + SA + any flow -> finding",
+      "public client with SA -> excluded",
+      "confidential + SA without user flows -> no finding",
+      "non-OIDC -> no finding",
+      "no service account -> no finding",
+      "multiple clients"
+    ],
+    "overlaps": [
+      "admin-audit flow-service-account-mixed (Low; requires standard flow specifically and excludes built-in clients)"
+    ],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-service-account-mixed-flows. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-confidential-client-should-disable-direct-access-grants",
+    "module": "kcw-confidential-client-should-disable-direct-access-grants",
+    "kcwarden_class": "ConfidentialClientShouldDisableDirectAccessGrants",
+    "kcwarden_file": "kcwarden/auditors/client/confidential_client_should_disable_direct_access_grants.py",
+    "name": "Confidential client should disable direct access grants",
+    "severity": "medium",
+    "kcwarden_severity": "Medium",
+    "kcwarden_severity_value": 5,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ConfidentialClientShouldDisableDirectAccessGrants.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {}
+    },
+    "logic": "IF base_filter AND NOT realm_specific_client AND client.protocol == 'openid-connect' AND NOT client.publicClient: IF client.directAccessGrantsEnabled == true: emit one finding with no additional_details.",
+    "consider": [
+      "base_filter",
+      "not is_realm_specific_client()",
+      "is_oidc_client()",
+      "not is_public()"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].publicClient",
+      "clients[].directAccessGrantsEnabled"
+    ],
+    "evidence": {
+      "additional_details": {}
+    },
+    "messages": {
+      "short": "The 'direct access grant' flow MUST NOT be used",
+      "long_summary": "The resource-owner password grant hands user credentials to the client and is incompatible with most MFA; disable Direct Access Grants on confidential clients and prefer service accounts for machine-to-machine use."
+    },
+    "references": [
+      "https://datatracker.ietf.org/doc/html/rfc9700#section-2.4"
+    ],
+    "tricky": [
+      "Confidential variant only (public variant is a separate High rule).",
+      "No default-client or broker/realm-management exclusion; enabling direct grants on stock clients would be flagged.",
+      "No additional_details; remediation is entirely in the message.",
+      "Upstream severity split (confidential Medium vs public High) differs from existing admin-audit flat High."
+    ],
+    "tests": [
+      "confidential OIDC + directAccessGrantsEnabled -> finding",
+      "public -> excluded",
+      "non-OIDC -> excluded",
+      "direct grants disabled -> no finding",
+      "multiple clients"
+    ],
+    "overlaps": [
+      "admin-audit flow-direct-access (flat High, excludes built-in clients)"
+    ],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-direct-grant-confidential. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-confidential-client-should-enforce-pkce",
+    "module": "kcw-confidential-client-should-enforce-pkce",
+    "kcwarden_class": "ConfidentialClientShouldEnforcePKCE",
+    "kcwarden_file": "kcwarden/auditors/client/confidential_client_should_enforce_pkce.py",
+    "name": "Confidential clients should use and enforce PKCE",
+    "severity": "medium",
+    "kcwarden_severity": "Medium",
+    "kcwarden_severity_value": 5,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.ConfidentialClientShouldEnforcePKCE.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {
+        "required_method": "S256",
+        "hardcoded_exclusions": [
+          "broker",
+          "realm-management"
+        ]
+      }
+    },
+    "logic": "IF base_filter AND client.protocol == 'openid-connect' AND NOT realm_specific_client AND NOT client.publicClient AND client.standardFlowEnabled AND clientId not in {'broker','realm-management'}: IF client.attributes['pkce.code.challenge.method'] != 'S256' (missing counts): emit one finding with no additional_details.",
+    "consider": [
+      "base_filter",
+      "is_oidc_client()",
+      "not is_realm_specific_client()",
+      "not is_public()",
+      "has_standard_flow_enabled()",
+      "clientId not in {broker, realm-management}"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].publicClient",
+      "clients[].standardFlowEnabled",
+      "clients[].attributes['pkce.code.challenge.method']"
+    ],
+    "evidence": {
+      "additional_details": {}
+    },
+    "messages": {
+      "short": "Confidential Clients should use and enforce PKCE",
+      "long_summary": "PKCE should be enforced (code challenge method S256) for authorization-code clients to prevent authorization-code injection and CSRF; broker/realm-management are exempt because the export misrepresents their flows."
+    },
+    "references": [
+      "https://datatracker.ietf.org/doc/html/rfc9700#section-2.1.1"
+    ],
+    "tricky": [
+      "Exact, case-sensitive comparison with 'S256': 'plain', absent and any other value are findings (upstream does not distinguish plain).",
+      "Only standard-flow clients are considered.",
+      "broker and realm-management are hardcoded exclusions (kcwarden issue #27).",
+      "Public clients are handled by the separate High rule.",
+      "Upstream does not consider the nonce alternative or Keycloak client policies (pkce-enforcer)."
+    ],
+    "tests": [
+      "S256 -> no finding",
+      "pkce.code.challenge.method absent -> finding",
+      "'plain' -> finding",
+      "'None' -> finding",
+      "public client -> excluded",
+      "non-OIDC -> excluded",
+      "standard flow disabled -> excluded",
+      "multiple clients"
+    ],
+    "overlaps": [],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-pkce-confidential. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-public-client-should-disable-direct-access-grants",
+    "module": "kcw-public-client-should-disable-direct-access-grants",
+    "kcwarden_class": "PublicClientShouldDisableDirectAccessGrants",
+    "kcwarden_file": "kcwarden/auditors/client/public_client_should_disable_direct_access_grants.py",
+    "name": "Public client should disable direct access grants",
+    "severity": "high",
+    "kcwarden_severity": "High",
+    "kcwarden_severity_value": 7,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.PublicClientShouldDisableDirectAccessGrants.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {}
+    },
+    "logic": "IF base_filter AND NOT realm_specific_client AND client.protocol == 'openid-connect' AND client.publicClient: IF client.directAccessGrantsEnabled == true: emit one finding with no additional_details.",
+    "consider": [
+      "base_filter",
+      "not is_realm_specific_client()",
+      "is_oidc_client()",
+      "is_public()"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].publicClient",
+      "clients[].directAccessGrantsEnabled"
+    ],
+    "evidence": {
+      "additional_details": {}
+    },
+    "messages": {
+      "short": "The 'direct access grant' flow MUST NOT be used, particularly not by public clients",
+      "long_summary": "A public client allows anyone to attempt the password grant against the token endpoint; user credentials are exposed outside Keycloak and MFA is usually bypassed. Disable Direct Access Grants."
+    },
+    "references": [
+      "https://datatracker.ietf.org/doc/html/rfc9700#section-2.4"
+    ],
+    "tricky": [
+      "No default-client exclusion: stock admin-cli (public + direct grants enabled by Keycloak default) is flagged High in every realm.",
+      "Public-client counterpart to the confidential Medium rule; both trigger on the same client field but are mutually exclusive by publicClient.",
+      "No additional_details.",
+      "Existing admin audit's flow-direct-access excludes built-in clients; kcwarden does not - decide policy explicitly."
+    ],
+    "tests": [
+      "public OIDC + directAccessGrantsEnabled -> finding",
+      "confidential -> excluded",
+      "non-OIDC -> excluded",
+      "direct grants disabled -> no finding",
+      "multiple clients"
+    ],
+    "overlaps": [
+      "admin-audit flow-direct-access (High, built-in clients excluded)"
+    ],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-direct-grant-public. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-public-clients-must-enforce-pkce",
+    "module": "kcw-public-clients-must-enforce-pkce",
+    "kcwarden_class": "PublicClientsMustEnforcePKCE",
+    "kcwarden_file": "kcwarden/auditors/client/public_clients_must_enforce_pkce.py",
+    "name": "Public clients must use and enforce PKCE",
+    "severity": "high",
+    "kcwarden_severity": "High",
+    "kcwarden_severity_value": 7,
+    "category": "misconfig",
+    "profile": "client/oidc",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.PublicClientsMustEnforcePKCE.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {
+        "required_method": "S256"
+      }
+    },
+    "logic": "IF base_filter AND NOT realm_specific_client AND client.protocol == 'openid-connect' AND client.publicClient AND client.standardFlowEnabled: IF client.attributes['pkce.code.challenge.method'] != 'S256' (missing counts): emit one finding with no additional_details.",
+    "consider": [
+      "base_filter",
+      "not is_realm_specific_client()",
+      "is_oidc_client()",
+      "is_public()",
+      "has_standard_flow_enabled()"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].publicClient",
+      "clients[].standardFlowEnabled",
+      "clients[].attributes['pkce.code.challenge.method']"
+    ],
+    "evidence": {
+      "additional_details": {}
+    },
+    "messages": {
+      "short": "Public Clients MUST use and enforce PKCE",
+      "long_summary": "Public clients using the authorization-code flow must enforce PKCE with method S256; without it, intercepted authorization codes can be redeemed by an attacker."
+    },
+    "references": [
+      "https://datatracker.ietf.org/doc/html/rfc9700#section-2.1.1"
+    ],
+    "tricky": [
+      "No default-client exclusion; the stock 'account' client (public, standard flow, no PKCE attribute in several Keycloak versions) is flagged High in a stock realm.",
+      "Exact case-sensitive 'S256'; 'plain' and absent are treated identically (a single High finding; existing admin audit distinguishes plain as Medium).",
+      "broker/realm-management are confidential and therefore not handled by this rule.",
+      "No nonce/client-policy awareness."
+    ],
+    "tests": [
+      "public + standard flow + S256 -> no finding",
+      "public + standard flow + missing attribute -> finding",
+      "'plain' -> finding",
+      "confidential -> excluded",
+      "non-OIDC -> excluded",
+      "standard flow disabled -> excluded",
+      "multiple clients"
+    ],
+    "overlaps": [
+      "admin-audit auth-no-pkce (public+standard+non-built-in, High, downgraded by pkce-enforcer policy) and auth-pkce-plain (Medium)"
+    ],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-pkce-public. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-saml-client-has-erroneously-configured-wildcard-uri",
+    "module": "kcw-saml-client-has-erroneously-configured-wildcard-uri",
+    "kcwarden_class": "SamlClientHasErroneouslyConfiguredWildcardURI",
+    "kcwarden_file": "kcwarden/auditors/client/saml_client_erroneously_configured_wildcard_uri.py",
+    "name": "SAML ACS URL has wildcard in the domain part",
+    "severity": "critical",
+    "kcwarden_severity": "Critical",
+    "kcwarden_severity_value": 9,
+    "category": "misconfig",
+    "profile": "client/saml",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.SamlClientHasErroneouslyConfiguredWildcardURI.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {}
+    },
+    "logic": "IF base_filter AND client.protocol == 'saml': FOR EACH uri IN resolved_redirect_uris(client) (these are SAML Assertion Consumer Service URLs): apply EXACTLY the same predicate as ClientHasErroneouslyConfiguredWildcardURI.redirect_uri_has_wildcard_in_domain(uri): skip global wildcards; flag IF (scheme in {'http','https'} AND netloc endswith '*' AND uri endswith '*') OR (scheme=='' AND netloc=='' AND '/' not in path AND uri != '*' AND path endswith '*'). Additional_details={redirect_uri: uri} (no public_client key).",
+    "consider": [
+      "base_filter",
+      "is_saml_client()"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].redirectUris[] (SAML ACS URLs)",
+      "clients[].rootUrl"
+    ],
+    "evidence": {
+      "additional_details": {
+        "redirect_uri": "string (ACS URL that matched)"
+      }
+    },
+    "messages": {
+      "short": "Erroneously configured redirect URI allows arbitrary domains for redirects",
+      "long_summary": "A SAML ACS URL places the wildcard in the domain part (e.g. https://example.com*) instead of behind a path slash; any domain sharing the prefix can receive SAML assertions, enabling assertion/session theft."
+    },
+    "references": [],
+    "tricky": [
+      "Reuses the OIDC helper because Keycloak validates SAML ACS URLs with the same wildcard logic.",
+      "SAML clients keep their ACS URLs in redirectUris in realm exports (absolute URLs are not root-prefixed).",
+      "Global wildcards ('*', 'https://*') are skipped; there is no SAML counterpart to the Critical global-wildcard rule (upstream gap: a SAML client with ACS '*' gets only Medium from the sibling rule).",
+      "No public_client evidence key (unlike the OIDC rule), even though the finding shape is otherwise identical.",
+      "Do not confuse with attributes.saml_assertion_consumer_url_post, which duplicates the ACS URL; kcwarden uses redirectUris."
+    ],
+    "tests": [
+      "https://example.com/* -> no finding",
+      "https://example.com/path* -> no finding",
+      "https://example.com -> no finding",
+      "'*' -> no finding (global wildcard)",
+      "https://example.com* -> finding",
+      "https://example.com*/callback -> no finding",
+      "example.com* -> finding",
+      "one finding per bad URI; mixed OIDC/SAML clients"
+    ],
+    "overlaps": [],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-saml-client-redirect-domain-wildcard. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-saml-client-should-not-use-wildcard-redirect-uri",
+    "module": "kcw-saml-client-should-not-use-wildcard-redirect-uri",
+    "kcwarden_class": "SamlClientShouldNotUseWildcardRedirectURI",
+    "kcwarden_file": "kcwarden/auditors/client/saml_client_should_not_use_wildcard_redirect_uri.py",
+    "name": "SAML client allows wildcard redirect URIs",
+    "severity": "medium",
+    "kcwarden_severity": "Medium",
+    "kcwarden_severity_value": 5,
+    "category": "misconfig",
+    "profile": "client/saml",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.SamlClientShouldNotUseWildcardRedirectURI.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {}
+    },
+    "logic": "IF base_filter AND client.protocol == 'saml': uris = resolved_redirect_uris(client); IF uris is empty/null: no findings; FOR EACH uri IN uris: IF uri endswith '*': emit finding with additional_details={redirect_uri: uri}. NOTE: unlike the OIDC Info wildcard rule, the global '*' is NOT skipped and is reported (Medium).",
+    "consider": [
+      "base_filter",
+      "is_saml_client()"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].redirectUris[] (SAML ACS URLs)",
+      "clients[].rootUrl"
+    ],
+    "evidence": {
+      "additional_details": {
+        "redirect_uri": "string (ACS URL ending in *)"
+      }
+    },
+    "messages": {
+      "short": "Client allows wildcard redirect URIs",
+      "long_summary": "A SAML ACS URL ends with a wildcard, allowing open redirects to subpaths and potential token/assertion theft; register explicit ACS URLs. Global wildcard status is only Medium here because kcwarden lacks a SAML Critical global-wildcard rule."
+    },
+    "references": [],
+    "tricky": [
+      "Global '*' is flagged Medium here (the OIDC counterpart would have skipped it as Critical elsewhere).",
+      "A domain wildcard 'https://example.com*' yields BOTH the Critical SAML rule and this Medium rule.",
+      "Empty list or null -> no findings; empty-string entry -> no finding; whitespace-padded ' * ' -> no finding; trailing characters after '*' -> no finding.",
+      "Uses resolved redirect URIs (rootUrl prefix for '/'-prefixed entries)."
+    ],
+    "tests": [
+      "[] / null -> no finding",
+      "https://valid.com -> no finding",
+      "https://valid.com/* -> finding",
+      "https://valid.com/path* -> finding",
+      "'*' -> finding",
+      "' * ' -> no finding",
+      "'' -> no finding",
+      "https://domain.com/*?query=1 -> no finding",
+      "one finding per bad URI; mixed clients"
+    ],
+    "overlaps": [],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-saml-client-redirect-wildcard. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-saml-client-with-assertion-signature-disabled",
+    "module": "kcw-saml-client-with-assertion-signature-disabled",
+    "kcwarden_class": "SamlClientWithAssertionSignatureDisabled",
+    "kcwarden_file": "kcwarden/auditors/client/saml_client_with_assertion_signature_disabled.py",
+    "name": "SAML assertion block is not signed",
+    "severity": "high",
+    "kcwarden_severity": "High",
+    "kcwarden_severity_value": 7,
+    "category": "misconfig",
+    "profile": "client/saml",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.SamlClientWithAssertionSignatureDisabled.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {}
+    },
+    "logic": "IF base_filter AND client.protocol == 'saml': IF attributes['saml.assertion.signature'] (default 'false') != 'true': emit one finding with no additional_details; missing attribute counts as disabled.",
+    "consider": [
+      "base_filter",
+      "is_saml_client()"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].attributes['saml.assertion.signature']"
+    ],
+    "evidence": {
+      "additional_details": {}
+    },
+    "messages": {
+      "short": "SAML Assertion block is not signed",
+      "long_summary": "Keycloak issues SAML responses without signing the assertion block, so an attacker able to intercept/modify the XML can forge the NameID or roles (token forgery). Enable 'Sign assertions'."
+    },
+    "references": [],
+    "tricky": [
+      "Exact, case-sensitive string comparison to 'true'; a missing attribute and 'True' count as disabled.",
+      "Keycloak default is disabled, so expect this on every SAML client that did not explicitly enable assertion signing.",
+      "The separate 'Sign documents' option saml.server.signature is NOT checked here; existing admin audit emits a combined Critical saml-unsigned when both are false.",
+      "Existing admin audit reports the assertion-only case as Low; kcwarden as High - severity reconciliation needed."
+    ],
+    "tests": [
+      "saml.assertion.signature 'true' -> no finding",
+      "'false' or missing -> finding",
+      "non-SAML -> ignored",
+      "mixed OIDC/SAML clients"
+    ],
+    "overlaps": [
+      "admin-audit saml-assertion-unsigned (Low), saml-unsigned (Critical when both false)"
+    ],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-saml-client-assertion-unsigned. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-saml-client-with-client-signature-disabled",
+    "module": "kcw-saml-client-with-client-signature-disabled",
+    "kcwarden_class": "SamlClientWithClientSignatureDisabled",
+    "kcwarden_file": "kcwarden/auditors/client/saml_client_with_client_signature_disabled.py",
+    "name": "SAML client AuthnRequest signature not required",
+    "severity": "high",
+    "kcwarden_severity": "High",
+    "kcwarden_severity_value": 7,
+    "category": "misconfig",
+    "profile": "client/saml",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.SamlClientWithClientSignatureDisabled.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {}
+    },
+    "logic": "IF base_filter AND client.protocol == 'saml': IF attributes['saml.client.signature'] (default 'false') != 'true': emit one finding with no additional_details; missing attribute counts as disabled.",
+    "consider": [
+      "base_filter",
+      "is_saml_client()"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].attributes['saml.client.signature']"
+    ],
+    "evidence": {
+      "additional_details": {}
+    },
+    "messages": {
+      "short": "SAML Client AuthnRequest signature not required",
+      "long_summary": "Keycloak does not verify signatures on AuthnRequests from this service provider, enabling AuthnRequest spoofing / login CSRF and, in some setups, redirect of assertions; require client signatures."
+    },
+    "references": [],
+    "tricky": [
+      "Exact string compare to 'true'; missing = disabled.",
+      "Keycloak default is disabled unless the SP signs requests.",
+      "Severity High vs existing admin audit's Medium for the same field."
+    ],
+    "tests": [
+      "saml.client.signature 'true' -> no finding",
+      "'false'/missing -> finding",
+      "non-SAML ignored",
+      "mixed clients"
+    ],
+    "overlaps": [
+      "admin-audit saml-client-signature-off (Medium)"
+    ],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-saml-client-client-signature-off. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-saml-client-with-encryption-disabled",
+    "module": "kcw-saml-client-with-encryption-disabled",
+    "kcwarden_class": "SamlClientWithEncryptionDisabled",
+    "kcwarden_file": "kcwarden/auditors/client/saml_client_with_encryption_disabled.py",
+    "name": "SAML assertion encryption is disabled",
+    "severity": "medium",
+    "kcwarden_severity": "Medium",
+    "kcwarden_severity_value": 5,
+    "category": "misconfig",
+    "profile": "client/saml",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.SamlClientWithEncryptionDisabled.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {}
+    },
+    "logic": "IF base_filter AND client.protocol == 'saml': IF attributes['saml.encrypt'] (default 'false') != 'true': emit one finding with no additional_details; missing attribute counts as disabled.",
+    "consider": [
+      "base_filter",
+      "is_saml_client()"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].attributes['saml.encrypt']"
+    ],
+    "evidence": {
+      "additional_details": {}
+    },
+    "messages": {
+      "short": "SAML Assertion encryption is disabled",
+      "long_summary": "SAML assertions travel base64-encoded but unencrypted, so intermediaries can read PII (and assertions are only protected by TLS hop-by-hop); enable assertion encryption where the SP supports it."
+    },
+    "references": [],
+    "tricky": [
+      "Exact string compare to 'true'; missing = disabled.",
+      "Keycloak default disabled and requires SP certificate setup, so nearly all SAML clients are flagged.",
+      "Severity Medium vs existing admin audit's Low for the same field."
+    ],
+    "tests": [
+      "saml.encrypt 'true' -> no finding",
+      "'false'/missing -> finding",
+      "non-SAML ignored",
+      "mixed clients"
+    ],
+    "overlaps": [
+      "admin-audit saml-not-encrypted (Low)"
+    ],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-saml-client-not-encrypted. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-saml-client-with-weak-signature-algorithm",
+    "module": "kcw-saml-client-with-weak-signature-algorithm",
+    "kcwarden_class": "SamlClientWithWeakSignatureAlgorithm",
+    "kcwarden_file": "kcwarden/auditors/client/saml_client_with_weak_signature_algorithm.py",
+    "name": "Weak SAML signature algorithm detected",
+    "severity": "medium",
+    "kcwarden_severity": "Medium",
+    "kcwarden_severity_value": 5,
+    "category": "misconfig",
+    "profile": "client/saml",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.SamlClientWithWeakSignatureAlgorithm.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {
+        "weak_algorithms": [
+          "RSA_SHA1",
+          "DSA_SHA1"
+        ]
+      }
+    },
+    "logic": "IF base_filter AND client.protocol == 'saml': algo = attributes['saml.signature.algorithm'] (default ''); IF algo IN {'RSA_SHA1','DSA_SHA1'} (case-sensitive exact): emit finding with additional_details={detected_algorithm: algo}.",
+    "consider": [
+      "base_filter",
+      "is_saml_client()"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].attributes['saml.signature.algorithm']"
+    ],
+    "evidence": {
+      "additional_details": {
+        "detected_algorithm": "string (raw algorithm value)"
+      }
+    },
+    "messages": {
+      "short": "Weak SAML Signature Algorithm detected",
+      "long_summary": "The client is configured with RSA_SHA1 or DSA_SHA1, which are deprecated and vulnerable to collision/preimage attacks; use RSA_SHA256 or stronger."
+    },
+    "references": [],
+    "tricky": [
+      "Exact case-sensitive list; lowercase or alias values and other SHA-1 variants (HMAC_SHA1, ECDSA_SHA1) are NOT flagged (upstream gap).",
+      "Missing attribute ('' value) yields no finding, even though Keycloak may default to an algorithm.",
+      "Existing admin-audit saml-sha1 is broader (lowercases and checks contains 'sha1'/'rsa-sha1') - prefer the broader check or union."
+    ],
+    "tests": [
+      "RSA_SHA1 -> finding (evidence detected_algorithm)",
+      "DSA_SHA1 -> finding",
+      "RSA_SHA256/RSA_SHA512 -> no finding",
+      "None/garbage -> no finding",
+      "non-SAML ignored",
+      "mixed clients"
+    ],
+    "overlaps": [
+      "admin-audit saml-sha1 (broader)"
+    ],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-saml-client-weak-signature-algorithm. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-saml-client-without-one-time-use-condition",
+    "module": "kcw-saml-client-without-one-time-use-condition",
+    "kcwarden_class": "SamlClientWithoutOneTimeUseCondition",
+    "kcwarden_file": "kcwarden/auditors/client/saml_client_without_onetimeuse_condition.py",
+    "name": "SAML OneTimeUse condition not enabled",
+    "severity": "medium",
+    "kcwarden_severity": "Medium",
+    "kcwarden_severity_value": 5,
+    "category": "misconfig",
+    "profile": "client/saml",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.SamlClientWithoutOneTimeUseCondition.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {}
+    },
+    "logic": "IF base_filter AND client.protocol == 'saml': IF attributes['saml.onetimeuse.condition'] (default 'false') != 'true': emit one finding with no additional_details; missing attribute counts as disabled.",
+    "consider": [
+      "base_filter",
+      "is_saml_client()"
+    ],
+    "keycloak_fields": [
+      "clients[].protocol",
+      "clients[].attributes['saml.onetimeuse.condition']"
+    ],
+    "evidence": {
+      "additional_details": {}
+    },
+    "messages": {
+      "short": "SAML OneTimeUse condition not enabled",
+      "long_summary": "Keycloak does not add the OneTimeUse condition to SAML assertions; defense-in-depth against assertion replay relies solely on the SP tracking assertion IDs. Enable the condition."
+    },
+    "references": [],
+    "tricky": [
+      "Exact attribute name 'saml.onetimeuse.condition' (lowercase, no hyphen); exact string compare to 'true'.",
+      "Default off, so nearly all SAML clients are flagged.",
+      "No counterpart in existing keyclohack admin audit (gap to fill)."
+    ],
+    "tests": [
+      "saml.onetimeuse.condition 'true' -> no finding",
+      "'false'/missing -> finding",
+      "non-SAML ignored",
+      "mixed clients"
+    ],
+    "overlaps": [],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-saml-client-no-onetimeuse. Tags: kcwarden,config,client."
+  },
+  {
+    "id": "kcw-using-non-default-user-attributes-in-clients-without-user-profiles-feature-is-dangerous",
+    "module": "kcw-using-non-default-user-attributes-in-clients-without-user-profiles-feature-is-dangerous",
+    "kcwarden_class": "UsingNonDefaultUserAttributesInClientsWithoutUserProfilesFeatureIsDangerous",
+    "kcwarden_file": "kcwarden/auditors/client/using_nondefault_user_attributes_in_clients_without_user_profiles_feature_is_dangerous.py",
+    "name": "Client uses user attributes, but server does not have User Profiles feature enabled",
+    "severity": "high",
+    "kcwarden_severity": "High",
+    "kcwarden_severity_value": 7,
+    "category": "misconfig",
+    "profile": "client (OIDC protocol mappers)",
+    "base_filter": "clientId not allowlisted (exact, or regex when pattern contains one of ? ! + *; start-anchored, case-sensitive) AND NOT (ignore_disabled_clients AND client.enabled == false) AND clientId not in {_system, admin-permissions}",
+    "config": {
+      "allowlist_key": "auditors.UsingNonDefaultUserAttributesInClientsWithoutUserProfilesFeatureIsDangerous.allowed",
+      "allowlist_match_field": "clientId",
+      "custom_config": false,
+      "constants": {
+        "mapper_type": "oidc-usermodel-attribute-mapper",
+        "default_attributes": [
+          "firstName",
+          "nickname",
+          "zoneinfo",
+          "lastName",
+          "username",
+          "middleName",
+          "picture",
+          "birthdate",
+          "locale",
+          "website",
+          "gender",
+          "updatedAt",
+          "profile",
+          "phoneNumber",
+          "phoneNumberVerified",
+          "mobile_number",
+          "email",
+          "emailVerified"
+        ],
+        "safe_unmanaged_attribute_policies": [
+          "DISABLED",
+          "ADMIN_EDIT",
+          "ADMIN_VIEW"
+        ],
+        "assumed_default_policy": "DISABLED"
+      }
+    },
+    "logic": "IF base_filter AND users_can_edit_attributes(realm): FOR EACH mapper IN client.protocolMappers: IF mapper.protocolMapper == 'oidc-usermodel-attribute-mapper' AND mapper.config['user.attribute'] NOT IN DEFAULT_ATTRIBUTES: emit finding with additional_details={'used-attribute': attribute}. users_can_edit_attributes(realm): policy = JSON.parse(realm.components['org.keycloak.userprofile.UserProfileProvider'][0].config['kc.user.profile.config'][0]).get('unmanagedAttributePolicy', 'DISABLED') if provider present else None; IF policy is None: return realm.attributes.get('userProfileEnabled','false') != 'true'; ELSE return policy NOT IN {'DISABLED','ADMIN_EDIT','ADMIN_VIEW'}.",
+    "consider": [
+      "base_filter",
+      "users_can_edit_attributes(realm)"
+    ],
+    "keycloak_fields": [
+      "clients[].protocolMappers[] (protocolMapper, config['user.attribute'])",
+      "realm.components['org.keycloak.userprofile.UserProfileProvider'][0].config['kc.user.profile.config'][0] (JSON: unmanagedAttributePolicy)",
+      "realm.attributes['userProfileEnabled']"
+    ],
+    "evidence": {
+      "additional_details": {
+        "used-attribute": "string (custom user attribute name; NOTE the hyphen in the key)"
+      }
+    },
+    "messages": {
+      "short": "Client uses user attributes, but server does not have User Profiles feature enabled",
+      "long_summary": "A client maps custom user attributes into tokens, but the realm does not restrict users from editing their own attributes (no User Profiles/unmanaged-attribute policy). Users can then tamper with values other systems trust (e.g. customer IDs). LDAP read-only attributes can cause false positives."
+    },
+    "references": [
+      "https://www.keycloak.org/docs/latest/server_admin/#user-profile"
+    ],
+    "tricky": [
+      "Evidence key is 'used-attribute' with a HYPHEN (all other rules use snake_case keys) - preserve for parity.",
+      "Only client-level protocolMappers are checked; mappers attached via client scopes are covered by the separate scope auditor.",
+      "Legacy realm handling: if the UserProfileProvider component is absent, the legacy realm attribute userProfileEnabled=='true' decides (feature enabled => safe assumption); only TypeError is caught upstream - missing components/empty lists crash Python.",
+      "unmanagedAttributePolicy missing defaults to 'DISABLED' (Keycloak 26+ semantics); older Keycloak defaults differed -> possible false negatives.",
+      "DEFAULT_ATTRIBUTES is an exact, case-sensitive 18-entry list that includes 'profile' and 'mobile_number' but NOT 'name'.",
+      "A matching mapper without config['user.attribute'] crashes upstream (KeyError); Go should skip it.",
+      "Needs mapper data: present in realm export clients[].protocolMappers; when reading live, fetch per-client protocol-mappers sub-resource."
+    ],
+    "tests": [
+      "oidc-usermodel-attribute-mapper + custom attribute -> finding (evidence used-attribute)",
+      "oidc-usermodel-attribute-mapper + default attribute (email, etc.) -> no finding",
+      "other mapper type -> no finding",
+      "realm policy DISABLED or ADMIN_EDIT -> no finding",
+      "legacy realm without user profiles -> finding",
+      "multiple clients: only qualifying mappers/clients produce findings"
+    ],
+    "overlaps": [],
+    "integration_note": "keyclohack registers every kcwarden auditor as module ID kcw-<kebab-case-class> (see internal/kcwarden/registry.go and docs/KCWARDEN.md); this research originally proposed core-client-user-attributes-no-profiles. Tags: kcwarden,config,client."
+  }
+]

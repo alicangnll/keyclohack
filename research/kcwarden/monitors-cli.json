@@ -1,0 +1,114 @@
+[
+  {
+    "id": "guard-client-with-sensitive-role",
+    "severity": "medium",
+    "category": "misconfig",
+    "config": {
+      "role": {"type": "string", "required": true, "regex": true, "description": "Role name to monitor. Exact match first; interpreted as a prefix-anchored Python regex only if it contains at least one of ? ! + *."},
+      "role-client": {"type": "string", "required": true, "regex": false, "description": "'realm' (case-insensitive) for realm roles, otherwise the exact client name that owns the client role. Unknown client name is a configuration error in kcwarden."},
+      "allowed": {"type": "array<string>", "required": true, "regex": true, "description": "Allowlisted client names (matched against Client.clientId). Empty list reports every matching client."},
+      "ignore_full_scope_allowed": {"type": "bool", "required": false, "default": true, "description": "When true the fullScopeAllowed analysis branch is skipped. kcwarden crashes if the key is missing; default true is the compatible value."},
+      "severity": {"type": "string", "enum": ["info", "low", "medium", "high", "critical"], "required": false, "default": "medium", "description": "Per-rule finding severity override; case-insensitive, invalid value aborts the kcwarden run."},
+      "note": {"type": "string", "required": false, "description": "When set and different from the template placeholder string, replaces the monitor long description of the finding."},
+      "reference": {"type": "string", "required": false, "description": "When set and different from the template placeholder string, replaces the (otherwise empty) finding reference."}
+    },
+    "logic": "Skip the rule when role equals the template placeholder 'Role name or regular expression'. Resolve monitored roles: if role-client is absent or equals 'realm' case-insensitively then match every realm role whose name matches role (string-or-regex), otherwise match roles of the named client (client name matched exactly, never by regex). For each resolved role R, containers(R) = R plus every realm/client role that transitively contains R through composite role definitions (no deduplication). (a) Direct assignment: for each C in containers(R), for each client whose directly assigned realm/client roles (scopeMappings / clientScopeMappings of the export) include C, report the client when is_not_ignored(client) and client name does not match allowed and the client has at least one role mapper (oidc-usermodel-realm-role-mapper or oidc-usermodel-client-role-mapper) either directly on the client or in one of its default/optional client scopes; matched_by=RoleAssignmentToClient. (b) Scope assignment: for each C in containers(R), for each client scope whose realm/client role mappings include C, for each client that lists that scope in defaultClientScopes or optionalClientScopes, report when is_not_ignored(client), the client is not in allowed, and the client has some role mapper; matched_by=clientScope with matched_scope. (c) Unless ignore_full_scope_allowed is true: for every client that is_not_ignored, is not in allowed, is OIDC and has fullScopeAllowed=true, report one finding per role mapper directly assigned to the client (matched_by=full_scope_allowed_and_directly_assigned_role_mapper), one per default scope that contains a role mapper (matched_by=full_scope_allowed_and_default_scope_with_role_mapper, matched_scope), and one per optional scope that contains a role mapper (matched_by=full_scope_allowed_and_optional_scope_with_role_mapper, matched_scope); this branch does not verify that the sensitive role is actually reachable by this client. Evidence/additional_details: monitored_role (role object string form), matched_by plus client_roles+realm_roles (direct assignment branch) or matched_scope+default_scopes+optional_scopes (scope/full-scope branches). Multiple findings per client are possible; no dedup."
+  },
+  {
+    "id": "guard-client-with-sensitive-scope",
+    "severity": "medium",
+    "category": "misconfig",
+    "config": {
+      "scope": {"type": "string", "required": true, "regex": true, "description": "Scope name to monitor; exact match first, prefix-anchored regex if it contains one of ? ! + *."},
+      "allowed": {"type": "array<string>", "required": true, "regex": true, "description": "Allowlisted client names (Client.clientId); empty list reports every matching client."},
+      "severity": {"type": "string", "enum": ["info", "low", "medium", "high", "critical"], "required": false, "default": "medium"},
+      "note": {"type": "string", "required": false},
+      "reference": {"type": "string", "required": false}
+    },
+    "logic": "Skip the rule when scope equals the template placeholder 'scope name or regular expression'. Iterate all clients. Report a client when is_not_ignored(client) is true (explicit auditor ignore list plus optional disabled-client suppression) AND the scope pattern matches at least one entry of client.defaultClientScopes or client.optionalClientScopes (the client scope names are the input strings, the rule scope is the pattern) AND the client name does not match allowed. Do not require the scope to have 'include in token scope' enabled (deliberate false-negative avoidance). Evidence: monitored_scope, default_scopes, optional_scopes. At most one finding per client per rule."
+  },
+  {
+    "id": "guard-group-with-sensitive-role",
+    "severity": "medium",
+    "category": "misconfig",
+    "config": {
+      "role": {"type": "string", "required": true, "regex": true, "description": "Role name to monitor; exact match first, prefix-anchored regex if it contains one of ? ! + *."},
+      "role-client": {"type": "string", "required": true, "regex": false, "description": "'realm' (case-insensitive) or the exact client name that owns the role."},
+      "allowed": {"type": "array<string>", "required": true, "regex": true, "description": "Allowlisted group paths (e.g. /OrgAdm or /group/subgroup), regex-capable."},
+      "severity": {"type": "string", "enum": ["info", "low", "medium", "high", "critical"], "required": false, "default": "medium"},
+      "note": {"type": "string", "required": false},
+      "reference": {"type": "string", "required": false}
+    },
+    "logic": "Skip the rule when role equals the template placeholder. Resolve monitored roles as in the other role monitors. For each resolved role R, for each contained role C in containers(R), iterate all groups and report the group when C is in its effective realm/client roles (own assignments plus all ancestor-group assignments, so subgroup inheritance is included) AND the group path does not match allowed AND the group is not in the auditor ignore list. Evidence: monitored_role, matched_role, directly_assigned_realm_roles, directly_assigned_client_roles, effective_realm_roles (list produced from a Python set, i.e. unordered), effective_client_roles. The same group can appear in multiple findings when several container roles grant the sensitive role; no dedup. Ignore-list matching uses the group NAME (not the path) while the allowed list uses the group PATH."
+  },
+  {
+    "id": "guard-role-with-sensitive-associated-role",
+    "severity": "medium",
+    "category": "misconfig",
+    "config": {
+      "role": {"type": "string", "required": true, "regex": true, "description": "Role name to monitor; exact match first, prefix-anchored regex if it contains one of ? ! + *."},
+      "role-client": {"type": "string", "required": true, "regex": false, "description": "'realm' (case-insensitive) or the exact client name that owns the role."},
+      "allowed": {"type": "array<string>", "required": true, "regex": true, "description": "Allowlisted composite-role names that may contain the sensitive role, regex-capable."},
+      "severity": {"type": "string", "enum": ["info", "low", "medium", "high", "critical"], "required": false, "default": "medium"},
+      "note": {"type": "string", "required": false},
+      "reference": {"type": "string", "required": false}
+    },
+    "logic": "Skip the rule when role equals the template placeholder. Resolve monitored roles as in the other role monitors. For each resolved role R compute containers(R) = R plus all realm/client roles that contain R directly or transitively through composites; kcwarden's recursive helper does not deduplicate, so a role reachable through several paths may be returned multiple times. Skip the entry that is object-identical to R itself. Report every remaining container role whose name does not match allowed and that is not in the auditor ignore list. Evidence: monitored_role, container_role, container_role_composites. The monitor is intentionally transitive: outer-role -> intermediate-role -> sensitive-role reports both intermediate-role and outer-role."
+  },
+  {
+    "id": "guard-service-account-with-sensitive-role",
+    "severity": "medium",
+    "category": "misconfig",
+    "config": {
+      "role": {"type": "string", "required": true, "regex": true, "description": "Role name to monitor; exact match first, prefix-anchored regex if it contains one of ? ! + *. Placeholder check is case-sensitive: only a rule whose role string equals the lowercase template text is skipped."},
+      "role-client": {"type": "string", "required": true, "regex": false, "description": "'realm' (case-insensitive) or the exact client name that owns the role."},
+      "allowed": {"type": "array<string>", "required": true, "regex": true, "description": "Allowlisted service-account usernames; empty list reports every matching account."},
+      "severity": {"type": "string", "enum": ["info", "low", "medium", "high", "critical"], "required": false, "default": "medium"},
+      "note": {"type": "string", "required": false},
+      "reference": {"type": "string", "required": false}
+    },
+    "logic": "Skip the rule when role equals the template placeholder 'role name or regular expression' (lowercase r; a rule using the capitalised variant is not skipped). Resolve monitored roles, compute containers(R), then compute groups = the set of all groups whose effective realm/client roles contain at least one role in containers(R). Eligible service account = username does not match allowed AND its owner client (serviceAccountClientId) is not suppressed by the disabled-client setting. (a) For each container role C, report every service account whose direct realmRoles/clientRoles include C with matched_by=role; evidence: monitored_role, matched_role, matched_by, service_account_realm_roles, service_account_client_roles. (b) For each group G in groups, report every service account whose groups array contains G.path exactly with matched_by=group; evidence: monitored_role, matched_by, service_account_groups. No dedup: one account can produce several findings (role match plus group match, or several container roles)."
+  },
+  {
+    "id": "guard-service-account-with-group",
+    "severity": "medium",
+    "category": "misconfig",
+    "config": {
+      "group": {"type": "string", "required": true, "regex": true, "description": "Group path to monitor (e.g. /admin). Exact match first, prefix-anchored regex if it contains one of ? ! + *; use /(?!ServiceAccount).* style negative lookahead to match 'any group except'."},
+      "allow_no_group": {"type": "bool", "required": true, "description": "true: only groups matching the group pattern are reported. false: additionally report every eligible service account that has no group at all."},
+      "allowed": {"type": "array<string>", "required": true, "regex": true, "description": "Allowlisted service-account usernames."},
+      "severity": {"type": "string", "enum": ["info", "low", "medium", "high", "critical"], "required": false, "default": "medium"},
+      "note": {"type": "string", "required": false},
+      "reference": {"type": "string", "required": false}
+    },
+    "logic": "Skip the rule when group equals the template placeholder '/group path or regular expression'. For every service account in the export: skip when username matches allowed or when its owner client is disabled and ignore_disabled_clients is enabled. If allow_no_group is false and the account has no groups at all, emit one finding and do not run the group-pattern test for it. Otherwise emit a finding when the group pattern matches at least one assigned group path (exact string first, else prefix-anchored regex). Evidence: monitored_group, assigned_groups. allow_no_group=false therefore enforces 'all eligible service accounts must be in at least one group', it does NOT enforce membership in the monitored group."
+  },
+  {
+    "id": "guard-protocol-mapper-with-config",
+    "severity": "medium",
+    "category": "misconfig",
+    "config": {
+      "protocol-mapper-type": {"type": "string", "required": true, "regex": true, "description": "Value of the JSON protocolMapper field (e.g. oidc-usermodel-attribute-mapper). Exact match first, prefix-anchored regex if it contains one of ? ! + *; negative lookahead (^(?!...).*) works because ? and * are present."},
+      "matched-config": {"type": "object<string,string>", "required": true, "regex": true, "description": "Keys are compared exactly against keys of the mapper config object; values are string-or-regex matched against the mapper config value. Every listed key must exist and match. An empty object matches every mapper of the requested type."},
+      "allowed": {"type": "array<string>", "required": true, "regex": true, "description": "Allowlisted client names (Client.clientId); empty list reports all clients. Note: unlike other monitors this monitor never consults the auditor ignore list, only the disabled-client setting."},
+      "severity": {"type": "string", "enum": ["info", "low", "medium", "high", "critical"], "required": false, "default": "medium"},
+      "note": {"type": "string", "required": false},
+      "reference": {"type": "string", "required": false}
+    },
+    "logic": "Skip the rule when protocol-mapper-type equals the template placeholder 'mapper name or regular expression'. For each client: skip when the client name matches allowed, skip when the client is disabled and ignore_disabled_clients is enabled. Inspect (1) the client's directly attached protocolMappers, (2) the protocolMappers of every default client scope, (3) the protocolMappers of every optional client scope. A mapper matches when its protocolMapper value matches protocol-mapper-type AND, for every key/value in matched-config, the key exists in the mapper config and its value matches. Emit one finding per matching mapper occurrence; the same mapper inherited through two scopes produces two findings. Evidence: matched_by = client_defined_mapper | default_scope_defined_mapper | optional_scope_defined_mapper, mapper (string form '<ProtocolMapper: name in Realm realm>'), mapper_config, client_default_scopes, client_optional_scopes, client_has_service_account (serviceAccountsEnabled AND NOT publicClient), matched_scope for scope matches, and when client_has_service_account also client_service_account_effective_roles (effective roles of the service-account-<lowercased clientId> user, direct + composite + group inherited)."
+  },
+  {
+    "id": "guard-protocol-mapper-with-config-on-client-scope",
+    "severity": "medium",
+    "category": "misconfig",
+    "config": {
+      "protocol-mapper-type": {"type": "string", "required": true, "regex": true},
+      "matched-config": {"type": "object<string,string>", "required": true, "regex": true},
+      "allowed": {"type": "array<string>", "required": true, "regex": true, "description": "Allowlisted client-scope names; empty list reports every scope with a matching mapper."},
+      "severity": {"type": "string", "enum": ["info", "low", "medium", "high", "critical"], "required": false, "default": "medium"},
+      "note": {"type": "string", "required": false},
+      "reference": {"type": "string", "required": false}
+    },
+    "logic": "Skip the rule when protocol-mapper-type equals the template placeholder. Iterate every client scope independently of client assignment. Skip scopes whose name matches allowed. For every protocolMapper attached to the scope apply the same type + matched-config matching as the client-based monitor. Emit one finding per matching mapper with the scope as offending entity. Evidence: mapper (string form), mapper_config, used_by_clients (names of clients that list this scope as default or optional scope), scope_is_used_by_any_client (len(used_by_clients)>0). Use this monitor for unused scopes that the client-based monitor intentionally cannot see."
+  }
+]

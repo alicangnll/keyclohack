@@ -199,7 +199,34 @@ func (m *adminConfigAudit) Run(ctx context.Context, tc *module.Context) ([]*mode
 			}
 		}
 	}
-	return findings, nil
+	return filterUniqueAdminFindings(tc, findings), nil
+}
+
+// filterUniqueAdminFindings drops checks that are covered by the kcwarden
+// modules in a live scan. The unique JWT/key/secret/SSL/IdP-CVE checks remain.
+func filterUniqueAdminFindings(tc *module.Context, findings []*model.Finding) []*model.Finding {
+	if tc == nil || tc.Target == nil || tc.Target.Metadata("kcwarden_modules_selected") != "1" {
+		return findings
+	}
+	out := findings[:0]
+	for _, finding := range findings {
+		if finding == nil {
+			continue
+		}
+		id := finding.ID
+		keep := strings.Contains(id, "ssl") ||
+			strings.Contains(id, "client-secret-leak") ||
+			strings.Contains(id, "inconclusive") ||
+			strings.Contains(id, "jwt-bearer-alg-confusion") ||
+			strings.Contains(id, "jwt-weak-realm-key") ||
+			strings.Contains(id, "jwt-symmetric-realm-key") ||
+			strings.Contains(id, "jwt-expired-realm-key") ||
+			strings.Contains(id, "jwt-symmetric-signing")
+		if keep {
+			out = append(out, finding)
+		}
+	}
+	return out
 }
 
 func (m *adminConfigAudit) auditClient(tc *module.Context, realm, clientsURL string, client adminClient, coverage map[string]bool, findings *[]*model.Finding) {

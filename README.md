@@ -17,7 +17,7 @@ embedded CVE database) instead of changing the scanner.
 
 ## Highlights
 
-- **Modular by design** — 50 built-in checks (33 native, 17 YAML), YAML modules loaded at startup, additional
+- **Modular by design** — 104 built-in checks (87 native, 17 YAML), YAML modules loaded at startup, additional
   module directories at runtime, plus an embedded CVE advisory database you can refresh
   with one script.
 - **Real CVE verification where it is safe** — e.g. CVE-2026-18963 (unauthenticated
@@ -27,6 +27,7 @@ embedded CVE database) instead of changing the scanner.
   `/admin/serverinfo`, admin credentials or brute-forced credentials) and correlates it
   against **361 Keycloak/dependency advisories** (GHSA/OSV + public CVE research), including CVE-2026-117691 and CVE-2026-11800, with zero exploit traffic.
 - **CVE coverage matrix** — 381 publicly known Keycloak CVEs with min/max affected versions, category, severity, DB/module coverage and public-PoC status; filterable HTML, Markdown, CSV and JSON under `reports/`.
+- **kcwarden configuration audit** — all 53 kcwarden auditors and 8 monitors reimplemented in Go: client/realm/IDP/scope hardening, custom monitors, auditor allowlists, download/audit/review CLI, live `kcw-*` modules with a shared realm-export fetch. See [docs/KCWARDEN.md](docs/KCWARDEN.md).
 - **Built-in credential brute force** — small, rate-limited, opt-in; direct-grant modes plus
   the standard **browser login form** flow (`--brute-mode browser`), including pending-required-action
   credentials that Keycloak verifies but does not exchange for tokens. Recovers weak admin
@@ -92,6 +93,13 @@ keyclohack scan -u https://sso.example.com --admin-user admin --admin-password '
 
 # CI-friendly: fail the build when high/critical findings exist
 keyclohack scan -u https://sso.example.com --format json,sarif --fail-on high
+
+# kcwarden-compatible offline workflow
+keyclohack download -u https://sso.example.com -r master \
+  --user admin --password 'S3cret!' --include-users -o realm.json
+keyclohack audit realm.json --kcwarden-config kcwarden.yaml \
+  --format console --min-severity medium --fail-on-findings
+keyclohack review realm.json
 ~~~
 
 ### Try it locally
@@ -185,10 +193,12 @@ Use `--client-id` / `--client-wordlist` to add candidates manually.
 | `--user-agent` | Custom User-Agent |
 | `-k, --insecure`, `--proxy`, `-H, --header` | TLS/proxy/header options |
 | `--admin-user`, `--admin-password`, `--admin-token`, `--admin-client-id` | Authenticated scanning |
+| `--kcwarden-config` | kcwarden-compatible YAML config (auditor allowlists + monitors) for the live audit |
+| `--kcwarden-ignore-disabled-clients` | Skip disabled clients in the live kcwarden audit |
 | `--oob-url` | Your out-of-band interaction URL for blind SSRF confirmation |
 | `--brute` + brute flags | Enable credential brute force (see below) |
 | `-o, --output` | Report directory (default `reports`) |
-| `--format` | `console,json,markdown,html,sarif` |
+| `--format` | `console,json,csv,markdown,html,sarif` |
 | `--show-evidence` | Include HTTP request/response evidence in console output |
 | `--fail-on` | Exit code 2 if findings at/above this severity exist |
 | `--progress` | Live progress output: `auto` (TTY only), `always`, `never` |
@@ -356,6 +366,7 @@ a timestamped name such as `keyclohack-sso.example.com-20261125-120000.html`.
 | Markdown | Copy-paste friendly client/pentest report |
 | HTML | Self-contained, printable report with embedded CSS (no external assets) |
 | SARIF | GitHub code scanning / CI integrations |
+| CSV | Spreadsheet/pivot-friendly findings (audit and scan) |
 
 SARIF maps critical/high to `error`, medium to `warning`, low/info to `note`, and
 includes CVE, CVSS, realm, confidence and module properties.
@@ -423,7 +434,9 @@ brute:
   max_attempts: 40
 cve_database:
   min_severity: medium
-formats: [console, html, json]
+formats: [console, html, json]  # csv is also supported
+kcwarden_config: ""         # optional kcwarden YAML for the live audit
+kcwarden_ignore_disabled_clients: false
 output: reports
 fail_on: high
 ~~~
@@ -474,6 +487,43 @@ post-ATO shell, anonymous DCR create/delete proofs, SAML attack traffic
 (crafted SAMLResponse/XSW), client-secret retrieval and local `kc.sh` execution.
 The read-only parts of those ideas are covered by the authenticated audit,
 SAML metadata and CVE-2026-117691 grading, and the existing non-destructive checks.
+
+## kcwarden configuration audit
+
+The complete feature set of [iteratec/kcwarden](https://github.com/iteratec/kcwarden)
+is integrated as a Go reimplementation in `internal/kcwarden`:
+
+- **53 auditors** — 30 client, 13 realm, 9 identity-provider, 1 scope, with the
+  original severities and kcwarden-equivalent filters/allowlists.
+- **8 monitors** — sensitive roles/scopes/groups, protocol mappers,
+  composite-role chains, service accounts and group/no-group guardrails.
+- **Offline workflow** — `download` (Admin API partial-export),
+  `audit` (file or stdin; console/JSON/CSV/Markdown/HTML/SARIF, severity filter,
+  `--fail-on-findings` exit 42), `review` (role/group/service-account matrix),
+  `generate-config-template`.
+- **Live integration** — with an admin token (supplied or brute-forced), 53
+  `kcw-*` modules run automatically; the realm export is fetched once and
+  shared. Use `--kcwarden-config` for allowlists/monitors, `--tags kcwarden`
+  to select only kcwarden checks, or `--exclude-tags kcwarden` to omit them.
+- **Config format** — kcwarden-compatible YAML: `ignore_disabled_clients`,
+  `auditors[].auditor` + `allowed` regexes, and `monitors[].monitor` +
+  `config` (severity, note, reference and monitor-specific fields).
+- **Parity** — auditor/monitor output was compared against upstream kcwarden on
+  its own fixtures (client findings 112/112 with stock config, 247/247 with
+  ignore-disabled; 33 monitor configurations exact on count/entity/severity/
+  messages). Upstream's template-placeholder and regex quirks are handled.
+
+Usage:
+
+```bash
+keyclohack download -u https://sso.example.com -r master \
+  --user admin --password '...' --include-users -o realm.json
+keyclohack audit realm.json --kcwarden-config kcwarden.yaml --min-severity medium
+keyclohack review realm.json
+keyclohack generate-config-template -o kcwarden.yaml
+```
+
+Full mapping, differences and caveats: [docs/KCWARDEN.md](docs/KCWARDEN.md).
 
 ## Adding checks (modularity)
 
@@ -626,8 +676,11 @@ or damage.
 Built after studying public Keycloak security research and the user-provided reading list,
 including the Keycloak Pentest CheatSheet by 1arroiz, Cure53's Keycloak pentest report,
 the hoop.dev / CSA Cyber / EJN Labs Keycloak pentest write-ups, the CVE-2026-18963
-PoC by Oreveim, Keycloak's security advisories, and the nuclei-templates Keycloak
-templates. See [docs/COVERAGE.md](docs/COVERAGE.md) and [docs/MODULES.md](docs/MODULES.md).
+PoC by Oreveim, Keycloak's security advisories, the nuclei-templates Keycloak
+templates, and **iteratec/kcwarden** (Apache-2.0) for the configuration-auditor
+feature set. See [docs/COVERAGE.md](docs/COVERAGE.md),
+[docs/KCWARDEN.md](docs/KCWARDEN.md) and [docs/MODULES.md](docs/MODULES.md).
+Third-party notices are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License
 

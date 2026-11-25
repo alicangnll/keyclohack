@@ -274,6 +274,28 @@ Keycloak-server versions to avoid false positives. OX Radar and Feedly blocked
 automated access (Cloudflare 403); their CVE population is covered via the other
 sources/NVD.
 
+## 3.4 kcwarden configuration-auditor integration (v1.11.0)
+
+The full **iteratec/kcwarden** configuration auditor and monitor feature set is
+reimplemented in Go under `internal/kcwarden` and exposed through:
+
+- 53 native `kcw-*` modules (30 client, 13 realm, 9 identity-provider, 1 scope),
+- 8 configurable monitors,
+- offline `keyclohack download` / `audit` / `review` /
+  `generate-config-template` commands,
+- live scan integration when an admin token is available (one shared
+  `partial-export` fetch per target),
+- kcwarden-compatible YAML allowlists/monitors and CSV reports,
+- `core-kcwarden-audit-health` for export/config failures.
+
+Parity: client findings matched upstream on its stock fixture (112/112 with the
+default config, 247/247 with ignore-disabled-clients); monitor output matched on
+33 upstream configurations including entity/severity/message fields.
+
+Full mapping, CLI differences and caveats: [KCWARDEN.md](KCWARDEN.md).
+Upstream: iteratec/kcwarden (Apache-2.0); attribution in
+[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+
 ## 4. Deliberately not implemented
 
 These are excluded for safety, DoS or victim-interaction reasons. Do not add them

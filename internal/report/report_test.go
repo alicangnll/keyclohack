@@ -228,7 +228,7 @@ func mustNotContain(t *testing.T, output, needle, format string) {
 }
 
 func TestFormatsAndSuffix(t *testing.T) {
-	want := []string{"console", "json", "markdown", "html", "sarif"}
+	want := []string{"console", "json", "markdown", "html", "sarif", "csv"}
 	got := Formats()
 	if len(got) != len(want) {
 		t.Fatalf("Formats() = %v, want %v", got, want)
@@ -241,6 +241,7 @@ func TestFormatsAndSuffix(t *testing.T) {
 
 	cases := map[string]string{
 		"console":  "txt",
+		"csv":      "csv",
 		"json":     "json",
 		"markdown": "md",
 		"md":       "md",

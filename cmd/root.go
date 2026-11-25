@@ -29,7 +29,11 @@ HTML and SARIF reports.
 Checks live in YAML modules (loaded at startup, including embedded ones) and in
 native Go modules. New vulnerabilities can therefore be added by dropping a YAML
 file into a modules directory and passing --modules-dir, without rebuilding the
-binary.`,
+binary.
+
+Reports: console, JSON, CSV, Markdown, HTML and SARIF. kcwarden-compatible
+configuration auditing is available offline via download/audit/review and live
+when an admin token is supplied.`,
 	Version:       build.Version,
 	SilenceUsage:  true,
 	SilenceErrors: true,
@@ -61,5 +65,5 @@ func init() {
 	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "YAML configuration file (see config.example.yaml)")
 	rootCmd.PersistentFlags().BoolVarP(&verbose, "verbose", "v", false, "verbose logging")
 	rootCmd.PersistentFlags().BoolVar(&debugFlag, "debug", false, "debug logging (implies --verbose)")
-	rootCmd.AddCommand(newScanCmd(), newDiscoverCmd(), newModulesCmd(), newVersionCmd())
+	rootCmd.AddCommand(newScanCmd(), newDiscoverCmd(), newDownloadCmd(), newAuditCmd(), newReviewCmd(), newConfigTemplateCmd(), newModulesCmd(), newVersionCmd())
 }

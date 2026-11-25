@@ -1,0 +1,11 @@
+ignore_disabled_clients: false
+auditors:
+  - auditor: PublicClientsMustEnforcePKCE
+    allowed: ["spa"]
+monitors:
+  - monitor: GroupWithSensitiveRole
+    config:
+      - role: admin
+        role-client: realm
+        allowed: []
+        severity: high

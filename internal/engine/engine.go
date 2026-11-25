@@ -120,6 +120,12 @@ func (e *Engine) Scan(ctx context.Context, rawURL string) (*model.Report, error)
 	}
 
 	modules := e.selectModules()
+	for _, selected := range modules {
+		if strings.HasPrefix(selected.Info().ID, "kcw-") {
+			t.SetMetadata("kcwarden_modules_selected", "1")
+			break
+		}
+	}
 	e.log.Info("running modules", "count", len(modules), "concurrency", e.opts.Concurrency)
 	if tracker.Enabled() {
 		tracker.StartPhase("Module scan", len(modules))

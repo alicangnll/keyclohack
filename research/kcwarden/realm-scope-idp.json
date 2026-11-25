@@ -1,0 +1,477 @@
+[
+  {
+    "id": "core-realm-access-token-lifespan",
+    "severity": "high",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "AccessTokenLifespanTooLong",
+      "entity_type": "Realm",
+      "allowlist": {
+        "kcwarden_config_key": "AccessTokenLifespanTooLong",
+        "target": "realm name",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      },
+      "constants": {
+        "max_lifespan_seconds": 600
+      }
+    },
+    "logic": "For the realm: read accessTokenLifespan (Keycloak default 300; absent -> treat as default / skip). Emit one finding if v <= 0 OR v > 600 (0 means unlimited token validity; 600 exactly is accepted). Evidence: {\"realm_access_token_lifespan\": v}. Fixed severity high. Upstream crashes with KeyError if the field is absent; the Go port must not. Duplicate signal: keyclohack admin_audit finding jwt-long-access-token (>3600, low) - dedupe per spec section 8.6."
+  },
+  {
+    "id": "core-realm-admin-events-no-expiration",
+    "severity": "low",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "AdminEventsStoredWithoutExpiration",
+      "entity_type": "Realm",
+      "allowlist": {
+        "kcwarden_config_key": "AdminEventsStoredWithoutExpiration",
+        "target": "realm name",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      }
+    },
+    "logic": "Emit one finding if adminEventsEnabled == true AND parse_int(realm.attributes.adminEventsExpiration, default 0) <= 0. The expiration is a STRING realm attribute inside attributes (e.g. \"604800\"); missing, empty, whitespace-only or \"0\" all mean no expiration. Non-numeric value: upstream raises ValueError and aborts; Go should warn and treat as 0 (report). Evidence: {} (empty). Fixed severity low. No counterpart in keyclohack today."
+  },
+  {
+    "id": "core-realm-keycloak-version-outdated",
+    "severity": "medium",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "KeycloakVersionShouldBeUpToDate",
+      "entity_type": "Realm",
+      "allowlist": {
+        "kcwarden_config_key": "KeycloakVersionShouldBeUpToDate",
+        "target": "realm name",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      },
+      "network": {
+        "endpoint": "https://api.github.com/repos/keycloak/keycloak/releases/latest",
+        "field": "tag_name",
+        "timeout_seconds": 10,
+        "recommendation": "opt-in only; inject latest_keycloak_version instead of calling GitHub from a scanner; default disabled"
+      },
+      "constants": {
+        "redhat_substring": "redhat",
+        "unknown_latest_placeholder": "Could not be determined."
+      }
+    },
+    "logic": "current = realm.keycloakVersion (export-only field; live equivalent is /admin/serverinfo systemInfo.version). latest = tag_name of the latest GitHub release. Emit when current != latest using STRING comparison only (no semver parsing; a v-prefix or different patch level counts as outdated). If latest cannot be determined: emit with latest_version = \"Could not be determined.\" and severity medium. If current contains lowercase \"redhat\" (case-sensitive substring, e.g. 26.2.5.redhat-00001): severity low and append to the long description: \" This might be false-positive since a RedHat version of Keycloak is used that might have received backports.\" Evidence: {\"current_version\": s, \"latest_version\": s}. Upstream calls the network once per realm."
+  },
+  {
+    "id": "core-realm-offline-session-max-lifespan-disabled",
+    "severity": "info",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "OfflineSessionMaxLifespanDisabled",
+      "entity_type": "Realm",
+      "allowlist": {
+        "kcwarden_config_key": "OfflineSessionMaxLifespanDisabled",
+        "target": "realm name",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      }
+    },
+    "logic": "Emit one finding if offlineSessionMaxLifespanEnabled != true (Keycloak default false, so a stock realm fires). Evidence: {}. Fixed severity info. Note: different direction from keyclohack admin_audit finding jwt-long-offline (which fires when enabled and lifespan > 30 days) - keep both."
+  },
+  {
+    "id": "core-realm-password-hashing-iterations",
+    "severity": "high",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "PasswordHashingIterationsTooLow",
+      "entity_type": "Realm",
+      "allowlist": {
+        "kcwarden_config_key": "PasswordHashingIterationsTooLow",
+        "target": "realm name",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      },
+      "constants": {
+        "minimum_iterations": {
+          "pbkdf2-sha512": 210000,
+          "pbkdf2-sha256": 600000,
+          "pbkdf2": 1300000
+        },
+        "ordered_substring_match": [
+          "pbkdf2-sha512",
+          "pbkdf2-sha256",
+          "pbkdf2"
+        ],
+        "argon2_exempt": true
+      }
+    },
+    "logic": "Parse passwordPolicy (split on \" and \"; token with parentheses -> key(value) with value.rstrip(')'); else token with ':' -> key:value; else key='enabled'). algorithm = policy.hashAlgorithm, else non-empty realm.passwordHashAlgorithm, else 'pbkdf2'. iterations = int(policy.hashIterations), else int(realm.passwordHashIterations), else nil/unresolvable. Do NOT emit when: algorithm contains 'argon2' (case-insensitive), algorithm is empty, iterations is nil/unparsable, or no ordered substring entry matches the lowercased algorithm. Otherwise take the FIRST entry of the ordered table whose key is a case-insensitive substring of the algorithm and emit if iterations < minimum. Evidence: {\"algorithm\": s, \"current_iterations\": n, \"minimum_recommended_iterations\": n}. Fixed severity high. Do not infer Keycloak server defaults when hashIterations is absent (upstream emits nothing)."
+  },
+  {
+    "id": "core-realm-password-policy-missing",
+    "severity": "high",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "PasswordPolicyMissing",
+      "entity_type": "Realm",
+      "allowlist": {
+        "kcwarden_config_key": "PasswordPolicyMissing",
+        "target": "realm name",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      }
+    },
+    "logic": "Emit one finding if len(realm.passwordPolicy) == 0 (absent key means empty string -> emit; any non-empty policy, however weak, suppresses it). Evidence: {}. Fixed severity high. Duplicate signal: keyclohack admin_audit finding password-policy reports absent policy as medium and weak length as low - reconcile per spec section 8.6."
+  },
+  {
+    "id": "core-realm-brute-force-protection",
+    "severity": "info",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "RealmBruteForceProtectionDisabled",
+      "entity_type": "Realm",
+      "allowlist": {
+        "kcwarden_config_key": "RealmBruteForceProtectionDisabled",
+        "target": "realm name",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      }
+    },
+    "logic": "Emit one finding if bruteForceProtected != true. Evidence: {}. Fixed severity info (intentional: lockout can be abused for DoS on service accounts; upstream keeps it at info). Duplicate signal: keyclohack admin_audit finding brute-force (low) has the identical predicate - dedupe per spec section 8.6."
+  },
+  {
+    "id": "core-realm-email-verification",
+    "severity": "info",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "RealmEmailVerificationDisabled",
+      "entity_type": "Realm",
+      "allowlist": {
+        "kcwarden_config_key": "RealmEmailVerificationDisabled",
+        "target": "realm name",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      }
+    },
+    "logic": "Emit one finding if verifyEmail != true. Evidence: {}. Fixed severity info. Reported regardless of registrationAllowed."
+  },
+  {
+    "id": "core-realm-self-registration",
+    "severity": "info",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "RealmSelfRegistrationEnabled",
+      "entity_type": "Realm",
+      "allowlist": {
+        "kcwarden_config_key": "RealmSelfRegistrationEnabled",
+        "target": "realm name",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      }
+    },
+    "logic": "Emit one finding if registrationAllowed == true. Evidence: {}. Fixed severity info. Existing keyclohack active check core-open-registration probes the registration form over HTTP (different mechanism); both may report."
+  },
+  {
+    "id": "core-realm-refresh-token-reuse",
+    "severity": "medium",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "RefreshTokenReuseCountShouldBeZero",
+      "entity_type": "Realm",
+      "allowlist": {
+        "kcwarden_config_key": "RefreshTokenReuseCountShouldBeZero",
+        "target": "realm name",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      }
+    },
+    "logic": "Emit one finding if revokeRefreshToken == true AND refreshTokenMaxReuse > 0. Evidence: {}. Fixed severity medium. The long description carries the Keycloak issue #14122 warning about multi-tab/frontend key reuse. Duplicate signal: keyclohack admin_audit finding jwt-refresh-reuse fires only at >1 (low) and misses the common ==1 case with revokeRefreshToken=true - replace it per spec section 8.6."
+  },
+  {
+    "id": "core-realm-refresh-token-rotation",
+    "severity": "medium",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "RefreshTokensShouldBeRevokedAfterUse",
+      "entity_type": "Realm",
+      "allowlist": {
+        "kcwarden_config_key": "RefreshTokensShouldBeRevokedAfterUse",
+        "target": "realm name",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      }
+    },
+    "logic": "Emit one finding if revokeRefreshToken != true. Evidence: {}. Fixed severity medium. Long description includes the Keycloak issue #14122 caveat. Duplicate signal: keyclohack admin_audit finding jwt-refresh-not-rotated (low) - dedupe per spec section 8.6."
+  },
+  {
+    "id": "core-realm-sso-idle-timeout",
+    "severity": "medium",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "SsoSessionIdleTimeoutExceedsClientSessionIdleTimeout",
+      "entity_type": "Realm",
+      "allowlist": {
+        "kcwarden_config_key": "SsoSessionIdleTimeoutExceedsClientSessionIdleTimeout",
+        "target": "realm name",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      },
+      "constants": {
+        "trigger_sso_idle_gt_seconds": 3600,
+        "high_sso_idle_ge_seconds": 28800,
+        "critical_sso_idle_ge_seconds": 86400
+      }
+    },
+    "logic": "sso = ssoSessionIdleTimeout (Keycloak default 1800); client = clientSessionIdleTimeout (absent -> 0). Emit when sso > 3600 AND (client == 0 OR client >= sso). Severity is dynamic from sso alone: >= 86400 -> critical, >= 28800 -> high, otherwise medium. Evidence: {\"sso_session_idle_timeout\": n, \"client_session_idle_timeout\": n}. sso == 3600 exactly produces no finding. The per-client companion rule (core-client-session-idle-timeout-inherited, task-12) covers clients without a client-level override when the realm-level timeout caps the SSO timeout; keep implementations coherent."
+  },
+  {
+    "id": "core-realm-events-no-expiration",
+    "severity": "low",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "UserEventsStoredWithoutExpiration",
+      "entity_type": "Realm",
+      "allowlist": {
+        "kcwarden_config_key": "UserEventsStoredWithoutExpiration",
+        "target": "realm name",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      }
+    },
+    "logic": "Emit one finding if eventsEnabled == true AND parse_int(realm.eventsExpiration, default 0) <= 0. eventsExpiration is a top-level integer (Keycloak omits it when 0); numeric strings are accepted by upstream; malformed values crash upstream (ValueError) - Go: treat as 0. Evidence: {}. Fixed severity low. GDPR/PII rationale in the long description."
+  },
+  {
+    "id": "core-scope-user-attribute-mapper",
+    "severity": "high",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "UsingNonDefaultUserAttributesInScopesWithoutUserProfilesFeatureIsDangerous",
+      "entity_type": "ClientScope",
+      "allowlist": {
+        "kcwarden_config_key": "UsingNonDefaultUserAttributesInScopesWithoutUserProfilesFeatureIsDangerous",
+        "target": "client scope name",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      },
+      "constants": {
+        "mapper_type": "oidc-usermodel-attribute-mapper",
+        "default_user_attributes": [
+          "firstName",
+          "nickname",
+          "zoneinfo",
+          "lastName",
+          "username",
+          "middleName",
+          "picture",
+          "birthdate",
+          "locale",
+          "website",
+          "gender",
+          "updatedAt",
+          "profile",
+          "phoneNumber",
+          "phoneNumberVerified",
+          "mobile_number",
+          "email",
+          "emailVerified"
+        ],
+        "user_profile_component": "org.keycloak.userprofile.UserProfileProvider",
+        "user_profile_config_key": "kc.user.profile.config"
+      }
+    },
+    "logic": "For each client scope (allowlist on scope name): skip if users_can_edit_attributes(realm) is false. Then for each protocol mapper where protocolMapper == 'oidc-usermodel-attribute-mapper' AND config['user.attribute'] is NOT in the hard-coded 18-name default list: emit one finding PER MATCHING MAPPER. users_can_edit_attributes: read components['org.keycloak.userprofile.UserProfileProvider'][0].config['kc.user.profile.config'][0] as JSON; if the component/config is missing or unparsable -> return NOT attributes.userProfileEnabled == 'true' (legacy fallback); if parsed, policy = unmanagedAttributePolicy (missing -> 'DISABLED'); return policy not in {DISABLED, ADMIN_EDIT, ADMIN_VIEW}. Evidence: {\"used-attribute\": s, \"clients-using-scope\": [clientId,...]} where the client list contains every client whose defaultClientScopes OR optionalClientScopes contains the scope name, in export order, with NO internal/disabled filtering. Missing config['user.attribute'] crashes upstream (KeyError) - Go must skip that mapper. Case-sensitive attribute comparison. Documented false positive: LDAP-federated read-only attributes."
+  },
+  {
+    "id": "core-idp-sync-mode-mappers",
+    "severity": "medium",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "IdentityProviderWithMappersWithoutForceSyncMode",
+      "entity_type": "IdentityProvider",
+      "allowlist": {
+        "kcwarden_config_key": "IdentityProviderWithMappersWithoutForceSyncMode",
+        "target": "identity provider alias",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      }
+    },
+    "logic": "For each identity provider (allowlist on alias, no enabled check): read config.syncMode (absent -> 'LEGACY'). Emit when syncMode != 'FORCE' (exact, case-sensitive) AND the IDP has at least one mapper, i.e. count of export.identityProviderMappers entries whose identityProviderAlias equals the alias is > 0. Evidence: {}. Fixed severity medium. Duplicates the info-level sync-mode rule for mapper-bearing IDPs by design."
+  },
+  {
+    "id": "core-idp-sync-mode",
+    "severity": "info",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "IdentityProviderWithOneTimeSync",
+      "entity_type": "IdentityProvider",
+      "allowlist": {
+        "kcwarden_config_key": "IdentityProviderWithOneTimeSync",
+        "target": "identity provider alias",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      }
+    },
+    "logic": "For each identity provider: read config.syncMode (absent -> 'LEGACY'). Emit when syncMode != 'FORCE' (exact, case-sensitive). Evidence: {}. Fixed severity info. No enabled check (disabled IDPs are audited, upstream parity)."
+  },
+  {
+    "id": "core-idp-oidc-signature-validation",
+    "severity": "critical",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "IdentityProviderWithSignatureVerificationDisabled",
+      "entity_type": "IdentityProvider",
+      "allowlist": {
+        "kcwarden_config_key": "IdentityProviderWithSignatureVerificationDisabled",
+        "target": "identity provider alias",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      },
+      "constants": {
+        "provider_ids": [
+          "oidc",
+          "keycloak-oidc"
+        ],
+        "config_key": "validateSignature"
+      }
+    },
+    "logic": "Consider only identity providers with providerId in {oidc, keycloak-oidc} (allowlist on alias). Emit when config.validateSignature != 'true' (strict string compare; absent counts as disabled). Evidence: {}. Fixed severity critical. Highest false-positive risk if a Keycloak version omits the key at its default (true) - validate against a real export before enabling. SAML is covered by the SAML signature rule; social providers are intentionally ignored."
+  },
+  {
+    "id": "core-idp-oidc-pkce",
+    "severity": "medium",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "OIDCIdentityProviderWithoutPKCE",
+      "entity_type": "IdentityProvider",
+      "allowlist": {
+        "kcwarden_config_key": "OIDCIdentityProviderWithoutPKCE",
+        "target": "identity provider alias",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      },
+      "constants": {
+        "provider_ids": [
+          "oidc",
+          "keycloak-oidc"
+        ],
+        "required": {
+          "pkceEnabled": "true",
+          "pkceMethod": "S256"
+        },
+        "unset_placeholders": {
+          "pkceEnabled": "[unset, defaults to false]",
+          "pkceMethod": "[unset]"
+        }
+      }
+    },
+    "logic": "Consider only providerId in {oidc, keycloak-oidc}. Emit unless config.pkceEnabled == 'true' AND config.pkceMethod == 'S256' (strict lowercase comparisons). Cases that emit: pkceEnabled missing, pkceEnabled != 'true', pkceEnabled true but pkceMethod 'plain'/other. Upstream raises KeyError when pkceEnabled == 'true' and pkceMethod is absent (untested upstream bug) - the Go port must emit the finding instead with pkceMethod '[unset]'. Evidence: {\"pkceEnabled\": value-or-unset-placeholder, \"pkceMethod\": value-or-unset-placeholder}. Fixed severity medium."
+  },
+  {
+    "id": "core-idp-saml-signature-validation",
+    "severity": "critical",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "SamlIdentityProviderWithSignatureVerificationDisabled",
+      "entity_type": "IdentityProvider",
+      "allowlist": {
+        "kcwarden_config_key": "SamlIdentityProviderWithSignatureVerificationDisabled",
+        "target": "identity provider alias",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      },
+      "constants": {
+        "provider_ids": [
+          "saml"
+        ],
+        "config_key": "validateSignature"
+      }
+    },
+    "logic": "Consider only providerId == 'saml' (allowlist on alias). Emit when config.validateSignature != 'true' (strict string compare; absent counts as disabled). Evidence: {}. Fixed severity critical. Long description notes that wantAssertionsSigned has no effect when validateSignature is off. Disabled IDPs are still audited (upstream parity); same absence-default caveat as the OIDC signature rule."
+  },
+  {
+    "id": "core-idp-saml-encrypted-assertions",
+    "severity": "medium",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "SamlIdentityProviderWithoutEncryptedAssertions",
+      "entity_type": "IdentityProvider",
+      "allowlist": {
+        "kcwarden_config_key": "SamlIdentityProviderWithoutEncryptedAssertions",
+        "target": "identity provider alias",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      },
+      "constants": {
+        "provider_ids": [
+          "saml"
+        ],
+        "config_key": "wantAssertionsEncrypted"
+      }
+    },
+    "logic": "Consider only providerId == 'saml'. Emit when config.wantAssertionsEncrypted != 'true' (strict string compare; absent counts as not enabled). Evidence: {}. Fixed severity medium. Expect frequent hits: many SAML IDPs do not encrypt assertions."
+  },
+  {
+    "id": "core-idp-saml-post-binding",
+    "severity": "medium",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "SamlIdentityProviderWithoutPostBindingResponse",
+      "entity_type": "IdentityProvider",
+      "allowlist": {
+        "kcwarden_config_key": "SamlIdentityProviderWithoutPostBindingResponse",
+        "target": "identity provider alias",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      },
+      "constants": {
+        "provider_ids": [
+          "saml"
+        ],
+        "config_key": "postBindingResponse"
+      }
+    },
+    "logic": "Consider only providerId == 'saml'. Emit when config.postBindingResponse != 'true' (strict string compare; absent counts as disabled). Evidence: {}. Fixed severity medium. Long description explains credential leakage via URLs, URL-length DoS and weaker tamper-resistance of HTTP-Redirect binding; port verbatim."
+  },
+  {
+    "id": "core-idp-saml-signed-assertions",
+    "severity": "high",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "SamlIdentityProviderWithoutSignedAssertions",
+      "entity_type": "IdentityProvider",
+      "allowlist": {
+        "kcwarden_config_key": "SamlIdentityProviderWithoutSignedAssertions",
+        "target": "identity provider alias",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      },
+      "constants": {
+        "provider_ids": [
+          "saml"
+        ],
+        "config_key": "wantAssertionsSigned"
+      }
+    },
+    "logic": "Consider only providerId == 'saml'. Emit when config.wantAssertionsSigned != 'true' (strict string compare; absent counts as not required). Evidence: {}. Fixed severity high. Assertion-substitution risk is independent of the envelope validateSignature setting."
+  },
+  {
+    "id": "core-idp-saml-signed-authn-requests",
+    "severity": "medium",
+    "category": "misconfig",
+    "config": {
+      "kcwarden_class": "SamlIdentityProviderWithoutSignedAuthnRequests",
+      "entity_type": "IdentityProvider",
+      "allowlist": {
+        "kcwarden_config_key": "SamlIdentityProviderWithoutSignedAuthnRequests",
+        "target": "identity provider alias",
+        "match": "exact string first; prefix-anchored regex only when the pattern contains one of ? ! + * (case-sensitive, Python re.match semantics)",
+        "default": []
+      },
+      "constants": {
+        "provider_ids": [
+          "saml"
+        ],
+        "config_key": "wantAuthnRequestsSigned"
+      }
+    },
+    "logic": "Consider only providerId == 'saml'. Emit when config.wantAuthnRequestsSigned != 'true' (strict string compare; absent counts as not signed). Evidence: {}. Fixed severity medium. IdP-confusion / Login-CSRF rationale; some IdPs do not accept signed requests, so the allowlist is the intended escape hatch."
+  }
+]

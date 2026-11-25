@@ -17,6 +17,7 @@ func Modules() []module.Module {
 	out = append(out, &jwksAudit{})
 	out = append(out, &jwtSelfTest{})
 	out = append(out, &cveDatabase{})
+	out = append(out, kcwardenModules()...)
 	out = append(out, vuln.Modules()...)
 	return out
 }

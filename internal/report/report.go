@@ -19,7 +19,7 @@ type Options struct {
 }
 
 // Formats lists the supported output formats.
-func Formats() []string { return []string{"console", "json", "markdown", "html", "sarif"} }
+func Formats() []string { return []string{"console", "json", "markdown", "html", "sarif", "csv"} }
 
 // Suffix returns the file extension for a format.
 func Suffix(format string) string {
@@ -34,6 +34,8 @@ func Suffix(format string) string {
 		return "sarif"
 	case "console":
 		return "txt"
+	case "csv":
+		return "csv"
 	}
 	return "txt"
 }
@@ -51,6 +53,8 @@ func Render(rep *model.Report, format string, w io.Writer, opts Options) error {
 		return RenderHTML(rep, w, opts)
 	case "sarif":
 		return RenderSARIF(rep, w, opts)
+	case "csv":
+		return RenderCSV(rep, w, opts)
 	}
 	return fmt.Errorf("unknown report format %q", format)
 }

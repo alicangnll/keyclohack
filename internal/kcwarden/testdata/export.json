@@ -1,0 +1,115 @@
+{
+  "realm": "test",
+  "enabled": true,
+  "keycloakVersion": "26.0.0",
+  "bruteForceProtected": false,
+  "registrationAllowed": true,
+  "verifyEmail": false,
+  "passwordPolicy": "",
+  "accessTokenLifespan": 1200,
+  "ssoSessionIdleTimeout": 7200,
+  "clientSessionIdleTimeout": 0,
+  "refreshTokenMaxReuse": 2,
+  "revokeRefreshToken": false,
+  "offlineSessionMaxLifespanEnabled": false,
+  "eventsEnabled": true,
+  "eventsExpiration": 0,
+  "adminEventsEnabled": true,
+  "adminEventsExpiration": 0,
+  "attributes": {},
+  "components": {},
+  "clients": [
+    {
+      "clientId": "spa",
+      "name": "SPA",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": ["https://app.example.com/*", "*"],
+      "webOrigins": ["*"],
+      "defaultClientScopes": ["offline_access"],
+      "optionalClientScopes": [],
+      "fullScopeAllowed": true,
+      "attributes": {
+        "post.logout.redirect.uris": "*",
+        "access.token.lifespan": "7200"
+      },
+      "protocolMappers": []
+    },
+    {
+      "clientId": "svc",
+      "name": "Service",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": false,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "redirectUris": ["http://insecure.example.com/cb"],
+      "webOrigins": ["http://insecure.example.com"],
+      "defaultClientScopes": [],
+      "optionalClientScopes": [],
+      "fullScopeAllowed": false,
+      "attributes": {},
+      "protocolMappers": []
+    }
+  ],
+  "clientScopes": [
+    {
+      "name": "custom-scope",
+      "protocol": "openid-connect",
+      "attributes": {},
+      "protocolMappers": [
+        {
+          "name": "department-mapper",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {"user.attribute": "department"}
+        }
+      ]
+    }
+  ],
+  "identityProviders": [
+    {
+      "alias": "oidc-idp",
+      "providerId": "oidc",
+      "enabled": true,
+      "config": {
+        "useJwksUrl": "false",
+        "validateSignature": "false",
+        "syncMode": "IMPORT"
+      }
+    }
+  ],
+  "identityProviderMappers": [
+    {
+      "name": "idp-mapper",
+      "identityProviderAlias": "oidc-idp",
+      "identityProviderMapper": "oidc-user-attribute-idp-mapper",
+      "config": {"syncMode": "INHERIT"}
+    }
+  ],
+  "groups": [
+    {"name": "admins", "path": "/admins", "realmRoles": ["admin"], "subGroups": []}
+  ],
+  "roles": {
+    "realm": [
+      {"name": "admin"},
+      {"name": "sensitive", "composite": true, "composites": {"realm": ["admin"]}}
+    ],
+    "client": {
+      "svc": [{"name": "svc-role"}]
+    }
+  },
+  "users": [
+    {
+      "username": "service-account-svc",
+      "serviceAccountClientId": "svc",
+      "realmRoles": ["admin"],
+      "groups": ["/admins"],
+      "clientRoles": {"svc": ["svc-role"]}
+    }
+  ]
+}
