@@ -81,6 +81,7 @@ type scanFlagValues struct {
 	progress     string
 	showEvidence bool
 	showInfo     bool
+	selfRegister bool
 	failOn       string
 	noBanner     bool
 	quiet        bool
@@ -218,6 +219,7 @@ func registerScanFlags(cmd *cobra.Command, f *scanFlagValues) {
 	fl.StringVar(&f.progress, "progress", "", "live progress output: auto, always, never")
 	fl.BoolVar(&f.showEvidence, "show-evidence", false, "include HTTP evidence in console output")
 	fl.BoolVar(&f.showInfo, "show-info", false, "include Info findings in console output (they always appear in report files)")
+	fl.BoolVar(&f.selfRegister, "self", false, "register a temporary user if self-registration is enabled, then audit user-level access (state-changing; opt-in)")
 	fl.StringVar(&f.failOn, "fail-on", "", "exit with code 2 when findings at or above this severity exist")
 	fl.BoolVar(&f.noBanner, "no-banner", false, "suppress the banner")
 	fl.BoolVar(&f.quiet, "quiet", false, "suppress banner and informational messages")
@@ -395,6 +397,9 @@ func buildScanOptions(cmd *cobra.Command, f *scanFlagValues) (config.Options, er
 	}
 	if changed("show-info") {
 		opts.ShowInfo = f.showInfo
+	}
+	if changed("self") {
+		opts.SelfRegister = f.selfRegister
 	}
 	if changed("fail-on") {
 		opts.FailOn = f.failOn

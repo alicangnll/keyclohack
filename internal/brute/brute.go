@@ -45,6 +45,21 @@ const (
 	maxNotes = 100
 )
 
+// priorityCredentialPairs are the common Keycloak default-lab pairs. They are
+// attempted before the full Cartesian product so that a small attempt budget
+// still covers the most frequently requested username:password combinations.
+var priorityCredentialPairs = []struct{ user, password string }{
+	{"admin", "admin"},
+	{"admin", "123456"},
+	{"admin", "password"},
+	{"user", "password"},
+	{"user", "123456"},
+	{"demo", "demo"},
+	{"demo", "123456"},
+	{"test", "123456"},
+	{"test", "test"},
+}
+
 // defaultAllowedClients are the client ids that are known to be worth trying
 // for the direct grant. Target.Clients is intersected with this set when the
 // caller did not provide an explicit list.
@@ -185,9 +200,11 @@ func Run(ctx context.Context, tc *module.Context, opts config.BruteOptions) (*Re
 		"continue_on_success", opts.ContinueOnSuccess,
 	)
 
+	usePriority := len(cleanWordlist(opts.Users, true)) == 0 && strings.TrimSpace(opts.UserWordlist) == "" &&
+		len(cleanWordlist(opts.Passwords, true)) == 0 && strings.TrimSpace(opts.PasswordWordlist) == ""
 	switch mode {
 	case ModeCombo:
-		err = p.runCombo(users, passwords, clients)
+		err = p.runCombo(users, passwords, clients, usePriority)
 	case ModeSpray:
 		err = p.runSpray(users, passwords, clients)
 	case ModeUserEnum:
@@ -224,7 +241,58 @@ func Run(ctx context.Context, tc *module.Context, opts config.BruteOptions) (*Re
 // runCombo tries client -> username -> password, i.e. every username with
 // every password. Iterating client-first keeps the default 60 attempt budget
 // focused on the most likely client.
-func (p *prober) runCombo(users, passwords, clients []string) error {
+func (p *prober) runCombo(users, passwords, clients []string, usePriority bool) error {
+	tried := map[string]struct{}{}
+	try := func(client, user, password string) (bool, error) {
+		key := client + "\x00" + user + "\x00" + password
+		if _, done := tried[key]; done {
+			return false, nil
+		}
+		tried[key] = struct{}{}
+		out, err := p.probe(client, user, password)
+		if err != nil {
+			return false, err
+		}
+		if out == nil {
+			p.stop = true
+			return false, nil
+		}
+		act, err := p.interpretCredential(out, client, user, password)
+		if err != nil {
+			return false, err
+		}
+		if act == actStopRun {
+			p.stop = true
+		}
+		return act == actSkipClient, nil
+	}
+
+	// Priority pairs first so the common default-lab credentials are covered
+	// even when the attempt budget is small. Pairs not present in explicit user
+	// lists are skipped; this never overrides a user-supplied list.
+	if usePriority {
+		for _, pair := range priorityCredentialPairs {
+			if p.stop || !p.hasBudget() {
+				break
+			}
+			if !containsCredential(users, pair.user) || !containsCredential(passwords, pair.password) {
+				continue
+			}
+			for _, client := range clients {
+				if p.stop || !p.hasBudget() {
+					break
+				}
+				skipClient, err := try(client, pair.user, pair.password)
+				if err != nil {
+					return err
+				}
+				if skipClient {
+					break
+				}
+			}
+		}
+	}
+
 	for _, client := range clients {
 		skipClient := false
 		for _, user := range users {
@@ -232,22 +300,11 @@ func (p *prober) runCombo(users, passwords, clients []string) error {
 				if p.stop || skipClient || !p.hasBudget() {
 					break
 				}
-				out, err := p.probe(client, user, password)
+				skip, err := try(client, user, password)
 				if err != nil {
 					return err
 				}
-				if out == nil {
-					p.stop = true
-					break
-				}
-				act, err := p.interpretCredential(out, client, user, password)
-				if err != nil {
-					return err
-				}
-				switch act {
-				case actStopRun:
-					p.stop = true
-				case actSkipClient:
+				if skip {
 					skipClient = true
 				}
 			}
@@ -260,6 +317,15 @@ func (p *prober) runCombo(users, passwords, clients []string) error {
 		}
 	}
 	return nil
+}
+
+func containsCredential(list []string, value string) bool {
+	for _, item := range list {
+		if item == value {
+			return true
+		}
+	}
+	return false
 }
 
 // runSpray tries client -> password -> username, i.e. each password is tried

@@ -22,6 +22,7 @@ func configModules() []module.Module {
 		&transportSecurity{},
 		&verboseErrors{},
 		&reverseProxyHeaderInjection{},
+		&selfEnrollment{},
 		&edgeWAF{},
 	}
 }

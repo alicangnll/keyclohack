@@ -46,7 +46,16 @@ func (m *jwtSelfTest) Run(ctx context.Context, tc *module.Context) ([]*model.Fin
 	if tc == nil || tc.Target == nil || tc.HTTP == nil {
 		return nil, nil
 	}
-	token := strings.TrimSpace(tc.Target.AdminToken)
+	return m.runWithToken(ctx, tc, strings.TrimSpace(tc.Target.AdminToken))
+}
+
+// runWithToken performs the signature self-test with an explicit token. It is
+// also used by the --self flow with the self-registered user's token.
+func (m *jwtSelfTest) runWithToken(ctx context.Context, tc *module.Context, token string) ([]*model.Finding, error) {
+	if tc == nil || tc.Target == nil || tc.HTTP == nil {
+		return nil, nil
+	}
+	token = strings.TrimSpace(token)
 	parts := strings.Split(token, ".")
 	if token == "" || len(parts) != 3 {
 		return nil, nil

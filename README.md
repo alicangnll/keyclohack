@@ -17,7 +17,7 @@ embedded CVE database) instead of changing the scanner.
 
 ## Highlights
 
-- **Modular by design** — 110 built-in checks (93 native, 17 YAML), YAML modules loaded at startup, additional
+- **Modular by design** — 111 built-in checks (94 native, 17 YAML), YAML modules loaded at startup, additional
   module directories at runtime, plus an embedded CVE advisory database you can refresh
   with one script.
 - **Real CVE verification where it is safe** — e.g. CVE-2026-18963 (unauthenticated
@@ -203,6 +203,7 @@ Use `--client-id` / `--client-wordlist` to add candidates manually.
 | `--format` | `console,json,csv,markdown,html,sarif` |
 | `--show-evidence` | Include HTTP request/response evidence in console output |
 | `--show-info` | Include Info findings in the terminal console (hidden by default; report files always include them) |
+| `--self` | Opt-in: use an enabled self-registration form to create one temporary user, obtain its token and audit user-level access (state-changing) |
 | `--fail-on` | Exit code 2 if findings at/above this severity exist |
 | `--progress` | Live progress output: `auto` (TTY only), `always`, `never` |
 | `--color`, `--no-banner`, `--quiet`, `-v/--verbose`, `--debug` | Output control |
@@ -312,9 +313,10 @@ CVE-2026-117691 and CVE-2026-11800. See [docs/COVERAGE.md](docs/COVERAGE.md) for
   (`d/p/q/...`); RSA < 2048 bits, expired/expiring x5c certificates and missing/duplicate
   `kid` are reported.
 - `core-jwt-signature-selftest` — with a token the scanner already holds (supplied admin
-  credentials or brute-forced account), sends an `alg=none` token and an HS256 token
-  signed with the realm public key to a read-only endpoint (userinfo or `/admin/realms`).
-  It reports critical only if the server accepts a forged token; tokens are never stored.
+  credentials, brute-forced account, or a `--self` user), sends an `alg=none` token and an
+  HS256 token signed with the realm public key to a read-only endpoint (userinfo or
+  `/admin/realms`). It reports critical only if the server accepts a forged token; tokens
+  are never stored.
 - Authenticated audit adds realm key/token settings: default signature algorithm, active
   realm key size/expiry, access/SSO/offline lifetimes, refresh-token rotation/reuse and
   CVE-2026-11800's unpinned JWT authorization-grant IdP configuration.
@@ -358,8 +360,13 @@ keyclohack scan -u https://sso.example.com --brute --brute-mode browser \
   are submitted exactly like a user at the login page, opt-in and rate-limited).
 - A verified password with pending required actions (`invalid_grant` / "Account is
   not fully set up") is reported as valid credentials rather than discarded.
-- Embedded wordlists: 25 usernames / 30 passwords; override with `--brute-users`,
+- Embedded wordlists: 25 usernames / 31 passwords; override with `--brute-users`,
   `--brute-passwords` or wordlist files. Repo copies live in `wordlists/`.
+- The common lab pairs are attempted first when using the built-in lists:
+  `admin:admin`, `admin:123456`, `admin:password`, `user:password`,
+  `user:123456`, `demo:demo`, `demo:123456`, `test:123456`, `test:test`.
+- Explicit `--brute-users`/`--brute-passwords` lists are used verbatim and keep
+  their supplied order.
 - Within a realm, stops on success (unless `--brute-continue`), honours
   `429 Retry-After`, detects account lockout messages and aborts when
   configured, and caps attempts. `--brute-max-attempts` applies **per realm**
@@ -369,6 +376,27 @@ keyclohack scan -u https://sso.example.com --brute --brute-mode browser \
 
 Brute forcing can lock accounts or trigger alerts. Use it only in authorized tests, keep
 rates low, and prefer explicit user/password lists when lockout protection is enabled.
+
+### Self-registration exercise (`--self`)
+
+If a realm has self-registration enabled, `--self` creates one uniquely named
+temporary user, completes the normal registration flow, exchanges the
+authorization code for that user's token, and audits the user-level surface:
+
+- token scopes/claims and realm/resource roles;
+- userinfo and account endpoint status;
+- whether the user token can reach `/admin/realms`;
+- `alg=none` / HS256 public-key-confusion self-tests using the user token.
+
+Findings are Low/Info for the registration/token enumeration and High if a
+self-registered user can access the admin API. This is **state-changing**: the
+temporary account remains in the realm, and the generated password is never
+written to the report. Use it only with authorization and a disposable/test
+realm.
+
+~~~bash
+keyclohack scan -u https://sso.example.com --realm lab --self
+~~~
 
 ## Reports
 

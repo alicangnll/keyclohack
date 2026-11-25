@@ -19,7 +19,11 @@ no SAML messages). Credential brute force is off by default; when enabled it doe
 submit credentials (`--brute`, opt-in and rate-limited), runs against every
 discovered realm (or one with `--brute-realm`), and uses the configured user
 list plus, when an admin token is available, enabled realm users from the Admin
-API. The browser flow only renders/submits the normal login form. Modules that could change state are marked
+API. The browser flow only renders/submits the normal login form. --self is an
+opt-in, state-changing self-registration exercise: it creates one temporary
+user per eligible realm, obtains that user's token and audits userinfo, roles,
+account/admin API access and JWT signature validation. The generated password
+is never written to the report. Modules that could change state are marked
 `unsafe` and skipped unless `--unsafe` is given; no bundled module currently needs
 that flag.
 

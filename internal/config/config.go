@@ -103,6 +103,7 @@ type Options struct {
 	FailOn       string   `yaml:"fail_on"`
 	ShowEvidence bool     `yaml:"show_evidence"`
 	ShowInfo     bool     `yaml:"show_info"`
+	SelfRegister bool     `yaml:"self_register"`
 
 	// ConfigFile is the path the options were loaded from (not serialized).
 	ConfigFile string `yaml:"-"`
