@@ -38,8 +38,11 @@ type BruteOptions struct {
 // YAML config file, or both (flags win).
 type Options struct {
 	// Target
-	URL            string   `yaml:"url"`
-	URLs           []string `yaml:"urls"`
+	URL  string   `yaml:"url"`
+	URLs []string `yaml:"urls"`
+	// DiscoveryURL is an explicit OIDC issuer or discovery document URL. Use it
+	// when the application URL in front of Keycloak does not expose discovery.
+	DiscoveryURL   string   `yaml:"discovery_url"`
 	Realms         []string `yaml:"realms"`
 	RealmWordlist  string   `yaml:"realm_wordlist"`
 	ClientWordlist string   `yaml:"client_wordlist"`

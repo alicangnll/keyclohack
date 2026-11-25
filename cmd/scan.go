@@ -22,10 +22,11 @@ import (
 )
 
 type scanFlagValues struct {
-	url    string
-	urls   []string
-	list   string
-	realms []string
+	url          string
+	urls         []string
+	list         string
+	discoveryURL string
+	realms       []string
 
 	realmWordlist  string
 	clientWordlist string
@@ -118,6 +119,12 @@ func newScanCmd() *cobra.Command {
 			for _, tgt := range targets {
 				rootLog.Info("scanning target", "url", tgt)
 				rep, scanErr := eng.Scan(ctx, tgt)
+				if scanErr != nil {
+					fmt.Fprintln(os.Stderr, "scan error:", scanErr)
+					if exitCode == 0 {
+						exitCode = 1
+					}
+				}
 				if rep != nil {
 					allReports = append(allReports, rep)
 					if err := outputReport(rep, opts); err != nil {
@@ -125,12 +132,6 @@ func newScanCmd() *cobra.Command {
 						if exitCode == 0 {
 							exitCode = 1
 						}
-					}
-				}
-				if scanErr != nil {
-					fmt.Fprintln(os.Stderr, "scan error:", scanErr)
-					if exitCode == 0 {
-						exitCode = 1
 					}
 				}
 			}
@@ -148,6 +149,7 @@ func newScanCmd() *cobra.Command {
 func registerScanFlags(cmd *cobra.Command, f *scanFlagValues) {
 	fl := cmd.Flags()
 	fl.StringVarP(&f.url, "url", "u", "", "target Keycloak URL")
+	fl.StringVar(&f.discoveryURL, "discovery-url", "", "explicit Keycloak OIDC issuer or .well-known discovery URL (for fronted deployments)")
 	fl.StringSliceVar(&f.urls, "urls", nil, "additional target URLs")
 	fl.StringVarP(&f.list, "list", "l", "", "file with one target URL per line")
 	fl.StringSliceVar(&f.realms, "realm", nil, "realm(s) to test (default: discovered, primary master)")
@@ -215,6 +217,9 @@ func buildScanOptions(cmd *cobra.Command, f *scanFlagValues) (config.Options, er
 	changed := func(name string) bool { return cmd.Flags().Changed(name) }
 	if changed("url") {
 		opts.URL = f.url
+	}
+	if changed("discovery-url") {
+		opts.DiscoveryURL = f.discoveryURL
 	}
 	if changed("urls") {
 		opts.URLs = append(opts.URLs, f.urls...)

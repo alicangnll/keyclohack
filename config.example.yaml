@@ -9,6 +9,10 @@
 # Single target URL. Additional targets go in the "urls" list (or --urls).
 url: https://sso.example.com
 urls: []
+# Optional explicit Keycloak OIDC issuer or .well-known discovery URL. Use this
+# when the scanned URL is an application front-end that redirects to Keycloak
+# on another host (then discovery on the application host cannot work).
+discovery_url: ""
 # Realms to test. Empty = discovered automatically (master is always checked).
 realms: []
 # Extra wordlists for discovery (one entry per line, # comments allowed).

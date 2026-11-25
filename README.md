@@ -100,6 +100,7 @@ make build VERSION=v1.0.0
 | Flag | Description |
 |---|---|
 | `-u, --url` | Target Keycloak URL (host or full URL; `/auth` context path auto-detected) |
+| `--discovery-url` | Explicit Keycloak OIDC issuer or `.well-known/openid-configuration` URL (use when scanning an app front-end) |
 | `--config` | Load a YAML configuration file (flags override its values) |
 | `--urls` / `-l, --list` | Additional targets or a file with one URL per line |
 | `--realm` | Realm(s) to test; default: discovered realms, primary is `master` or the issuer realm |
@@ -225,6 +226,39 @@ a timestamped name such as `keyclohack-sso.example.com-20261125-120000.html`.
 
 SARIF maps critical/high to `error`, medium to `warning`, low/info to `note`, and
 includes CVE, CVSS, realm, confidence and module properties.
+
+## Troubleshooting
+
+### The report prints dashes and the scan finishes in seconds
+
+`Base URL`, `Keycloak` and `Realm` shown as `-` mean **discovery failed**, so no module
+ran. The scanner prints the concrete reason on stderr before the report, e.g.:
+
+~~~text
+scan error: keycloak discovery failed: https://app.example.com/realms/master/
+.well-known/openid-configuration: HTTP 404; ... the target does not look like a
+Keycloak server ...
+~~~
+
+Common causes and fixes:
+
+1. **You scanned the application, not Keycloak.** Open the app's login page and look
+   for the redirect to `/realms/<realm>/protocol/openid-connect/auth` (browser DevTools
+   → Network). Scan the host serving that URL, or pass the issuer/discovery document:
+   ~~~bash
+   keyclohack scan --discovery-url https://sso.example.com/realms/myrealm \
+     --format console,json
+   ~~~
+2. **Corporate TLS interception / proxy.** Certificate errors are reported in the
+   `scan error` line. Use `--insecure` (test systems only) or `--proxy http://proxy:3128`
+   (the HTTP client also honours `HTTPS_PROXY`).
+3. **Reverse proxy exposes only one realm.** Pass `--realm <realm>` or
+   `--discovery-url ...`; discovery tries `/auth` and root context paths automatically.
+4. **WAF / bot protection.** Look for 403/HTML challenge responses with `--debug`
+   (every request and status is logged). The target cannot be scanned from that network.
+5. **DNS/VPN.** `scan error` will show a connection error; verify the host is reachable.
+
+Use `--debug` to see every discovery URL the scanner tried.
 
 ## Configuration file
 

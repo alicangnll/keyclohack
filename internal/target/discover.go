@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"net/http"
 	"net/url"
 	"os"
 	"strings"
@@ -61,7 +60,7 @@ func Discover(ctx context.Context, t *Target, opts *config.Options) error {
 		d := config.Default()
 		opts = &d
 	}
-	base, prefix, locatedRealm, cfg, serverHeader, err := locate(ctx, t)
+	base, prefix, locatedRealm, cfg, serverHeader, err := discoverBase(ctx, t, opts)
 	if err != nil {
 		return err
 	}
@@ -105,82 +104,6 @@ func Discover(ctx context.Context, t *Target, opts *config.Options) error {
 		"base", t.BaseURL, "realm", t.Realm, "realms", t.Realms,
 		"clients", t.Clients, "version", t.VersionString(), "authenticated", t.Authenticated)
 	return nil
-}
-
-// locate finds the Keycloak context path and the initial realm discovery.
-func locate(ctx context.Context, t *Target) (base, prefix, realm string, cfg *OIDCConfig, server string, err error) {
-	candidates := baseCandidates(t)
-	var lastErr error
-	for _, candidate := range candidates {
-		body, header, status, gerr := fetchWellKnown(ctx, t, candidate, "master")
-		if gerr != nil {
-			lastErr = gerr
-			continue
-		}
-		if status != 200 {
-			lastErr = fmt.Errorf("realm master discovery at %s returned HTTP %d", candidate, status)
-			continue
-		}
-		parsed := parseOIDC(body)
-		if parsed == nil || parsed.Issuer == "" {
-			lastErr = fmt.Errorf("realm master discovery at %s is not a valid OIDC document", candidate)
-			continue
-		}
-		u, uerr := url.Parse(candidate)
-		if uerr != nil {
-			lastErr = uerr
-			continue
-		}
-		foundRealm := realmFromIssuer(parsed.Issuer)
-		if foundRealm == "" {
-			foundRealm = "master"
-		}
-		return candidate, strings.TrimRight(u.Path, "/"), foundRealm, parsed, header.Get("Server"), nil
-	}
-	if lastErr == nil {
-		lastErr = fmt.Errorf("no Keycloak OIDC discovery endpoint found")
-	}
-	return "", "", "", nil, "", fmt.Errorf("keycloak discovery failed: %w", lastErr)
-}
-
-func baseCandidates(t *Target) []string {
-	base := strings.TrimRight(t.BaseURL, "/")
-	var out []string
-	seen := map[string]bool{}
-	add := func(s string) {
-		s = strings.TrimRight(s, "/")
-		if s == "" || seen[s] {
-			return
-		}
-		seen[s] = true
-		out = append(out, s)
-	}
-	add(base)
-	if strings.HasSuffix(base, "/auth") {
-		add(strings.TrimSuffix(base, "/auth"))
-	} else {
-		add(base + "/auth")
-	}
-	if strings.HasPrefix(base, "https://") {
-		httpBase := "http://" + strings.TrimPrefix(base, "https://")
-		add(httpBase)
-		if !strings.HasSuffix(httpBase, "/auth") {
-			add(httpBase + "/auth")
-		}
-	}
-	return out
-}
-
-func fetchWellKnown(ctx context.Context, t *Target, base, realm string) ([]byte, http.Header, int, error) {
-	u := strings.TrimRight(base, "/") + "/realms/" + url.PathEscape(realm) + "/.well-known/openid-configuration"
-	resp, err := t.HTTP.Get(ctx, u,
-		httpclient.WithFollowRedirects(false),
-		httpclient.WithHeader("Accept", "application/json"),
-		httpclient.WithNoCache())
-	if err != nil {
-		return nil, nil, 0, err
-	}
-	return resp.Body, resp.Header, resp.Status, nil
 }
 
 func parseOIDC(body []byte) *OIDCConfig {
