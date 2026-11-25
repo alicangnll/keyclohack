@@ -268,6 +268,10 @@ version-DB coverage, dedicated module, public-PoC status and sources.
 - [reports/cve-matrix.json](../reports/cve-matrix.json) — JSON
 - [research/cve/README.md](../research/cve/README.md) — sources, method, caveats
 
+The matrix also records the minimum **access** required to trigger each CVE
+(unauth, user, admin, unknown/component-specific); the HTML has an access filter
+and a per-row detail drawer with the exact prerequisite notes.
+
 Every entry with a version-usable range is covered by `core-cve-database`
 (the generic version-correlation module). Dedicated active/config checks exist
 for 18 CVEs; 4 CVEs have a known public PoC/exploit reference and 2 are lab-verified (CVE-2026-1529, CVE-2026-18963). Adapter,

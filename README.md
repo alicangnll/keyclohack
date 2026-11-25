@@ -470,12 +470,15 @@ All researched Keycloak CVEs are tracked in one table with:
   keep the raw expression)
 - **Category** — takeover, auth-bypass, info-disclosure, dos, xss, ssrf, open-redirect,
   rce, path-traversal, saml, jwt, dependency, other
+- **Access** — minimum prerequisite to trigger: unauthenticated, authenticated user,
+  administrator/privileged, or unknown/component-specific; filterable in HTML, with
+  per-CVE prerequisites in the row detail drawer
 - **Severity / CVSS**
 - **DB** — covered by the embedded `core-cve-database` version-correlation module
 - **Discovery / core** — which recon checks identify the deployment surface
 - **Module** — dedicated non-destructive check name when available, otherwise
   `core-cve-database (version)`
-- **PoC** — public exploit/PoC reference or safe active verification
+- **PoC** — public exploit/PoC reference or safe active verification, plus LAB-verified status
 - **Source** — OpenCVE/Feedly, Vulmon/GitHub, Exploit-DB/NVD, Cloud-IAM, embedded DB
 
 Files:
