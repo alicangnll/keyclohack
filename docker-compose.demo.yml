@@ -1,0 +1,15 @@
+# Throwaway vulnerable Keycloak for local keyclohack demos.
+#   docker compose -f docker-compose.demo.yml up -d
+#   go run . scan -u http://127.0.0.1:8090 --brute
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3.1
+    container_name: keyclohack-demo-keycloak
+    command: ["start-dev"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "127.0.0.1:8090:8080"

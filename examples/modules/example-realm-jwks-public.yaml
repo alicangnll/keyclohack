@@ -1,0 +1,40 @@
+# Example user module for keyclohack.
+#
+# Load it without rebuilding the binary:
+#   keyclohack scan -u https://sso.example.com --modules-dir examples/modules
+#
+# The schema is documented in docs/MODULES.md.
+id: example-realm-jwks-public
+info:
+  name: Realm JWKS endpoint is publicly readable (example module)
+  severity: info
+  category: recon
+  tags: [example, oidc, recon]
+  description: |
+    The realm publishes its JSON Web Key Set. This is normal for OIDC providers
+    and is shown here as a complete example of a user-written YAML module:
+    request templating, matchers and extractors.
+  impact: |
+    None by itself; public signing keys are expected. It confirms the realm is
+    reachable and lets a tester map verified issuers.
+  remediation: |
+    No action required. Keep key rotation enabled and monitor for unexpected
+    key changes.
+  references:
+    - https://openid.net/specs/openid-connect-discovery-1_0.html
+http:
+  - method: GET
+    path: "/realms/{{realm}}/protocol/openid-connect/certs"
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: header
+        key: Content-Type
+        regex: ["json"]
+      - type: json
+        path: keys
+    extractors:
+      - type: json
+        name: first_kid
+        path: "keys.0.kid"

@@ -1,0 +1,3629 @@
+[
+ {
+  "ghsa": "GHSA-r32r-3977-cgc3",
+  "cve": "CVE-2014-3651",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2018-10-18T16:50:20Z",
+  "summary": "Keycloak vulnerable to uncontrolled resource consumption",
+  "description": "JBoss KeyCloak versions prior to 1.0.3.Final allow remote attackers to create a denial of service (resource consumption) by supplying a large value in the size parameter to auth/qrcode, related to QR code generation.",
+  "ranges": [
+   "< 1.0.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-r32r-3977-cgc3"
+ },
+ {
+  "ghsa": "GHSA-5r7w-pjx8-99qg",
+  "cve": "CVE-2014-3652",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-05-17T19:57:08Z",
+  "summary": "JBoss KeyCloak Open Redirect",
+  "description": "JBoss KeyCloak: Open redirect vulnerability via failure to validate the redirect URL.",
+  "ranges": [
+   "< 1.1.0.Beta1"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-5r7w-pjx8-99qg"
+ },
+ {
+  "ghsa": "GHSA-237q-6hjp-pchq",
+  "cve": "CVE-2014-3655",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-05-17T19:57:03Z",
+  "summary": "JBoss KeyCloak is vulnerable to soft token deletion via CSRF",
+  "description": "JBoss KeyCloak is vulnerable to soft token deletion via CSRF. This issue is fixed in Keycloak 1.0.2.Final.",
+  "ranges": [
+   "< 1.0.2.Final"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-237q-6hjp-pchq"
+ },
+ {
+  "ghsa": "GHSA-px42-mr8m-cpgh",
+  "cve": "CVE-2014-3656",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-05-17T19:57:06Z",
+  "summary": "JBoss KeyCloak Cross-site Scripting Vulnerability",
+  "description": "If a JBoss Keycloak application was configured to use `*` as a permitted web origin in the Keycloak administrative console, crafted requests to the `login-status-iframe.html` endpoint could inject arbitrary Javascript into the generated HTML code via the \"origin\" query parameter, leading to a cross-site scripting (XSS) vulnerability.",
+  "ranges": [
+   "< 1.1.0.Beta1"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-px42-mr8m-cpgh"
+ },
+ {
+  "ghsa": "GHSA-xr6q-qqx7-553g",
+  "cve": "CVE-2014-3709",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2022-05-17T00:26:04Z",
+  "summary": "JBoss Keycloak CSRF Vulnerability",
+  "description": "The `org.keycloak.services.resources.SocialResource.callback` method in JBoss KeyCloak before 1.0.3.Final allows remote attackers to conduct cross-site request forgery (CSRF) attacks by leveraging lack of CSRF protection.",
+  "ranges": [
+   "< 1.0.3.Final"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-xr6q-qqx7-553g"
+ },
+ {
+  "ghsa": "GHSA-95m6-mjh3-58gm",
+  "cve": "CVE-2016-8609",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2018-10-18T16:48:41Z",
+  "summary": "Improper Authentication in org.keycloak:keycloak-core",
+  "description": "It was found that the keycloak before 2.3.0 did not implement authentication flow correctly. An attacker could use this flaw to construct a phishing URL, from which he could hijack the user's session. This could lead to information disclosure, or permit further possible attacks.",
+  "ranges": [
+   "< 2.3.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-95m6-mjh3-58gm"
+ },
+ {
+  "ghsa": "GHSA-778x-2mqv-w6xw",
+  "cve": "CVE-2016-8629",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2018-10-18T16:48:01Z",
+  "summary": "Moderate severity vulnerability that affects org.keycloak:keycloak-core",
+  "description": "Red Hat Keycloak before version 2.4.0 did not correctly check permissions when handling service account user deletion requests sent to the rest server. An attacker with service account authentication could use this flaw to bypass normal permissions and delete users in a separate realm.",
+  "ranges": [
+   "< 2.4.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-778x-2mqv-w6xw"
+ },
+ {
+  "ghsa": "GHSA-959q-32g8-vvp7",
+  "cve": "CVE-2017-12161",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2018-10-18T16:50:05Z",
+  "summary": "Moderate severity vulnerability that affects org.keycloak:keycloak-core",
+  "description": "It was found that keycloak before 3.4.2 final would permit misuse of a client-side /etc/hosts entry to spoof a URL in a password reset request. An attacker could use this flaw to craft a malicious password reset request and gain a valid reset token, leading to information disclosure or further attacks.",
+  "ranges": [
+   "< 3.4.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-959q-32g8-vvp7"
+ },
+ {
+  "ghsa": "GHSA-c77r-6f64-478q",
+  "cve": "CVE-2017-2582",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2018-10-18T16:49:40Z",
+  "summary": "keycloak-core discloses system properties",
+  "description": "It was found that while parsing the SAML messages the StaxParserUtil class of keycloak before 2.5.1 replaces special strings for obtaining attribute values with system property. This could allow an attacker to determine values of system properties at the attacked system by formatting the SAML request ID field to be the chosen system property which could be obtained in the \"InResponseTo\" field in the response.",
+  "ranges": [
+   "< 2.5.1"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-c77r-6f64-478q"
+ },
+ {
+  "ghsa": "GHSA-w6gv-3r3v-gwgj",
+  "cve": "CVE-2017-2585",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2018-10-18T16:47:41Z",
+  "summary": "keycloak-core vulnerable to timing attacks against JWS token verification",
+  "description": "Red Hat Keycloak before version 2.5.1 has an implementation of HMAC verification for JWS tokens that uses a method that runs in non-constant time, potentially leaving the application vulnerable to timing attacks.",
+  "ranges": [
+   "< 2.5.1"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-w6gv-3r3v-gwgj"
+ },
+ {
+  "ghsa": "GHSA-jc6q-27mw-p55w",
+  "cve": "CVE-2017-2646",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2018-10-18T16:49:29Z",
+  "summary": "Keycloak vulnerable to infinite loop based Denial of Service",
+  "description": "When Keycloak versions prior to 2.5.5 receive a Logout request with an Extensions in the middle of the request, the SAMLSloRequestParser.parse() method ends in an infinite loop. An attacker could use this flaw to conduct denial of service attacks.",
+  "ranges": [
+   "< 2.5.5"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-jc6q-27mw-p55w"
+ },
+ {
+  "ghsa": "GHSA-xvv8-8wh9-9fh2",
+  "cve": "CVE-2018-10894",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-05-13T01:34:55Z",
+  "summary": "Keycloak Authentication Error",
+  "description": "It was found that SAML authentication in Keycloak 3.4.3.Final incorrectly authenticated expired certificates. A malicious user could use this to access unauthorized data or possibly conduct further attacks.",
+  "ranges": [
+   "< 4.4.0.Final"
+  ],
+  "components": [
+   "org.keycloak:keycloak-saml-adapter-core",
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-xvv8-8wh9-9fh2"
+ },
+ {
+  "ghsa": "GHSA-h7j7-pw3v-3v3x",
+  "cve": "CVE-2018-10912",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2018-10-18T16:49:54Z",
+  "summary": "Moderate severity vulnerability that affects org.keycloak:keycloak-core",
+  "description": "keycloak before version 4.0.0.final is vulnerable to a infinite loop in session replacement. A Keycloak cluster with multiple nodes could mishandle an expired session replacement and lead to an infinite loop. A malicious authenticated user could use this flaw to achieve Denial of Service on the server.",
+  "ranges": [
+   "< 4.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-h7j7-pw3v-3v3x"
+ },
+ {
+  "ghsa": "GHSA-gf2j-7qwg-4f5x",
+  "cve": "CVE-2018-14637",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2018-12-21T17:48:45Z",
+  "summary": "Improper Authentication in Keycloak",
+  "description": "The SAML broker consumer endpoint in Keycloak before version 4.6.0.Final ignores expiration conditions on SAML assertions. An attacker can exploit this vulnerability to perform a replay attack.",
+  "ranges": [
+   "< 4.6.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-gf2j-7qwg-4f5x"
+ },
+ {
+  "ghsa": "GHSA-3qh2-mccc-q5m6",
+  "cve": "CVE-2018-14658",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-05-13T01:34:29Z",
+  "summary": "Keycloak Open Redirect",
+  "description": "A flaw was found in JBOSS Keycloak 3.2.1.Final. The Redirect URL for both Login and Logout are not normalized in `org.keycloak.protocol.oidc.utils.RedirectUtils` before the redirect url is verified. This can lead to an Open Redirection attack",
+  "ranges": [
+   "<= 3.2.1.Final"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-3qh2-mccc-q5m6"
+ },
+ {
+  "ghsa": "GHSA-7m27-3587-83xf",
+  "cve": "CVE-2019-10170",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2021-10-21T17:46:27Z",
+  "summary": "Privilege Defined With Unsafe Actions in Keycloak",
+  "description": "A flaw was found in the Keycloak admin console, where the realm management interface permits a script to be set via the policy. This flaw allows an attacker with authenticated user and realm management permissions to configure a malicious script to trigger and execute arbitrary code with the permissions of the application user.",
+  "ranges": [
+   "< 8.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-7m27-3587-83xf"
+ },
+ {
+  "ghsa": "GHSA-p5xp-6vpf-jwvh",
+  "cve": "CVE-2019-10199",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2019-09-23T18:32:27Z",
+  "summary": "Improper Input Validation and Cross-Site Request Forgery in Keycloak",
+  "description": "It was found that Keycloak's account console, up to 6.0.1, did not perform adequate header checks in some requests. An attacker could use this flaw to trick an authenticated user into performing operations via request from an untrusted domain.",
+  "ranges": [
+   "< 7.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-p5xp-6vpf-jwvh"
+ },
+ {
+  "ghsa": "GHSA-4fgq-gq9g-3rw7",
+  "cve": "CVE-2019-10201",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2019-09-23T18:32:16Z",
+  "summary": "Improper Verification of Cryptographic Signature in keycloak",
+  "description": "It was found that Keycloak's SAML broker, versions up to 6.0.1, did not verify missing message signatures. If an attacker modifies the SAML Response and removes the <Signature> sections, the message is still accepted, and the message can be modified. An attacker could use this flaw to impersonate other users and gain access to sensitive information.",
+  "ranges": [
+   "< 7.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-4fgq-gq9g-3rw7"
+ },
+ {
+  "ghsa": "GHSA-xfqh-7356-vqjj",
+  "cve": "CVE-2019-14820",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2020-04-15T21:08:21Z",
+  "summary": "Exposure of Sensitive Information to an Unauthorized Actor in Keycloak",
+  "description": "It was found that keycloak before version 8.0.0 exposes internal adapter endpoints in org.keycloak.constants.AdapterConstants, which can be invoked via a specially-crafted URL. This vulnerability could allow an attacker to access unauthorized information.",
+  "ranges": [
+   "< 8.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-xfqh-7356-vqjj"
+ },
+ {
+  "ghsa": "GHSA-cf8f-w2c5-p5jr",
+  "cve": "CVE-2019-14837",
+  "severity": "critical",
+  "score": 0,
+  "vector": "",
+  "published": "2022-05-24T17:05:43Z",
+  "summary": "keycloak vulnerable to unauthorized login via mail server setup",
+  "description": "A flaw was found in keycloack before version 8.0.0. The owner of 'placeholder.org' domain can setup mail server on this domain and knowing only name of a client can reset password and then log in. For example, for client name 'test' the email address will be 'service-account-test@placeholder.org'.",
+  "ranges": [
+   "< 8.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-cf8f-w2c5-p5jr"
+ },
+ {
+  "ghsa": "GHSA-gc52-xj6p-9pxp",
+  "cve": "CVE-2019-3868",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2019-04-30T15:37:21Z",
+  "summary": "Exposure of Sensitive Information to an Unauthorized Actor in Keycloak",
+  "description": "Keycloak up to version 6.0.0 allows the end user token (access or id token JWT) to be used as the session cookie for browser sessions for OIDC. As a result an attacker with access to service provider backend could hijack user?s browser session.",
+  "ranges": [
+   "< 6.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-gc52-xj6p-9pxp"
+ },
+ {
+  "ghsa": "GHSA-38cg-gg9j-q9j9",
+  "cve": "CVE-2019-3875",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2019-06-27T17:25:57Z",
+  "summary": "Improper Certificate Validation and Insufficient Verification of Data Authenticity in Keycloak",
+  "description": "A vulnerability was found in keycloak before 6.0.2. The X.509 authenticator supports the verification of client certificates through the CRL, where the CRL list can be obtained from the URL provided in the certificate itself (CDP) or through the separately configured path. The CRL are often available over the network through unsecured protocols ('http' or 'ldap') and hence the caller should verify the signature and possibly the certification path. Keycloak currently doesn't validate signatures on CRL, which can result in a possibility of various attacks like man-in-the-middle.",
+  "ranges": [
+   "<= 6.0.1"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-38cg-gg9j-q9j9"
+ },
+ {
+  "ghsa": "GHSA-9695-w6h2-jpv9",
+  "cve": "CVE-2020-10686",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-05-24T17:17:05Z",
+  "summary": "Keycloak users may be able to remove MFA from other users' devices",
+  "description": "A community-only flaw was found where a malicious user can register himself and then uses the \"remove devices\" form to post different credential ids with the hope of removing MFA devices for other users. ",
+  "ranges": [
+   "< 9.0.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-9695-w6h2-jpv9"
+ },
+ {
+  "ghsa": "GHSA-rvjg-gxwx-j5gf",
+  "cve": "CVE-2020-10734",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2022-04-25T14:36:58Z",
+  "summary": "OIDC Logout redirects can happen even if no id_token_hint is provided",
+  "description": "A flaw was found in keycloak. The OIDC logout endpoint does not have CSRF protection. The highest threat from this vulnerability is to system availability.",
+  "ranges": [
+   "< 18.0.0"
+  ],
+  "components": [],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-rvjg-gxwx-j5gf"
+ },
+ {
+  "ghsa": "GHSA-jh7q-5mwf-qvhw",
+  "cve": "CVE-2020-10770",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-05-24T17:36:27Z",
+  "summary": "Keycloak vulnerable to Server-Side Request Forgery",
+  "description": "A flaw was found in Keycloak before 13.0.0, where it is possible to force the server to call out an unverified URL using the OIDC parameter `request_uri`. This flaw allows an attacker to use this parameter to execute a Server-side request forgery (SSRF) attack.",
+  "ranges": [
+   "< 13.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-jh7q-5mwf-qvhw"
+ },
+ {
+  "ghsa": "GHSA-484q-784p-8m5h",
+  "cve": "CVE-2020-10776",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-02-09T00:58:15Z",
+  "summary": "Cross-site Scripting in keycloak",
+  "description": "A flaw was found in Keycloak before version 12.0.0, where it is possible to add unsafe schemes for the redirect_uri parameter. This flaw allows an attacker to perform a Cross-site scripting attack.",
+  "ranges": [
+   "< 12.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-server-spi-private",
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-484q-784p-8m5h"
+ },
+ {
+  "ghsa": "GHSA-c9x9-xv66-xp3v",
+  "cve": "CVE-2020-14389",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2021-11-10T15:30:36Z",
+  "summary": "Improper privilege management in Keycloak",
+  "description": "A flaw was found in Keycloak, where it would permit a user with a view-profile role to manage the resources in the new account console. This flaw allows a user with a view-profile role to access and modify data for which the user does not have adequate permission.",
+  "ranges": [
+   "< 12.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-c9x9-xv66-xp3v"
+ },
+ {
+  "ghsa": "GHSA-8vf3-4w62-m3pq",
+  "cve": "CVE-2020-1697",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2020-04-15T21:09:09Z",
+  "summary": "XSS in Keycloak",
+  "description": "It was found in all keycloak versions before 9.0.0 that links to external applications (Application Links) in the admin console are not validated properly and could allow Stored XSS attacks. An authed malicious user could create URLs to trick users in other realms, and possibly conduct further attacks.",
+  "ranges": [
+   "< 9.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-8vf3-4w62-m3pq"
+ },
+ {
+  "ghsa": "GHSA-qgmm-f2qw-r95f",
+  "cve": "CVE-2020-1698",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-05-24T17:17:37Z",
+  "summary": "Keycloak leaks sensitive information in logged exceptions",
+  "description": "A flaw was found in keycloak in versions before 9.0.0. A logged exception in the HttpMethod class may leak the password given as parameter. The highest threat from this vulnerability is to data confidentiality.",
+  "ranges": [
+   "< 9.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-qgmm-f2qw-r95f"
+ },
+ {
+  "ghsa": "GHSA-m6mm-q862-j366",
+  "cve": "CVE-2020-1714",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2022-02-09T00:56:14Z",
+  "summary": "Improper Input Validation in Keycloak",
+  "description": "A flaw was found in Keycloak before version 11.0.0, where the code base contains usages of ObjectInputStream without type checks. This flaw allows an attacker to inject arbitrarily serialized Java Objects, which would then get deserialized in a privileged context and potentially lead to remote code execution.",
+  "ranges": [
+   "< 11.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-common",
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-m6mm-q862-j366"
+ },
+ {
+  "ghsa": "GHSA-8xj2-47xw-q78c",
+  "cve": "CVE-2020-1724",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-05-24T17:17:37Z",
+  "summary": "Keycloak Insufficient Session Expiry",
+  "description": "A flaw was found in Keycloak in versions before 9.0.2. This flaw allows a malicious user that is currently logged in, to see the personal information of a previously logged out user in the account manager section.",
+  "ranges": [
+   "< 9.0.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-8xj2-47xw-q78c"
+ },
+ {
+  "ghsa": "GHSA-3gg7-9q2x-79fc",
+  "cve": "CVE-2020-1728",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2020-04-15T21:09:40Z",
+  "summary": "Improper Restriction of Rendered UI Layers or Frames in Keycloak",
+  "description": "A vulnerability was found in all versions of Keycloak where, the pages on the Admin Console area of the application are completely missing general HTTP security headers in HTTP-responses. This does not directly lead to a security issue, yet it might aid attackers in their efforts to exploit other problems. The flaws unnecessarily make the servers more prone to Clickjacking, channel downgrade attacks and other similar client-based attack vectors.",
+  "ranges": [
+   "<= 9.0.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-3gg7-9q2x-79fc"
+ },
+ {
+  "ghsa": "GHSA-6pmv-7pr9-cgrj",
+  "cve": "CVE-2020-1731",
+  "severity": "critical",
+  "score": 0,
+  "vector": "",
+  "published": "2020-04-15T21:09:27Z",
+  "summary": "Predictable password in Keycloak",
+  "description": "A flaw was found in all versions of the Keycloak operator, before version 8.0.2,(community only) where the operator generates a random admin password when installing Keycloak, however the password remains the same when deployed to the same OpenShift namespace.",
+  "ranges": [
+   "< 8.0.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-6pmv-7pr9-cgrj"
+ },
+ {
+  "ghsa": "GHSA-4gf2-xv97-63m2",
+  "cve": "CVE-2020-1744",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2021-09-20T20:43:24Z",
+  "summary": "Exposure of Sensitive Information in keycloak",
+  "description": "A flaw was found in keycloak before version 9.0.1. When configuring an Conditional OTP Authentication Flow as a post login flow of an IDP, the failure login events for OTP are not being sent to the brute force protection event queue. So BruteForceProtector does not handle this events.",
+  "ranges": [
+   "< 9.0.1"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-4gf2-xv97-63m2"
+ },
+ {
+  "ghsa": "GHSA-m9cj-v55f-8x26",
+  "cve": "CVE-2020-27826",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2022-03-18T17:55:26Z",
+  "summary": "Authentication Bypass in keycloak",
+  "description": "A flaw was found in Keycloak before version 12.0.0 where it is possible to update the user's metadata attributes using Account REST API. This flaw allows an attacker to change its own NameID attribute to impersonate the admin user for any particular application.",
+  "ranges": [
+   "< 12.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-m9cj-v55f-8x26"
+ },
+ {
+  "ghsa": "GHSA-pcv5-m2wh-66j3",
+  "cve": "CVE-2020-27838",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-05-24T17:43:50Z",
+  "summary": "Keycloak discloses information without authentication",
+  "description": "A flaw was found in keycloak in versions prior to 13.0.0. The client registration endpoint allows fetching information about PUBLIC clients (like client secret) without authentication which could be an issue if the same PUBLIC client changed to CONFIDENTIAL later. The highest threat from this vulnerability is to data confidentiality.",
+  "ranges": [
+   "< 13.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-pcv5-m2wh-66j3"
+ },
+ {
+  "ghsa": "GHSA-rpj2-w6fr-79hc",
+  "cve": "CVE-2020-35509",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-08-24T00:00:29Z",
+  "summary": "Keycloak vulnerable to Improper Certificate Validation",
+  "description": "keycloak accepts an expired certificate by the direct-grant authenticator because of missing time stamp validations. The highest threat from this vulnerability is to data confidentiality and integrity.\n\nThis issue was partially fixed in version [13.0.1](https://github.com/keycloak/keycloak/pull/6330) and more completely fixed in version [14.0.0](https://github.com/keycloak/keycloak/pull/8067).",
+  "ranges": [
+   "< 14.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-rpj2-w6fr-79hc"
+ },
+ {
+  "ghsa": "GHSA-q6w2-89hq-hq27",
+  "cve": "CVE-2021-20195",
+  "severity": "critical",
+  "score": 0,
+  "vector": "",
+  "published": "2021-06-08T23:02:43Z",
+  "summary": "keycloak Self Stored Cross-site Scripting vulnerability",
+  "description": "A flaw was found in keycloak in versions before 13.0.0. A Self Stored XSS attack vector escalating to a complete account takeover is possible due to user-supplied data fields not being properly encoded and Javascript code being used to process the data. The highest threat from this vulnerability is to data confidentiality and integrity as well as system availability.",
+  "ranges": [
+   "< 13.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-q6w2-89hq-hq27"
+ },
+ {
+  "ghsa": "GHSA-6xp6-fmc8-pmmr",
+  "cve": "CVE-2021-20202",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2022-03-18T17:50:45Z",
+  "summary": "Temporary Directory Hijacking Vulnerability in Keycloak",
+  "description": "A flaw was found in keycloak. Directories can be created prior to the Java process creating them in the temporary directory, but with wider user permissions, allowing the attacker to have access to the contents that keycloak stores in this directory. The highest threat from this vulnerability is to data confidentiality and integrity.",
+  "ranges": [
+   "< 13.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-6xp6-fmc8-pmmr"
+ },
+ {
+  "ghsa": "GHSA-xf46-8vvp-4hxx",
+  "cve": "CVE-2021-20262",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2021-03-12T21:33:42Z",
+  "summary": "Keycloak Missing authentication for critical function",
+  "description": "A flaw was found in Keycloak 12.0.0 where re-authentication does not occur while updating the password. This flaw allows an attacker to take over an account if they can obtain temporary, physical access to a user’s browser. The highest threat from this vulnerability is to confidentiality, integrity, as well as system availability.",
+  "ranges": [
+   "<= 12.0.4"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-xf46-8vvp-4hxx"
+ },
+ {
+  "ghsa": "GHSA-m98g-63qj-fp8j",
+  "cve": "CVE-2021-20323",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-04-25T14:47:07Z",
+  "summary": "Reflected XSS on clients-registrations endpoint",
+  "description": "A POST based reflected Cross Site Scripting vulnerability on has been identified in Keycloak. When a malicious request is sent to the client registration endpoint, the error message is not properly escaped, allowing an attacker to execute malicious scripts into the user's browser.\r\n\r\n### Acknowledgement\r\n\r\nKeycloak would like to thank Quentin TEXIER (Pentester at Opencyber) for reporting this issue.",
+  "ranges": [
+   "< 18.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-m98g-63qj-fp8j"
+ },
+ {
+  "ghsa": "GHSA-mwm4-5qwr-g9pf",
+  "cve": "CVE-2021-3424",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2022-04-25T14:32:25Z",
+  "summary": "Keycloak is vulnerable to IDN homograph attack",
+  "description": "A flaw was found in keycloak, where IDN homograph attacks are possible. This flaw allows a malicious user to register a name that already exists and then tricking an admin to grant extra privileges. The highest threat from this vulnerability is to integrity.",
+  "ranges": [
+   "< 18.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-mwm4-5qwr-g9pf"
+ },
+ {
+  "ghsa": "GHSA-qpq9-jpv4-6gwr",
+  "cve": "CVE-2021-3632",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2022-08-27T00:00:45Z",
+  "summary": "Keycloak allows anyone to register new security device or key for any user by using WebAuthn password-less login flow",
+  "description": "A flaw was found in Keycloak. This vulnerability allows anyone to register a new security device or key when there is not a device already registered for any user by using the WebAuthn password-less login flow.",
+  "ranges": [
+   "< 15.1.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-qpq9-jpv4-6gwr"
+ },
+ {
+  "ghsa": "GHSA-4vc8-pg5c-vg4x",
+  "cve": "CVE-2021-3754",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2024-06-12T13:55:40Z",
+  "summary": "Improper input validation on Keycloak allows using email as username",
+  "description": "Keycloak allows the use of email as a username and doesn't check that an account with this email already exists. That could lead to the unability to reset/login with email for the user. This is caused by usernames being evaluated before emails.",
+  "ranges": [
+   "< 24.0.1"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-4vc8-pg5c-vg4x"
+ },
+ {
+  "ghsa": "GHSA-4pc7-vqv5-5r3v",
+  "cve": "CVE-2021-3827",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-04-25T14:33:44Z",
+  "summary": "ECP SAML binding bypasses authentication flows",
+  "description": "### Description\r\nA flaw was found in keycloak, where the default ECP binding flow allows other authentication flows to be bypassed. By exploiting this behavior, an attacker can bypass the MFA authentication by sending a SOAP request with an AuthnRequest and Authorization header with the user's credentials. The highest threat from this vulnerability is to confidentiality and integrity.\r\n",
+  "ranges": [
+   "< 18.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-saml-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-4pc7-vqv5-5r3v"
+ },
+ {
+  "ghsa": "GHSA-3w4v-rvc4-2xpw",
+  "cve": "CVE-2021-3856",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-08-27T00:00:45Z",
+  "summary": "Keycloak has Files or Directories Accessible to External Parties",
+  "description": "ClassLoaderTheme and ClasspathThemeResourceProviderFactory allows reading any file available as a resource to the classloader. By sending requests for theme resources with a relative path from an external HTTP client, the client will receive the content of random files if available.",
+  "ranges": [
+   "< 15.1.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-3w4v-rvc4-2xpw"
+ },
+ {
+  "ghsa": "GHSA-83x4-9cwr-5487",
+  "cve": "CVE-2021-4133",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2021-12-20T12:34:04Z",
+  "summary": "Incorrect authorization allows unpriviledged users to create other users",
+  "description": "A incorrect authorization flaw was found in Keycloak 12.0.0, the flaw allows an attacker with any existing user account to create new default user accounts via the administrative REST API even where new user registration is disabled.",
+  "ranges": [
+   "< 15.1.1"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-83x4-9cwr-5487"
+ },
+ {
+  "ghsa": "GHSA-755v-r4x4-qf7m",
+  "cve": "CVE-2022-0225",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-11-24T17:05:35Z",
+  "summary": "Stored XSS in groups dropdown",
+  "description": "### Summary\r\n\r\nA Stored XSS vulnerability was reported in the Keycloak Security mailing list, affecting all the versions of Keycloak, including the latest release (16.0.1). The vulnerability allows a privileged attacker to execute malicious scripts in the admin console, abusing of the groups' dropdown functionality. \r\n\r\n### Impact\r\n\r\nSuccessful attacks of this vulnerability can result a privileged attacker to load a XSS script, and steal data from other users. The impact can be considered moderate to low, considering privileged credentials are required.\r\n\r\n### References\r\n- Please refer to the Keycloak Security mailing list for more information.\r\n",
+  "ranges": [
+   "< 20.0.0",
+   "<= 16.1.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-755v-r4x4-qf7m"
+ },
+ {
+  "ghsa": "GHSA-75p6-52g3-rqc8",
+  "cve": "CVE-2022-1245",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-04-25T14:27:45Z",
+  "summary": "Privilege escalation vulnerability on Token Exchange feature",
+  "description": "A privilege escalation flaw was found in the token exchange feature of keycloak. Missing authorization allows a client application holding a valid access token to exchange tokens for any target client by passing the client_id of the target. This could allow a client to gain unauthorized access to additional services.",
+  "ranges": [
+   "< 18.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-75p6-52g3-rqc8"
+ },
+ {
+  "ghsa": "GHSA-m4fv-gm5m-4725",
+  "cve": "CVE-2022-1274",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2023-02-27T14:07:25Z",
+  "summary": "HTML Injection in Keycloak Admin REST API",
+  "description": "The \"execute-actions-email\" endpoint of the Keycloak Admin REST API allows a malicious actor to send emails containing phishing links to Keycloak users.\r\n",
+  "ranges": [
+   "< 20.0.5"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-m4fv-gm5m-4725"
+ },
+ {
+  "ghsa": "GHSA-w354-2f3c-qvg9",
+  "cve": "CVE-2022-1438",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2023-02-27T14:04:15Z",
+  "summary": "XSS on impersonation under specific circumstances ",
+  "description": "A flaw was found in Keycloak. Under specific circumstances, HTML entities are not sanitized during user impersonation, resulting in a Cross-site scripting (XSS) vulnerability.\r\n\r\n## Details\r\n\r\nThis issue is the result of code found in the exception here: [https://github.com/keycloak/keycloak/blob/48835576daa158443f69917ac309e1a7c951bc87/services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java#L1045](https://github.com/keycloak/keycloak/blob/48835576daa158443f69917ac309e1a7c951bc87/services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java#L1045)\r\n\r\n## Steps to reproduce\r\n\r\nWhen using the legacy admin console:\r\n\r\n1. Sign in as Admin user in first tab.\r\n2. In that tab create new user in keycloak admin section > intercept user creation request and modify it by including malicious js script there (in username field).\r\n3. Sign in as newly created user in second tab (same browser window but second tab).\r\n4. Navigate back to first tab where you are signed in as admin, navigate to admin console which lists all application users.\r\n5. Choose any user (except newly created malicious one) – modify anything for that user in his settings. E.g. navigate to credentials tab and set new credentials for him. Also set new password as temporary.\r\n6. After update for that user is made, use impersonate option on that modified user.\r\n7. You should see window with form which requires providing new credentials – fill it and submit request.\r\n8. Just after submiting request user will get notified that “You are already authenticated as different user ‘[user + payload]’ in this session. Please sign out first.”  And malicious payload will be executed instantly.\r\n",
+  "ranges": [
+   "<= 21.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-w354-2f3c-qvg9"
+ },
+ {
+  "ghsa": "GHSA-f32v-vf79-p29q",
+  "cve": "CVE-2022-1466",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-04-27T00:00:19Z",
+  "summary": "Improper authorization in Keycloak",
+  "description": "Due to improper authorization, Red Hat Single Sign-On is vulnerable to users performing actions that they should not be allowed to perform. It was possible to add users to the master realm even though no respective permission was granted.",
+  "ranges": [
+   "< 17.0.1"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-f32v-vf79-p29q"
+ },
+ {
+  "ghsa": "GHSA-8hc5-rmgf-qx6p",
+  "cve": "CVE-2022-2232",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2023-11-29T07:56:37Z",
+  "summary": "LDAP Injection on UsernameForm Login",
+  "description": "A flaw was found in the Keycloak package. This flaw allows an attacker to benefit from an LDAP query and access existing usernames in the server.",
+  "ranges": [
+   "< 23.0.1"
+  ],
+  "components": [
+   "org.keycloak:keycloak-ldap-federation",
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-8hc5-rmgf-qx6p"
+ },
+ {
+  "ghsa": "GHSA-w9mf-83w3-fv49",
+  "cve": "CVE-2022-2256",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-09-22T13:19:10Z",
+  "summary": "Stored XSS when loading default roles",
+  "description": "A Stored XSS vulnerability was reported in the Keycloak Security mailing list, affecting all the versions of Keycloak, including the latest release (18.0.1). The vulnerability allows a privileged attacker to execute malicious scripts in the admin console, abusing of the default roles functionality. \r\n\r\n### CVSS 3.1 - **3.8**\r\n\r\n**Vector String:** AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:L/A:N\r\n\r\n**Vector Clarification:**\r\n\r\n* User interaction is not required as the admin console is regularly used during an administrator's work\r\n* The scope is unchanged since the admin console web application is both the vulnerable component and where the exploit executes\r\n\r\n### Credits\r\n\r\nAytaç Kalıncı, Ilker Bulgurcu, Yasin Yılmaz (@aytackalinci, @smileronin, @yasinyilmaz) - NETAŞ PENTEST TEAM\r\n",
+  "ranges": [
+   "< 19.0.2"
+  ],
+  "components": [],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-w9mf-83w3-fv49"
+ },
+ {
+  "ghsa": "GHSA-wf7g-7h6h-678v",
+  "cve": "CVE-2022-2668",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2022-09-22T13:25:20Z",
+  "summary": "SAML javascript protocol mapper: Uploading of scripts through admin console",
+  "description": "An issue was discovered in Keycloak that allows arbitrary Javascript to be uploaded for the SAML protocol mapper even if the UPLOAD_SCRIPTS feature is disabled",
+  "ranges": [
+   "< 19.0.2"
+  ],
+  "components": [],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-wf7g-7h6h-678v"
+ },
+ {
+  "ghsa": "GHSA-g8q8-fggx-9r3q",
+  "cve": "CVE-2022-3782",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2022-12-13T18:13:36Z",
+  "summary": "Path traversal via double URL encoding ",
+  "description": "Keycloak does not properly validate URLs included in a redirect. An attacker could construct a malicious request to bypass validation and access other URLs and potentially sensitive information within the domain, or possibly conduct further attacks.",
+  "ranges": [
+   "< 20.0.2"
+  ],
+  "components": [],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-g8q8-fggx-9r3q"
+ },
+ {
+  "ghsa": "GHSA-97g8-xfvw-q4hg",
+  "cve": "CVE-2022-3916",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2022-12-13T18:12:10Z",
+  "summary": "Session takeover with OIDC offline refreshtokens",
+  "description": "An issue was discovered in Keycloak when using a client with the `offline_access` scope. Reuse of session ids across root and user authentication sessions and a lack of root session validation enabled attackers to resolve a user session attached to a different previously authenticated user.\r\n\r\nThis issue most affects users of shared computers. Suppose a user logs out of their account (without clearing their cookies) in a mobile app or similar client that includes the `offline_access` scope, and another user authenticates to the application. In that case, it will share the same root session id, and when utilizing the refresh token, they will be issued a token for the original user.",
+  "ranges": [
+   "< 20.0.2"
+  ],
+  "components": [],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-97g8-xfvw-q4hg"
+ },
+ {
+  "ghsa": "GHSA-9hhc-pj4w-w5rv",
+  "cve": "CVE-2022-4137",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2023-02-27T14:04:07Z",
+  "summary": "Reflected XSS on OpenID connect login service",
+  "description": "A reflected cross-site scripting (XSS) vulnerability was found in the 'oob' OAuth endpoint due to incorrect null-byte handling. This issue allows a malicious link to insert an arbitrary URI into a Keycloak error page.",
+  "ranges": [
+   "< 20.0.5"
+  ],
+  "components": [],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-9hhc-pj4w-w5rv"
+ },
+ {
+  "ghsa": "GHSA-3p62-6fjh-3p5h",
+  "cve": "CVE-2022-4361",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2023-06-28T10:36:00Z",
+  "summary": "Cross-site scripting when validating URI-schemes on SAML and OIDC",
+  "description": "AssertionConsumerServiceURL is a Java implementation for SAML Service Providers (org.keycloak.protocol.saml). Affected versions of this package are vulnerable to Cross-site Scripting (XSS).\r\n\r\nAssertionConsumerServiceURL allows XSS when sending a crafted SAML XML request.",
+  "ranges": [
+   "< 21.1.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-3p62-6fjh-3p5h"
+ },
+ {
+  "ghsa": "GHSA-v436-q368-hvgg",
+  "cve": "CVE-2023-0091",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2023-01-12T18:26:23Z",
+  "summary": "Lack of validation of access token on client registrations endpoint",
+  "description": "When a service account with the create-client or manage-clients role can use the client-registration endpoints to create/manage clients with an access token.\r\n\r\nIf the access token is leaked, there is an option to revoke the specific token. However, the check is not performed in client-registration endpoints.",
+  "ranges": [
+   "< 20.0.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-v436-q368-hvgg"
+ },
+ {
+  "ghsa": "GHSA-c7xw-p58w-h6fj",
+  "cve": "CVE-2023-0105",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2023-07-18T11:01:52Z",
+  "summary": "Impersonation and lockout possible through incorrect handling of email trust",
+  "description": "Impersonation and lockout are possible due to email trust not being handled correctly in Keycloak. Since the verified state is not reset when the email changes, it is possible for users to shadow others with the same email and lock out or impersonate them.\r\n\r\n## Acknowledgements\r\n\r\nWillem Noort (Inverid) as the original reporter.",
+  "ranges": [
+   "< 22.0.1"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-c7xw-p58w-h6fj"
+ },
+ {
+  "ghsa": "GHSA-9g98-5mj6-f9mv",
+  "cve": "CVE-2023-0264",
+  "severity": "high",
+  "score": 8.7,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N",
+  "published": "2023-03-02T06:25:07Z",
+  "summary": "User impersonation via stolen UUID code",
+  "description": "Keycloak's OpenID Connect user authentication was found to incorrectly authenticate requests. An authenticated attacker who could also obtain a certain piece of info from a user request, from a victim within the same realm, could use that data to impersonate the victim and generate new session tokens.",
+  "ranges": [
+   "< 21.0.1"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-9g98-5mj6-f9mv"
+ },
+ {
+  "ghsa": "GHSA-7fpj-9hr8-28vh",
+  "cve": "CVE-2023-0657",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2024-04-17T13:17:19Z",
+  "summary": "Impersonation via logout token exchange",
+  "description": "Keycloak was found to not properly enforce token types when validating signatures locally. An authenticated attacker could use this flaw to exchange a logout token for an access token and possibly gain access to data outside of enforced permissions.\r\n\r\n",
+  "ranges": [
+   "< 22.0.10",
+   ">= 23.0.0, < 24.0.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-7fpj-9hr8-28vh"
+ },
+ {
+  "ghsa": "GHSA-5cc8-pgp5-7mpm",
+  "cve": "CVE-2023-1664",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2023-06-28T10:36:14Z",
+  "summary": "Untrusted Certificate Validation",
+  "description": "A flaw was found in keycloak-core. This flaw considers the scenario when using X509 Client Certificate Authenticatior with the option \"Revalidate Client Certificate\". A user may be able to choose, if directly connect to keycloak (not passing via reverse proxy) a specific certificate. If there's a configuration error in KC_SPI_TRUSTSTORE_FILE_FILE the authenticator allows even with the \"Cannot validate client certificate trust: Truststore not\r\navailable\" message as there's no certificate to trust against.",
+  "ranges": [
+   "< 21.1.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-5cc8-pgp5-7mpm"
+ },
+ {
+  "ghsa": "GHSA-3qh5-qqj2-c78f",
+  "cve": "CVE-2023-2422",
+  "severity": "high",
+  "score": 7.1,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
+  "published": "2023-06-28T10:32:36Z",
+  "summary": "Improper Client Certificate Validation for OAuth/OpenID clients",
+  "description": "When a Keycloak server is configured to support mTLS authentication for OAuth/OpenID clients, it does not properly verify the client certificate chain. A client that possesses a proper certificate can authorize itself as any other client and therefore access data that belongs to other clients.",
+  "ranges": [
+   "< 21.1.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-3qh5-qqj2-c78f"
+ },
+ {
+  "ghsa": "GHSA-f5h4-wmp5-xhg6",
+  "cve": "CVE-2023-2585",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2023-06-28T10:41:36Z",
+  "summary": "Client Spoofing within the Keycloak Device Authorisation Grant",
+  "description": "Under certain pre-conditions the vulnerability allows an attacker to spoof parts of the device flow and use a device_code to retrieve an access token for other OAuth clients.\r\n\r\nCredits: Timo Müller",
+  "ranges": [
+   "< 21.1.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-server-spi-private",
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-f5h4-wmp5-xhg6"
+ },
+ {
+  "ghsa": "GHSA-4f53-xh3v-g8x4",
+  "cve": "CVE-2023-3597",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2024-04-17T13:17:42Z",
+  "summary": "Secondary factor bypass in step-up authentication",
+  "description": "Keycloak does not correctly validate its client step-up authentication. A password-authed attacker could use this flaw to register a false second auth factor, alongside the existing one, to a targeted account. The second factor then permits step-up authentication.",
+  "ranges": [
+   "< 22.0.10",
+   ">= 23.0.0, < 24.0.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-4f53-xh3v-g8x4"
+ },
+ {
+  "ghsa": "GHSA-5q66-v53q-pm35",
+  "cve": "CVE-2023-4918",
+  "severity": "high",
+  "score": 8.8,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+  "published": "2023-09-12T18:36:08Z",
+  "summary": "Plaintext Storage of User Password",
+  "description": "A flaw was discovered in Keycloak Core package.  When a user registers itself through registration flow, the \"password\" and \"password-confirm\" field from the form will occur as regular attributes in the users attributes. The password is also created, but the user attributes must not be there. This way, any entities (all users and clients with proper rights/roles) are able to retrieve the users passwords in clear-text. \r\n\r\n### Impact\r\nPasswords for self-registered users are stored as cleartext attributes associated with the user. \r\n\r\n### Mitigation\r\nDisable self-registration for users in all realms until patched.\r\n\r\n",
+  "ranges": [
+   ">= 22.0.2, < 22.0.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-5q66-v53q-pm35"
+ },
+ {
+  "ghsa": "GHSA-cvg2-7c3j-g36j",
+  "cve": "CVE-2023-6134",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2023-12-18T13:40:38Z",
+  "summary": "Reflected XSS via wildcard in OIDC redirect_uri",
+  "description": "Keycloak prevents certain schemes in redirects, but permits them if a wildcard is appended to the token. This could permit an attacker to submit a specially crafted request leading to XSS or possibly further attacks.",
+  "ranges": [
+   "< 23.0.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-cvg2-7c3j-g36j"
+ },
+ {
+  "ghsa": "GHSA-mpwq-j3xf-7m5w",
+  "cve": "CVE-2023-6291",
+  "severity": "high",
+  "score": 7.1,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+  "published": "2023-12-19T21:02:33Z",
+  "summary": "The redirect_uri validation logic allows for bypassing explicitly allowed hosts that would otherwise be restricted",
+  "description": "An issue was found in the redirect_uri validation logic that allows for a bypass of otherwise explicitly allowed hosts.\r\n\r\nThe problem arises in the verifyRedirectUri method, which attempts to enforce rules on user-controllable input, but essentially causes a desynchronization in how Keycloak and browsers interpret URLs. Keycloak, for example, receives \"[www%2ekeycloak%2eorg%2fapp%2f:y@example.com](https://www%2ekeycloak%2eorg%2fapp%2f:y@example.com/)\" and thinks the authority to be keycloak.org when it is actually example.com. This happens because the validation logic is performed on a URL decoded version, which no longer represents the original input.\r\n\r\n### Acknowledgements\r\nKarel Knibbe ",
+  "ranges": [
+   "< 23.0.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-mpwq-j3xf-7m5w"
+ },
+ {
+  "ghsa": "GHSA-j628-q885-8gr5",
+  "cve": "CVE-2023-6484",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2024-04-17T10:23:31Z",
+  "summary": "Log Injection during WebAuthn authentication or registration",
+  "description": "A flaw was found in keycloak 22.0.5. Errors in browser client during setup/auth with \"Security Key login\" (WebAuthn) are written into the form, send to Keycloak and logged without escaping allowing log injection.\r\n\r\nAcknowledgements:\r\nSpecial thanks toTheresa Henze for reporting this issue and helping us improve our security.",
+  "ranges": [
+   "< 22.0.9",
+   ">= 23.0.0, < 23.0.5"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-j628-q885-8gr5"
+ },
+ {
+  "ghsa": "GHSA-46c8-635v-68r2",
+  "cve": "CVE-2023-6544",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2024-04-17T13:17:36Z",
+  "summary": "Authorization Bypass",
+  "description": "Due to a permissive regular expression hardcoded for filtering allowed hosts to register a dynamic client, a malicious user with enough information about the environment could benefit and jeopardize an environment with this specific Dynamic Client Registration with TrustedDomain configuration previously unauthorized.\r\n\r\n#### Acknowledgements:\r\nSpecial thanks to Bastian Kanbach for reporting this issue and helping us improve our security.",
+  "ranges": [
+   "< 22.0.10",
+   ">= 23.0.0, < 24.0.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-46c8-635v-68r2"
+ },
+ {
+  "ghsa": "GHSA-8rmm-gm28-pj8q",
+  "cve": "CVE-2023-6717",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2024-04-17T13:17:25Z",
+  "summary": "XSS via assertion consumer service URL in SAML POST-binding flow",
+  "description": "Keycloak allows arbitrary URLs as SAML Assertion Consumer Service POST Binding URL (ACS), including JavaScript URIs (javascript:).\r\n\r\nAllowing JavaScript URIs in combination with HTML forms leads to JavaScript evaluation in the context of the embedding origin on form submission.\r\n\r\n#### Acknowledgements:\r\nSpecial thanks to Lauritz Holtmann for reporting this issue and helping us improve our project.",
+  "ranges": [
+   "< 22.0.10",
+   ">= 23.0.0, < 24.0.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-8rmm-gm28-pj8q"
+ },
+ {
+  "ghsa": "GHSA-c9h6-v78w-52wj",
+  "cve": "CVE-2023-6787",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2024-04-17T13:17:12Z",
+  "summary": "Session hijacking via re-authentication",
+  "description": "A flaw was found in Keycloak. An active keycloak session can be hijacked by initiating a new authentication (having the query parameter prompt=login) and forcing the user to enter his credentials once again. If the user cancels this re-authentication by clicking Restart login, the account takeover could take place as the new session, with a different SUB, will have the same SID as the previous session.\r\n\r\n",
+  "ranges": [
+   "< 22.0.10",
+   ">= 23.0.0, < 24.0.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-c9h6-v78w-52wj"
+ },
+ {
+  "ghsa": "GHSA-w97f-w3hq-36g2",
+  "cve": "CVE-2023-6841",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2024-09-10T18:30:44Z",
+  "summary": "Keycloak Denial of Service vulnerability",
+  "description": "A denial of service vulnerability was found in keycloak where the amount of attributes per object is not limited, an attacker by sending repeated HTTP requests could cause a resource exhaustion when the application send back rows with long attribute values. The issue is fixed in Keycloak 24 with the introduction of the User Profile feature.",
+  "ranges": [
+   "< 24.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-w97f-w3hq-36g2"
+ },
+ {
+  "ghsa": "GHSA-9vm7-v8wj-3fqw",
+  "cve": "CVE-2023-6927",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2024-01-22T15:16:16Z",
+  "summary": "keycloak-core: open redirect via \"form_post.jwt\" JARM response mode",
+  "description": "An incomplete fix was found in Keycloak Core patch. An attacker can steal authorization codes or tokens from clients using a wildcard in the JARM response mode \"form_post.jwt\". It is observed that changing the response_mode parameter in the original proof of concept from \"form_post\" to \"form_post.jwt\" can bypass the security patch implemented to address CVE-2023-6134.",
+  "ranges": [
+   "< 23.0.4"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-9vm7-v8wj-3fqw"
+ },
+ {
+  "ghsa": "GHSA-93ww-43rr-79v3",
+  "cve": "CVE-2024-10039",
+  "severity": "high",
+  "score": 7.1,
+  "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+  "published": "2024-11-25T15:21:59Z",
+  "summary": "Keycloak mTLS Authentication Bypass via Reverse Proxy TLS Termination ",
+  "description": "A vulnerability was found in Keycloak. Deployments of Keycloak with a reverse proxy not using pass-through termination of TLS, with mTLS enabled, are affected. This issue may allow an attacker on the local network to authenticate as any user or client that leverages mTLS as the authentication mechanism.",
+  "ranges": [
+   "< 26.0.6"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-93ww-43rr-79v3"
+ },
+ {
+  "ghsa": "GHSA-wq8x-cg39-8mrr",
+  "cve": "CVE-2024-10270",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+  "published": "2024-11-25T15:23:34Z",
+  "summary": "Inefficient Regular Expression Complexity in org.keycloak:keycloak-services",
+  "description": "A vulnerability was found in the Keycloak-services package. If untrusted data is passed to the SearchQueryUtils method, it could lead to a denial of service (DoS) scenario by exhausting system resources due to a Regex complexity.",
+  "ranges": [
+   "< 24.0.9",
+   ">= 25.0.0, < 26.0.6"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-wq8x-cg39-8mrr"
+ },
+ {
+  "ghsa": "GHSA-v7gv-xpgf-6395",
+  "cve": "CVE-2024-10451",
+  "severity": "medium",
+  "score": 5.9,
+  "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+  "published": "2024-11-25T15:23:48Z",
+  "summary": "Sensitive Data Exposure in Keycloak Build Process",
+  "description": "A flaw was found in Keycloak. This issue occurs because sensitive runtime values, such as passwords, may be captured during the Keycloak build process and embedded as default values in bytecode, leading to unintended information disclosure. In Keycloak 26, sensitive data specified directly in environment variables during the build process is also stored as a default values, making it accessible during runtime. Indirect usage of environment variables for SPI options and Quarkus properties is also vulnerable due to unconditional expansion by PropertyMapper logic, capturing sensitive data as default values in all Keycloak versions up to 26.0.2.",
+  "ranges": [
+   "< 24.0.9",
+   ">= 25.0.0, < 26.0.6"
+  ],
+  "components": [
+   "org.keycloak:keycloak-quarkus-server"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-v7gv-xpgf-6395"
+ },
+ {
+  "ghsa": "GHSA-5545-r4hg-rj4m",
+  "cve": "CVE-2024-10492",
+  "severity": "low",
+  "score": 2.7,
+  "vector": "CVSS:3.0/AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:N/A:N",
+  "published": "2024-11-25T15:22:53Z",
+  "summary": "Keycloak Path Traversal Vulnerability Due to External Control of File Name or Path",
+  "description": "A vulnerability was found in Keycloak. A user with high privileges could read sensitive information from a Vault file that is not within the expected context. This attacker must have previous high access to the Keycloak server in order to perform resource creation, for example, an LDAP provider configuration and set up a Vault read file, which will only inform whether that file exists or not.",
+  "ranges": [
+   "< 26.0.6",
+   ">= 25.0.0, < 26.0.6"
+  ],
+  "components": [
+   "org.keycloak:keycloak-quarkus-server"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-5545-r4hg-rj4m"
+ },
+ {
+  "ghsa": "GHSA-g6qq-c9f9-2772",
+  "cve": "CVE-2024-10973",
+  "severity": "medium",
+  "score": 5.7,
+  "vector": "CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+  "published": "2025-02-04T14:44:23Z",
+  "summary": "CLI option for encrypted JGroups ignored",
+  "description": "The env option `KC_CACHE_EMBEDDED_MTLS_ENABLED` does not work and the \r\njgroups replication configuration is always used in plain. This option \r\nworked before in 24 and 22. More info in public issue \r\nhttps://github.com/keycloak/keycloak/issues/34644.\r\n",
+  "ranges": [
+   ">= 25.0.0, < 26.0.6"
+  ],
+  "components": [
+   "org.keycloak:keycloak-quarkus-server"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-g6qq-c9f9-2772"
+ },
+ {
+  "ghsa": "GHSA-72vp-xfrc-42xm",
+  "cve": "CVE-2024-1132",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2024-04-17T13:17:04Z",
+  "summary": "Path transversal in redirection validation",
+  "description": "A flaw was found in Keycloak, where it does not properly validate URLs included in a redirect. An attacker can use this flaw to construct a malicious request to bypass validation and access other URLs and potentially sensitive information within the domain or possibly conduct further attacks. This flaw affects any client that utilizes a wildcard in the Valid Redirect URIs field.\r\n\r\n#### Acknowledgements:\r\nSpecial thanks to Axel Flamcourt for reporting this issue and helping us improve our project.",
+  "ranges": [
+   "< 22.0.10",
+   ">= 23.0.0, < 24.0.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-72vp-xfrc-42xm"
+ },
+ {
+  "ghsa": "GHSA-w3g8-r9gw-qrh8",
+  "cve": "CVE-2024-11734",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+  "published": "2025-01-13T16:31:38Z",
+  "summary": "Denial of Service in Keycloak Server via Security Headers",
+  "description": "A potential Denial of Service (DoS) vulnerability has been identified in Keycloak, which could allow an administrative user with the rights to change realm settings to disrupt the service. This is done by modifying any of the security headers and inserting newlines, which causes the Keycloak server to write to a request that is already terminated, leading to a failure of said request.\r\n\r\nService disruption may happen, users will be unable to access applications relying on\r\nKeycloak, or any of the consoles provided by Keycloak itself on the affected realm.",
+  "ranges": [
+   "< 26.0.8"
+  ],
+  "components": [
+   "org.keycloak:keycloak-quarkus-server"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-w3g8-r9gw-qrh8"
+ },
+ {
+  "ghsa": "GHSA-f4v7-3mww-9gc2",
+  "cve": "CVE-2024-11736",
+  "severity": "medium",
+  "score": 4.9,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N",
+  "published": "2025-01-13T16:31:12Z",
+  "summary": "Unrestricted admin use of system and environment variables",
+  "description": "A security vulnerability has been identified that allows admin users to access sensitive server environment variables and system properties through user-configurable URLs. Specifically, when configuring backchannel logout URLs or admin URLs, admin users can include placeholders like ${env.VARNAME} or ${PROPNAME}. The server replaces these placeholders with the actual values of environment variables or system properties during URL processing.\r\n\r\n",
+  "ranges": [
+   "< 26.0.8"
+  ],
+  "components": [
+   "org.keycloak:keycloak-quarkus-server"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-f4v7-3mww-9gc2"
+ },
+ {
+  "ghsa": "GHSA-m6q9-p373-g5q8",
+  "cve": "CVE-2024-1249",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2024-04-17T13:16:59Z",
+  "summary": "Unvalidated cross-origin messages in checkLoginIframe leads to DDoS",
+  "description": "A potential security flaw in the \"checkLoginIframe\" which allows unvalidated cross-origin messages, enabling potential DDoS attacks. By exploiting this vulnerability, attackers could coordinate to send millions of requests in seconds using simple code, significantly impacting the application's availability without proper origin validation for incoming messages.\r\n\r\n#### Acknowledgements\r\nSpecial thanks to Adriano Márcio Monteiro from BRZTEC for reporting this issue and helping us improve our project.\r\n",
+  "ranges": [
+   "< 22.0.10",
+   ">= 23.0.0, < 24.0.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-m6q9-p373-g5q8"
+ },
+ {
+  "ghsa": "GHSA-cq42-vhv7-xr7p",
+  "cve": "CVE-2024-1722",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2024-06-12T11:52:56Z",
+  "summary": "DoS via account lockout",
+  "description": "In any realm set with \"User (Self) registration\" a user that is registered with a username in email format can be \"locked out\" (denied from logging in) using his username.",
+  "ranges": [
+   "< 24.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-cq42-vhv7-xr7p"
+ },
+ {
+  "ghsa": "GHSA-mrv8-pqfj-7gp5",
+  "cve": "CVE-2024-2419",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2024-04-17T13:17:30Z",
+  "summary": "Path traversal in the redirect validation",
+  "description": "An issue was found in the redirect_uri validation logic that allows for a bypass of otherwise explicitly allowed hosts.\r\n\r\n",
+  "ranges": [
+   "< 22.0.10",
+   ">= 23.0.0, < 24.0.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-mrv8-pqfj-7gp5"
+ },
+ {
+  "ghsa": "GHSA-2cww-fgmg-4jqc",
+  "cve": "CVE-2024-3656",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2024-06-11T15:32:37Z",
+  "summary": "Unguarded admin REST API endpoints allows low privilege users to use administrative functionalities",
+  "description": "Users with low privileges (just plain users in the realm) are able to utilize administrative functionalities within Keycloak admin interface. This issue presents a significant security risk as it allows unauthorized users to perform actions reserved for administrators, potentially leading to data breaches or system compromise.\r\n\r\n**Acknowledgements:**\r\nSpecial thanks to Maurizio Agazzini for reporting this issue and helping us improve our project.",
+  "ranges": [
+   "< 24.0.5"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-2cww-fgmg-4jqc"
+ },
+ {
+  "ghsa": "GHSA-q4xq-445g-g6ch",
+  "cve": "CVE-2024-4028",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2025-02-18T18:33:21Z",
+  "summary": "Keycloak allows cross-site scripting (XSS)",
+  "description": "A vulnerability was found in Keycloak. This issue may allow a privileged attacker to use a malicious payload as the permission while creating items (Resource and Permissions) from the admin console, leading to a stored cross-site scripting (XSS) attack.",
+  "ranges": [
+   "<= 26.1.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-q4xq-445g-g6ch"
+ },
+ {
+  "ghsa": "GHSA-69fp-7c8p-crjr",
+  "cve": "CVE-2024-4540",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2024-06-10T13:28:52Z",
+  "summary": "Exposure of sensitive information in Pushed Authorization Requests (PAR)",
+  "description": "A flaw was found in Keycloak in the OAuth 2.0 Pushed Authorization Requests (PAR). Client provided parameters were found to be included in plain text in the KC_RESTART cookie returned by the authorization server's HTTP response to a request_uri authorization request. This could lead to an information disclosure vulnerability.",
+  "ranges": [
+   "< 24.0.5"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-69fp-7c8p-crjr"
+ },
+ {
+  "ghsa": "GHSA-gc7q-jgjv-vjr2",
+  "cve": "CVE-2024-4629",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2024-09-17T19:31:28Z",
+  "summary": "Potential bypass of brute force protection",
+  "description": "If an attacker launches many login attempts in parallel then the attacker can have more guesses at a password than the brute force protection configuration permits. This is due to the brute force check occurring before the brute force protector has locked the user.\r\n\r\n**Acknowledgements:**\r\nSpecial thanks to Maurizio Agazzini for reporting this issue and helping us improve our project.",
+  "ranges": [
+   "< 22.0.12",
+   ">= 23.0.0, < 24.0.7",
+   ">= 25.0.0, < 25.0.4"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-gc7q-jgjv-vjr2"
+ },
+ {
+  "ghsa": "GHSA-c25h-c27q-5qpv",
+  "cve": "CVE-2024-5967",
+  "severity": "low",
+  "score": 2.7,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:N/A:N",
+  "published": "2024-06-21T14:59:55Z",
+  "summary": "Leak of configured LDAP bind credentials through the Keycloak admin console",
+  "description": "### Impact\r\n\r\nThe LDAP testing endpoint allows to change the Connection URL independently of and without having to re-enter the currently configured LDAP bind credentials. An attacker with admin access (permission manage-realm) can change the LDAP host URL (\"Connection URL\") to a machine they control. The Keycloak server will connect to the attacker's host and try to authenticate with the configured credentials, thus leaking them to the attacker.\r\nAs a consequence, an attacker who has compromised the admin console/compromised a user with sufficient privileges can leak domain credentials and can now attack the domain.\r\n\r\n### Acknowledgements\r\n\r\nSpecial thanks to Simon Wessling for reporting this issue and helping us improve our project",
+  "ranges": [
+   ">= 25.0.0, < 25.0.1",
+   "< 22.0.12",
+   ">= 23.0.0, < 24.0.6"
+  ],
+  "components": [
+   "org.keycloak:keycloak-ldap-federation"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-c25h-c27q-5qpv"
+ },
+ {
+  "ghsa": "GHSA-g4gc-rh26-m3p5",
+  "cve": "CVE-2024-7260",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2024-09-09T21:31:22Z",
+  "summary": "Keycloak Open Redirect vulnerability",
+  "description": "An open redirect vulnerability was found in Keycloak. A specially crafted URL can be constructed where the `referrer` and `referrer_uri` parameters are made to trick a user to visit a malicious webpage. A trusted URL can trick users and automation into believing that the URL is safe, when, in fact, it redirects to a malicious server. This issue can result in a victim inadvertently trusting the destination of the redirect, potentially leading to a successful phishing attack or other types of attacks.\n\nOnce a crafted URL is made, it can be sent to a Keycloak admin via email for example. This will trigger this vulnerability when the user visits the page and clicks the link. A malicious actor can use this to target users they know are Keycloak admins for further attacks. It may also be possible to bypass other domain-related security checks, such as supplying this as a OAuth redirect uri. The malicious actor can further obfuscate the `redirect_uri` using URL encoding, to hide the text of the actual malicious website domain.",
+  "ranges": [
+   "< 24.0.7"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-g4gc-rh26-m3p5"
+ },
+ {
+  "ghsa": "GHSA-xmmm-jw76-q7vg",
+  "cve": "CVE-2024-7318",
+  "severity": "medium",
+  "score": 4.8,
+  "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+  "published": "2024-10-14T14:11:43Z",
+  "summary": "One Time Passcode (OTP) is valid longer than expiration timeSeverity",
+  "description": "A vulnerability was found in Keycloak. Expired OTP codes are still usable when using FreeOTP when the OTP token period is set to 30 seconds (default). Instead of expiring and deemed unusable around 30 seconds in, the tokens are valid for an additional 30 seconds totaling 1 minute. A one time passcode that is valid longer than its expiration time increases the attack window for malicious actors to abuse the system and compromise accounts. Additionally, it increases the attack surface because at any given time, two OTPs are valid.",
+  "ranges": [
+   "< 24.0.7",
+   ">= 25.0.0, < 25.0.4"
+  ],
+  "components": [
+   "org.keycloak:keycloak-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-xmmm-jw76-q7vg"
+ },
+ {
+  "ghsa": "GHSA-5rxp-2rhr-qwqv",
+  "cve": "CVE-2024-7341",
+  "severity": "high",
+  "score": 7.1,
+  "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:H",
+  "published": "2024-10-14T14:21:11Z",
+  "summary": "Session fixation in Elytron SAML adapters",
+  "description": "A session fixation issue was discovered in the SAML adapters provided by Keycloak. The session ID and JSESSIONID cookie are not changed at login time, even when the turnOffChangeSessionIdOnLogin option is configured. This flaw allows an attacker who hijacks the current session before authentication to trigger session fixation.",
+  "ranges": [
+   "< 22.0.12",
+   ">= 23.0.0, < 24.0.7",
+   ">= 25.0.0, < 25.0.5"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-5rxp-2rhr-qwqv"
+ },
+ {
+  "ghsa": "GHSA-xgfv-xpx8-qhcr",
+  "cve": "CVE-2024-8698",
+  "severity": "high",
+  "score": 7.7,
+  "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:L",
+  "published": "2024-10-14T14:17:46Z",
+  "summary": "Improper Verification of SAML Responses Leading to Privilege Escalation in Keycloak",
+  "description": "A flaw exists in the SAML signature validation method within the Keycloak XMLSignatureUtil class. The method incorrectly determines whether a SAML signature is for the full document or only for specific assertions based on the position of the signature in the XML document, rather than the Reference element used to specify the signed element. This flaw allows attackers to create crafted responses that can bypass the validation, potentially leading to privilege escalation or impersonation attacks.",
+  "ranges": [
+   "< 22.0.13",
+   ">= 23.0.0, < 24.0.8",
+   ">= 25.0.0, < 25.0.6"
+  ],
+  "components": [
+   "org.keycloak:keycloak-saml-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-xgfv-xpx8-qhcr"
+ },
+ {
+  "ghsa": "GHSA-w8gr-xwp4-r9f7",
+  "cve": "CVE-2024-8883",
+  "severity": "medium",
+  "score": 6.1,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+  "published": "2024-10-14T14:20:49Z",
+  "summary": "Vulnerable Redirect URI Validation Results in Open Redirect",
+  "description": "A misconfiguration flaw was found in Keycloak. This issue can allow an attacker to redirect users to an arbitrary URL if a 'Valid Redirect URI' is set to http://localhost/ or http://127.0.0.1/, enabling sensitive information such as authorization codes to be exposed to the attacker, potentially leading to session hijacking.",
+  "ranges": [
+   "< 22.0.13",
+   ">= 23.0.0, < 24.0.8",
+   ">= 25.0.0, < 25.0.6"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-w8gr-xwp4-r9f7"
+ },
+ {
+  "ghsa": "GHSA-jgwc-jh89-rpgq",
+  "cve": "CVE-2024-9666",
+  "severity": "medium",
+  "score": 4.7,
+  "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+  "published": "2024-11-25T15:22:21Z",
+  "summary": "Keycloak proxy header handling Denial-of-Service (DoS) vulnerability",
+  "description": "Keycloak versions 26 and earlier are vulnerable to a denial-of-service (DoS) attack through improper handling of proxy headers. When Keycloak is configured to accept incoming proxy headers, it may accept non-IP values, such as obfuscated identifiers, without proper validation. This can lead to costly DNS resolution operations, which an attacker could exploit to tie up IO threads and potentially cause a denial of service.\r\n\r\nThe attacker must have access to send requests to a Keycloak instance that is configured to accept proxy headers, specifically when reverse proxies do not overwrite incoming headers, and Keycloak is configured to trust these headers.\r\n\r\nFor Keycloak version 26, for successful exploitation includes: the realm must have SslRequired=EXTERNAL (the default), HTTP must be enabled, the instance must not be using a full hostname URL, access must come from behind a proxy (assuming the proxy overwrites the X-Forwarded-For header), and trusted proxies must not be set or must incorrectly trust the client from which the request is originating.\r\n\r\n",
+  "ranges": [
+   ">= 25.0.0, < 26.0.6",
+   "< 24.0.9"
+  ],
+  "components": [
+   "org.keycloak:keycloak-quarkus-server"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-jgwc-jh89-rpgq"
+ },
+ {
+  "ghsa": "GHSA-2p82-5wwr-43cw",
+  "cve": "CVE-2025-0604",
+  "severity": "medium",
+  "score": 5.4,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+  "published": "2025-03-10T15:10:14Z",
+  "summary": "Authentication Bypass Due to Missing LDAP Bind After Password Reset in Keycloak",
+  "description": "The issue arises because Keycloak does not perform an LDAP bind after a password reset, leading to potential authentication bypass for expired or disabled AD accounts. A fix should enforce LDAP validation after password updates to ensure consistency with AD authentication policies.",
+  "ranges": [
+   ">= 26.1.0, < 26.1.3",
+   "< 26.0.10"
+  ],
+  "components": [
+   "org.keycloak:keycloak-ldap-federation"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-2p82-5wwr-43cw"
+ },
+ {
+  "ghsa": "GHSA-27gc-wj6x-9w55",
+  "cve": "CVE-2025-10044",
+  "severity": "medium",
+  "score": 4.3,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+  "published": "2025-10-08T14:06:21Z",
+  "summary": "Keycloak error_description injection on error pages that can trigger phishing attacks",
+  "description": "Keycloak’s account console accepts arbitrary text in the `error_description` query parameter. This text is directly rendered in error pages without validation or sanitization. While HTML encoding prevents XSS, an attacker can craft URLs with misleading messages (e.g., fake support phone numbers or URLs), which are displayed within the trusted Keycloak UI. This creates a phishing vector, potentially tricking users into contacting malicious actors.",
+  "ranges": [
+   "< 26.2.9",
+   ">= 26.3.0, < 26.3.4"
+  ],
+  "components": [
+   "org.keycloak:keycloak-account-ui",
+   "org.keycloak:keycloak-admin-ui"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-27gc-wj6x-9w55"
+ },
+ {
+  "ghsa": "GHSA-vjr8-56p3-fmqq",
+  "cve": "CVE-2025-10939",
+  "severity": "low",
+  "score": 3.7,
+  "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+  "published": "2025-12-01T13:24:33Z",
+  "summary": "Unable to restrict access to the admin console",
+  "description": "A flaw was found in Keycloak. The Keycloak guides recommend to not expose /admin path to the outside in case the installation is using a proxy. The issue occurs at least via ha-proxy, as it can be tricked to using relative/non-normalized paths to access the /admin application path relative to /realms which is expected to be exposed.",
+  "ranges": [
+   "< 26.4.4"
+  ],
+  "components": [
+   "org.keycloak:keycloak-quarkus-server"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-vjr8-56p3-fmqq"
+ },
+ {
+  "ghsa": "GHSA-q8hq-4h99-fj7x",
+  "cve": "CVE-2025-11419",
+  "severity": "high",
+  "score": 7.5,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+  "published": "2025-10-27T15:45:04Z",
+  "summary": "Keycloak TLS Client-Initiated Renegotiation Denial of Service",
+  "description": "Keycloak is vulnerable to a Denial of Service (DoS) attack due to the default JDK setting that permits Client-Initiated Renegotiation in TLS 1.2. An unauthenticated remote attacker can repeatedly initiate TLS renegotiation requests to exhaust server CPU resources, making the service unavailable. Immediate mitigation is available by setting the `-Djdk.tls.rejectClientInitiatedRenegotiation=true` Java system property in the Keycloak startup configuration.",
+  "ranges": [
+   "< 26.0.16",
+   ">= 26.1.0, < 26.2.10",
+   ">= 26.3.0, < 26.4.1"
+  ],
+  "components": [
+   "org.keycloak:keycloak-quarkus-dist"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-q8hq-4h99-fj7x"
+ },
+ {
+  "ghsa": "GHSA-64w3-5q9m-68xf",
+  "cve": "CVE-2025-11429",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2025-10-23T15:30:34Z",
+  "summary": "Keycloak does not invalidate sessions when \"Remember Me\" is disabled",
+  "description": "A flaw was found in Keycloak. Keycloak does not immediately enforce the disabling of the \"Remember Me\" realm setting on existing user sessions. Sessions created while \"Remember Me\" was active retain their extended session lifetime until they expire, overriding the administrator's recent security configuration change. This is a logic flaw in session management increases the potential window for successful session hijacking or unauthorized long-term access persistence. The flaw lies in the session expiration logic relying on the session-local \"remember-me\" flag without validating the current realm-level configuration.",
+  "ranges": [
+   ">= 26.3.0, < 26.4.1",
+   "< 26.2.11"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-64w3-5q9m-68xf"
+ },
+ {
+  "ghsa": "GHSA-gv3v-2cpp-3pmq",
+  "cve": "CVE-2025-11537",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-02-10T12:30:28Z",
+  "summary": "Keycloak logs sensitive headers",
+  "description": "A flaw was found in Keycloak. When the logging format is configured to a verbose, user-supplied pattern (such as the pre-defined 'long' pattern), sensitive headers including Authorization and Cookie are disclosed to the logs in cleartext. An attacker with read access to the log files can extract these credentials (e.g., bearer tokens, session cookies) and use them to impersonate users, leading to a full account compromise.\n\nPatches are available, see:\n\n- https://github.com/keycloak/keycloak/releases/tag/26.4.11\n- https://github.com/keycloak/keycloak/releases/tag/26.5.6\n- https://github.com/keycloak/keycloak/releases/tag/26.6.0",
+  "ranges": [
+   "< 26.5.6"
+  ],
+  "components": [
+   "org.keycloak:keycloak-quarkus-server"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-gv3v-2cpp-3pmq"
+ },
+ {
+  "ghsa": "GHSA-j4vq-q93m-4683",
+  "cve": "CVE-2025-11538",
+  "severity": "medium",
+  "score": 6.8,
+  "vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+  "published": "2025-12-01T13:23:27Z",
+  "summary": "Debug default bind address",
+  "description": "A vulnerability exists in Keycloak's server distribution where enabling debug mode (`--debug`) insecurely defaults to binding the Java Debug Wire Protocol (JDWP) port to all network interfaces (`0.0.0.0`). This exposes the debug port to the local network, allowing an attacker on the same network segment to attach a remote debugger and achieve remote code execution within the Keycloak Java virtual machine.\r\n\r\nRed Hat evaluates this as a Moderate impact vulnerability due to the requirement of running debug mode and untrusted network. Also, for Red Hat Single Sign-On, this must as well be bound to 0.0.0.0 address, which is not recommended in production scenarios.",
+  "ranges": [
+   "< 26.4.4"
+  ],
+  "components": [
+   "org.keycloak:keycloak-quarkus-dist"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-j4vq-q93m-4683"
+ },
+ {
+  "ghsa": "GHSA-895x-rfqp-jh5c",
+  "cve": "CVE-2025-12110",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2025-10-23T15:30:34Z",
+  "summary": "Keycloak does not invalidate offline sessions when the offline_access scope is removed",
+  "description": "A flaw was found in Keycloak. An offline session continues to be valid when the offline_access scope is removed from the client. The refresh token is accepted and you can continue to request new tokens for the session. As it can lead to a situation where an administrator removes the scope, and assumes that offline sessions are no longer available, but they are.",
+  "ranges": [
+   "< 26.2.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-895x-rfqp-jh5c"
+ },
+ {
+  "ghsa": "GHSA-7g5x-9c4v-4w5r",
+  "cve": "CVE-2025-12150",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2026-02-27T09:30:29Z",
+  "summary": "Keycloak REST Services has a WebAuthn Attestation Statement Verification Bypass",
+  "description": "A flaw was found in Keycloak’s WebAuthn registration component. This vulnerability allows an attacker to bypass the configured attestation policy and register untrusted or forged authenticators via submission of an attestation object with fmt: \"none\", even when the realm is configured to require direct attestation. This can lead to weakened authentication integrity and unauthorized authenticator registration.",
+  "ranges": [
+   "< 26.4.4"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-7g5x-9c4v-4w5r"
+ },
+ {
+  "ghsa": "GHSA-rg35-5v25-mqvp",
+  "cve": "CVE-2025-12390",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2025-10-28T15:30:43Z",
+  "summary": "Keycloak vulnerable to session takeovers due to reuse of session identifiers",
+  "description": "A flaw was found in Keycloak. In Keycloak where a user can accidentally get access to another user's session if both use the same device and browser. This happens because Keycloak sometimes reuses session identifiers and doesn’t clean up properly during logout when browser cookies are missing. As a result, one user may receive tokens that belong to another user.",
+  "ranges": [
+   "< 26.0.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-rg35-5v25-mqvp"
+ },
+ {
+  "ghsa": "GHSA-4hx9-48xh-5mxr",
+  "cve": "CVE-2025-13467",
+  "severity": "medium",
+  "score": 5.5,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:L/I:L/A:N",
+  "published": "2025-12-19T07:35:18Z",
+  "summary": "Deserialization of Untrusted Data in LDAP User Federation",
+  "description": "A flaw was found in the Keycloak LDAP User Federation provider. This vulnerability allows an authenticated realm administrator to trigger deserialization of untrusted Java objects via a malicious LDAP server configuration.\r\n\r\n### Mitigation\r\n\r\nDisable LDAP referrals in all LDAP user providers in all of your realms if you cannot upgrade to the patched versions.",
+  "ranges": [
+   ">= 26.3.0, < 26.4.6",
+   "< 26.2.11"
+  ],
+  "components": [
+   "org.keycloak:keycloak-ldap-federation"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-4hx9-48xh-5mxr"
+ },
+ {
+  "ghsa": "GHSA-g78x-7vwx-9f58",
+  "cve": "CVE-2025-13881",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2026-02-02T06:30:53Z",
+  "summary": "Keycloak Admin API allows an administrator with limited privileges to retrieve sensitive custom attributes",
+  "description": "A flaw was found in Keycloak Admin API. This vulnerability allows an administrator with limited privileges to retrieve sensitive custom attributes via the /unmanagedAttributes endpoint, bypassing User Profile visibility settings.",
+  "ranges": [
+   ">= 26.5.0, < 26.5.2",
+   "< 26.4.9"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-g78x-7vwx-9f58"
+ },
+ {
+  "ghsa": "GHSA-gvgg-2r3r-53x7",
+  "cve": "CVE-2025-1391",
+  "severity": "medium",
+  "score": 5.4,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+  "published": "2025-03-10T15:10:25Z",
+  "summary": "Improper Authorization in Keycloak Organization Mapper Allows Unauthorized Organization Claims ",
+  "description": "This vulnerability is caused by the improper mapping of users to organizations based solely on email/username patterns. The issue is limited to the token claim level, meaning the user is not truly added to the organization but may appear as such in applications relying on these claims. The risk increases in scenarios where self-registration is enabled and unrestricted, allowing an attacker to exploit the naming pattern. The issue is mitigated if admins restrict registration or use strict validation mechanisms.",
+  "ranges": [
+   ">= 26.1.0, < 26.1.3",
+   "< 26.0.10"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-gvgg-2r3r-53x7"
+ },
+ {
+  "ghsa": "GHSA-6q37-7866-h27j",
+  "cve": "CVE-2025-14082",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2025-12-10T09:30:24Z",
+  "summary": "Keycloak Admin REST (Representational State Transfer) API does not properly enforce permissions",
+  "description": "A flaw was found in Keycloak Admin REST (Representational State Transfer) API. This vulnerability allows information disclosure of sensitive role metadata via insufficient authorization checks on the /admin/realms/{realm}/roles endpoint.",
+  "ranges": [
+   "< 26.5.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-6q37-7866-h27j"
+ },
+ {
+  "ghsa": "GHSA-594w-2fwp-jwrc",
+  "cve": "CVE-2025-14083",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2026-01-21T15:31:16Z",
+  "summary": "Keycloak Admin REST API exposes backend schema and rules",
+  "description": "A flaw was found in the Keycloak Admin REST API. This vulnerability allows the exposure of backend schema and rules, potentially leading to targeted attacks or privilege escalation via improper access control.",
+  "ranges": [
+   "<= 26.2.5"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-594w-2fwp-jwrc"
+ },
+ {
+  "ghsa": "GHSA-wv3h-x6c4-r867",
+  "cve": "CVE-2025-14559",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-01-21T09:31:30Z",
+  "summary": "Keycloak services allows the issuance of access and refresh tokens for disabled users",
+  "description": "A flaw was found in the keycloak-services component of Keycloak. This vulnerability allows the issuance of access and refresh tokens for disabled users, leading to unauthorized use of previously revoked privileges, via a business logic vulnerability in the Token Exchange implementation when a privileged client invokes the token exchange flow.",
+  "ranges": [
+   ">= 26.5.0, < 26.5.2",
+   "< 26.4.9"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-wv3h-x6c4-r867"
+ },
+ {
+  "ghsa": "GHSA-fm6w-rrp3-2x4w",
+  "cve": "CVE-2025-14778",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-02-09T21:31:03Z",
+  "summary": "Keycloak Affected by Broken Access Control Vulnerability in the UserManagedPermissionService",
+  "description": "A flaw was found in Keycloak. A significant Broken Access Control vulnerability exists in the UserManagedPermissionService (UMA Protection API). When updating or deleting a UMA policy associated with multiple resources, the authorization check only verifies the caller's ownership against the first resource in the policy's list. This allows a user (Owner A) who owns one resource (RA) to update a shared policy and modify authorization rules for other resources (e.g., RB) in that same policy, even if those other resources are owned by a different user (Owner B). This constitutes a horizontal privilege escalation.",
+  "ranges": [
+   "< 26.2.13",
+   ">= 26.5.0, < 26.5.3",
+   ">= 26.3.0, < 26.4.9"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-fm6w-rrp3-2x4w"
+ },
+ {
+  "ghsa": "GHSA-2935-2wfm-hhpv",
+  "cve": "CVE-2025-2559",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2025-03-25T09:32:07Z",
+  "summary": "Keycloak Denial of Service (DoS) Vulnerability via JWT Token Cache",
+  "description": "A flaw was found in Keycloak. When the configuration uses JWT tokens for authentication, the tokens are cached until expiration. If a client uses JWT tokens with an excessively long expiration time, for example, 24 or 48 hours, the cache can grow indefinitely, leading to an OutOfMemoryError. This issue could result in a denial of service condition, preventing legitimate users from accessing the system.",
+  "ranges": [
+   "<= 26.1.4"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-2935-2wfm-hhpv"
+ },
+ {
+  "ghsa": "GHSA-hw58-3793-42gg",
+  "cve": "CVE-2025-3501",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2025-04-30T06:38:32Z",
+  "summary": "Keycloak hostname verification",
+  "description": "A flaw was found in Keycloak. By setting a verification policy to 'ALL', the trust store certificate verification is skipped, which is unintended.",
+  "ranges": [
+   "< 26.2.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-hw58-3793-42gg"
+ },
+ {
+  "ghsa": "GHSA-5jfq-x6xp-7rw2",
+  "cve": "CVE-2025-3910",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2025-04-30T06:38:20Z",
+  "summary": "Two factor authentication bypass",
+  "description": "Description\r\nA flaw was found in Keycloak. The org.keycloak.authorization package may be vulnerable to circumventing required actions, allowing users to circumvent requirements such as setting up two-factor authentication.",
+  "ranges": [
+   "< 26.2.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-5jfq-x6xp-7rw2"
+ },
+ {
+  "ghsa": "GHSA-xhpr-465j-7p9q",
+  "cve": "CVE-2025-7365",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2025-07-29T13:49:31Z",
+  "summary": "Phishing attack via email verification step in first login flow",
+  "description": "There is a flaw with the first login flow where, during a IdP login, an attacker with a registered account can initiate the process to merge accounts with an existing victim's account. The attacker will subsequently be prompted to \"review profile\" information, which allows the the attacker to modify their email address to that of a victim's account. This triggers a verification email sent to the victim's email address. If the victim clicks the verification link, the attacker can gain access to the victim's account. While not a zero-interaction attack, the attacker's email address is not directly present in the verification email content, making it a potential phishing opportunity.\r\n",
+  "ranges": [
+   "< 26.0.13",
+   ">= 26.2.0, < 26.2.6"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-xhpr-465j-7p9q"
+ },
+ {
+  "ghsa": "GHSA-27gp-8389-hm4w",
+  "cve": "CVE-2025-7784",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2025-07-29T13:49:50Z",
+  "summary": "Privilege Escalation in Keycloak Admin Console (FGAPv2 Enabled)",
+  "description": "A Privilege Escalation vulnerability was identified in the Keycloak identity and access management solution, specifically when FGAPv2 is enabled in version 26.2.x. The flaw lies in the admin permission enforcement logic, where a user with manage-users privileges can self-assign realm-admin rights. The escalation occurs due to missing privilege boundary checks in role mapping operations via the admin REST interface. A malicious administrator with limited permissions can exploit this by editing their own user roles, gaining unauthorized full access to realm configuration and user data.\r\n",
+  "ranges": [
+   ">= 26.2.0, < 26.2.6"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-27gp-8389-hm4w"
+ },
+ {
+  "ghsa": "GHSA-m4j5-5x4r-2xp9",
+  "cve": "CVE-2025-8419",
+  "severity": "medium",
+  "score": 5.3,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+  "published": "2025-09-17T09:19:20Z",
+  "summary": "Keycloak SMTP Inject Vulnerability",
+  "description": "Special characters used during e-mail registration may perform SMTP Injection and unexpectedly send short unwanted e-mails. The email is limited to 64 characters (limited local part of the email), so the attack is limited to very shorts emails (subject and little data, the example is 60 chars). This flaw's only direct consequence is an unsolicited email being sent from the Keycloak server. However, this action could be a precursor for more sophisticated attacks.",
+  "ranges": [
+   "< 26.2.8",
+   ">= 26.3.0, < 26.3.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-m4j5-5x4r-2xp9"
+ },
+ {
+  "ghsa": "GHSA-8hxp-qmph-w5gq",
+  "cve": "CVE-2025-9162",
+  "severity": "medium",
+  "score": 4.9,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N",
+  "published": "2025-10-08T14:35:27Z",
+  "summary": "Variable resolution on imports can expose environment variables",
+  "description": "A flaw was found in org.keycloak/keycloak-model-storage-service. The `KeycloakRealmImport` custom resource substitutes placeholders within imported realm documents, potentially referencing environment variables. This substitution process allows for injection attacks when crafted realm documents are processed. An attacker can leverage this to inject malicious content during the realm import procedure. This can lead to unintended consequences within the Keycloak environment.",
+  "ranges": [
+   ">= 26.3.0, < 26.3.4",
+   "<26.2.9"
+  ],
+  "components": [
+   "org.keycloak:keycloak-model-storage-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-8hxp-qmph-w5gq"
+ },
+ {
+  "ghsa": "GHSA-v4jw-m6rm-399h",
+  "cve": "CVE-2026-0871",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-02-27T09:30:29Z",
+  "summary": "Keycloak Server Private SPI: Improper Access Control Allows Administrators to Bypass Attribute Visibility Restrictions and Modify Unmanaged User Profile Attributes",
+  "description": "A flaw was found in Keycloak. An administrator with `manage-users` permission can bypass the \"Only administrators can view\" setting for unmanaged attributes, allowing them to modify these attributes. This improper access control can lead to unauthorized changes to user profiles, even when the system is configured to restrict such modifications.",
+  "ranges": [
+   "< 26.5.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-server-spi-private"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-v4jw-m6rm-399h"
+ },
+ {
+  "ghsa": "GHSA-v897-pv23-r8cw",
+  "cve": "CVE-2026-0976",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2026-01-15T15:31:17Z",
+  "summary": "Keycloak has an improper input validation vulnerability",
+  "description": "A flaw was found in Keycloak. This improper input validation vulnerability occurs because Keycloak accepts RFC-compliant matrix parameters in URL path segments, while common reverse proxy configurations may ignore or mishandle them. A remote attacker can craft requests to mask path segments, potentially bypassing proxy-level path filtering. This could expose administrative or sensitive endpoints that operators believe are not externally reachable.",
+  "ranges": [
+   "<= 26.2.5"
+  ],
+  "components": [
+   "org.keycloak:keycloak-quarkus-server"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-v897-pv23-r8cw"
+ },
+ {
+  "ghsa": "GHSA-m2w5-7xhv-w6fh",
+  "cve": "CVE-2026-1035",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2026-01-21T06:31:20Z",
+  "summary": "Keycloak does not validate and update refresh token usage atomically",
+  "description": "A flaw was found in the Keycloak server during refresh token processing, specifically in the TokenManager class responsible for enforcing refresh token reuse policies. When strict refresh token rotation is enabled, the validation and update of refresh token usage are not performed atomically. This allows concurrent refresh requests to bypass single-use enforcement and issue multiple access tokens from the same refresh token. As a result, Keycloak’s refresh token rotation hardening can be undermined.",
+  "ranges": [
+   "<= 26.2.5"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-m2w5-7xhv-w6fh"
+ },
+ {
+  "ghsa": "GHSA-j97h-3f8r-mrjr",
+  "cve": "CVE-2026-11800",
+  "severity": "high",
+  "score": 8.1,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+  "published": "2026-06-26T22:50:37Z",
+  "summary": "Authentication bypass via jwt algorithm confusion",
+  "description": "### Description\r\nA flaw was found in Keycloak. This JWT algorithm confusion vulnerability in the JWT Authorization Grant flow allows an attacker with valid client credentials to bypass signature verification. By forging an assertion, the attacker can create unauthorized access tokens. This enables the attacker to impersonate any federated user linked to the affected Identity Provider, leading to unauthorized access and potential privilege escalation.",
+  "ranges": [
+   "< 26.6.4"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-j97h-3f8r-mrjr"
+ },
+ {
+  "ghsa": "GHSA-63v5-26vq-m4vm",
+  "cve": "CVE-2026-1190",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2026-01-26T21:30:36Z",
+  "summary": "Keycloak's missing timestamp validation allows attackers to extend SAML response validity periods",
+  "description": "A flaw was found in Keycloak's SAML brokering functionality. When Keycloak is configured as a client in a Security Assertion Markup Language (SAML) setup, it fails to validate the `NotOnOrAfter` timestamp within the `SubjectConfirmationData`. This allows an attacker to delay the expiration of SAML responses, potentially extending the time a response is considered valid and leading to unexpected session durations or resource consumption.",
+  "ranges": [
+   "<= 26.5.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-63v5-26vq-m4vm"
+ },
+ {
+  "ghsa": "GHSA-37gf-gmxv-74wv",
+  "cve": "CVE-2026-1486",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2026-02-09T21:31:03Z",
+  "summary": "Keycloak fails to verify if an Identity Provider (IdP) is enabled before issuing tokens",
+  "description": "A flaw was found in Keycloak. A vulnerability exists in the jwt-authorization-grant flow where the server fails to verify if an Identity Provider (IdP) is enabled before issuing tokens. The issuer lookup mechanism (lookupIdentityProviderFromIssuer) retrieves the IdP configuration but does not filter for isEnabled=false. If an administrator disables an IdP (e.g., due to a compromise or offboarding), an entity possessing that IdP's signing key can still generate valid JWT assertions that Keycloak accepts, resulting in the issuance of valid access tokens.",
+  "ranges": [
+   ">= 26.5.0, < 26.5.3",
+   "< 26.4.9"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-37gf-gmxv-74wv"
+ },
+ {
+  "ghsa": "GHSA-hcvw-475w-8g7p",
+  "cve": "CVE-2026-1529",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2026-02-09T21:31:03Z",
+  "summary": "Keycloak affected by improper invitation token validation",
+  "description": "A flaw was found in Keycloak. An attacker can exploit this vulnerability by modifying the organization ID and target email within a legitimate invitation token's JSON Web Token (JWT) payload. This lack of cryptographic signature verification allows the attacker to successfully self-register into an unauthorized organization, leading to unauthorized access.",
+  "ranges": [
+   ">= 26.5.0, < 26.5.3",
+   "< 26.2.13",
+   ">= 26.3.0, < 26.4.9"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-hcvw-475w-8g7p"
+ },
+ {
+  "ghsa": "GHSA-95rm-h7g9-rhcf",
+  "cve": "CVE-2026-15572",
+  "severity": "high",
+  "score": 8.8,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+  "published": "2026-08-06T07:35:09Z",
+  "summary": "Keycloak-services: keycloak-services: dcr protocol mapper type-swap policy bypass allows privilege escalation",
+  "description": "A flaw was found in Keycloak's Dynamic Client Registration (DCR) security policy management. The \"Allowed Protocol Mapper Types\" policy, which restricts which types of data mappers a client can use, fails to re-validate the mapper type during a client update if the mapper's configuration remains unchanged. An attacker with client registration privileges can exploit this by first registering an allowed mapper type with a malicious configuration and then swapping it for a restricted, high-privilege mapper type (such as one that hardcodes administrative roles). This allows the attacker to gain full administrative access to the Keycloak realm.\r\n\r\n",
+  "ranges": [
+   "< 26.4.14",
+   "< 26.6.5",
+   "< 26.7.1"
+  ],
+  "components": [],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-95rm-h7g9-rhcf"
+ },
+ {
+  "ghsa": "GHSA-2888-g6qc-w4mj",
+  "cve": "CVE-2026-15573",
+  "severity": "high",
+  "score": 8.1,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+  "published": "2026-08-06T07:35:18Z",
+  "summary": "Keycloak-services: keycloak-services: authorization bypass via unnormalized uri matching in pathmatcher",
+  "description": "A flaw was found in Keycloak's Authorization Services. The component responsible for matching request paths to security policies (PathMatcher) does not properly normalize URIs before comparison. By adding extra characters like a trailing slash or matrix parameters to a URL, an attacker can trick the system into applying a less restrictive security policy than intended. This allows an authenticated user to access administrative or restricted areas they should not have permission to see.",
+  "ranges": [
+   "< 26.4.14",
+   "< 26.6.5",
+   "< 26.7.0"
+  ],
+  "components": [],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-2888-g6qc-w4mj"
+ },
+ {
+  "ghsa": "GHSA-hmr6-pxx9-552p",
+  "cve": "CVE-2026-16071",
+  "severity": "medium",
+  "score": 5.4,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+  "published": "2026-08-06T07:34:33Z",
+  "summary": "Keycloak-services: keycloak-services: ldap entry-dn user search bypasses configured users dn boundary",
+  "description": "A flaw was found in the LDAP storage provider of Keycloak, which is used to federate user identities from external directories. The issue occurs when a delegated administrator performs a search using a specific LDAP entry Distinguished Name (DN). Due to missing validation, the system allows lookups for users located outside the configured search boundary, leading to the disclosure of account information from unauthorized parts of the directory and unintended importing of those users into local storage.",
+  "ranges": [
+   "< 26.4.14",
+   "< 26.6.5",
+   "< 26.7.1"
+  ],
+  "components": [],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-hmr6-pxx9-552p"
+ },
+ {
+  "ghsa": "GHSA-3692-rrj9-24qw",
+  "cve": "CVE-2026-16100",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+  "published": "2026-08-06T07:35:00Z",
+  "summary": "Keycloak-services: keycloak-services: unbounded metric cardinality in user event metrics via request-controlled error text",
+  "description": "A flaw was found in the user-event metrics recording of Keycloak. When metrics are enabled, the system records raw error messages from failed account operations as Prometheus metric labels. Because these error messages can include user-supplied input like nonexistent client IDs, an authenticated user can create a massive number of unique metric entries, eventually exhausting system memory and causing the service to crash or become unavailable.",
+  "ranges": [
+   "< 26.6.5",
+   "< 26.7.1"
+  ],
+  "components": [],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-3692-rrj9-24qw"
+ },
+ {
+  "ghsa": "GHSA-95cx-vmr5-3cmr",
+  "cve": "CVE-2026-16102",
+  "severity": "high",
+  "score": 8.1,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+  "published": "2026-08-06T07:34:22Z",
+  "summary": "Keycloak-services: keycloak-services: default dcr policy allows role forgery via user property mappers",
+  "description": "A flaw was found in the Dynamic Client Registration (DCR) component of Keycloak, an identity and access management solution. The default DCR policy fails to properly validate the claim path for User Property mappers, allowing them to write values to sensitive internal claim locations. An attacker with a standard user account and a limited Initial Access Token can exploit this to forge administrative roles in their access token. This allows the attacker to take over other clients, steal confidential secrets, and potentially gain full administrative control over the realm.",
+  "ranges": [
+   "< 26.4.14",
+   "< 26.6.5",
+   "< 26.7.1"
+  ],
+  "components": [],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-95cx-vmr5-3cmr"
+ },
+ {
+  "ghsa": "GHSA-fgq2-hxm5-8xg2",
+  "cve": "CVE-2026-16442",
+  "severity": "high",
+  "score": 7.4,
+  "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+  "published": "2026-08-06T07:34:51Z",
+  "summary": "Keycloak-services: keycloak-services: saml idp-initiated broker login bypasses link-only restriction",
+  "description": "A flaw was found in the user-event metrics recording of Keycloak. When metrics are enabled, the system records raw error messages from failed account operations as Prometheus metric labels. Because these error messages can include user-supplied input like nonexistent client IDs, an authenticated user can create a massive number of unique metric entries, eventually exhausting system memory and causing the service to crash or become unavailable.\r\n",
+  "ranges": [
+   "< 26.4.14",
+   "< 26.6.5",
+   "< 26.7.1"
+  ],
+  "components": [],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-fgq2-hxm5-8xg2"
+ },
+ {
+  "ghsa": "GHSA-f8m4-v488-rmrm",
+  "cve": "CVE-2026-16443",
+  "severity": "high",
+  "score": 7.4,
+  "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+  "published": "2026-08-06T07:34:42Z",
+  "summary": "Keycloak-services: keycloak-services: saml broker metadata import disables response signature validation",
+  "description": "A flaw was found in the SAML metadata import functionality of the keycloak-services component, which is the core engine for identity brokering in Red Hat Build of Keycloak. When importing identity provider metadata that lacks specific usage attributes for keys, the system incorrectly disables signature validation for SAML responses even if a signing certificate is provided. This issue allows an unauthenticated attacker to forge a SAML response and gain unauthorized access to a user account by knowing their external identifier.",
+  "ranges": [
+   "< 26.4.14",
+   "< 26.6.5",
+   "< 26.37.1"
+  ],
+  "components": [],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-f8m4-v488-rmrm"
+ },
+ {
+  "ghsa": "GHSA-6qm4-x97f-55fh",
+  "cve": "CVE-2026-18963",
+  "severity": "critical",
+  "score": 9.1,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+  "published": "2026-11-19T19:08:46Z",
+  "summary": "Keycloak-services: unauthenticated account takeover via reset-credentials flow bypass",
+  "description": "A flaw was found in the reset-credentials flow of the keycloak-services component, which is the core engine for identity and access management in Keycloak. The issue allows an unauthenticated attacker to force the password reset process for any user without needing to click the required email verification link. This can result in the attacker gaining full control over target user accounts by directly setting new credentials.",
+  "ranges": [
+   ">= 26.0.0, < 26.4.15",
+   ">= 26.5.0, < 26.6.6",
+   ">= 26.7.0, < 26.7.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-6qm4-x97f-55fh"
+ },
+ {
+  "ghsa": "GHSA-794g-x443-36f7",
+  "cve": "CVE-2026-2092",
+  "severity": "high",
+  "score": 7.7,
+  "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:L",
+  "published": "2026-05-29T15:20:22Z",
+  "summary": "Keycloak: Unauthorized access via improper validation of encrypted SAML assertions",
+  "description": "Keycloak's SAML broker endpoint does not properly validate encrypted assertions when the overall SAML response is not signed. An attacker with a valid signed SAML assertion can exploit this by crafting a malicious SAML response, injecting an encrypted assertion for an arbitrary principal, leading to unauthorized access and potential information disclosure.",
+  "ranges": [
+   "<= 26.2.5",
+   ">= 26.3.0, <= 26.4.7",
+   ">= 26.5.0, < 26.5.5"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-794g-x443-36f7"
+ },
+ {
+  "ghsa": "GHSA-xv6h-r36f-3gp5",
+  "cve": "CVE-2026-2575",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-03-18T06:31:20Z",
+  "summary": "Keycloak: Denial of Service due to excessive SAMLRequest decompression",
+  "description": "A flaw was found in Keycloak. An unauthenticated remote attacker can trigger an application level Denial of Service (DoS) by sending a highly compressed SAMLRequest through the SAML Redirect Binding. The server fails to enforce size limits during DEFLATE decompression, leading to an OutOfMemoryError (OOM) and subsequent process termination. This vulnerability allows an attacker to disrupt the availability of the service.",
+  "ranges": [
+   "< 26.5.4"
+  ],
+  "components": [
+   "org.keycloak:keycloak-saml-adapter-core",
+   "org.keycloak:keycloak-saml-core",
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-xv6h-r36f-3gp5"
+ },
+ {
+  "ghsa": "GHSA-x4p7-7chp-64hq",
+  "cve": "CVE-2026-2603",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2026-03-18T03:32:09Z",
+  "summary": "Keycloak: Unauthorized authentication via disabled SAML Identity Provider",
+  "description": "A flaw was found in Keycloak. A remote attacker could bypass security controls by sending a valid SAML response from an external Identity Provider (IdP) to the Keycloak SAML endpoint for IdP-initiated broker logins. This allows the attacker to complete broker logins even when the SAML Identity Provider is disabled, leading to unauthorized authentication.",
+  "ranges": [
+   "< 26.5.5"
+  ],
+  "components": [
+   "org.keycloak:keycloak-server-spi-private",
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-x4p7-7chp-64hq"
+ },
+ {
+  "ghsa": "GHSA-fjf4-6f34-w64q",
+  "cve": "CVE-2026-2733",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2026-02-19T18:31:51Z",
+  "summary": "Keycloak: Missing Check on Disabled Client for Docker Registry Protocol",
+  "description": "A flaw was identified in the Docker v2 authentication endpoint of Keycloak, where tokens continue to be issued even after a Docker registry client has been administratively disabled. This means that turning the client “Enabled” setting to OFF does not fully prevent access. As a result, previously valid credentials can still be used to obtain authentication tokens. This weakens administrative controls and could allow unintended access to container registry resources.",
+  "ranges": [
+   "<= 26.5.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-fjf4-6f34-w64q"
+ },
+ {
+  "ghsa": "GHSA-m297-3jv9-m927",
+  "cve": "CVE-2026-3009",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2026-03-05T21:30:48Z",
+  "summary": "Keycloak allows authentication using an Identity Provider (IdP) even after it has been disabled by an administrator",
+  "description": "A security flaw in the IdentityBrokerService.performLogin endpoint of Keycloak allows authentication to proceed using an Identity Provider (IdP) even after it has been disabled by an administrator. An attacker who knows the IdP alias can reuse a previously generated login request to bypass the administrative restriction. This undermines access control enforcement and may allow unauthorized authentication through a disabled external provider.",
+  "ranges": [
+   "< 26.5.5"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-m297-3jv9-m927"
+ },
+ {
+  "ghsa": "GHSA-7xf9-4jfc-wgm4",
+  "cve": "CVE-2026-3121",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-03-26T21:31:26Z",
+  "summary": "Keycloak: manage-clients permission escalates to full realm admin access",
+  "description": "A flaw was found in Keycloak. An administrator with `manage-clients` permission can exploit a misconfiguration where this permission is equivalent to `manage-permissions`. This allows the administrator to escalate privileges and gain control over roles, users, or other administrative functions within the realm. This privilege escalation can occur when admin permissions are enabled at the realm level.",
+  "ranges": [
+   "< 26.5.6"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-7xf9-4jfc-wgm4"
+ },
+ {
+  "ghsa": "GHSA-q35r-vvhv-vx5h",
+  "cve": "CVE-2026-3190",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-03-26T21:31:26Z",
+  "summary": "Keycloak: Missing Role Enforcement on UMA 2.0 Permission Ticket Endpoint Leads to Information Disclosure",
+  "description": "A flaw was found in Keycloak. The User-Managed Access (UMA) 2.0 Protection API endpoint for permission tickets fails to enforce the `uma_protection` role check. This allows any authenticated user with a token issued for a resource server client, even without the `uma_protection` role, to enumerate all permission tickets in the system. This vulnerability partial leads to information disclosure.",
+  "ranges": [
+   "< 26.5.6"
+  ],
+  "components": [
+   "org.keycloak:keycloak-model-jpa",
+   "org.keycloak:keycloak-server-spi-private",
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-q35r-vvhv-vx5h"
+ },
+ {
+  "ghsa": "GHSA-8g9r-9wjw-37j4",
+  "cve": "CVE-2026-3429",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-03-11T18:30:33Z",
+  "summary": "Keycloak: Improper Access Control Leading to MFA Deletion and Account Takeover in Keycloak Account REST API",
+  "description": "A flaw was identified in the Account REST API of Keycloak that allows a user authenticated at a lower security level to perform sensitive actions intended only for higher-assurance sessions. Specifically, an attacker who has already obtained a victim’s password can delete the victim’s registered MFA/OTP credential without first proving possession of that factor. The attacker can then register their own MFA device, effectively taking full control of the account. This weakness undermines the intended protection provided by multi-factor authentication.",
+  "ranges": [
+   "<= 26.5.6"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-8g9r-9wjw-37j4"
+ },
+ {
+  "ghsa": "GHSA-5v8v-xvjv-57x7",
+  "cve": "CVE-2026-37977",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2026-04-06T09:31:42Z",
+  "summary": "Keycloak vulnerable to information disclosure via CORS header injection due to unvalidated JWT azp claim",
+  "description": "A flaw was found in Keycloak. A remote attacker can exploit a Cross-Origin Resource Sharing (CORS) header injection vulnerability in Keycloak's User-Managed Access (UMA) token endpoint. This flaw occurs because the `azp` claim from a client-supplied JSON Web Token (JWT) is used to set the `Access-Control-Allow-Origin` header before the JWT signature is validated. When a specially crafted JWT with an attacker-controlled `azp` value is processed, this value is reflected as the CORS origin, even if the grant is later rejected. This can lead to the exposure of low-sensitivity information from authorization server error responses, weakening origin isolation, but only when a target client is misconfigured with `webOrigins: [\"*\"]`.",
+  "ranges": [
+   "< 26.4.13",
+   ">= 26.5.0, < 26.6.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-5v8v-xvjv-57x7"
+ },
+ {
+  "ghsa": "GHSA-rrv7-3mqf-hxfr",
+  "cve": "CVE-2026-37978",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-19T12:31:39Z",
+  "summary": "Keycloak: Information Disclosure via evaluate-scopes Admin API",
+  "description": "A flaw was found in Keycloak. A low-privilege administrator with the 'view-clients' role can exploit this by invoking the 'evaluate-scopes' Admin API endpoints with an arbitrary user ID (userId) parameter. This vulnerability allows for cross-role personally identifiable information (PII) leakage, enabling unauthorized visibility into user identities and authorizations across the realm. Exploitation is possible remotely via network access to the Admin API.",
+  "ranges": [
+   "< 26.6.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-rrv7-3mqf-hxfr"
+ },
+ {
+  "ghsa": "GHSA-4x37-hw65-52w8",
+  "cve": "CVE-2026-37979",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-19T12:31:39Z",
+  "summary": "Keycloak: Information disclosure via OIDC token introspection endpoint audience bypass",
+  "description": "A flaw was found in Keycloak. This access control vulnerability in Keycloak's OpenID Connect (OIDC) token introspection endpoint allows a confidential client to bypass audience restrictions. An attacker-controlled client with valid credentials can retrieve sensitive token claims intended for other resource servers, compromising the confidentiality of lightweight access tokens. This issue can be exploited remotely by any confidential client in the realm with valid credentials.",
+  "ranges": [
+   "< 26.6.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-4x37-hw65-52w8"
+ },
+ {
+  "ghsa": "GHSA-m32f-8vh9-2hh3",
+  "cve": "CVE-2026-37980",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-04-14T15:30:35Z",
+  "summary": "Keycloak: Arbitrary code execution via Stored Cross-Site Scripting (XSS) in organization selection login page",
+  "description": "A flaw was found in Keycloak, specifically in the organization selection login page. A remote attacker with `manage-realm` or `manage-organizations` administrative privileges can exploit a Stored Cross-Site Scripting (XSS) vulnerability. This flaw occurs because the `organization.alias` is placed into an inline JavaScript `onclick` handler, allowing a crafted JavaScript payload to execute in a user's browser when they view the login page. Successful exploitation enables arbitrary JavaScript execution, potentially leading to session theft, unauthorized account actions, or further attacks against users of the affected realm.",
+  "ranges": [
+   "<= 26.5.5"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-m32f-8vh9-2hh3"
+ },
+ {
+  "ghsa": "GHSA-933f-rg6j-f46p",
+  "cve": "CVE-2026-37981",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-19T12:31:40Z",
+  "summary": "Keycloak Account Resources user lookup contains broken access control",
+  "description": "Keycloak's Account Resources user lookup endpoint allows a remote authenticated user, who owns at least one User-Managed Access (UMA) resource, to enumerate and harvest personally identifiable information (PII) for all realm users. By sending crafted requests with arbitrary usernames or email values, the endpoint returns full profile objects for unrelated users. This leads to broad profile-level information disclosure.",
+  "ranges": [
+   "< 26.4.12",
+   ">= 26.5.0, < 26.6.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-933f-rg6j-f46p"
+ },
+ {
+  "ghsa": "GHSA-w4p5-rfh6-cwrv",
+  "cve": "CVE-2026-37982",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-19T12:31:40Z",
+  "summary": "Keycloak: Unauthorized account takeover via WebAuthn token replay",
+  "description": "A flaw was found in Keycloak. This authentication vulnerability allows a remote attacker to replay `ExecuteActionsActionToken` tokens within Keycloak's WebAuthn (Web Authentication) flow. By intercepting an execute-actions email link, an attacker can register their own authenticator to a victim's account. This leads to unauthorized enrollment of a hardware-backed credential, enabling persistent account takeover.",
+  "ranges": [
+   "< 26.6.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-w4p5-rfh6-cwrv"
+ },
+ {
+  "ghsa": "GHSA-cjm2-j6cm-6p6m",
+  "cve": "CVE-2026-3872",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2026-04-02T15:31:38Z",
+  "summary": "Keycloak: Redirect URI validation bypass via ..;/ path traversal in OIDC auth endpoint",
+  "description": "A flaw was found in Keycloak. This issue allows an attacker, who controls another path on the same web server, to bypass the allowed path in redirect Uniform Resource Identifiers (URIs) that use a wildcard. A successful attack may lead to the theft of an access token, resulting in information disclosure.",
+  "ranges": [
+   "< 26.5.7"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-cjm2-j6cm-6p6m"
+ },
+ {
+  "ghsa": "GHSA-xh32-c9wx-phrp",
+  "cve": "CVE-2026-3911",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2026-03-11T06:31:41Z",
+  "summary": "Keycloak: Information disclosure of disabled user attributes via administrative endpoint",
+  "description": "A flaw was found in Keycloak. An authenticated user with the view-users role could exploit a vulnerability in the UserResource component. By accessing a specific administrative endpoint, this user could improperly retrieve user attributes that were configured to be hidden. This unauthorized information disclosure could expose sensitive user data.",
+  "ranges": [
+   "<= 26.5.5"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-xh32-c9wx-phrp"
+ },
+ {
+  "ghsa": "GHSA-hj93-h7pg-fh6v",
+  "cve": "CVE-2026-4282",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2026-04-02T15:31:39Z",
+  "summary": "Keycloak: Privilege escalation via forged authorization codes due to SingleUseObjectProvider isolation flaw",
+  "description": "A flaw was found in Keycloak. The SingleUseObjectProvider, a global key-value store, lacks proper type and namespace isolation. This vulnerability allows an unauthenticated attacker to forge authorization codes. Successful exploitation can lead to the creation of admin-capable access tokens, resulting in privilege escalation.",
+  "ranges": [
+   "< 26.5.7"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-hj93-h7pg-fh6v"
+ },
+ {
+  "ghsa": "GHSA-rx66-hj7g-28h7",
+  "cve": "CVE-2026-4325",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-04-02T15:31:39Z",
+  "summary": "Keycloak: Replay of action tokens via improper handling of single-use entries",
+  "description": "A flaw was found in Keycloak. The SingleUseObjectProvider, a global key-value store, lacks proper type and namespace isolation. This vulnerability allows an attacker to delete arbitrary single-use entries, which can enable the replay of consumed action tokens, such as password reset links. This could lead to unauthorized access or account compromise.",
+  "ranges": [
+   "< 26.5.7"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-rx66-hj7g-28h7"
+ },
+ {
+  "ghsa": "GHSA-4pgc-gfrr-wcmg",
+  "cve": "CVE-2026-4628",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-03-23T09:30:30Z",
+  "summary": "Keycloak has Improper Access Control that allows attackers with valid credentials to bypass the allowRemoteResourceManagement=false",
+  "description": "A flaw was found in Keycloak. An improper Access Control vulnerability in Keycloak’s User-Managed Access (UMA) resource_set endpoint allows attackers with valid credentials to bypass the allowRemoteResourceManagement=false restriction. This occurs due to incomplete enforcement of access control checks on PUT operations to the resource_set endpoint. This issue enables unauthorized modification of protected resources, impacting data integrity.",
+  "ranges": [
+   "<= 26.6.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-4pgc-gfrr-wcmg"
+ },
+ {
+  "ghsa": "GHSA-c739-f6xw-6pv2",
+  "cve": "CVE-2026-4630",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-19T12:31:41Z",
+  "summary": "Keycloak Protection API allows authenticated clients to access and modify resources owned by other Resource Servers",
+  "description": "Keycloak's Authorization Services feature exposes a User-Managed Access Protection API that include an Insecure Direct Object Reference (IDOR) vulnerability in the Authorization Services Protection API endpoint. By knowing or obtaining a resource's unique identifier (UUID) belonging to another Resource Server within the same realm, an authenticated client could bypass authorization checks. This allows the client to perform unauthorized GET, PUT, and DELETE operations on resources, leading to information disclosure and potential unauthorized modification or deletion of data.",
+  "ranges": [
+   "< 26.6.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-c739-f6xw-6pv2"
+ },
+ {
+  "ghsa": "GHSA-rhgq-f8x5-j2jc",
+  "cve": "CVE-2026-4633",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2026-03-23T12:30:30Z",
+  "summary": "Keycloak's identity-first login flow exposes user information",
+  "description": "A flaw was found in Keycloak. A remote attacker can exploit differential error messages during the identity-first login flow when Organizations are enabled. This vulnerability allows an attacker to determine the existence of users, leading to information disclosure through user enumeration.",
+  "ranges": [
+   ">= 26.5.0, < 26.6.1",
+   "< 26.4.12"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-rhgq-f8x5-j2jc"
+ },
+ {
+  "ghsa": "GHSA-h4wv-g838-66g3",
+  "cve": "CVE-2026-4634",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2026-04-02T15:31:39Z",
+  "summary": "Keycloak: Application-Level DoS via Scope Processing",
+  "description": "A flaw was found in Keycloak. An unauthenticated attacker can exploit this vulnerability by sending a specially crafted POST request with an excessively long scope parameter to the OpenID Connect (OIDC) token endpoint. This leads to high resource consumption and prolonged processing times, ultimately resulting in a Denial of Service (DoS) for the Keycloak server.",
+  "ranges": [
+   "< 26.5.7"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-h4wv-g838-66g3"
+ },
+ {
+  "ghsa": "GHSA-f2hx-5fx3-hmcv",
+  "cve": "CVE-2026-4636",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2026-04-02T15:31:39Z",
+  "summary": "Keycloak: UMA Policy Resource Injection Allows Unauthorized Cross-User Permission Grants",
+  "description": "A flaw was found in Keycloak. An authenticated user with the uma_protection role can bypass User-Managed Access (UMA) policy validation. This allows the attacker to include resource identifiers owned by other users in a policy creation request, even if the URL path specifies an attacker-owned resource. Consequently, the attacker gains unauthorized permissions to victim-owned resources, enabling them to obtain a Requesting Party Token (RPT) and access sensitive information or perform unauthorized actions.",
+  "ranges": [
+   "< 26.5.7"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-f2hx-5fx3-hmcv"
+ },
+ {
+  "ghsa": "GHSA-22rm-wp4x-v5cx",
+  "cve": "CVE-2026-4874",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2026-03-26T09:30:28Z",
+  "summary": "Keycloak Server-Side Request Forgery via OIDC token endpoint manipulation",
+  "description": "A flaw was found in Keycloak. An authenticated attacker can perform Server-Side Request Forgery (SSRF) by manipulating the `client_session_host` parameter during refresh token requests. This occurs when a Keycloak client is configured to use the `backchannel.logout.url` with the `application.session.host` placeholder. Successful exploitation allows the attacker to make HTTP requests from the Keycloak server’s network context, potentially probing internal networks or internal APIs, leading to information disclosure.",
+  "ranges": [
+   ">= 26.5.0, < 26.6.3",
+   "< 26.4.13"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-22rm-wp4x-v5cx"
+ },
+ {
+  "ghsa": "GHSA-p5mv-gj8j-xqgf",
+  "cve": "CVE-2026-7307",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-19T12:31:41Z",
+  "summary": "Keycloak: Denial of Service via specially crafted SAML input",
+  "description": "A flaw was found in Keycloak. A remote, unauthenticated attacker can send a specially crafted XML input to the Security Assertion Markup Language (SAML) endpoint. This malicious input can cause high CPU usage and worker thread starvation, leading to a Denial of Service (DoS) where the server becomes unavailable.",
+  "ranges": [
+   "< 26.6.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-saml-core"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-p5mv-gj8j-xqgf"
+ },
+ {
+  "ghsa": "GHSA-hm32-hfmw-rhvg",
+  "cve": "CVE-2026-7500",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-04-30T15:30:39Z",
+  "summary": "Keycloak has a Forced Browsing issue",
+  "description": "When Keycloak is started with `--features-disabled=account,account-api`, the Account REST API is only partially disabled. Five endpoints under the versioned path `/account/v1alpha1` remain fully functional — including both read and write operations — because they lack the `checkAccountApiEnabled()` gate that correctly blocks four other endpoints in the same REST service class. The user needs to have permissions to use the API.",
+  "ranges": [
+   "<= 26.6.1"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-hm32-hfmw-rhvg"
+ },
+ {
+  "ghsa": "GHSA-rp95-xpg9-c2cq",
+  "cve": "CVE-2026-7504",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-19T12:31:42Z",
+  "summary": "Keycloak: Open redirect when using wildcard valid redirect URIs in Keycloak",
+  "description": "A flaw was found in Keycloak's URL validation logic during redirect operations. By crafting a malicious request, an attacker could bypass validation to redirect users to unauthorized URLs, potentially leading to the exposure of sensitive information within the domain or facilitating further attacks. This vulnerability specifically affects Keycloak clients configured with a wildcard (*) in the \"Valid Redirect URIs\" field and requires user interaction to be successfully exploited.\n\nThe issue stems from a discrepancy in how Keycloak and the underlying Java URI implementation handle the user-info component of a URL. If a malicious redirect URL is constructed using multiple @ characters in the user-info section, Java's URI parser fails to extract the user-info, leaving only the raw authority field. Consequently, Keycloak's validation check fails to detect the malformed user-info, falls back to a wildcard comparison, and incorrectly permits the malicious redirect.",
+  "ranges": [
+   "< 26.6.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-rp95-xpg9-c2cq"
+ },
+ {
+  "ghsa": "GHSA-hf67-5vvq-fm3r",
+  "cve": "CVE-2026-7507",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-19T12:31:42Z",
+  "summary": "Keycloak: Session fixation in OIDC login flow that can lead to account takeover",
+  "description": "A session fixation vulnerability was found in Keycloak's login-actions endpoints. An unauthenticated attacker could exploit this flaw by pre-creating an authentication session and tricking a victim into visiting a maliciously crafted link. By leveraging the /login-actions/restart endpoint—which processes session handles without adequate CSRF protection or cookie ownership validation—an attacker can reset the authentication flow state. This causes Single Sign-On (SSO) to authenticate the victim transparently upon clicking the link, allowing the attacker to hijack the required-action form without needing the victim's credentials. A successful exploit could lead to complete account takeover, including highly privileged administrative accounts.",
+  "ranges": [
+   "< 26.6.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-hf67-5vvq-fm3r"
+ },
+ {
+  "ghsa": "GHSA-hq3p-w4xv-x7vp",
+  "cve": "CVE-2026-7571",
+  "severity": "high",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-19T12:31:42Z",
+  "summary": "Keycloak: Access token disclosure and implicit flow bypass via forged client data",
+  "description": "A flaw was found in Keycloak. A low-privilege user, with knowledge of user credentials and client ID, can bypass a security control intended to disable the implicit flow in OpenID Connect (OIDC) clients. By manipulating client data during a session restart, an attacker can obtain an access token that should not be available. This vulnerability can also lead to the exposure of these access tokens in server logs, proxy logs, and HTTP Referrer headers, resulting in sensitive information disclosure.",
+  "ranges": [
+   "< 26.6.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-hq3p-w4xv-x7vp"
+ },
+ {
+  "ghsa": "GHSA-g8vr-x4qh-25qg",
+  "cve": "CVE-2026-8830",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-19T09:31:20Z",
+  "summary": "Keycloak: Policy bypass during WebAuthn credential registration via client-side JavaScript manipulation",
+  "description": "A flaw was found in Keycloak. An authenticated user can bypass configured WebAuthn policies during credential registration by manipulating client-side JavaScript. This occurs because the server-side processAction() fails to validate that the newly created credential's parameters, such as public key algorithms, match the realm's configured WebAuthn policies. This could lead to the creation of credentials that do not adhere to administrative security requirements, potentially weakening the overall security posture of the system by allowing non-compliant authentication methods.",
+  "ranges": [
+   "< 26.6.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-g8vr-x4qh-25qg"
+ },
+ {
+  "ghsa": "GHSA-83c4-ffjp-mxp9",
+  "cve": "CVE-2026-8922",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-19T09:31:21Z",
+  "summary": "Keycloak: Revoked Tokens Can Remain Active When Both Realm-Level and Client-Level `notBefore` Revocation Policies are Configured",
+  "description": "A flaw was found in Keycloak. When both realm-level and client-level `notBefore` revocation policies are configured, Keycloak's OpenID Connect (OIDC) Introspection feature fails to properly honor the realm-level policy. This allows tokens that should have been revoked to remain active, potentially leading to unauthorized access or continued session validity. This could impact the security of systems utilizing Keycloak for identity and access management.",
+  "ranges": [
+   "<= 26.6.2"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-83c4-ffjp-mxp9"
+ },
+ {
+  "ghsa": "GHSA-9jrw-8xf7-xqhq",
+  "cve": "CVE-2026-9083",
+  "severity": "medium",
+  "score": 4.9,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N",
+  "published": "2026-06-26T22:51:48Z",
+  "summary": "Information disclosure through arbitrary filesystem path probing",
+  "description": "### Description\r\nA flaw was found in Keycloak. A realm administrator with the \"manage-realm\" role can exploit this vulnerability by submitting an arbitrary filesystem path as a keystore parameter when creating a key provider component. This allows the administrator to probe arbitrary filesystem paths, determining which files exist and are readable by the Keycloak process. This information disclosure could be used to identify high-value targets for follow-on attacks.",
+  "ranges": [
+   "< 26.6.4"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-9jrw-8xf7-xqhq"
+ },
+ {
+  "ghsa": "GHSA-v3f7-2p4r-mwfw",
+  "cve": "CVE-2026-9086",
+  "severity": "high",
+  "score": 7.3,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:N",
+  "published": "2026-06-26T22:51:39Z",
+  "summary": "Cross-site scripting (xss) via case-insensitive uri validation bypass",
+  "description": "### Description\r\nA flaw was found in Keycloak. A remote attacker with administrative privileges, specifically those with `manage-client` permission or access to client registration endpoints, could bypass client Uniform Resource Identifier (URI) validation. This is achieved by registering a malicious client with a specially crafted redirect URI using a case-insensitive `javascript:` or `data:` scheme. This Cross-Site Scripting (XSS) vulnerability allows for arbitrary code execution in the Keycloak origin when a victim clicks the crafted link, such as in the logout flow or the Admin Console.",
+  "ranges": [
+   "< 26.6.4"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-v3f7-2p4r-mwfw"
+ },
+ {
+  "ghsa": "GHSA-m6qj-3mpp-57v8",
+  "cve": "CVE-2026-9087",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-20T18:31:36Z",
+  "summary": "Keycloak: Insufficient verification proof scoping enables identity provider account linking attack and account compromise",
+  "description": "A flaw was found in Keycloak. The cross-session verification proof is keyed only by (local userId,\nidpAlias) and is not bound to the upstream identity that was actually verified, so a second upstream account on the same IdP can consume it and get linked to the victim's local account.",
+  "ranges": [
+   "< 26.6.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-m6qj-3mpp-57v8"
+ },
+ {
+  "ghsa": "GHSA-6g26-7cx5-mrrg",
+  "cve": "CVE-2026-9088",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "published": "2026-06-05T09:33:46Z",
+  "summary": "Keycloak: Information disclosure due to user profile permission bypass",
+  "description": "A flaw was found in org.keycloak.services. An administrator with delegated access to read group memberships and users can bypass user profile permissions by accessing the group members endpoint. This allows the administrator to view user attributes that are explicitly configured to be denied, leading to information disclosure.",
+  "ranges": [
+   "< 26.7.0"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-6g26-7cx5-mrrg"
+ },
+ {
+  "ghsa": "GHSA-2qxf-v3g6-73v9",
+  "cve": "CVE-2026-9099",
+  "severity": "high",
+  "score": 7.7,
+  "vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:N",
+  "published": "2026-06-26T22:51:57Z",
+  "summary": "group-admin escalation to realm-admin",
+  "description": "### Description\r\n\r\nA flaw was found in Keycloak. A missing authorization check in the GroupResource.addChild() endpoint within the Admin REST API allows an authenticated user with limited administrative privileges to reparent any existing group. When Fine-Grained Admin Permissions v2 (FGAPv2) is enabled, an attacker with management rights over a single low-privilege group can reparent a highly privileged group (such as one possessing the realm-admin role) under their managed group. Because group permissions follow a hierarchical structure, this action unauthorizedly grants the attacker management and password-reset capabilities over the members of the targeted privileged group. An attacker can exploit this to reset an administrator's password, compromise the account, and achieve a full realm takeover, leading to a complete compromise of confidentiality, integrity, and availability.\r\n",
+  "ranges": [
+   "< 26.6.4"
+  ],
+  "components": [],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-2qxf-v3g6-73v9"
+ },
+ {
+  "ghsa": "GHSA-xpwp-2pcm-8xq3",
+  "cve": "CVE-2026-90997",
+  "severity": "high",
+  "score": 7.4,
+  "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+  "published": "2026-09-16T19:36:30Z",
+  "summary": "Replay protection bypass leads to unauthorized access via database driver semantics mismatch",
+  "description": "### Impact\r\n\r\nA flaw was found in Keycloak. When deployed in stateless mode with MySQL or MariaDB, a mismatch in row-count semantics between the database driver and Keycloak's application logic allows an attacker to bypass replay protection. This vulnerability enables an attacker who intercepts single-use security artifacts, such as JWT client assertions, DPoP proofs, or one-time password (TOTP) codes, to replay them. Successful exploitation grants unauthorized access to the token endpoint or login flow.\r\n\r\n### Patches\r\n\r\nThis was fixed in Keycloak 26.7.4\r\n\r\n### Workarounds\r\n\r\nDisable the stateless feature of Keycloak\r\n\r\n### References\r\n\r\nhttps://bugzilla.redhat.com/show_bug.cgi?id=CVE-2026-90997\r\nhttps://github.com/keycloak/keycloak/issues/52834\r\n",
+  "ranges": [
+   ">= 26.7.0, < 26.7.4"
+  ],
+  "components": [],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-xpwp-2pcm-8xq3"
+ },
+ {
+  "ghsa": "GHSA-wcvj-vpvw-9rr5",
+  "cve": "CVE-2026-9689",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-27T12:31:24Z",
+  "summary": "Keycloak Services has Improper Validation of Consistency within Input",
+  "description": "A flaw was found in Keycloak, an open-source identity and access management solution. When a client application is configured to accept broad redirect Uniform Resource Identifiers (URIs), a remote attacker can manipulate the authentication process by crafting a special web address. If a user clicks this link, the client application might incorrectly prioritize attacker-controlled information over legitimate data. This vulnerability, known as HTTP parameter pollution, could allow an attacker to bypass security measures or gain unauthorized access to resources.",
+  "ranges": [
+   ">= 26.5.0, <= 26.6.4",
+   "<= 26.4.7"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-wcvj-vpvw-9rr5"
+ },
+ {
+  "ghsa": "GHSA-rr5q-3xwr-f323",
+  "cve": "CVE-2026-9704",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-27T15:33:25Z",
+  "summary": "Keycloak Vulnerable to Improper Validation of Specified Quantity in Input",
+  "description": "A flaw was found in Keycloak. An authenticated user with low privileges can exploit this vulnerability by sending an oversized subject_token JSON Web Token (JWT) to the TokenEndpoint. When the token exceeds a 4000-character limit, it is silently dropped, causing the system to fall back to client credentials. This allows the user to gain the permissions of the client's service account, leading to privilege escalation.",
+  "ranges": [
+   "< 26.6.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-server-spi-private",
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-rr5q-3xwr-f323"
+ },
+ {
+  "ghsa": "GHSA-r7rc-c989-86g6",
+  "cve": "CVE-2026-9705",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+  "published": "2026-06-26T22:51:29Z",
+  "summary": "Attacker can re-enable and take over disabled clients via registration access token",
+  "description": "### Description\r\nA flaw was found in Keycloak's client registration service. A remote attacker, possessing a previously issued Registration Access Token (RAT), could exploit this vulnerability to re-enable a client that an administrator had explicitly disabled. This bypasses security controls, allowing the attacker to reset the client's secret and potentially regain privileged API access. The primary impact includes unauthorized information disclosure and potential integrity compromise.",
+  "ranges": [
+   "< 26.6.4"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-r7rc-c989-86g6"
+ },
+ {
+  "ghsa": "GHSA-4q93-v92x-p89f",
+  "cve": "CVE-2026-9791",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-28T06:31:09Z",
+  "summary": "Keycloak Vulnerable to Incorrect Authorization",
+  "description": "A flaw was found in Keycloak. An authenticated user with existing organization membership can exploit this flaw by accessing user-facing APIs, such as the account API or by requesting an OpenID Connect (OIDC) token with the 'organization' scope. This allows organization metadata to be disclosed in tokens, even after an administrator has explicitly disabled the Organizations feature, potentially leading to incorrect authorization decisions by resource servers.",
+  "ranges": [
+   ">= 26.5.0, < 26.6.3",
+   "<= 26.4.7"
+  ],
+  "components": [
+   "org.keycloak:keycloak-server-spi-private",
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-4q93-v92x-p89f"
+ },
+ {
+  "ghsa": "GHSA-33j3-g875-37rp",
+  "cve": "CVE-2026-9792",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-28T06:31:09Z",
+  "summary": "Keycloak Vulnerable to Improper Handling of Insufficient Permissions or Privilege",
+  "description": "A flaw was found in Keycloak's Client Policies, specifically within the `org.keycloak.protocol.oidc` component. When certain condition providers (client-type, client-roles, client-attributes, client-scopes) are used to enforce security restrictions, the `reject-ropc-grant` executor is silently bypassed. This allows an unauthenticated remote attacker to obtain tokens via a Resource Owner Password Credentials (ROPC) grant, even when a policy is explicitly configured to block it. This bypass can lead to unauthorized access and information disclosure.",
+  "ranges": [
+   ">= 26.5.0, < 26.6.3",
+   "<= 26.4.7"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-33j3-g875-37rp"
+ },
+ {
+  "ghsa": "GHSA-p3v8-fm5p-v84h",
+  "cve": "CVE-2026-9793",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-28T06:31:09Z",
+  "summary": "Keycloak has an Improper Verification of Cryptographic Signature issue",
+  "description": "A flaw was found in Keycloak. When a JSON Web Encryption (JWE) encrypted request object is submitted, Keycloak may incorrectly process unsigned claims if the decrypted content is raw JSON, bypassing the configured signature policy. This allows a remote attacker to submit unauthorized claims, leading to a compromise of data integrity within the OpenID Connect (OIDC) authorization flow. While a redirect URI allowlist acts as a compensating control, this vulnerability violates OIDC Core and Financial-grade API (FAPI) signing requirements.",
+  "ranges": [
+   "<= 26.6.4"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-p3v8-fm5p-v84h"
+ },
+ {
+  "ghsa": "GHSA-fqjh-8322-vgrv",
+  "cve": "CVE-2026-9794",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-28T06:31:09Z",
+  "summary": "Keycloak Generates an Error Message Containing Sensitive Information",
+  "description": "A flaw was found in Keycloak. A remote, unauthenticated attacker can exploit this vulnerability by sending specially crafted SOAP requests to the SAML ECP (Security Assertion Markup Language Enhanced Client or Proxy) endpoint with varying client IDs. By observing distinct faultstrings in the responses, the attacker can determine the client's protocol type, leading to information disclosure.",
+  "ranges": [
+   "<= 26.4.7",
+   ">= 26.5.0, < 26.6.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-fqjh-8322-vgrv"
+ },
+ {
+  "ghsa": "GHSA-32h4-44jj-c5vx",
+  "cve": "CVE-2026-9795",
+  "severity": "high",
+  "score": 7.3,
+  "vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:R/S:C/C:H/I:H/A:N",
+  "published": "2026-06-26T22:51:21Z",
+  "summary": "Privilege escalation via improper scope mapping enforcement",
+  "description": "### Description\r\nA flaw was found in Keycloak's Fine-Grained Admin Permissions (FGAPv2) feature. An administrator with limited client management permissions can exploit this vulnerability to assign any realm role, including highly privileged roles, to a client's scope mapping. This bypasses intended security controls, allowing the injected role to be projected into a user's authentication token when they access the modified client. This could lead to unauthorized privilege escalation within the Keycloak realm.",
+  "ranges": [
+   "< 26.6.4"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-32h4-44jj-c5vx"
+ },
+ {
+  "ghsa": "GHSA-q6h7-xxp7-7429",
+  "cve": "CVE-2026-9798",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-28T06:31:09Z",
+  "summary": "Keycloak has an Authentication Bypass by Primary Weakness",
+  "description": "A flaw was found in Keycloak, an open-source identity and access management solution. When a user account is temporarily locked due to repeated failed login attempts, an attacker with valid client credentials can exploit the Client-Initiated Backchannel Authentication (CIBA) flow to bypass this brute-force protection. This allows continued authentication attempts and token issuance even when the account should be locked, potentially enabling further unauthorized access attempts.",
+  "ranges": [
+   "<= 26.4.7",
+   ">= 26.5.0, <= 26.6.4"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-q6h7-xxp7-7429"
+ },
+ {
+  "ghsa": "GHSA-w3p3-7cjg-vgfw",
+  "cve": "CVE-2026-9799",
+  "severity": "medium",
+  "score": 4.6,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:L/A:N",
+  "published": "2026-06-26T22:51:12Z",
+  "summary": "Unauthorized access to resources via uma permission ticket bypass",
+  "description": "### Description\r\nA flaw was found in org.keycloak.authorization. An authenticated user with a granted User-Managed Access (UMA) permission ticket for one resource can exploit this by using a specific permission request prefix to bypass per-resource access control. This allows the user to gain unauthorized access to all resources of that type within the same resource server, even if they do not have a ticket for those specific resources. This vulnerability requires the resource server to be configured in PERMISSIVE policy enforcement mode and affects typed resources with ownerManagedAccess enabled, where no explicit policy protects the resource type. The primary consequence is unauthorized information disclosure or modification of resources.",
+  "ranges": [
+   "< 26.6.4"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-w3p3-7cjg-vgfw"
+ },
+ {
+  "ghsa": "GHSA-f5p5-6xmx-p252",
+  "cve": "CVE-2026-9800",
+  "severity": "high",
+  "score": 8.1,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+  "published": "2026-06-26T22:50:55Z",
+  "summary": "Authorization bypass via incorrect uri comparison",
+  "description": "### Description\r\nA flaw was found in Keycloak Policy Enforcer. This vulnerability allows any authenticated user to bypass all authorization policies, including role, scope, and User-Managed Access (UMA) permission checks. By including the configured access-denied page path within a request URL, either as a path segment or a query parameter, an attacker can gain unauthorized access to protected resources.",
+  "ranges": [
+   "< 26.6.4",
+   "< 26.0.10"
+  ],
+  "components": [
+   "org.keycloak:keycloak-policy-enforcer",
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-f5p5-6xmx-p252"
+ },
+ {
+  "ghsa": "GHSA-f6r7-6w34-x2gp",
+  "cve": "CVE-2026-9801",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-28T06:31:10Z",
+  "summary": "Keycloak Vulnerable to Improper Validation of Specified Quantity in Input",
+  "description": "A flaw was found in Keycloak. A remote attacker with high privileges, such as a realm administrator configuring a malicious Lightweight Directory Access Protocol (LDAP) server or an attacker compromising an upstream LDAP server, could exploit this vulnerability. By sending a malformed LDAP password policy response during a password authentication request, the attacker can trigger an OutOfMemoryError. This causes the Keycloak Java Virtual Machine (JVM) to terminate, leading to a denial of service (DoS) for all realms on the affected node.",
+  "ranges": [
+   "< 26.6.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-ldap-federation"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-f6r7-6w34-x2gp"
+ },
+ {
+  "ghsa": "GHSA-v5g5-wwmp-jppw",
+  "cve": "CVE-2026-9802",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-28T06:31:10Z",
+  "summary": "Keycloak has Insufficient Session Expiration",
+  "description": "A flaw was found in Keycloak. When revokeRefreshToken=true is enabled and persistent session storage is in use, a server restart can reset internal timing mechanisms. This allows a remote attacker, who has previously captured a user's refresh token, to replay that token even after it has been revoked. Successful exploitation grants the attacker unauthorized access to the victim's account, potentially leading to information disclosure or privilege escalation.",
+  "ranges": [
+   "<= 26.4.7",
+   ">= 26.5.0, < 26.6.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-v5g5-wwmp-jppw"
+ },
+ {
+  "ghsa": "GHSA-cpf7-j4cf-vqx4",
+  "cve": "CVE-2026-9803",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "published": "2026-05-28T06:31:10Z",
+  "summary": "Keycloak has an Out-of-bounds Read",
+  "description": "A flaw was found in Keycloak's ClientRegistrationAuth component. A remote unauthenticated attacker can exploit this vulnerability by sending a specially crafted POST request with a malformed 'Authorization: Bearer' header to any client registration endpoint. This can lead to an ArrayIndexOutOfBoundsException, causing the server to return an HTTP 500 error and resulting in a Denial of Service (DoS) for the affected service.",
+  "ranges": [
+   "<= 26.4.7",
+   ">= 26.5.0, < 26.6.3"
+  ],
+  "components": [
+   "org.keycloak:keycloak-services"
+  ],
+  "patched": [],
+  "cwes": [],
+  "url": "https://osv.dev/vulnerability/GHSA-cpf7-j4cf-vqx4"
+ }
+]

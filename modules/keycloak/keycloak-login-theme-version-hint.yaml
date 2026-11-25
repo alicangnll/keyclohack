@@ -1,0 +1,43 @@
+id: keycloak-login-theme-version-hint
+info:
+  name: Login page theme resource indicates the Keycloak generation
+  severity: info
+  category: recon
+  tags: [keycloak, version, theme, recon]
+  description: |
+    The login page references a versioned theme resource directory. Keycloak
+    ships login/keycloak.v2 since release 19, admin/keycloak.v2 since release
+    19 (only built-in from 21) and the account/keycloak.v3 theme since release
+    21.1 (default from 24, only built-in from 25). The extracted theme names
+    are useful fingerprint hints, but resource hashes are NOT version numbers.
+  impact: |
+    Theme names narrow the product generation for an attacker. This is an
+    informational observation, not a vulnerability by itself.
+  remediation: |
+    No action required for the disclosure itself. Consider a custom theme only
+    if branding requires it; do not treat theme names as a substitute for
+    keeping the server patched.
+  references:
+    - https://www.keycloak.org/docs/latest/server_admin/#_themes
+http:
+  - method: GET
+    path: "/realms/{{realm}}/protocol/openid-connect/auth?client_id=account&redirect_uri={{base_url}}/realms/{{realm}}/account/&response_type=code&scope=openid&state=keyclohack"
+    follow_redirects: true
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: regex
+        part: body
+        regex: ["(login|account)/[A-Za-z0-9._-]+/(css|js|img)/"]
+    extractors:
+      - type: regex
+        name: login_theme
+        part: body
+        group: 1
+        regex: ["login/([A-Za-z0-9._-]+)/"]
+      - type: regex
+        name: account_theme
+        part: body
+        group: 1
+        regex: ["account/([A-Za-z0-9._-]+)/"]

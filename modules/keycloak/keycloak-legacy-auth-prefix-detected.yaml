@@ -1,0 +1,33 @@
+id: keycloak-legacy-auth-prefix-detected
+info:
+  name: Legacy /auth context path is served in addition to the modern root path
+  severity: info
+  category: recon
+  tags: [keycloak, version, auth-prefix, recon]
+  description: |
+    The realm discovery document is also reachable under the legacy /auth
+    context path. WildFly style deployments (Keycloak 16 and older) used
+    /auth/realms/... by default; modern Quarkus deployments only do so when
+    the --http-relative-path option or a reverse proxy rewrite adds the
+    prefix.
+  impact: |
+    The legacy prefix is a fingerprint hint and can create duplicate,
+    inconsistently protected endpoint paths that path based access rules miss.
+  remediation: |
+    Remove the legacy /auth rewrite unless an application still depends on
+    it, and keep one canonical context path.
+  references:
+    - https://www.keycloak.org/server/hostname
+http:
+  - method: GET
+    path: "/auth/realms/{{realm}}/.well-known/openid-configuration"
+    headers:
+      Accept: "application/json"
+    follow_redirects: false
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        part: body
+        words: ["issuer"]

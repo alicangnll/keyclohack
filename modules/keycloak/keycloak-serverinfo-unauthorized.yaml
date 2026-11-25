@@ -1,0 +1,39 @@
+id: keycloak-serverinfo-unauthorized
+info:
+  name: Unauthenticated access to the admin serverinfo endpoint
+  severity: critical
+  category: misconfig
+  tags: [keycloak, admin, serverinfo, info-disclosure]
+  description: |
+    The admin serverinfo endpoint returned its JSON document without an
+    administrative session. The document discloses the exact Keycloak
+    version, the JVM, the operating system and the server uptime.
+  impact: |
+    An unauthenticated attacker learns the exact product version and can pick
+    matching public exploits far more reliably. The response can also disclose
+    internal paths and runtime details.
+  remediation: |
+    Require authentication for the /admin endpoints at the reverse proxy or
+    firewall, and keep Keycloak patched. The serverinfo endpoint should never
+    be reachable from untrusted networks without a session.
+  references:
+    - https://www.keycloak.org/docs/latest/server_admin/
+http:
+  - method: GET
+    path: "/admin/serverinfo"
+    headers:
+      Accept: "application/json"
+    follow_redirects: false
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        part: body
+        words: ["systemInfo"]
+    extractors:
+      - type: regex
+        name: version
+        part: body
+        group: 1
+        regex: ['"version":"([^"]+)"']

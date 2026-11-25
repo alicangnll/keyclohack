@@ -1,0 +1,122 @@
+package httpclient
+
+import (
+	"context"
+	"log/slog"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
+	"sync/atomic"
+	"testing"
+	"time"
+)
+
+func newClient(t *testing.T) *Client {
+	t.Helper()
+	c, err := New(Options{Timeout: 5 * time.Second, Retries: 1, Log: slog.Default()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(c.CloseIdleConnections)
+	return c
+}
+
+func TestRetryOnTransientStatus(t *testing.T) {
+	var calls atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if calls.Add(1) == 1 {
+			w.WriteHeader(http.StatusServiceUnavailable)
+			return
+		}
+		_, _ = w.Write([]byte("ok"))
+	}))
+	defer srv.Close()
+	c := newClient(t)
+	resp, err := c.Get(context.Background(), srv.URL)
+	if err != nil {
+		t.Fatalf("Get: %v", err)
+	}
+	if resp.Status != http.StatusOK || resp.Text() != "ok" {
+		t.Fatalf("unexpected response: status=%d body=%q", resp.Status, resp.Text())
+	}
+	if calls.Load() != 2 {
+		t.Fatalf("expected 2 attempts, got %d", calls.Load())
+	}
+}
+
+func TestCache(t *testing.T) {
+	var calls atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		calls.Add(1)
+		_, _ = w.Write([]byte("cached"))
+	}))
+	defer srv.Close()
+	client, err := New(Options{Timeout: 5 * time.Second, CacheTTL: time.Minute, Log: slog.Default()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer client.CloseIdleConnections()
+	for i := 0; i < 3; i++ {
+		if _, err := client.Get(context.Background(), srv.URL); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if calls.Load() != 1 {
+		t.Fatalf("expected 1 upstream call, got %d", calls.Load())
+	}
+	if client.Stats().CacheHits != 2 {
+		t.Fatalf("expected 2 cache hits, got %d", client.Stats().CacheHits)
+	}
+}
+
+func TestRedirectControl(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/start" {
+			http.Redirect(w, r, "/final", http.StatusFound)
+			return
+		}
+		_, _ = w.Write([]byte("final"))
+	}))
+	defer srv.Close()
+	c := newClient(t)
+	resp, err := c.Get(context.Background(), srv.URL+"/start", WithFollowRedirects(false))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.Status != http.StatusFound || resp.Location() == "" {
+		t.Fatalf("expected raw redirect, got status=%d location=%q", resp.Status, resp.Location())
+	}
+	resp, err = c.Get(context.Background(), srv.URL+"/start", WithFollowRedirects(true))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.Status != http.StatusOK || resp.Text() != "final" {
+		t.Fatalf("expected followed redirect, got status=%d body=%q", resp.Status, resp.Text())
+	}
+}
+
+func TestPostForm(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_ = r.ParseForm()
+		if r.Form.Get("grant_type") != "password" {
+			w.WriteHeader(http.StatusBadRequest)
+			return
+		}
+		_, _ = w.Write([]byte("token"))
+	}))
+	defer srv.Close()
+	c := newClient(t)
+	resp, err := c.PostForm(context.Background(), srv.URL, url.Values{"grant_type": {"password"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.Status != http.StatusOK || resp.Text() != "token" {
+		t.Fatalf("unexpected response: %d %q", resp.Status, resp.Text())
+	}
+}
+
+func TestInvalidProxy(t *testing.T) {
+	if _, err := New(Options{Proxy: "://bad", Log: slog.Default()}); err == nil {
+		t.Fatal("expected error for invalid proxy")
+	}
+}

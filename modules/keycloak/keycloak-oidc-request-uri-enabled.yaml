@@ -1,0 +1,34 @@
+id: keycloak-oidc-request-uri-enabled
+info:
+  name: Authorization endpoint accepts request_uri (OIDC request object by reference)
+  severity: info
+  category: recon
+  tags: [keycloak, oidc, request-uri, ssrf, recon]
+  description: |
+    The realm discovery document reports request_uri_parameter_supported=true,
+    so authorization requests may pass a request object by reference. On
+    Keycloak releases before 13.0.0 this parameter could be abused for blind
+    SSRF (CVE-2020-10770). Current releases require the request_uri to be
+    registered first (require_request_uri_registration).
+  impact: |
+    If request_uri registration is not enforced, the server may fetch an
+    attacker supplied URL. This is an informational observation on patched
+    releases.
+  remediation: |
+    Keep Keycloak at 13.0.0 or later, and keep request_uri registration
+    enforced so clients must pre-register their request objects.
+  references:
+    - https://github.com/advisories/GHSA-jh7q-5mwf-qvhw
+http:
+  - method: GET
+    path: "/realms/{{realm}}/.well-known/openid-configuration"
+    headers:
+      Accept: "application/json"
+    follow_redirects: false
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: json
+        path: "request_uri_parameter_supported"
+        value: "true"

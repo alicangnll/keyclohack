@@ -1,0 +1,17 @@
+// Package checks wires the built-in native modules into the registry.
+package checks
+
+import (
+	"github.com/hakanyavuz/keyclohack/internal/checks/vuln"
+	"github.com/hakanyavuz/keyclohack/internal/module"
+)
+
+// Modules returns all native modules bundled with keyclohack.
+func Modules() []module.Module {
+	out := make([]module.Module, 0, 16)
+	out = append(out, reconModules()...)
+	out = append(out, configModules()...)
+	out = append(out, &cveDatabase{})
+	out = append(out, vuln.Modules()...)
+	return out
+}

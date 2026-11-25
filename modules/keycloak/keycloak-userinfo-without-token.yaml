@@ -1,0 +1,32 @@
+id: keycloak-userinfo-without-token
+info:
+  name: OIDC userinfo endpoint returns claims without an access token
+  severity: high
+  category: misconfig
+  tags: [keycloak, oidc, userinfo, authentication]
+  description: |
+    The OpenID Connect userinfo endpoint answered with a successful JSON
+    document without an Authorization header. It should always answer
+    401 Unauthorized with a WWW-Authenticate challenge when no bearer token
+    is supplied.
+  impact: |
+    If claims are exposed without authentication, personal data of users or
+    service accounts is disclosed to anyone who can reach the endpoint.
+  remediation: |
+    Inspect any reverse proxy or custom extension that rewrites or forwards
+    requests to /realms/{realm}/protocol/openid-connect/userinfo, and restore
+    the standard Keycloak authentication requirement.
+  references:
+    - https://www.keycloak.org/docs/latest/securing_apps/#_userinfo_endpoint
+http:
+  - method: GET
+    path: "/realms/{{realm}}/protocol/openid-connect/userinfo"
+    headers:
+      Accept: "application/json"
+    follow_redirects: false
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: json
+        path: "sub"

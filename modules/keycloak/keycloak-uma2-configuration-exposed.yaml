@@ -1,0 +1,35 @@
+id: keycloak-uma2-configuration-exposed
+info:
+  name: UMA 2.0 discovery document is published
+  severity: info
+  category: recon
+  tags: [keycloak, uma, discovery, recon]
+  description: |
+    The realm publishes the User-Managed Access (UMA 2.0) discovery document
+    at /.well-known/uma2-configuration. It advertises the UMA authorization,
+    token, resource registration and permission endpoints.
+  impact: |
+    The document expands the exposed authorization surface inventory. It is
+    published by default and is not a vulnerability by itself.
+  remediation: |
+    No action required unless UMA is unused; in that case remove UMA
+    resources and clients to keep the surface minimal.
+  references:
+    - https://www.keycloak.org/docs/latest/authorization_services/
+http:
+  - method: GET
+    path: "/realms/{{realm}}/.well-known/uma2-configuration"
+    headers:
+      Accept: "application/json"
+    follow_redirects: false
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        part: body
+        words: ["issuer"]
+    extractors:
+      - type: json
+        name: uma_issuer
+        path: "issuer"

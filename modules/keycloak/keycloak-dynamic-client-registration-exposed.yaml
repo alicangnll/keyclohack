@@ -1,0 +1,42 @@
+id: keycloak-dynamic-client-registration-exposed
+info:
+  name: Dynamic client registration parses anonymous metadata requests (exposure note)
+  severity: info
+  category: recon
+  tags: [keycloak, dcr, registration, oidc, exposure]
+  description: |
+    Informational exposure note, not a proven vulnerability. The dynamic client
+    registration (DCR) endpoint parsed an unauthenticated JSON metadata request
+    and rejected it with a JSON deserialization error. Keycloak applies client
+    registration policies after JSON parsing, so this response only shows that
+    the endpoint is deployed and reachable without an initial access token; it
+    does not show that anonymous clients can be created. Whether that is
+    possible depends entirely on the realm Client Registration policies. This
+    check deliberately never submits a valid client representation because that
+    could create a client on the server.
+  impact: |
+    No direct impact is demonstrated by the observation. If the realm Client
+    Registration policies allow anonymous requests, any internet user could
+    register OIDC clients and abuse the realm, for example with token exchange,
+    redirect based attacks or malicious protocol mappers. Review the policies.
+  remediation: |
+    Review Realm Settings > Client Registration policies. Keep the Trusted
+    Hosts policy restrictive and require an initial access token when dynamic
+    client registration is not needed.
+  references:
+    - https://www.keycloak.org/docs/latest/securing_apps/#_client_registration
+http:
+  - method: POST
+    path: "/realms/{{realm}}/clients-registrations/default"
+    headers:
+      Content-Type: "application/json"
+      Accept: "application/json"
+    body: '{"keyclohack_canary":"probe"}'
+    follow_redirects: false
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [400]
+      - type: word
+        part: body
+        words: ["Invalid json representation"]

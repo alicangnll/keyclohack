@@ -1,0 +1,35 @@
+id: keycloak-oauth-oob-endpoint-present
+info:
+  name: Deprecated OAuth out-of-band (oauth/oob) endpoint is served
+  severity: info
+  category: recon
+  tags: [keycloak, oidc, oob, recon]
+  description: |
+    The legacy oauth/oob error endpoint answered with a Keycloak JSON error
+    instead of a 404, which means the deprecated out-of-band flow handler is
+    still deployed. The handler was the attack surface of CVE-2022-4137
+    (reflected XSS through the error parameter).
+  impact: |
+    Legacy OAuth handlers increase the attack surface of the deployment and
+    may not receive the same security review as current endpoints.
+  remediation: |
+    Upgrade to a current Keycloak release where the deprecated OAuth 1.0a
+    out-of-band endpoints are removed.
+  references:
+    - https://github.com/advisories/GHSA-9hhc-pj4w-w5rv
+http:
+  - method: GET
+    path: "/realms/{{realm}}/protocol/openid-connect/oauth/oob"
+    follow_redirects: false
+    headers:
+      Accept: "application/json"
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [500]
+      - type: header
+        key: Content-Type
+        regex: ["json"]
+      - type: word
+        part: body
+        words: ["unknown_error"]

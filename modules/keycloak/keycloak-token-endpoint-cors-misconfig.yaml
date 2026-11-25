@@ -1,0 +1,39 @@
+id: keycloak-token-endpoint-cors-misconfig
+info:
+  name: Token endpoint reflects an arbitrary Origin with credentials
+  severity: medium
+  category: misconfig
+  tags: [keycloak, oidc, cors, token]
+  description: |
+    A cross-origin request to the token endpoint answered with an
+    Access-Control-Allow-Origin header that echoed the attacker controlled
+    Origin together with Access-Control-Allow-Credentials: true. A default
+    Keycloak only echoes an Origin during OPTIONS preflight; reflecting it on
+    the actual token response means any website could read token responses for
+    a logged-in user.
+  impact: |
+    A malicious website could obtain access and refresh tokens of a signed-in
+    user from a browser, leading to account takeover of the connected clients.
+  remediation: |
+    Review the Web Origins setting of the realm clients and remove wildcard
+    entries. Keep CORS restricted to the known application origins and never
+    combine a reflected origin with credentials.
+  references:
+    - https://www.keycloak.org/docs/latest/server_admin/#_oidc_clients
+http:
+  - method: POST
+    path: "/realms/{{realm}}/protocol/openid-connect/token"
+    headers:
+      Origin: "https://keyclohack.invalid"
+      Content-Type: "application/x-www-form-urlencoded"
+      Accept: "application/json"
+    body: "grant_type=password&client_id=account&username=keyclohack-probe&password=keyclohack-probe"
+    follow_redirects: false
+    matchers_condition: and
+    matchers:
+      - type: header
+        key: Access-Control-Allow-Origin
+        regex: ["^https://keyclohack[.]invalid$"]
+      - type: header
+        key: Access-Control-Allow-Credentials
+        regex: ["true"]

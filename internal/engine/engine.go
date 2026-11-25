@@ -1,0 +1,366 @@
+// Package engine orchestrates target discovery, module execution and reporting.
+package engine
+
+import (
+	"context"
+	"fmt"
+	"log/slog"
+	"sort"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/hakanyavuz/keyclohack/internal/brute"
+	"github.com/hakanyavuz/keyclohack/internal/build"
+	"github.com/hakanyavuz/keyclohack/internal/checks"
+	"github.com/hakanyavuz/keyclohack/internal/config"
+	"github.com/hakanyavuz/keyclohack/internal/httpclient"
+	"github.com/hakanyavuz/keyclohack/internal/model"
+	"github.com/hakanyavuz/keyclohack/internal/module"
+	"github.com/hakanyavuz/keyclohack/internal/target"
+	embedded "github.com/hakanyavuz/keyclohack/modules"
+)
+
+// Engine runs scans against Keycloak targets.
+type Engine struct {
+	opts config.Options
+	log  *slog.Logger
+	reg  *module.Registry
+}
+
+// New builds an engine and loads native plus YAML modules.
+func New(opts config.Options, log *slog.Logger) (*Engine, error) {
+	if log == nil {
+		log = slog.Default()
+	}
+	opts.Normalize()
+	reg := module.NewRegistry()
+	if err := reg.RegisterAll(checks.Modules()...); err != nil {
+		return nil, fmt.Errorf("register native modules: %w", err)
+	}
+	if !opts.NoEmbeddedModules {
+		n, err := reg.LoadYAMLFS(embedded.FS, "keycloak")
+		if err != nil {
+			return nil, fmt.Errorf("load embedded YAML modules: %w", err)
+		}
+		log.Debug("loaded embedded YAML modules", "count", n)
+	}
+	for _, dir := range opts.ModuleDirs {
+		n, err := reg.LoadYAMLDir(dir)
+		if err != nil {
+			return nil, fmt.Errorf("load modules from %s: %w", dir, err)
+		}
+		log.Info("loaded custom modules", "dir", dir, "count", n)
+	}
+	log.Debug("module registry ready", "modules", reg.Len())
+	return &Engine{opts: opts, log: log, reg: reg}, nil
+}
+
+// Registry exposes the loaded modules (used by the modules command).
+func (e *Engine) Registry() *module.Registry { return e.reg }
+
+// Scan scans one target URL.
+func (e *Engine) Scan(ctx context.Context, rawURL string) (*model.Report, error) {
+	started := time.Now()
+	report := &model.Report{
+		Tool:      "keyclohack",
+		Version:   build.Version,
+		StartedAt: started,
+		Target:    model.TargetInfo{URL: rawURL},
+	}
+	client, err := httpclient.New(httpclient.Options{
+		Timeout:         e.opts.Timeout(),
+		Retries:         e.opts.Retries,
+		Insecure:        e.opts.Insecure,
+		Proxy:           e.opts.Proxy,
+		Headers:         e.opts.Headers,
+		UserAgent:       e.opts.UserAgent,
+		FollowRedirects: e.opts.FollowRedirects,
+		MaxRedirects:    e.opts.MaxRedirects,
+		RateLimit:       e.opts.RateLimit,
+		CacheTTL:        e.opts.CacheTTL(),
+		MaxBodyBytes:    e.opts.MaxBodyBytes,
+		Verbose:         e.opts.Verbose,
+		Debug:           e.opts.Debug,
+		Log:             e.log,
+	})
+	if err != nil {
+		return nil, fmt.Errorf("create http client: %w", err)
+	}
+	defer client.CloseIdleConnections()
+
+	t, err := target.New(rawURL, client, e.log.With("target", rawURL))
+	if err != nil {
+		return nil, err
+	}
+	if err := target.Discover(ctx, t, &e.opts); err != nil {
+		report.FinishedAt = time.Now()
+		report.Errors = append(report.Errors, err.Error())
+		report.Finalize()
+		return report, err
+	}
+	report.Target = t.Info()
+	tc := &module.Context{
+		Target:  t,
+		HTTP:    client,
+		Options: &e.opts,
+		Log:     e.log,
+	}
+
+	// Core brute-force phase (opt-in) runs before modules so that a recovered
+	// admin token can unlock the exact version and authenticated checks.
+	if e.opts.Brute.Enabled {
+		e.runBrute(ctx, t, tc, report)
+		report.Target = t.Info()
+	}
+
+	modules := e.selectModules()
+	e.log.Info("running modules", "count", len(modules), "concurrency", e.opts.Concurrency)
+	results := e.runModules(ctx, tc, modules)
+	for _, res := range results {
+		report.Modules = append(report.Modules, res.run)
+		if res.err != nil {
+			report.Errors = append(report.Errors, fmt.Sprintf("%s: %v", res.run.ID, res.err))
+			continue
+		}
+		report.Findings = append(report.Findings, res.findings...)
+	}
+	report.Findings = e.filterFindingsBySeverity(report.Findings)
+	report.Findings = dropSupersededVersionFindings(report.Findings)
+	sort.Slice(report.Modules, func(i, j int) bool { return report.Modules[i].ID < report.Modules[j].ID })
+	report.Target = t.Info()
+	report.FinishedAt = time.Now()
+	report.Finalize()
+	e.log.Info("scan finished",
+		"target", rawURL,
+		"findings", report.Stats.Total,
+		"critical", report.Stats.Critical,
+		"high", report.Stats.High,
+		"duration", report.DurationMS)
+	return report, nil
+}
+
+// ScanAll scans multiple targets sequentially.
+func (e *Engine) ScanAll(ctx context.Context, urls []string) ([]*model.Report, []error) {
+	var reports []*model.Report
+	var errs []error
+	for _, u := range urls {
+		rep, err := e.Scan(ctx, u)
+		if rep != nil {
+			reports = append(reports, rep)
+		}
+		if err != nil {
+			errs = append(errs, fmt.Errorf("%s: %w", u, err))
+		}
+	}
+	return reports, errs
+}
+
+type moduleResult struct {
+	run      model.ModuleRun
+	findings []*model.Finding
+	err      error
+}
+
+func (e *Engine) runModules(ctx context.Context, tc *module.Context, modules []module.Module) []moduleResult {
+	if len(modules) == 0 {
+		return nil
+	}
+	workers := e.opts.Concurrency
+	if workers > len(modules) {
+		workers = len(modules)
+	}
+	if workers < 1 {
+		workers = 1
+	}
+	jobs := make(chan module.Module)
+	results := make(chan moduleResult, len(modules))
+	var wg sync.WaitGroup
+	for i := 0; i < workers; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for m := range jobs {
+				results <- e.runModule(ctx, tc, m)
+			}
+		}()
+	}
+	go func() {
+		for _, m := range modules {
+			jobs <- m
+		}
+		close(jobs)
+		wg.Wait()
+		close(results)
+	}()
+	out := make([]moduleResult, 0, len(modules))
+	for res := range results {
+		out = append(out, res)
+	}
+	return out
+}
+
+func (e *Engine) runModule(ctx context.Context, tc *module.Context, m module.Module) (res moduleResult) {
+	info := m.Info()
+	res.run = model.ModuleRun{ID: info.ID, Name: info.Name}
+	start := time.Now()
+	timeout := time.Duration(e.opts.TimeoutSeconds*3+30) * time.Second
+	runCtx, cancel := context.WithTimeout(ctx, timeout)
+	defer cancel()
+	defer func() {
+		res.run.Duration = time.Since(start)
+		if r := recover(); r != nil {
+			res.err = fmt.Errorf("panic: %v", r)
+			e.log.Error("module panicked", "module", info.ID, "panic", r)
+		}
+	}()
+	findings, err := m.Run(runCtx, tc)
+	if err != nil {
+		res.err = err
+		return res
+	}
+	for _, f := range findings {
+		if f == nil {
+			continue
+		}
+		if verr := f.Validate(); verr != nil {
+			e.log.Warn("dropping invalid finding", "module", info.ID, "error", verr)
+			continue
+		}
+		if f.Category == "" {
+			f.Category = info.Category
+		}
+		if f.Confidence == "" {
+			f.Confidence = model.Firm
+		}
+		res.findings = append(res.findings, f)
+	}
+	res.run.Findings = len(res.findings)
+	return res
+}
+
+func (e *Engine) runBrute(ctx context.Context, t *target.Target, tc *module.Context, report *model.Report) {
+	start := time.Now()
+	run := model.ModuleRun{ID: "core-brute", Name: "Credential brute force"}
+	defer func() {
+		run.Duration = time.Since(start)
+		report.Modules = append(report.Modules, run)
+	}()
+	e.log.Info("starting brute force", "mode", e.opts.Brute.Mode, "realm", t.Realm)
+	res, err := brute.Run(ctx, tc, e.opts.Brute)
+	if err != nil {
+		run.Error = err.Error()
+		report.Errors = append(report.Errors, "brute: "+err.Error())
+		return
+	}
+	if res == nil {
+		run.Skipped = "no result"
+		return
+	}
+	if len(res.Notes) > 0 {
+		e.log.Debug("brute force notes", "notes", strings.Join(res.Notes, " | "))
+		if res.Finding == nil {
+			run.Skipped = strings.Join(res.Notes, "; ")
+		}
+	}
+	if res.Finding != nil {
+		report.Findings = append(report.Findings, res.Finding)
+		run.Findings = 1
+	}
+	if res.Success && res.AccessToken != "" {
+		t.AdminToken = res.AccessToken
+		t.Authenticated = true
+		if _, serr := t.ProbeServerInfo(ctx); serr != nil {
+			e.log.Debug("brute token cannot read serverinfo", "error", serr)
+		} else {
+			e.log.Info("exact Keycloak version recovered with brute-forced credentials", "version", t.VersionString())
+		}
+	}
+}
+
+// filterFindingsBySeverity drops findings whose severity is not selected.
+func (e *Engine) filterFindingsBySeverity(findings []*model.Finding) []*model.Finding {
+	if len(e.opts.Severities) == 0 {
+		return findings
+	}
+	allowed := map[model.Severity]bool{}
+	for _, s := range e.opts.Severities {
+		if sev, err := model.ParseSeverity(s); err == nil {
+			allowed[sev] = true
+		}
+	}
+	if len(allowed) == 0 {
+		return findings
+	}
+	out := findings[:0]
+	for _, f := range findings {
+		if f != nil && allowed[f.Severity] {
+			out = append(out, f)
+		}
+	}
+	return out
+}
+
+// dropSupersededVersionFindings removes version-based CVE database findings
+// when an active module already reported the same CVE with stronger evidence.
+func dropSupersededVersionFindings(findings []*model.Finding) []*model.Finding {
+	active := map[string]bool{}
+	for _, f := range findings {
+		if f == nil || f.Extracted["source"] == "cvedb" {
+			continue
+		}
+		for _, cve := range f.CVEs {
+			active[strings.ToUpper(cve)] = true
+		}
+	}
+	if len(active) == 0 {
+		return findings
+	}
+	out := findings[:0]
+	for _, f := range findings {
+		if f != nil && f.Extracted["source"] == "cvedb" {
+			covered := false
+			for _, cve := range f.CVEs {
+				if active[strings.ToUpper(cve)] {
+					covered = true
+					break
+				}
+			}
+			if covered {
+				continue
+			}
+		}
+		out = append(out, f)
+	}
+	return out
+}
+
+func (e *Engine) selectModules() []module.Module {
+	sel := module.Selection{
+		Include:     e.opts.Modules,
+		Exclude:     e.opts.ExcludeModules,
+		Tags:        e.opts.Tags,
+		ExcludeTags: e.opts.ExcludeTags,
+		Unsafe:      e.opts.Unsafe,
+	}
+	all := e.reg.Filter(sel)
+	if len(e.opts.Severities) == 0 {
+		return all
+	}
+	allowed := map[model.Severity]bool{}
+	for _, s := range e.opts.Severities {
+		if sev, err := model.ParseSeverity(s); err == nil {
+			allowed[sev] = true
+		}
+	}
+	if len(allowed) == 0 {
+		return all
+	}
+	out := all[:0]
+	for _, m := range all {
+		if allowed[m.Info().Severity] {
+			out = append(out, m)
+		}
+	}
+	return out
+}

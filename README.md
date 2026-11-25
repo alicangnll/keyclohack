@@ -1,0 +1,411 @@
+# keyclohack
+
+**Modular Keycloak security scanner written in Go — wpscan / nuclei style.**
+
+keyclohack discovers a Keycloak deployment, fingerprints its version, tests it for known
+CVEs and dangerous default configurations, optionally brute-forces weak credentials, and
+produces console, JSON, Markdown, HTML and SARIF reports.
+
+Checks are **modules**: native Go modules for multi-step exploit-like verification, and
+nuclei-style **YAML modules** that can be added without rebuilding the binary. When a new
+Keycloak CVE appears you can drop a YAML file into a module directory (or refresh the
+embedded CVE database) instead of changing the scanner.
+
+> Usage is restricted to systems you are authorized to test. See [Legal](#legal).
+
+---
+
+## Highlights
+
+- **Modular by design** — 35 built-in checks (22 native, 13 YAML), YAML modules loaded at startup, additional
+  module directories at runtime, plus an embedded CVE advisory database you can refresh
+  with one script.
+- **Real CVE verification where it is safe** — e.g. CVE-2026-18963 (unauthenticated
+  account takeover in Keycloak 26.x) is verified with the public PoC's non-destructive
+  `--check` chain: no email is sent, no password is set, no account is touched.
+- **Version-based CVE audit** — fingerprints the exact version (via authenticated
+  `/admin/serverinfo`, admin credentials or brute-forced credentials) and correlates it
+  against **188 Keycloak CVEs** (GHSA/OSV ranges) with zero exploit traffic.
+- **Built-in credential brute force** — small, rate-limited, opt-in, direct-grant based;
+  recovers weak admin credentials and unlocks authenticated checks.
+- **Keycloak-aware discovery** — context path (`/auth` or root), realms, OIDC clients,
+  endpoints, login/admin/account consoles, security headers, registration and reset flows.
+- **Pentest-grade reports** — colored console output, machine-readable JSON, Markdown,
+  self-contained HTML and SARIF 2.1.0 for CI/code scanning integrations.
+- **Safe by default** — no destructive checks, unsafe modules are opt-in (`--unsafe`),
+  SSRF canaries are opt-in (`--oob-url`), brute force is off unless requested.
+
+## Quick start
+
+Build from source (Go 1.24+):
+
+~~~bash
+git clone https://github.com/hakanyavuz/keyclohack.git
+cd keyclohack
+make build            # -> bin/keyclohack
+./bin/keyclohack --help
+~~~
+
+Scan a Keycloak instance:
+
+~~~bash
+# Discovery + misconfiguration + CVE checks (no credentials needed)
+keyclohack scan -u https://sso.example.com
+
+# Full run: brute force first, then all checks and reports in every format
+keyclohack scan -u https://sso.example.com \
+  --brute \
+  --show-evidence \
+  --format console,json,markdown,html,sarif \
+  --output reports/
+
+# Authenticated scan (exact version + authenticated checks)
+keyclohack scan -u https://sso.example.com --admin-user admin --admin-password 'S3cret!'
+
+# CI-friendly: fail the build when high/critical findings exist
+keyclohack scan -u https://sso.example.com --format json,sarif --fail-on high
+~~~
+
+### Try it locally
+
+A throwaway vulnerable Keycloak is included for demos:
+
+~~~bash
+docker compose -f docker-compose.demo.yml up -d
+./scripts/demo.sh     # waits, creates an intentionally vulnerable realm, scans it
+~~~
+
+The demo creates realm `demo` with open registration and weak test users, then scans
+`http://127.0.0.1:8090` with brute force enabled and writes reports to `reports/demo/`.
+Only ever run it against the local container.
+
+## Installation
+
+~~~bash
+go install github.com/hakanyavuz/keyclohack@latest   # once published
+# or
+make build && sudo install -m 0755 bin/keyclohack /usr/local/bin/keyclohack
+~~~
+
+Version metadata can be injected at build time:
+
+~~~bash
+make build VERSION=v1.0.0
+~~~
+
+## Usage
+
+### `keyclohack scan`
+
+| Flag | Description |
+|---|---|
+| `-u, --url` | Target Keycloak URL (host or full URL; `/auth` context path auto-detected) |
+| `--config` | Load a YAML configuration file (flags override its values) |
+| `--urls` / `-l, --list` | Additional targets or a file with one URL per line |
+| `--realm` | Realm(s) to test; default: discovered realms, primary is `master` or the issuer realm |
+| `--realm-wordlist`, `--client-wordlist` | Extra names for realm/client enumeration |
+| `-m, --modules` / `--exclude-modules` | Run a subset by module id/glob |
+| `--tags` / `--exclude-tags` | Filter modules by tag (`cve`, `misconfig`, `auth`, `recon`, `bruteforce`, ...) |
+| `--severity` | Only run modules / report findings with these severities |
+| `--modules-dir` | Load custom YAML modules from a directory (repeatable) |
+| `--no-embedded-modules` | Load only custom modules, skipping the embedded YAML set |
+| `--unsafe` | Allow modules that may change state (none needed for normal scanning) |
+| `-c, --concurrency` | Parallel module workers (default 8) |
+| `--timeout`, `--retries`, `--rate-limit`, `--cache-ttl`, `--max-redirects`, `--no-follow-redirects` | HTTP behaviour |
+| `--user-agent` | Custom User-Agent |
+| `-k, --insecure`, `--proxy`, `-H, --header` | TLS/proxy/header options |
+| `--admin-user`, `--admin-password`, `--admin-token`, `--admin-client-id` | Authenticated scanning |
+| `--oob-url` | Your out-of-band interaction URL for blind SSRF confirmation |
+| `--brute` + brute flags | Enable credential brute force (see below) |
+| `-o, --output` | Report directory (default `reports`) |
+| `--format` | `console,json,markdown,html,sarif` |
+| `--show-evidence` | Include HTTP request/response evidence in console output |
+| `--fail-on` | Exit code 2 if findings at/above this severity exist |
+| `--color`, `--no-banner`, `--quiet`, `-v/--verbose`, `--debug` | Output control |
+
+### `keyclohack modules`
+
+List every loaded module with severity, category, tags and source:
+native or the YAML file it came from.
+
+~~~bash
+keyclohack modules
+keyclohack modules --category cve
+keyclohack modules --tags misconfig --json
+~~~
+
+### `keyclohack version`
+
+Print tool, Go runtime and build metadata.
+
+## What gets checked
+
+### Discovery and fingerprinting
+
+- Keycloak detection, context path (`/auth` legacy vs root) and primary realm.
+- Realm enumeration (built-in list + custom wordlist) and OIDC discovery endpoints.
+- OIDC client id enumeration via the token endpoint response oracle.
+- Version fingerprinting: authenticated `/admin/serverinfo` (exact), unauthenticated
+  serverinfo exposure, console themes and logout behaviour hints.
+
+### Misconfigurations
+
+- Self-service registration enabled.
+- Password reset flow enabled (attack surface for reset-flow bugs).
+- Direct access grant (ROPC) enabled on public clients.
+- Admin console reachable, account console exposure.
+- Missing browser hardening headers (CSP/frame-ancestors, HSTS, nosniff, referrer policy).
+- Informational exposures: OIDC discovery, device flow, DCR endpoint, UMA2 config,
+  SAML descriptor, oauth/oob endpoint, permissive token CORS (review-only).
+- Admin-console path bypass tricks (`//admin;/`, `..;/`, encoded variants).
+
+### CVEs
+
+Two complementary layers:
+
+1. **Active, non-destructive checks** for CVEs that can be verified safely from the
+   outside: CVE-2026-18963 (26.x account takeover chain, `--check` only),
+   CVE-2020-10770 (blind SSRF via `request_uri`, OOB optional), CVE-2021-20323 and
+   CVE-2022-4137 (reflected XSS in DCR/oob error), CVE-2023-6134 / CVE-2023-6927
+   (`response_mode=form_post[.jwt]` XSS), CVE-2023-6291/2024-1132/2024-2419 style
+   redirect_uri bypasses via wildcard clients, CVE-2024-3656, CVE-2023-0264 and
+   CVE-2025-10939 (admin path bypass).
+2. **Version-based CVE correlation** (`core-cve-database`): once the exact version is
+   known, the scanner reports every applicable CVE from its embedded database
+   (**188 Keycloak advisories**, refreshed from GHSA + OSV) with affected ranges, CVSS,
+   remediation and advisory links. Findings are clearly labelled
+   `version-based correlation only, no exploit was attempted`. When an active check
+   proves the same CVE, the weaker version-based finding is dropped automatically.
+
+The database can be refreshed without touching code:
+
+~~~bash
+python3 scripts/update-cve-db.py    # GHSA metadata + OSV version ranges -> internal/cvedb/cves.json
+~~~
+
+Cheat-sheet CVEs with dedicated active checks: CVE-2026-18963, CVE-2020-10770,
+CVE-2021-20323, CVE-2022-4137, CVE-2023-6134, CVE-2023-6927, CVE-2023-0264,
+CVE-2024-3656. See [docs/COVERAGE.md](docs/COVERAGE.md) for the full matrix.
+
+### Credential brute force
+
+Off by default. A small, rate-limited direct-grant module:
+
+~~~bash
+keyclohack scan -u https://sso.example.com --brute
+keyclohack scan -u https://sso.example.com --brute \
+  --brute-users admin,keycloak --brute-passwords 'admin,Password1' \
+  --brute-rate 3 --brute-max-attempts 20
+~~~
+
+- Modes: `combo` (users x passwords), `spray` (one password across users),
+  `user-enum` (compare error signatures, tentative results only).
+- Embedded wordlists: 25 usernames / 30 passwords; override with `--brute-users`,
+  `--brute-passwords` or wordlist files. Repo copies live in `wordlists/`.
+- Stops on success (unless `--brute-continue`), honours `429 Retry-After`, detects
+  account lockout messages and aborts when configured, and caps attempts.
+- A recovered admin token is reused to read `/admin/serverinfo`, which unlocks the exact
+  version and the version-based CVE audit.
+
+Brute forcing can lock accounts or trigger alerts. Use it only in authorized tests, keep
+rates low, and prefer explicit user/password lists when lockout protection is enabled.
+
+## Reports
+
+Every non-console format is written to the output directory (`reports/` by default) with
+a timestamped name such as `keyclohack-sso.example.com-20261125-120000.html`.
+
+| Format | Use |
+|---|---|
+| Console | Interactive pentest output, severity-grouped, colored |
+| JSON | Automation, dashboards, custom post-processing (stable schema) |
+| Markdown | Copy-paste friendly client/pentest report |
+| HTML | Self-contained, printable report with embedded CSS (no external assets) |
+| SARIF | GitHub code scanning / CI integrations |
+
+SARIF maps critical/high to `error`, medium to `warning`, low/info to `note`, and
+includes CVE, CVSS, realm, confidence and module properties.
+
+## Configuration file
+
+Long-running options can live in YAML; flags override file values:
+
+~~~bash
+keyclohack scan --config config.yaml
+~~~
+
+See [config.example.yaml](config.example.yaml) for every option: targets, realms,
+module selection, networking, authenticated scanning, OOB URL, CVE database tuning,
+brute-force settings and reporting.
+
+Example:
+
+~~~yaml
+url: https://sso.example.com
+concurrency: 8
+rate_limit: 15
+admin_user: pentest-readonly
+admin_password: "..."
+brute:
+  enabled: true
+  mode: combo
+  max_attempts: 40
+cve_database:
+  min_severity: medium
+formats: [console, html, json]
+output: reports
+fail_on: high
+~~~
+
+## Adding checks (modularity)
+
+### Add a YAML check without rebuilding
+
+Create `my-modules/keycloak-cve-2099-1234.yaml`:
+
+~~~yaml
+id: keycloak-cve-2099-1234
+info:
+  name: Keycloak example reflected parameter (CVE-2099-1234)
+  severity: medium
+  category: cve
+  tags: [keycloak, cve, xss]
+  cves: [CVE-2099-1234]
+  cvss: 5.4
+  affected: [">= 26.0.0, < 26.4.1"]
+  description: |
+    An unauthenticated request reflects a parameter without encoding.
+  remediation: |
+    Upgrade to a fixed release.
+  references:
+    - https://github.com/keycloak/keycloak/security/advisories
+http:
+  - method: GET
+    path: "/realms/{{realm}}/protocol/openid-connect/auth"
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: regex
+        part: body
+        regex: ["kc-2099-canary[^<]*"]
+    extractors:
+      - type: regex
+        name: canary
+        part: body
+        group: 0
+        regex: ["kc-2099-canary[^<]*"]
+~~~
+
+~~~bash
+keyclohack scan -u https://sso.example.com --modules-dir my-modules --tags cve
+~~~
+
+Supported matchers: `status`, `word`, `regex`, `header`, `json`; extractors:
+`regex`, `json`, `header`; variables: `{{realm}}`, `{{client_id}}`,
+`{{url}}`, `{{base_url}}`, `{{auth_prefix}}`, plus values extracted from earlier
+requests. Version constraints in `info.affected` make modules version-aware.
+See [docs/MODULES.md](docs/MODULES.md) for the complete schema and authoring guide, and
+[`examples/modules/`](examples/modules/) for a working example.
+
+### Add a native check
+
+Multi-step chains (form parsing, session cookies, token exchange) are native Go modules
+implementing `module.Module` and registered in `internal/checks/vuln/register.go`.
+See [docs/MODULES.md](docs/MODULES.md#native-go-modules).
+
+### Refresh the CVE database
+
+New advisories appear in GHSA/OSV before vendors publish tooling. Refresh the embedded
+table with `scripts/update-cve-db.py`; no Go changes are needed.
+
+## Architecture
+
+~~~text
+keyclohack scan
+      │
+      ▼
+┌────────────────────┐   ┌────────────────────────────────────────────┐
+│ Target discovery   │   │ Module engine (worker pool, timeouts,      │
+│ context path,      │──▶│ panic isolation, per-module results)       │
+│ realms, clients,   │   │                                            │
+│ version, endpoints │   │  native recon/config checks                │
+└────────────────────┘   │  native CVE verification modules           │
+      │                  │  embedded + custom YAML modules            │
+      │                  │  optional brute force phase (pre-modules)  │
+      │                  └────────────────────────────────────────────┘
+      ▼                                  │
+┌────────────────────┐                   ▼
+│ HTTP layer         │        ┌────────────────────────────┐
+│ retries, rate      │        │ Report: dedupe, severity,  │
+│ limiting, cookies, │        │ CVE suppression, stats     │
+│ evidence capture   │        │ console/JSON/MD/HTML/SARIF │
+└────────────────────┘        └────────────────────────────┘
+~~~
+
+Repository layout:
+
+~~~text
+cmd/                 cobra CLI (scan, modules, version)
+internal/model/      findings, severity, reports
+internal/httpclient/ shared HTTP layer (retries, cookies, evidence)
+internal/target/     target normalization, discovery, enumeration, auth
+internal/module/     module interface, registry, YAML loader and matchers
+internal/checks/     native recon/config/CVE modules
+internal/checks/vuln native vulnerability chains
+internal/cvedb/      embedded CVE advisory database + range matching
+internal/brute/      credential brute force
+internal/engine/     orchestration, dedupe, severity filtering
+internal/report/     console/JSON/Markdown/HTML/SARIF renderers
+modules/keycloak/    embedded YAML modules
+wordlists/           brute-force and discovery wordlists (user-editable copies)
+examples/modules/    example custom module
+scripts/             demo and CVE database updater
+~~~
+
+## Development
+
+~~~bash
+make test          # unit + integration tests (hermetic httptest Keycloak mock)
+make race          # race detector
+make vet           # go vet
+make fmtcheck      # formatting check
+make build         # binary with version metadata
+./scripts/demo.sh  # end-to-end demo against local Docker Keycloak
+~~~
+
+Requirements: Go 1.24+, Docker only for the demo. Tests use a fake Keycloak server and
+need no network access.
+
+## Limitations and roadmap
+
+- Version-based CVE correlation requires an exact version. Without credentials/brute
+  force the scanner reports fingerprint hints instead of guessing CVEs.
+- Active checks are deliberately limited to non-destructive, unauthenticated (or
+  canary-OOB) probes. Authenticated-only CVEs (e.g. broker/SAML/admin-API issues) are
+  covered by version correlation, not exploitation.
+- Advisory range data can differ between GHSA, OSV and vendor errata; findings cite the
+  advisory and are labelled as version-based correlation.
+- Roadmap: ZAP/Burp export, interactive TUI, GitHub Advisory auto-refresh at runtime,
+  proxy-aware differential checks, richer authenticated post-exploitation reporting.
+
+## Legal
+
+keyclohack is a security testing tool intended for **authorized penetration tests,
+red-team engagements, bug bounty programs and lab environments only**. Running it
+against systems without explicit written permission may be illegal and can disrupt
+services. Brute force can lock accounts; active CVE probes can trip WAF/IDS. You are
+responsible for your use of this software. The authors accept no liability for misuse
+or damage.
+
+## Credits and references
+
+Built after studying public Keycloak security research and the user-provided reading list,
+including the Keycloak Pentest CheatSheet by 1arroiz, Cure53's Keycloak pentest report,
+the hoop.dev / CSA Cyber / EJN Labs Keycloak pentest write-ups, the CVE-2026-18963
+PoC by Oreveim, Keycloak's security advisories, and the nuclei-templates Keycloak
+templates. See [docs/COVERAGE.md](docs/COVERAGE.md) and [docs/MODULES.md](docs/MODULES.md).
+
+## License
+
+MIT — see [LICENSE](LICENSE).

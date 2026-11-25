@@ -1,0 +1,32 @@
+id: keycloak-legacy-admin-console-theme
+info:
+  name: Admin console serves the legacy Keycloak theme
+  severity: info
+  category: recon
+  tags: [keycloak, version, admin-console, recon]
+  description: |
+    The admin console page references the legacy admin/keycloak theme instead
+    of admin/keycloak.v2. The old console is typical for Keycloak releases
+    before 19 and may still be reachable on releases 19-20 when explicitly
+    configured.
+  impact: |
+    A legacy admin console indicates an old Keycloak generation that likely
+    misses years of security fixes.
+  remediation: |
+    Upgrade to a supported Keycloak release, which ships the current admin
+    console.
+  references:
+    - https://www.keycloak.org/docs/latest/server_admin/
+http:
+  - method: GET
+    path: "/admin/{{realm}}/console/"
+    headers:
+      Accept: "text/html"
+    follow_redirects: false
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        part: body
+        words: ["admin/keycloak/"]

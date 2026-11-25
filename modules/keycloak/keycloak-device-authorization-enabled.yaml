@@ -1,0 +1,34 @@
+id: keycloak-device-authorization-enabled
+info:
+  name: OIDC device authorization grant is enabled
+  severity: info
+  category: recon
+  tags: [keycloak, oidc, device-flow, recon]
+  description: |
+    The realm discovery document advertises a device_authorization_endpoint,
+    so the OAuth 2.0 device authorization grant (device code flow) is enabled.
+  impact: |
+    Device flow codes can be phished: an attacker who tricks a user into
+    entering an attacker generated device code obtains tokens for that user.
+    It is enabled by default since Keycloak 15 and may not be required.
+  remediation: |
+    Disable the device authorization grant if no device or CLI client needs
+    it, and review which clients allow device flow.
+  references:
+    - https://www.keycloak.org/docs/latest/securing_apps/#device-authorization-grant
+http:
+  - method: GET
+    path: "/realms/{{realm}}/.well-known/openid-configuration"
+    headers:
+      Accept: "application/json"
+    follow_redirects: false
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: json
+        path: "device_authorization_endpoint"
+    extractors:
+      - type: json
+        name: device_authorization_endpoint
+        path: "device_authorization_endpoint"

@@ -1,0 +1,88 @@
+# keyclohack example configuration
+#
+# Usage:
+#   keyclohack scan --config config.yaml
+#   keyclohack modules --config config.yaml
+#
+# Command line flags override values from this file.
+
+# Single target URL. Additional targets go in the "urls" list (or --urls).
+url: https://sso.example.com
+urls: []
+# Realms to test. Empty = discovered automatically (master is always checked).
+realms: []
+# Extra wordlists for discovery (one entry per line, # comments allowed).
+realm_wordlist: ""
+client_wordlist: ""
+
+# Module selection. Module ids come from "keyclohack modules".
+modules: []
+exclude_modules: []
+tags: []
+exclude_tags: []
+# Only run modules with these severities (empty = all).
+severities: []
+# Additional directories with user-written YAML modules.
+module_dirs: []
+no_embedded_modules: false
+# Allow modules that can change server state. Leave false for safe scanning.
+unsafe: false
+
+# Networking.
+concurrency: 8
+timeout_seconds: 15
+retries: 2
+rate_limit: 20          # HTTP requests per second
+insecure: false         # skip TLS verification
+proxy: ""
+headers:
+  - "X-Scanner: keyclohack"
+user_agent: "keyclohack/1.0"
+follow_redirects: true
+max_redirects: 5
+cache_ttl_seconds: 0
+max_body_bytes: 2097152
+
+# Authenticated checks. Use either a bearer token or credentials.
+# This unlocks /admin/serverinfo (exact version) and authenticated modules.
+admin_user: ""
+admin_password: ""
+admin_token: ""
+admin_client_id: "admin-cli"
+
+# Out-of-band interaction URL you control (e.g. an interactsh domain).
+# Enables safe confirmation of blind SSRF findings.
+oob_url: ""
+
+# Version-based CVE correlation against the embedded Keycloak advisory database.
+# Requires an exact version (from /admin/serverinfo), typically obtained with
+# admin credentials, brute force or a supplied token.
+cve_database:
+  disabled: false
+  min_severity: ""    # e.g. "medium" to hide low-severity CVEs
+  max_findings: 0     # 0 = report every applicable CVE
+
+# Built-in credential brute force (opt-in, rate limited, small by default).
+brute:
+  enabled: false
+  mode: combo             # combo | spray | user-enum
+  users: []               # explicit users (overrides wordlist)
+  passwords: []           # explicit passwords (overrides wordlist)
+  user_wordlist: ""       # custom username wordlist file
+  password_wordlist: ""   # custom password wordlist file
+  client_ids: [admin-cli, account, security-admin-console]
+  realm: ""               # default: target primary realm
+  max_attempts: 60
+  rate_per_second: 5
+  delay_ms: 0
+  stop_on_lockout: true
+  continue_on_success: false
+
+# Reporting.
+output: reports           # directory for report files
+formats: [console, json, markdown, html]  # add sarif for CI integration
+color: auto               # auto | always | never
+show_evidence: false
+fail_on: ""               # e.g. critical or high -> exit code 2 for CI
+no_banner: false
+quiet: false

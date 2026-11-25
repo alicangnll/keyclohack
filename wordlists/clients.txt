@@ -1,0 +1,33 @@
+# Common Keycloak OIDC client ids used during enumeration.
+# One client id per line; lines starting with # are ignored.
+admin-cli
+account
+account-console
+security-admin-console
+broker
+realm-management
+master-realm
+direct-grant
+web
+frontend
+front-end
+backend
+api
+mobile
+android
+ios
+spa
+console
+dashboard
+portal
+grafana
+kubernetes
+kubernetes-bearer
+openshift
+token-exchange
+cli
+sdk
+app
+application
+service
+internal

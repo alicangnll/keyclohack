@@ -1,0 +1,33 @@
+id: keycloak-account-console-exposed
+info:
+  name: Self-service account console is enabled and reachable
+  severity: info
+  category: recon
+  tags: [keycloak, account-console, recon]
+  description: |
+    The realm account console redirects anonymous visitors to the login page,
+    which means the self-service account management UI is enabled. This is the
+    default for realms created from the built-in template, so treat it as an
+    informational exposure.
+  impact: |
+    Users can change their own profile data in the account console. Depending
+    on the realm settings this enables profile data abuse, email based
+    impersonation against clients that map users by email, and phishing on
+    account UI error pages.
+  remediation: |
+    Disable the account console in realms that do not need self-service user
+    management, restrict editable user profile attributes, and set the LDAP
+    edit mode to READ_ONLY when LDAP federation is used.
+  references:
+    - https://www.keycloak.org/docs/latest/server_admin/#_account_console
+http:
+  - method: GET
+    path: "/realms/{{realm}}/account/"
+    follow_redirects: false
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [302]
+      - type: header
+        key: Location
+        regex: ["protocol/openid-connect/auth"]

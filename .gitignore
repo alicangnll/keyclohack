@@ -1,0 +1,19 @@
+# binaries
+/bin/
+/dist/
+/keyclohack
+
+# reports and local artefacts
+/reports/
+/tmp/
+/research/raw/
+/research/qa-report.md
+*.test
+coverage.out
+*.prof
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

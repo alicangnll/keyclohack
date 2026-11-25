@@ -1,0 +1,36 @@
+id: keycloak-saml-descriptor-exposed
+info:
+  name: SAML identity provider metadata is published
+  severity: info
+  category: recon
+  tags: [keycloak, saml, metadata, recon]
+  description: |
+    The realm serves a SAML 2.0 entity descriptor at
+    /realms/{realm}/protocol/saml/descriptor. It contains the IdP entity ID,
+    signing certificate and single sign-on endpoints.
+  impact: |
+    SAML metadata helps an attacker map the federation trust and prepare SAML
+    assertion attacks. Several Keycloak SAML CVEs exist for older releases
+    (for example CVE-2024-8698). The descriptor is informational by itself.
+  remediation: |
+    Keep Keycloak patched and restrict who can consume the SAML descriptor if
+    the federation is not public.
+  references:
+    - https://www.keycloak.org/docs/latest/server_admin/#_saml
+http:
+  - method: GET
+    path: "/realms/{{realm}}/protocol/saml/descriptor"
+    follow_redirects: false
+    matchers_condition: and
+    matchers:
+      - type: status
+        status: [200]
+      - type: word
+        part: body
+        words: ["md:EntityDescriptor"]
+    extractors:
+      - type: regex
+        name: saml_entity_id
+        part: body
+        group: 1
+        regex: ['entityID="([^"]+)"']
