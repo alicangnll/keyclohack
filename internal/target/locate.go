@@ -14,8 +14,8 @@ import (
 
 // discoverBase resolves the Keycloak base URL, context path, primary realm and
 // discovery document. An explicit --discovery-url wins; otherwise discovery
-// walks candidate base URLs and realms and finally inspects the landing page
-// for a redirect to a Keycloak login page.
+// walks candidate base URLs and realms, inspects the landing page/redirect for
+// a Keycloak login URL and finally probes common reverse-proxy prefixes.
 func discoverBase(ctx context.Context, t *Target, opts *config.Options) (base, prefix, realm string, cfg *OIDCConfig, server string, err error) {
 	if opts != nil && strings.TrimSpace(opts.DiscoveryURL) != "" {
 		return discoverFromURL(ctx, t, strings.TrimSpace(opts.DiscoveryURL))
@@ -137,92 +137,165 @@ func baseFromRealmURL(raw string) (base, prefix string) {
 }
 
 // locate probes discovery documents for candidate base URLs and realms, then
-// falls back to inspecting the landing page for a Keycloak login redirect.
+// inspects the landing page/redirect, then probes common reverse-proxy prefixes.
 func locate(ctx context.Context, t *Target, opts *config.Options) (base, prefix, realm string, cfg *OIDCConfig, server string, err error) {
 	var attempts []string
 	record := func(format string, args ...any) {
-		if len(attempts) < 10 {
+		if len(attempts) < 12 {
 			attempts = append(attempts, fmt.Sprintf(format, args...))
 		}
 	}
-	bases := baseCandidates(t)
-	realms := locateRealmCandidates(opts)
-	for _, b := range bases {
-		for _, r := range realms {
-			body, hdr, status, gerr := fetchWellKnown(ctx, t, b, r)
-			if gerr != nil {
-				record("%s/realms/%s: %v", b, r, gerr)
+	tried := map[string]bool{}
+	try := func(b, r string) (bool, string, string, *OIDCConfig, string) {
+		key := strings.TrimRight(b, "/") + "|" + strings.ToLower(r)
+		if tried[key] {
+			return false, "", "", nil, ""
+		}
+		tried[key] = true
+		body, hdr, status, gerr := fetchWellKnown(ctx, t, b, r)
+		if gerr != nil {
+			record("%s/realms/%s: %v", b, r, gerr)
+			return false, "", "", nil, ""
+		}
+		if status != 200 {
+			loc := ""
+			if l := hdr.Get("Location"); l != "" {
+				loc = " (redirect to " + l + ")"
+			}
+			record("%s/realms/%s: HTTP %d%s", b, r, status, loc)
+			return false, "", "", nil, ""
+		}
+		parsed := parseOIDC(body)
+		if parsed == nil || parsed.Issuer == "" {
+			record("%s/realms/%s: not an OIDC document", b, r)
+			return false, "", "", nil, ""
+		}
+		foundRealm := realmFromIssuer(parsed.Issuer)
+		if foundRealm == "" {
+			foundRealm = r
+		}
+		canonicalBase, canonicalPrefix := baseFromIssuer(parsed.Issuer)
+		if canonicalBase == "" {
+			canonicalBase, canonicalPrefix = b, pathOnly(b)
+		}
+		return true, canonicalBase, canonicalPrefix, parsed, hdr.Get("Server")
+	}
+
+	// 1. Candidate base URLs x configured/known realms (root and /auth context).
+	for _, b := range baseCandidates(t) {
+		for _, r := range locateRealmCandidates(t, opts) {
+			if ok, base2, prefix2, cfg2, server2 := try(b, r); ok {
+				return base2, prefix2, realmFor(cfg2, r), cfg2, server2, nil
+			}
+		}
+	}
+
+	// 2. Landing page / redirect inspection: find the Keycloak login URL the
+	//    application jumps to (HTTP redirect, JS location, meta refresh, HTML).
+	landing := inspectLanding(ctx, t)
+	if landing.finalURL != "" || len(landing.bases) > 0 || len(landing.realms) > 0 {
+		t.Log.Debug("discovery landing inspection",
+			"final_url", landing.finalURL,
+			"bases", landing.bases,
+			"realms", landing.realms,
+			"auth_urls", landing.authURLs)
+	}
+	landingRealms := landing.realms
+	if len(landingRealms) == 0 {
+		landingRealms = append(landingRealms, hostRealmCandidates(t)...)
+		landingRealms = append(landingRealms, "master")
+	}
+	for _, b := range landing.bases {
+		for _, r := range landingRealms {
+			if ok, base2, prefix2, cfg2, server2 := try(b, r); ok {
+				return base2, prefix2, realmFor(cfg2, r), cfg2, server2, nil
+			}
+		}
+	}
+
+	// 3. Common reverse-proxy prefixes: Keycloak mounted at /keycloak/auth,
+	//    /idp, /sso, ... behind an application host that returns an SPA shell.
+	prefixes := append([]string{}, landing.prefixes...)
+	prefixes = append(prefixes, commonPrefixes()...)
+	prefixes = append(prefixes, "/auth")
+	origins := landing.origins
+	if len(origins) == 0 {
+		if o := originOf(t.BaseURL); o != "" {
+			origins = append(origins, o)
+		}
+	}
+	var probeRealms []string
+	if opts != nil {
+		probeRealms = append(probeRealms, opts.Realms...)
+	}
+	probeRealms = append(probeRealms, hostRealmCandidates(t)...)
+	probeRealms = append(probeRealms, landing.realms...)
+	probeRealms = append(probeRealms, "master")
+	probeRealms = dedupeStrings(probeRealms)
+	if len(probeRealms) > 4 {
+		probeRealms = probeRealms[:4]
+	}
+	prefixSeen := map[string]bool{}
+	for _, origin := range origins {
+		for _, p := range prefixes {
+			p = strings.TrimRight(p, "/")
+			if prefixSeen[origin+p] {
 				continue
 			}
-			if status != 200 {
-				loc := ""
-				if l := hdr.Get("Location"); l != "" {
-					loc = " (redirect to " + l + ")"
+			prefixSeen[origin+p] = true
+			for _, r := range probeRealms {
+				if ok, base2, prefix2, cfg2, server2 := try(origin+p, r); ok {
+					return base2, prefix2, realmFor(cfg2, r), cfg2, server2, nil
 				}
-				record("%s/realms/%s: HTTP %d%s", b, r, status, loc)
-				continue
 			}
-			parsed := parseOIDC(body)
-			if parsed == nil || parsed.Issuer == "" {
-				record("%s/realms/%s: not an OIDC document", b, r)
-				continue
-			}
-			foundRealm := realmFromIssuer(parsed.Issuer)
-			if foundRealm == "" {
-				foundRealm = r
-			}
-			canonicalBase, canonicalPrefix := baseFromIssuer(parsed.Issuer)
-			if canonicalBase == "" {
-				canonicalBase, canonicalPrefix = b, pathOnly(b)
-			}
-			return canonicalBase, canonicalPrefix, foundRealm, parsed, hdr.Get("Server"), nil
 		}
 	}
 
-	// Fallback: follow the front-end's redirect and look for a Keycloak login
-	// URL, then probe discovery on the host it points at. This handles the
-	// common case where the user scans the application URL instead of the IdP.
-	landingBases, landingRealms := inspectLanding(ctx, t)
-	for _, b := range landingBases {
-		tryRealms := landingRealms
-		if len(tryRealms) == 0 {
-			tryRealms = []string{"master"}
-		}
-		for _, r := range tryRealms {
-			body, hdr, status, gerr := fetchWellKnown(ctx, t, b, r)
-			if gerr != nil {
-				record("%s/realms/%s: %v", b, r, gerr)
-				continue
-			}
-			if status != 200 {
-				record("%s/realms/%s: HTTP %d", b, r, status)
-				continue
-			}
-			parsed := parseOIDC(body)
-			if parsed == nil || parsed.Issuer == "" {
-				continue
-			}
-			foundRealm := realmFromIssuer(parsed.Issuer)
-			if foundRealm == "" {
-				foundRealm = r
-			}
-			canonicalBase, canonicalPrefix := baseFromIssuer(parsed.Issuer)
-			if canonicalBase == "" {
-				canonicalBase, canonicalPrefix = b, pathOnly(b)
-			}
-			return canonicalBase, canonicalPrefix, foundRealm, parsed, hdr.Get("Server"), nil
-		}
+	hint := "the target does not look like a Keycloak server (no OIDC discovery document)."
+	if len(landing.authURLs) > 0 {
+		hint += " A Keycloak login URL was observed: " + landing.authURLs[0] + ". Try --discovery-url " + issuerFromAuthURL(landing.authURLs[0]) + "/.well-known/openid-configuration"
+	} else {
+		hint += " If this URL is an application front-end, scan the Keycloak base URL shown in its login redirect (for example https://sso.example.com) or pass --discovery-url <keycloak-base>/realms/<realm>/.well-known/openid-configuration"
 	}
-
-	hint := "the target does not look like a Keycloak server (no OIDC discovery document). If this URL is an application front-end, scan the Keycloak base URL shown in its login redirect (for example https://sso.example.com), or pass --discovery-url https://sso.example.com/realms/<realm>/.well-known/openid-configuration"
 	if len(attempts) > 0 {
 		hint = strings.Join(attempts, "; ") + ". " + hint
 	}
 	return "", "", "", nil, "", fmt.Errorf("keycloak discovery failed: %s", hint)
 }
 
+func realmFor(cfg *OIDCConfig, fallback string) string {
+	if cfg != nil {
+		if realm := realmFromIssuer(cfg.Issuer); realm != "" {
+			return realm
+		}
+	}
+	return fallback
+}
+
+func issuerFromAuthURL(authURL string) string {
+	if base, prefix := baseFromRealmURL(authURL); base != "" {
+		realm := ""
+		if u, err := url.Parse(authURL); err == nil {
+			lower := strings.ToLower(u.Path)
+			if idx := strings.Index(lower, "/realms/"); idx >= 0 {
+				rest := u.Path[idx+len("/realms/"):]
+				if i := strings.Index(rest, "/"); i >= 0 {
+					rest = rest[:i]
+				}
+				realm = rest
+			}
+		}
+		if realm != "" {
+			return base + "/realms/" + realm
+		}
+		_ = prefix
+		return base
+	}
+	return ""
+}
+
 // locateRealmCandidates returns realms tried while looking for discovery.
-func locateRealmCandidates(opts *config.Options) []string {
+func locateRealmCandidates(t *Target, opts *config.Options) []string {
 	var out []string
 	seen := map[string]bool{}
 	add := func(s string) {
@@ -238,6 +311,9 @@ func locateRealmCandidates(opts *config.Options) []string {
 			add(r)
 		}
 	}
+	for _, r := range hostRealmCandidates(t) {
+		add(r)
+	}
 	add("master")
 	for _, r := range []string{"admin", "keycloak", "test", "app", "internal"} {
 		add(r)
@@ -245,36 +321,102 @@ func locateRealmCandidates(opts *config.Options) []string {
 	return out
 }
 
-var realmLinkRe = regexp.MustCompile(`(?i)/realms/([A-Za-z0-9._~%!$&'()*+,;=@-]+)`)
+func commonPrefixes() []string {
+	return []string{
+		"/keycloak/auth", "/keycloak", "/idp", "/iam", "/sso", "/identity",
+		"/auth", "/realms", "/keycloak/realms", "/admin", "/sso/auth",
+	}
+}
 
-// inspectLanding follows the target's landing page redirects and extracts
-// Keycloak base URLs / realm names from the final URL and HTML.
-func inspectLanding(ctx context.Context, t *Target) (bases []string, realms []string) {
+func originOf(raw string) string {
+	u, err := url.Parse(raw)
+	if err != nil || u.Host == "" {
+		return ""
+	}
+	return u.Scheme + "://" + u.Host
+}
+
+func dedupeStrings(in []string) []string {
+	seen := map[string]bool{}
+	var out []string
+	for _, s := range in {
+		s = strings.TrimSpace(s)
+		if s == "" || seen[strings.ToLower(s)] {
+			continue
+		}
+		seen[strings.ToLower(s)] = true
+		out = append(out, s)
+	}
+	return out
+}
+
+var (
+	realmLinkRe = regexp.MustCompile(`(?i)/realms/([A-Za-z0-9._~%!$&'()*+,;=@-]+)`)
+	// relativeAuthRe finds ".../realms/<realm>/protocol/openid-connect/auth"
+	// anywhere (HTML attributes, JS strings, redirect locations) and captures
+	// the path prefix the reverse proxy mounts Keycloak under.
+	relativeAuthRe = regexp.MustCompile(`(?i)((?:/[A-Za-z0-9._~%!$&'()*+,;=@-]+)+)/realms/([A-Za-z0-9._~%!$&'()*+,;=@-]+)/protocol/openid-connect/auth`)
+	absoluteAuthRe = regexp.MustCompile(`(?i)(https?://[A-Za-z0-9._~%!$&'()*+,;=:@\[\]-]+)((?:/[A-Za-z0-9._~%!$&'()*+,;=@-]+)+)/realms/([A-Za-z0-9._~%!$&'()*+,;=@-]+)/protocol/openid-connect/auth`)
+)
+
+type landingInfo struct {
+	finalURL string
+	origins  []string
+	bases    []string
+	realms   []string
+	prefixes []string
+	authURLs []string
+}
+
+// inspectLanding follows the target's landing page redirects and extracts every
+// hint about a Keycloak login endpoint: final URL, absolute/relative auth URLs
+// embedded in HTML or JavaScript, mounts prefixes and realm names.
+func inspectLanding(ctx context.Context, t *Target) landingInfo {
+	info := landingInfo{}
 	seenBase := map[string]bool{}
 	seenRealm := map[string]bool{}
-	addBase := func(raw string) {
-		u, err := url.Parse(raw)
-		if err != nil || u.Host == "" {
+	seenPrefix := map[string]bool{}
+	seenOrigin := map[string]bool{}
+	seenAuth := map[string]bool{}
+	addOrigin := func(raw string) {
+		o := originOf(raw)
+		if o == "" || seenOrigin[o] {
 			return
 		}
-		p := u.Path
-		if idx := strings.Index(strings.ToLower(p), "/realms/"); idx >= 0 {
-			p = p[:idx]
-		}
-		base := u.Scheme + "://" + u.Host + strings.TrimRight(p, "/")
-		if base == "" || seenBase[base] {
+		seenOrigin[o] = true
+		info.origins = append(info.origins, o)
+	}
+	addBase := func(rawBase string) {
+		rawBase = strings.TrimRight(rawBase, "/")
+		if rawBase == "" || seenBase[rawBase] {
 			return
 		}
-		seenBase[base] = true
-		bases = append(bases, base)
+		seenBase[rawBase] = true
+		info.bases = append(info.bases, rawBase)
+		addOrigin(rawBase)
 	}
 	addRealm := func(r string) {
 		r = strings.TrimSpace(r)
-		if r == "" || seenRealm[r] {
+		if r == "" || seenRealm[strings.ToLower(r)] {
 			return
 		}
-		seenRealm[r] = true
-		realms = append(realms, r)
+		seenRealm[strings.ToLower(r)] = true
+		info.realms = append(info.realms, r)
+	}
+	addPrefix := func(p string) {
+		p = strings.TrimRight(strings.TrimSpace(p), "/")
+		if seenPrefix[p] {
+			return
+		}
+		seenPrefix[p] = true
+		info.prefixes = append(info.prefixes, p)
+	}
+	addAuthURL := func(raw string) {
+		if raw == "" || seenAuth[raw] {
+			return
+		}
+		seenAuth[raw] = true
+		info.authURLs = append(info.authURLs, raw)
 	}
 	for _, candidate := range baseCandidates(t) {
 		resp, err := t.HTTP.Get(ctx, candidate+"/",
@@ -283,13 +425,37 @@ func inspectLanding(ctx context.Context, t *Target) (bases []string, realms []st
 		if err != nil || resp == nil {
 			continue
 		}
-		addBase(resp.URL)
+		if info.finalURL == "" {
+			info.finalURL = resp.URL
+		}
+		if base, _ := baseFromRealmURL(resp.URL); base != "" {
+			addBase(base)
+		}
+		addBase(originOf(resp.URL))
 		blob := resp.URL + "\n" + string(resp.Body)
 		for _, m := range realmLinkRe.FindAllStringSubmatch(blob, -1) {
 			addRealm(m[1])
 		}
+		for _, m := range absoluteAuthRe.FindAllStringSubmatch(blob, -1) {
+			origin, prefix, realm := m[1], m[2], m[3]
+			addPrefix(prefix)
+			addRealm(realm)
+			addBase(origin + strings.TrimRight(prefix, "/"))
+			addAuthURL(origin + strings.TrimRight(prefix, "/") + "/realms/" + realm + "/protocol/openid-connect/auth")
+		}
+		for _, m := range relativeAuthRe.FindAllStringSubmatch(blob, -1) {
+			prefix, realm := m[1], m[2]
+			origin := originOf(resp.URL)
+			addPrefix(prefix)
+			addRealm(realm)
+			addBase(origin + strings.TrimRight(prefix, "/"))
+			addAuthURL(origin + strings.TrimRight(prefix, "/") + "/realms/" + realm + "/protocol/openid-connect/auth")
+		}
 	}
-	return bases, realms
+	if len(info.realms) > 0 && t != nil {
+		t.SetMetadata("suggested_realm", info.realms[0])
+	}
+	return info
 }
 
 func baseCandidates(t *Target) []string {

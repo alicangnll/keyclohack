@@ -79,7 +79,7 @@ func Discover(ctx context.Context, t *Target, opts *config.Options) error {
 	}
 
 	// Realm enumeration.
-	hits := probeRealms(ctx, t, realmCandidates(opts, locatedRealm))
+	hits := probeRealms(ctx, t, realmCandidates(t, opts, locatedRealm))
 	for _, hit := range hits {
 		if hit.cfg != nil {
 			t.AddRealm(hit.realm)
@@ -95,6 +95,11 @@ func Discover(ctx context.Context, t *Target, opts *config.Options) error {
 				t.Realm = realm
 				break
 			}
+		}
+	}
+	if len(opts.Realms) == 0 {
+		if suggested := t.Metadata("suggested_realm"); suggested != "" && t.Discovery(suggested) != nil {
+			t.Realm = suggested
 		}
 	}
 
@@ -138,7 +143,7 @@ func realmFromIssuer(issuer string) string {
 	return realm
 }
 
-func realmCandidates(opts *config.Options, located string) []string {
+func realmCandidates(t *Target, opts *config.Options, located string) []string {
 	var out []string
 	seen := map[string]bool{}
 	add := func(s string) {
@@ -153,11 +158,46 @@ func realmCandidates(opts *config.Options, located string) []string {
 		add(r)
 	}
 	add(located)
+	for _, r := range hostRealmCandidates(t) {
+		add(r)
+	}
 	for _, r := range builtinRealms {
 		add(r)
 	}
 	for _, r := range readLines(opts.RealmWordlist) {
 		add(r)
+	}
+	return out
+}
+
+// hostRealmCandidates derives realm name guesses from the target hostname so
+// that an application realm such as "maistro" is found on
+// maistro-platform.example.com even when the front-end hides it.
+func hostRealmCandidates(t *Target) []string {
+	if t == nil {
+		return nil
+	}
+	u, err := url.Parse(t.BaseURL)
+	if err != nil || u.Hostname() == "" {
+		return nil
+	}
+	host := strings.ToLower(u.Hostname())
+	label := strings.Split(host, ".")[0]
+	var out []string
+	seen := map[string]bool{}
+	add := func(s string) {
+		s = strings.TrimSpace(s)
+		if len(s) < 2 || seen[s] {
+			return
+		}
+		seen[s] = true
+		out = append(out, s)
+	}
+	add(label)
+	for _, part := range strings.FieldsFunc(label, func(r rune) bool {
+		return r == '-' || r == '_' || r == '.'
+	}) {
+		add(part)
 	}
 	return out
 }

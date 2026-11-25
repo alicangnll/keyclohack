@@ -144,6 +144,11 @@ Print tool, Go runtime and build metadata.
 ### Discovery and fingerprinting
 
 - Keycloak detection, context path (`/auth` legacy vs root) and primary realm.
+- **Reverse-proxy path prefixes are detected automatically** (e.g. Keycloak mounted at
+  `/keycloak/auth`): discovery follows the landing-page redirect, parses Keycloak login
+  URLs from HTTP redirects, JavaScript and HTML, and finally probes common prefixes.
+- Realm names are also guessed from the hostname (`maistro-platform.example.com` →
+  `maistro`), so an application realm hidden behind an SPA can still be discovered.
 - Realm enumeration (built-in list + custom wordlist) and OIDC discovery endpoints.
 - OIDC client id enumeration via the token endpoint response oracle.
 - Version fingerprinting: authenticated `/admin/serverinfo` (exact), unauthenticated
@@ -242,11 +247,15 @@ Keycloak server ...
 
 Common causes and fixes:
 
-1. **You scanned the application, not Keycloak.** Open the app's login page and look
-   for the redirect to `/realms/<realm>/protocol/openid-connect/auth` (browser DevTools
-   → Network). Scan the host serving that URL, or pass the issuer/discovery document:
+1. **You scanned the application, not Keycloak.** Current versions follow the login
+   redirect and detect reverse-proxy prefixes such as `/keycloak/auth` automatically.
+   If the front-end hides the IdP completely, open the login page, look for the redirect
+   to `/realms/<realm>/protocol/openid-connect/auth` (browser DevTools → Network) and
+   pass the issuer/discovery document or the realm explicitly:
    ~~~bash
-   keyclohack scan --discovery-url https://sso.example.com/realms/myrealm \
+   keyclohack scan -u https://app.example.com --realm myrealm
+   keyclohack scan -u https://app.example.com \
+     --discovery-url https://app.example.com/keycloak/auth/realms/myrealm \
      --format console,json
    ~~~
 2. **Corporate TLS interception / proxy.** Certificate errors are reported in the

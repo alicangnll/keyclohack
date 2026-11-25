@@ -3,7 +3,7 @@ package build
 
 var (
 	// Version is the keyclohack release version (overridable with -ldflags).
-	Version = "1.1.0"
+	Version = "1.2.0"
 	// Commit is the git commit the binary was built from.
 	Commit = "dev"
 	// Date is the build date.
