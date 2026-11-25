@@ -297,6 +297,8 @@ func missingSecurityHeaders(resp *httpclient.Response, https bool) []string {
 		missing = append(missing, "clickjacking protection (CSP frame-ancestors / X-Frame-Options)")
 	} else if !strings.Contains(csp, "frame-ancestors") && xfo == "" {
 		missing = append(missing, "clickjacking protection (CSP frame-ancestors / X-Frame-Options)")
+	} else if strings.Contains(csp, "frame-ancestors *") || strings.Contains(csp, "frame-ancestors http:") {
+		missing = append(missing, "restrictive CSP frame-ancestors (wildcard allows clickjacking)")
 	}
 	if https && resp.Header.Get("Strict-Transport-Security") == "" {
 		missing = append(missing, "Strict-Transport-Security")

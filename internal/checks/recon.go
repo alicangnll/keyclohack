@@ -20,6 +20,7 @@ func reconModules() []module.Module {
 		&clientEnumeration{},
 		&versionFingerprint{},
 		&adminConsoleReachable{},
+		&spaKeycloakConfig{},
 	}
 }
 
@@ -177,6 +178,49 @@ func (m *versionFingerprint) Run(ctx context.Context, tc *module.Context) ([]*mo
 	}
 	f.Evidence = "version could not be determined without credentials; behaviour checks were used where possible"
 	f.Confidence = model.Tentative
+	return []*model.Finding{f}, nil
+}
+
+type spaKeycloakConfig struct{ module.Base }
+
+func (m *spaKeycloakConfig) Info() module.Info {
+	return module.Info{
+		ID:   "core-spa-keycloak-config",
+		Name: "Keycloak realm and client identity exposed in the front-end bundle",
+		Description: "The application's JavaScript bundle contains the Keycloak adapter configuration (auth server URL, realm and client id). " +
+			"Any unauthenticated visitor can extract the tenant realm, OIDC client and login/token endpoints from it.",
+		Severity: model.Info,
+		Category: "recon",
+		Tags:     []string{"keycloak", "spa", "exposure", "recon"},
+		Remediation: "This is normal for browser-based OIDC clients, but treat the realm/client as public information: " +
+			"disable the password grant, keep redirect URIs strict, enable brute-force protection, and avoid exposing admin/master realms publicly.",
+		Source: "native",
+	}
+}
+
+func (m *spaKeycloakConfig) Run(ctx context.Context, tc *module.Context) ([]*model.Finding, error) {
+	realm := tc.Target.Metadata("spa_realm")
+	clientID := tc.Target.Metadata("spa_client")
+	endpoint := tc.Target.Metadata("spa_endpoint")
+	if realm == "" && clientID == "" && endpoint == "" {
+		return nil, nil
+	}
+	parts := make([]string, 0, 3)
+	if endpoint != "" {
+		parts = append(parts, "url="+endpoint)
+	}
+	if realm != "" {
+		parts = append(parts, "realm="+realm)
+	}
+	if clientID != "" {
+		parts = append(parts, "clientId="+clientID)
+	}
+	f := tc.NewFinding(m.Info())
+	f.Realm = realm
+	f.Endpoint = endpoint
+	f.Confidence = model.Certain
+	f.Evidence = "SPA bundle exposes the Keycloak adapter config (" + strings.Join(parts, ", ") +
+		"); the tenant realm, client id and login/token endpoints are enumerable without authentication"
 	return []*model.Finding{f}, nil
 }
 

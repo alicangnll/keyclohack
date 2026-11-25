@@ -355,6 +355,10 @@ var (
 	realmLinkRe   = regexp.MustCompile(`(?i)/realms/([A-Za-z0-9._~%!$&'()*+,;=@-]+)`)
 	scriptSrcRe   = regexp.MustCompile(`(?i)<script[^>]+src=["']([^"']+)["']`)
 	keycloakEnvRe = regexp.MustCompile(`(?i)(?:VITE_)?KEYCLOAK_(AUDIENCE_CLIENT|CLIENT|ENDPOINT|URL|REALM)\s*[:=]\s*["']([^"']+)["']`)
+	// Keycloak JS adapter config: { url, realm, clientId } / keycloak.json style.
+	jsRealmRe   = regexp.MustCompile(`(?i)\brealm\s*[:=]\s*[^"'\n]{0,40}?["']([A-Za-z0-9][A-Za-z0-9._~%!$&'()*+,;=@-]{1,63})["']`)
+	jsClientRe  = regexp.MustCompile(`(?i)\b(?:clientId|client_id|client-id|resource)\s*[:=]\s*[^"'\n]{0,40}?["']([A-Za-z0-9][A-Za-z0-9._~%!$&'()*+,;=@-]{1,127})["']`)
+	jsAuthURLRe = regexp.MustCompile(`(?i)\b(?:auth-server-url|authServerUrl|keycloakUrl|keycloak_url|keycloakEndpoint|url|issuer)\s*[:=]\s*[^"'\n]{0,40}?["'](https?://[^"'\s]+)["']`)
 	// relativeAuthRe finds ".../realms/<realm>/protocol/openid-connect/auth"
 	// anywhere (HTML attributes, JS strings, redirect locations) and captures
 	// the path prefix the reverse proxy mounts Keycloak under.
@@ -370,6 +374,10 @@ type landingInfo struct {
 	prefixes []string
 	authURLs []string
 	clients  []string
+
+	adapterRealm    string
+	adapterClient   string
+	adapterEndpoint string
 }
 
 // inspectLanding follows the target's landing page redirects and extracts every
@@ -457,6 +465,33 @@ func inspectLanding(ctx context.Context, t *Target) landingInfo {
 				addClient(m[1])
 			}
 		}
+		// Keycloak JS adapter config commonly embedded in the SPA bundle, e.g.
+		// {url:"https://host/keycloak/auth", realm:"tenant", clientId:"app"}.
+		for _, m := range jsRealmRe.FindAllStringSubmatch(blob, -1) {
+			addRealm(m[1])
+			if info.adapterRealm == "" {
+				info.adapterRealm = m[1]
+			}
+		}
+		for _, m := range jsClientRe.FindAllStringSubmatch(blob, -1) {
+			addClient(m[1])
+			if info.adapterClient == "" {
+				info.adapterClient = m[1]
+			}
+		}
+		for _, m := range jsAuthURLRe.FindAllStringSubmatch(blob, -1) {
+			candidate := strings.TrimRight(m[1], "/")
+			if !looksLikeKeycloakURL(candidate) {
+				continue
+			}
+			addBase(candidate)
+			if base, _ := baseFromRealmURL(candidate); base != "" {
+				addBase(base)
+			}
+			if info.adapterEndpoint == "" {
+				info.adapterEndpoint = candidate
+			}
+		}
 		// SPA build-time environment hints such as
 		// VITE_KEYCLOAK_CLIENT / VITE_KEYCLOAK_ENDPOINT / VITE_KEYCLOAK_REALM.
 		for _, m := range keycloakEnvRe.FindAllStringSubmatch(blob, -1) {
@@ -468,13 +503,22 @@ func inspectLanding(ctx context.Context, t *Target) landingInfo {
 			switch key {
 			case "CLIENT", "AUDIENCE_CLIENT":
 				addClient(value)
+				if info.adapterClient == "" {
+					info.adapterClient = value
+				}
 			case "ENDPOINT", "URL":
 				addBase(value)
 				if base, _ := baseFromRealmURL(value); base != "" {
 					addBase(base)
 				}
+				if info.adapterEndpoint == "" {
+					info.adapterEndpoint = strings.TrimRight(value, "/")
+				}
 			case "REALM":
 				addRealm(value)
+				if info.adapterRealm == "" {
+					info.adapterRealm = value
+				}
 			}
 		}
 	}
@@ -496,11 +540,11 @@ func inspectLanding(ctx context.Context, t *Target) landingInfo {
 
 		// A modern SPA shell usually only references its JS bundle; the
 		// Keycloak realm/client/endpoint then live in the bundle's env config.
-		if len(info.clients) == 0 && len(info.authURLs) == 0 && isHTMLResponse(resp) {
+		if (len(info.clients) == 0 || len(info.realms) == 0) && isHTMLResponse(resp) {
 			body := string(resp.Body)
 			assets := scriptSrcRe.FindAllStringSubmatch(body, -1)
 			for index, match := range assets {
-				if index >= 3 {
+				if index >= 4 {
 					break
 				}
 				assetURL := resolveAssetURL(resp.URL, match[1])
@@ -526,7 +570,30 @@ func inspectLanding(ctx context.Context, t *Target) landingInfo {
 	if len(info.clients) > 0 && t != nil {
 		t.SetMetadata("suggested_clients", strings.Join(info.clients, ","))
 	}
+	if t != nil {
+		if info.adapterRealm != "" {
+			t.SetMetadata("spa_realm", info.adapterRealm)
+		}
+		if info.adapterClient != "" {
+			t.SetMetadata("spa_client", info.adapterClient)
+		}
+		if info.adapterEndpoint != "" {
+			t.SetMetadata("spa_endpoint", info.adapterEndpoint)
+		}
+	}
 	return info
+}
+
+// looksLikeKeycloakURL filters generic config URLs down to likely Keycloak
+// bases so arbitrary analytics/API URLs do not pollute discovery.
+func looksLikeKeycloakURL(raw string) bool {
+	lower := strings.ToLower(raw)
+	for _, marker := range []string{"keycloak", "/auth", "/realms/", "sso.", "/idp", "/iam"} {
+		if strings.Contains(lower, marker) {
+			return true
+		}
+	}
+	return false
 }
 
 func isHTMLResponse(resp *httpclient.Response) bool {

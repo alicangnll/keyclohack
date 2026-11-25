@@ -69,6 +69,15 @@ func RenderConsole(w io.Writer, rep *Report, opts RenderOptions) error {
 		waf = paint("ACTIVE - exploit-like probes blocked (403)", ansiRed, opts.Color)
 	}
 	row("Edge WAF", waf)
+	if rep.Frontend != nil {
+		row("Front-end config", fmt.Sprintf("realm=%s clientId=%s url=%s", display(rep.Frontend.Realm), display(rep.Frontend.ClientID), display(rep.Frontend.Endpoint)))
+	}
+	if rep.LoginTitle != "" {
+		row("Login page", fmt.Sprintf("%q (%s)", rep.LoginTitle, display(rep.LoginTheme)))
+	}
+	if rep.ExternalIDP != "" && rep.ExternalIDP != "unknown" {
+		row("External IdP", rep.ExternalIDP)
+	}
 	if rep.LoginTheme != "" || rep.AccountTheme != "" || rep.AdminTheme != "" {
 		row("UI themes", fmt.Sprintf("login=%s account=%s admin=%s", display(rep.LoginTheme), display(rep.AccountTheme), display(rep.AdminTheme)))
 	}
@@ -136,7 +145,7 @@ func RenderConsole(w io.Writer, rep *Report, opts RenderOptions) error {
 	for _, realm := range rep.Realms {
 		fmt.Fprintf(&b, "  %s\n", paint(realm.Name, ansiBold, opts.Color))
 		tw = tabwriter.NewWriter(&b, 0, 4, 2, ' ', 0)
-		keys := []string{"issuer", "authorization", "token", "logout", "registration", "userinfo", "jwks", "device", "introspection"}
+		keys := []string{"issuer", "authorization", "token", "logout", "registration", "userinfo", "jwks", "device", "introspection", "revocation", "par"}
 		for _, key := range keys {
 			if value, ok := realm.Endpoints[key]; ok {
 				fmt.Fprintf(tw, "    %-14s\t%s\n", key, value)

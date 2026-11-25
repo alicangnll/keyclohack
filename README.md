@@ -33,8 +33,12 @@ embedded CVE database) instead of changing the scanner.
   the front-end bundle), endpoints, UI theme/version fingerprints, login settings and
   edge/WAF presence.
 - **Recon mode** — `keyclohack discover` prints a fast, readable matrix of realms, clients,
-  endpoints, registration/reset/account-console status and version hints, with JSON output
-  for automation.
+  endpoints, registration/reset/account-console status, front-end Keycloak adapter config,
+  login page title/theme/social providers and version hints, with JSON output for automation.
+- **Front-end integration discovery** — the scanner parses SPA bundles for Keycloak adapter
+  configuration (`{url, realm, clientId}`, `VITE_KEYCLOAK_*`, `auth-server-url`, issuer
+  strings) and feeds the discovered application realm/client back into enumeration. A tenant
+  realm that exists only in a hardcoded SPA config is therefore found automatically.
 - **Pentest-grade reports** — colored console output, machine-readable JSON, Markdown,
   self-contained HTML and SARIF 2.1.0 for CI/code scanning integrations.
 - **Safe by default** — no destructive checks, unsafe modules are opt-in (`--unsafe`),
@@ -126,6 +130,9 @@ Example output (abridged):
   Version        not disclosed unauthenticated
   Version hints  admin console uses the keycloak.v2 theme (consistent with >=19)
   Edge WAF       ACTIVE - exploit-like probes blocked (403)
+  Front-end config realm=dataplatrealm clientId=dataplatclient url=https://.../keycloak/auth
+  Login page     "Data Plateau" (dap)
+  External IdP   none detected
   UI themes      login=keycloak account=keycloak.v2 admin=keycloak.v2
 
   REALM    REGISTRATION  FORGOT PW  ACCOUNT CONSOLE  ADMIN CONSOLE  CLIENTS
@@ -206,7 +213,10 @@ Print tool, Go runtime and build metadata.
 - Password reset flow enabled (attack surface for reset-flow bugs).
 - Direct access grant (ROPC) enabled on public clients.
 - Admin console reachable, account console exposure.
-- Missing browser hardening headers (CSP/frame-ancestors, HSTS, nosniff, referrer policy).
+- Missing browser hardening headers (CSP/frame-ancestors, HSTS, nosniff, referrer policy),
+  including weak `frame-ancestors *` wildcards (clickjacking exposure).
+- Keycloak realm/client identity disclosed in the front-end JavaScript bundle (informational,
+  but feeds realm/client enumeration and shows the unauthenticated tenant surface).
 - Informational exposures: OIDC discovery, device flow, DCR endpoint, UMA2 config,
   SAML descriptor, oauth/oob endpoint, permissive token CORS (review-only).
 - Admin-console path bypass tricks (`//admin;/`, `..;/`, encoded variants).

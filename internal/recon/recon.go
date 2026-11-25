@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"net/url"
+	"regexp"
 	"sort"
 	"strings"
 
@@ -19,21 +20,32 @@ import (
 
 // Report is the complete reconnaissance result for one target.
 type Report struct {
-	Tool          string          `json:"tool"`
-	ToolVersion   string          `json:"tool_version"`
-	URL           string          `json:"url"`
-	BaseURL       string          `json:"base_url"`
-	AuthPrefix    string          `json:"auth_prefix,omitempty"`
-	PrimaryRealm  string          `json:"primary_realm"`
-	Version       string          `json:"version,omitempty"`
-	VersionSource string          `json:"version_source,omitempty"`
-	VersionHints  []string        `json:"version_hints,omitempty"`
-	Server        string          `json:"server,omitempty"`
-	Edge          target.EdgeInfo `json:"edge"`
-	LoginTheme    string          `json:"login_theme,omitempty"`
-	AccountTheme  string          `json:"account_theme,omitempty"`
-	AdminTheme    string          `json:"admin_theme,omitempty"`
-	Realms        []Realm         `json:"realms"`
+	Tool            string          `json:"tool"`
+	ToolVersion     string          `json:"tool_version"`
+	URL             string          `json:"url"`
+	BaseURL         string          `json:"base_url"`
+	AuthPrefix      string          `json:"auth_prefix,omitempty"`
+	PrimaryRealm    string          `json:"primary_realm"`
+	Version         string          `json:"version,omitempty"`
+	VersionSource   string          `json:"version_source,omitempty"`
+	VersionHints    []string        `json:"version_hints,omitempty"`
+	Server          string          `json:"server,omitempty"`
+	Edge            target.EdgeInfo `json:"edge"`
+	Frontend        *Frontend       `json:"frontend,omitempty"`
+	LoginTheme      string          `json:"login_theme,omitempty"`
+	LoginTitle      string          `json:"login_title,omitempty"`
+	SocialProviders int             `json:"social_providers"`
+	ExternalIDP     string          `json:"external_idp,omitempty"`
+	AccountTheme    string          `json:"account_theme,omitempty"`
+	AdminTheme      string          `json:"admin_theme,omitempty"`
+	Realms          []Realm         `json:"realms"`
+}
+
+// Frontend is the Keycloak adapter configuration found in the SPA bundle.
+type Frontend struct {
+	Realm    string `json:"realm,omitempty"`
+	ClientID string `json:"client_id,omitempty"`
+	Endpoint string `json:"endpoint,omitempty"`
 }
 
 // Realm is the reconnaissance summary of one realm.
@@ -71,7 +83,14 @@ func Gather(ctx context.Context, t *target.Target, opts *config.Options) (*Repor
 	if edge, err := t.DetectEdgeWAF(ctx); err == nil {
 		rep.Edge = edge
 	}
-	rep.LoginTheme = detectTheme(ctx, t, "login")
+	if realm, clientID, endpoint := t.Metadata("spa_realm"), t.Metadata("spa_client"), t.Metadata("spa_endpoint"); realm != "" || clientID != "" || endpoint != "" {
+		rep.Frontend = &Frontend{Realm: realm, ClientID: clientID, Endpoint: endpoint}
+	}
+	login := inspectLoginPage(ctx, t)
+	rep.LoginTheme = login.theme
+	rep.LoginTitle = login.title
+	rep.SocialProviders = login.socialProviders
+	rep.ExternalIDP = login.externalIDP
 	rep.AccountTheme = detectTheme(ctx, t, "account")
 	rep.AdminTheme = detectTheme(ctx, t, "admin")
 
@@ -146,6 +165,8 @@ func endpoints(d *target.OIDCConfig) map[string]string {
 	set("jwks", d.JWKSURI)
 	set("device", d.DeviceAuthorizationEndpoint)
 	set("introspection", d.IntrospectionEndpoint)
+	set("revocation", d.RevocationEndpoint)
+	set("par", d.PushedAuthorizationRequestEndpoint)
 	return out
 }
 
@@ -276,6 +297,63 @@ func realmIssuer(t *target.Target, realm string) string {
 		return strings.TrimRight(d.Issuer, "/")
 	}
 	return strings.TrimRight(t.URL("/realms/"+url.PathEscape(realm)), "/")
+}
+
+type loginPageInfo struct {
+	theme           string
+	title           string
+	socialProviders int
+	externalIDP     string
+}
+
+var (
+	titleRe = regexp.MustCompile(`(?is)<title[^>]*>(.*?)</title>`)
+	themeRe = regexp.MustCompile(`(?i)/login/(keycloak[^/"']*)`)
+)
+
+// inspectLoginPage loads the realm login page (via the built-in account
+// client) and extracts the theme, title and whether external identity
+// providers are configured.
+func inspectLoginPage(ctx context.Context, t *target.Target) loginPageInfo {
+	info := loginPageInfo{externalIDP: "unknown"}
+	realm := t.Realm
+	if realm == "" {
+		realm = "master"
+	}
+	authEP := t.Endpoint(realm, "authorization")
+	if authEP == "" {
+		return info
+	}
+	issuer := realmIssuer(t, realm)
+	q := url.Values{
+		"client_id":     {"account"},
+		"redirect_uri":  {issuer + "/account/"},
+		"response_type": {"code"},
+		"scope":         {"openid"},
+	}
+	resp, err := t.HTTP.Get(ctx, authEP+"?"+q.Encode(),
+		httpclient.WithNoCache(),
+		httpclient.WithFollowRedirects(true))
+	if err != nil || resp == nil || resp.Status != 200 {
+		return info
+	}
+	body := resp.Text()
+	if m := titleRe.FindStringSubmatch(body); len(m) == 2 {
+		info.title = strings.TrimSpace(m[1])
+	}
+	if m := themeRe.FindStringSubmatch(body); len(m) == 2 {
+		info.theme = m[1]
+	}
+	lower := strings.ToLower(body)
+	info.socialProviders = strings.Count(lower, "kc-social-provider")
+	if strings.Contains(lower, "kc-social-providers") {
+		if info.socialProviders > 0 {
+			info.externalIDP = "configured"
+		} else {
+			info.externalIDP = "none detected"
+		}
+	}
+	return info
 }
 
 // RenderJSON writes the report as indented JSON.
