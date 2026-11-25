@@ -1746,12 +1746,14 @@
   "max_version": "26.5.3",
   "category": "jwt",
   "auth": "user",
-  "poc": "vendor-advisory",
-  "poc_url": "https://access.redhat.com/errata/RHSA-2026:2363",
+  "poc": "public",
+  "poc_url": "https://github.com/0x240x23elu/CVE-2026-1529",
+  "poc_note": "Public repository exists, but lab verification found the supplied script generic and non-functional: it targets /organizations and /register, invents an HS256 secret and never uses a real Keycloak invitation token. The CVE itself was reproduced manually against Keycloak 26.3.1 (see research/cve/cve-2026-1529-lab.md).",
   "source_urls": [
-   "https://github.com/keycloak/keycloak/issues/46145"
+   "https://github.com/keycloak/keycloak/issues/46145",
+   "https://github.com/0x240x23elu/CVE-2026-1529"
   ],
-  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #46145 (closed)"
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #46145 (closed); public PoC repository recorded, authenticity to be validated in lab"
  },
  {
   "cve": "CVE-2026-15571",

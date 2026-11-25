@@ -489,7 +489,7 @@ Files:
 Regenerate with `python3 scripts/generate-cve-matrix.py` and
 `python3 scripts/render-cve-matrix-html.py`. The table is advisory coverage:
 dedicated active checks exist only where verification is safe; every DB row is
-still correlated by the version-based CVE module. No exploit traffic is sent.
+still correlated by the version-based CVE module. The CVE-2026-1529 lab verification, including the supplied PoC verdict, is in [research/cve/cve-2026-1529-lab.md](research/cve/cve-2026-1529-lab.md). No exploit traffic is sent to external targets.
 
 ## Upstream research and parity
 
