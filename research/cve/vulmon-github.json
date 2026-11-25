@@ -1,0 +1,4127 @@
+[
+ {
+  "cve": "CVE-2014-3651",
+  "title": "Vulnerable to uncontrolled resource consumption",
+  "severity": "high",
+  "cvss": 7.5,
+  "affected": "< 1.0.3",
+  "min_version": null,
+  "max_version": "1.0.3",
+  "category": "dos",
+  "auth": "unknown",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=1144278",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2014-3651"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2014-3656",
+  "title": "JBoss KeyCloak Cross-site Scripting Vulnerability",
+  "severity": "medium",
+  "cvss": 6.1,
+  "affected": "< 1.1.0.Beta1",
+  "min_version": null,
+  "max_version": null,
+  "category": "xss",
+  "auth": "unknown",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2014-3656",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2014-3656"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2014-3709",
+  "title": "JBoss Keycloak CSRF Vulnerability",
+  "severity": "high",
+  "cvss": 8.8,
+  "affected": "< 1.0.3.Final",
+  "min_version": null,
+  "max_version": null,
+  "category": "auth-bypass",
+  "auth": "unknown",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=1154971",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2014-3709"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2017-12161",
+  "title": "Moderate severity vulnerability that affects org.keycloak:keycloak-core",
+  "severity": "medium",
+  "cvss": 8.8,
+  "affected": "< 3.4.2",
+  "min_version": null,
+  "max_version": "3.4.2",
+  "category": "info-disclosure",
+  "auth": "unknown",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=1484564",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2017-12161"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2019-10169",
+  "title": "Script execution via UMA policy trigger",
+  "severity": "medium",
+  "cvss": 6.6,
+  "affected": "<8.0.0",
+  "min_version": null,
+  "max_version": "8.0.0",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2019-10169",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2019-10169"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); vulmon detail: CWE-267; affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2019-10170",
+  "title": "Privilege Defined With Unsafe Actions in Keycloak",
+  "severity": "high",
+  "cvss": 6.6,
+  "affected": "< 8.0.0",
+  "min_version": null,
+  "max_version": "8.0.0",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2019-10170",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2019-10170"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2019-10199",
+  "title": "Improper Input Validation and Cross-Site Request Forgery in Keycloak",
+  "severity": "high",
+  "cvss": 4.6,
+  "affected": "< 7.0.0",
+  "min_version": null,
+  "max_version": "7.0.0",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2019-10199",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2019-10199"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2019-14832",
+  "title": "Cross-realm user access auth bypass",
+  "severity": "high",
+  "cvss": 5,
+  "affected": "<7.0.1",
+  "min_version": null,
+  "max_version": "7.0.1",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2019-14832",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2019-14832"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); vulmon detail: CWE-863; affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2019-14909",
+  "title": "LDAP authentication accepts invalid passwords with bindType none",
+  "severity": "high",
+  "cvss": 9.3,
+  "affected": "= 7.0.0; = 7.0.1",
+  "min_version": "7.0.0",
+  "max_version": "7.0.1",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2019-14909",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2019-14909"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); NVD status Modified; vulmon detail: CWE-287, CWE-305, CWE-592; affected ranges source: nvd-cpe-configurations"
+ },
+ {
+  "cve": "CVE-2019-14910",
+  "title": "LDAP authentication accepts invalid passwords when using StartTLS",
+  "severity": "critical",
+  "cvss": 9.3,
+  "affected": "= 7.0.0; = 7.0.1",
+  "min_version": "7.0.0",
+  "max_version": "7.0.1",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2019-14910",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2019-14910"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); NVD status Modified; vulmon detail: CWE-287, CWE-295, CWE-305, CWE-592; affected ranges source: nvd-cpe-configurations"
+ },
+ {
+  "cve": "CVE-2019-3868",
+  "title": "Exposure of Sensitive Information to an Unauthorized Actor in Keycloak",
+  "severity": "medium",
+  "cvss": 3.8,
+  "affected": "< 6.0.0",
+  "min_version": null,
+  "max_version": "6.0.0",
+  "category": "info-disclosure",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2019-3868",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2019-3868"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2020-10686",
+  "title": "Users may be able to remove MFA from other users' devices",
+  "severity": "medium",
+  "cvss": 4.1,
+  "affected": "< 9.0.2",
+  "min_version": null,
+  "max_version": "9.0.2",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2020-10686",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2020-10686"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2020-10770",
+  "title": "Blind SSRF via OIDC request_uri parameter",
+  "severity": "medium",
+  "cvss": 5.3,
+  "affected": "< 13.0.0",
+  "min_version": null,
+  "max_version": "13.0.0",
+  "category": "ssrf",
+  "auth": "none",
+  "poc": "public",
+  "poc_url": "http://packetstormsecurity.com/files/164499/Keycloak-12.0.1-Server-Side-Request-Forgery.html",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2020-10770"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2020-10776",
+  "title": "Cross-site Scripting in keycloak",
+  "severity": "medium",
+  "cvss": 4.8,
+  "affected": "< 12.0.0",
+  "min_version": null,
+  "max_version": "12.0.0",
+  "category": "xss",
+  "auth": "unknown",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=1847428",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2020-10776"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2020-14302",
+  "title": "Reusable \"state\" parameter at redirect_uri endpoint enables possibility of replay attacks",
+  "severity": "medium",
+  "cvss": 4.9,
+  "affected": "<13.0.0",
+  "min_version": null,
+  "max_version": "13.0.0",
+  "category": "auth-bypass",
+  "auth": "unknown",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=1849584",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2020-14302"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); vulmon detail: CWE-294; affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2020-14366",
+  "title": "Path traversal in resources",
+  "severity": "medium",
+  "cvss": 6.8,
+  "affected": "<12.0.0",
+  "min_version": null,
+  "max_version": "12.0.0",
+  "category": "path-traversal",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2020-14366",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2020-14366"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); vulmon detail: CWE-22; affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2020-14389",
+  "title": "Improper privilege management in Keycloak",
+  "severity": "high",
+  "cvss": 8.1,
+  "affected": "< 12.0.0",
+  "min_version": null,
+  "max_version": "12.0.0",
+  "category": "auth-bypass",
+  "auth": "unknown",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=1875843%2C",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2020-14389"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2020-1698",
+  "title": "Leaks sensitive information in logged exceptions",
+  "severity": "medium",
+  "cvss": 5,
+  "affected": "< 9.0.0",
+  "min_version": null,
+  "max_version": "9.0.0",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2020-1698",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2020-1698"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2020-1725",
+  "title": "Gatekeeper: improper usage of parsed claims for authorization leads to improper resource access (adapter/tool component \u2014 not a Keycloak-server version range)",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "< 13.0.0",
+  "min_version": null,
+  "max_version": "13.0.0",
+  "category": "auth-bypass",
+  "auth": "unknown",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=1765129",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2020-1725"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); vulmon detail: CWE-863; affected ranges source: description-text"
+ },
+ {
+  "cve": "CVE-2020-1727",
+  "title": "Missing input validation in IDP authorization URLs",
+  "severity": "medium",
+  "cvss": 6.4,
+  "affected": "<9.0.2",
+  "min_version": null,
+  "max_version": "9.0.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2020-1727",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2020-1727"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); vulmon detail: CWE-20; affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2020-1731",
+  "title": "Predictable password in Keycloak",
+  "severity": "critical",
+  "cvss": 9.1,
+  "affected": "< 8.0.2",
+  "min_version": null,
+  "max_version": "8.0.2",
+  "category": "other",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2020-1731",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2020-1731"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2020-1744",
+  "title": "Exposure of Sensitive Information in keycloak",
+  "severity": "medium",
+  "cvss": 5.6,
+  "affected": "< 9.0.1",
+  "min_version": null,
+  "max_version": "9.0.1",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2020-1744",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2020-1744"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2020-35509",
+  "title": "Vulnerable to Improper Certificate Validation",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "< 14.0.0",
+  "min_version": null,
+  "max_version": "14.0.0",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/cve-2020-35509",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2020-35509"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2021-20195",
+  "title": "Self Stored Cross-site Scripting vulnerability",
+  "severity": "critical",
+  "cvss": 9.6,
+  "affected": "< 13.0.0",
+  "min_version": null,
+  "max_version": "13.0.0",
+  "category": "takeover",
+  "auth": "unknown",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=1919143",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2021-20195"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2021-20202",
+  "title": "Temporary Directory Hijacking Vulnerability in Keycloak",
+  "severity": "high",
+  "cvss": 7.3,
+  "affected": "< 13.0.0",
+  "min_version": null,
+  "max_version": "13.0.0",
+  "category": "auth-bypass",
+  "auth": "unknown",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=1922128",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2021-20202"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2021-20222",
+  "title": "Reflected XSS attack with referrer in new account console",
+  "severity": "high",
+  "cvss": 7.5,
+  "affected": ">=9.0.0 <13.0.0",
+  "min_version": "9.0.0",
+  "max_version": "13.0.0",
+  "category": "xss",
+  "auth": "unknown",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=1924606",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2021-20222"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); vulmon detail: CWE-20, CWE-79; affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2021-20323",
+  "title": "Reflected XSS on clients-registrations endpoint",
+  "severity": "medium",
+  "cvss": 6.1,
+  "affected": "< 18.0.0",
+  "min_version": null,
+  "max_version": "18.0.0",
+  "category": "xss",
+  "auth": "unknown",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=2013577",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2021-20323"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2021-3513",
+  "title": "Brute force attack is possible even after the account lockout",
+  "severity": "high",
+  "cvss": 7.5,
+  "affected": "<13.0.0",
+  "min_version": null,
+  "max_version": "13.0.0",
+  "category": "info-disclosure",
+  "auth": "unknown",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=1953439",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2021-3513"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); vulmon detail: CWE-209, CWE-522; affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2021-3856",
+  "title": "Has Files or Directories Accessible to External Parties",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": "< 15.1.0",
+  "min_version": null,
+  "max_version": "15.1.0",
+  "category": "path-traversal",
+  "auth": "unknown",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=2010164",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2021-3856"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2021-4133",
+  "title": "Incorrect authorization allows unpriviledged users to create other users",
+  "severity": "high",
+  "cvss": 8.8,
+  "affected": "< 15.1.1",
+  "min_version": null,
+  "max_version": "15.1.1",
+  "category": "auth-bypass",
+  "auth": "unknown",
+  "poc": "vendor-advisory",
+  "poc_url": "https://bugzilla.redhat.com/show_bug.cgi?id=2033602",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2021-4133"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2022-1245",
+  "title": "Privilege escalation vulnerability on Token Exchange feature",
+  "severity": "medium",
+  "cvss": 9.8,
+  "affected": "< 18.0.0",
+  "min_version": null,
+  "max_version": "18.0.0",
+  "category": "auth-bypass",
+  "auth": "unknown",
+  "poc": "vendor-advisory",
+  "poc_url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-75p6-52g3-rqc8",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2022-1245"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2022-3782",
+  "title": "Path traversal via double URL encoding",
+  "severity": "high",
+  "cvss": 9.1,
+  "affected": "< 20.0.2",
+  "min_version": null,
+  "max_version": "20.0.2",
+  "category": "path-traversal",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2022-3782",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2022-3782"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2023-0091",
+  "title": "Lack of validation of access token on client registrations endpoint",
+  "severity": "low",
+  "cvss": 3.8,
+  "affected": "< 20.0.3",
+  "min_version": null,
+  "max_version": "20.0.3",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2023-0091",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2023-0091"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2024-7260",
+  "title": "Open redirect on the account page via referrer parameters",
+  "severity": "medium",
+  "cvss": 6.1,
+  "affected": "< 24.0.7",
+  "min_version": null,
+  "max_version": "24.0.7",
+  "category": "open-redirect",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2024:6502",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2024-7260"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2025-10939",
+  "title": "Normalizing of Keycloak URLs not documented",
+  "severity": "low",
+  "cvss": 3.7,
+  "affected": "< 26.4.4",
+  "min_version": null,
+  "max_version": "26.4.4",
+  "category": "other",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2025:21370",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/43763"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #43763 (closed)"
+ },
+ {
+  "cve": "CVE-2025-12110",
+  "title": "Does not invalidate offline sessions when the offline_access scope is removed",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "< 26.2.3",
+  "min_version": null,
+  "max_version": "26.2.3",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2025:21370",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2025-12110"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2025-12150",
+  "title": "REST Services has a WebAuthn Attestation Statement Verification Bypass",
+  "severity": "low",
+  "cvss": 3.1,
+  "affected": "< 26.4.4",
+  "min_version": null,
+  "max_version": "26.4.4",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2025:21370",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/48388",
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2025-12150"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; CVE only referenced from GitHub issue #48388 (closed); no dedicated issue"
+ },
+ {
+  "cve": "CVE-2025-13467",
+  "title": "Deserialization of untrusted data in ldap user federation",
+  "severity": "medium",
+  "cvss": 5.5,
+  "affected": ">= 26.3.0, < 26.4.6; < 26.2.11",
+  "min_version": "26.3.0",
+  "max_version": "26.4.6",
+  "category": "rce",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2025:22088",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/44478"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #44478 (closed)"
+ },
+ {
+  "cve": "CVE-2025-13881",
+  "title": "Keycloak: Limited administrator can retrieve sensitive user attributes via Admin API",
+  "severity": "low",
+  "cvss": 2.7,
+  "affected": ">= 26.5.0, < 26.5.2; < 26.4.9",
+  "min_version": "26.5.0",
+  "max_version": "26.5.2",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:2365",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/45873"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #45873 (closed)"
+ },
+ {
+  "cve": "CVE-2025-14082",
+  "title": "Server: Keycloak Admin REST API: Improper Access Control leads to sensitive role metadata information disclosure",
+  "severity": "low",
+  "cvss": 2.7,
+  "affected": "< 26.5.0",
+  "min_version": null,
+  "max_version": "26.5.0",
+  "category": "info-disclosure",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:6477",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/45653"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #45653 (closed)"
+ },
+ {
+  "cve": "CVE-2025-14083",
+  "title": "Server: Keycloak: Improper Access Control in Admin REST API leads to information disclosure",
+  "severity": "low",
+  "cvss": 2.7,
+  "affected": "<= 26.2.5",
+  "min_version": null,
+  "max_version": "26.2.5",
+  "category": "info-disclosure",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:6477",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/45493"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #45493 (closed)"
+ },
+ {
+  "cve": "CVE-2025-14777",
+  "title": "IDOR in realm client creating/deleting",
+  "severity": "medium",
+  "cvss": 6,
+  "affected": "< 26.4.11; < 26.5.6",
+  "min_version": null,
+  "max_version": "26.5.6",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:6477",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/45650"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #45650 (closed)"
+ },
+ {
+  "cve": "CVE-2025-14778",
+  "title": "Incorrect ownership checks in /uma-policy/",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "< 26.2.13; >= 26.5.0, < 26.5.3; >= 26.3.0, < 26.4.9",
+  "min_version": "26.3.0",
+  "max_version": "26.5.3",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:2363",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/46147"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #46147 (closed)"
+ },
+ {
+  "cve": "CVE-2025-5416",
+  "title": "Core: Keycloak Environment Information",
+  "severity": "low",
+  "cvss": 2.7,
+  "affected": "< 26.5.4",
+  "min_version": null,
+  "max_version": "26.5.4",
+  "category": "info-disclosure",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2025-5416",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/45776"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: github-release-labels; GitHub issue #45776 (closed)"
+ },
+ {
+  "cve": "CVE-2025-8419",
+  "title": "SMTP Inject Vulnerability",
+  "severity": "medium",
+  "cvss": 5.3,
+  "affected": "< 26.2.8; >= 26.3.0, < 26.3.3",
+  "min_version": "26.3.0",
+  "max_version": "26.3.3",
+  "category": "other",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2025:15336",
+  "source_urls": [
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2025-8419"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db"
+ },
+ {
+  "cve": "CVE-2026-0707",
+  "title": "Authorization Header Parsing Leading to Potential Security Control Bypass",
+  "severity": "medium",
+  "cvss": 5.3,
+  "affected": "< 26.4.10; < 26.4.13; < 26.5.4; < 26.6.3",
+  "min_version": null,
+  "max_version": "26.6.3",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:3947",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/45649"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #45649 (closed)"
+ },
+ {
+  "cve": "CVE-2026-101333",
+  "title": "Unbounded metric series creation via idp tag on broker login endpoint",
+  "severity": "low",
+  "cvss": 3.7,
+  "affected": "< 26.6.8; < 26.8.1",
+  "min_version": null,
+  "max_version": "26.8.1",
+  "category": "dos",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53338"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #53338 (closed)"
+ },
+ {
+  "cve": "CVE-2026-103112",
+  "title": "Account Takeover via Authentication Race",
+  "severity": "high",
+  "cvss": 7.5,
+  "affected": "< 26.4.17; < 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "takeover",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54706"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54706 (closed)"
+ },
+ {
+  "cve": "CVE-2026-1035",
+  "title": "Refresh Token Reuse Bypass via TOCTOU Race Condition",
+  "severity": "low",
+  "cvss": 3.1,
+  "affected": "<= 26.2.5",
+  "min_version": null,
+  "max_version": "26.2.5",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:6477",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/45647"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #45647 (closed)"
+ },
+ {
+  "cve": "CVE-2026-103884",
+  "title": "Path traversal via X.509 CRL Distribution Point - client-supplied CRL path escapes $KC_HOME/conf",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "= 26.7.4",
+  "min_version": "26.7.4",
+  "max_version": "26.7.4",
+  "category": "path-traversal",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53419"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53419 (closed)"
+ },
+ {
+  "cve": "CVE-2026-105302",
+  "title": "User Session Note mapper exposes upstream access tokens to managed clients",
+  "severity": "medium",
+  "cvss": 5.7,
+  "affected": "= 26.7.3; = 26.8.0",
+  "min_version": "26.7.3",
+  "max_version": "26.8.0",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-105302",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53545"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53545 (closed)"
+ },
+ {
+  "cve": "CVE-2026-105305",
+  "title": "Device Authorization Grant bypasses per-client minimum.acr.value enforcement",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "= 26.7.1",
+  "min_version": "26.7.1",
+  "max_version": "26.7.1",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53618"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53618 (closed)"
+ },
+ {
+  "cve": "CVE-2026-105306",
+  "title": "Token Introspection Audience Bypass via Dynamic Client Registration",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "= 26.4.0; = 26.8.0",
+  "min_version": "26.4.0",
+  "max_version": "26.8.0",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-105306",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53549"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53549 (open)"
+ },
+ {
+  "cve": "CVE-2026-107121",
+  "title": "SMTP starttls=true permits plaintext credential and message downgrade",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "= 26.8.0",
+  "min_version": "26.8.0",
+  "max_version": "26.8.0",
+  "category": "other",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53674"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53674 (closed)"
+ },
+ {
+  "cve": "CVE-2026-107123",
+  "title": "Unauthenticated DoS in Keycloak SAML endpoint",
+  "severity": "medium",
+  "cvss": 7.5,
+  "affected": "< 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "dos",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54690"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54690 (closed)"
+ },
+ {
+  "cve": "CVE-2026-107124",
+  "title": "Session takeover by victim logout with injected id_token_hint",
+  "severity": "medium",
+  "cvss": 6.4,
+  "affected": "< 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "takeover",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54691"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54691 (closed)"
+ },
+ {
+  "cve": "CVE-2026-107602",
+  "title": "Unauthenticated CPU and worker-pool exhaustion (restart required) via SAML 1.1 KeyInfo parser loop on a legal ds:KeyName",
+  "severity": "high",
+  "cvss": 7.5,
+  "affected": "< 26.4.17; < 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "dos",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54692"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54692 (closed)"
+ },
+ {
+  "cve": "CVE-2026-107604",
+  "title": "Incomplete fix for CVE-2026-89298 - view-clients role allows client secret retrieval via installation providers",
+  "severity": "medium",
+  "cvss": 4.9,
+  "affected": "= 26.8.0",
+  "min_version": "26.8.0",
+  "max_version": "26.8.0",
+  "category": "info-disclosure",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-107604",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53751"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53751 (closed)"
+ },
+ {
+  "cve": "CVE-2026-107623",
+  "title": "OIDC DCR read-modify-write silently disables offline token revocation on backchannel logout",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": "= 26.8.0",
+  "min_version": "26.8.0",
+  "max_version": "26.8.0",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53749"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53749 (closed)"
+ },
+ {
+  "cve": "CVE-2026-107889",
+  "title": "Stored XSS on the login page via kcSanitize bypass",
+  "severity": "medium",
+  "cvss": 5.5,
+  "affected": "= 26.1.3; = 26.8.0",
+  "min_version": "26.1.3",
+  "max_version": "26.8.0",
+  "category": "xss",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53813"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53813 (closed)"
+ },
+ {
+  "cve": "CVE-2026-109081",
+  "title": "Principal with only create-client can inject a role into the realm default-roles \u2014 #YWH-PGM40475-290",
+  "severity": "medium",
+  "cvss": 6.8,
+  "affected": "<26.6.8",
+  "min_version": null,
+  "max_version": "26.6.8",
+  "category": "dos",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54702"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54702 (closed)"
+ },
+ {
+  "cve": "CVE-2026-109082",
+  "title": "CIBA confidential-only contract not enforced \u2014 public clients obtain user access tokens end-to-end",
+  "severity": "medium",
+  "cvss": 6.8,
+  "affected": "= 26.8.0",
+  "min_version": "26.8.0",
+  "max_version": "26.8.0",
+  "category": "info-disclosure",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-109082",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53937"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53937 (closed)"
+ },
+ {
+  "cve": "CVE-2026-110931",
+  "title": "Unauthenticated single-request JVM termination (OutOfMemoryError) via SAML 1.1 AuthorityBinding parser loop, incomplete fix of CVE-2026-7307",
+  "severity": "high",
+  "cvss": 7.5,
+  "affected": "< 26.4.17; < 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "dos",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54693"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54693 (closed)"
+ },
+ {
+  "cve": "CVE-2026-110932",
+  "title": "Unauthenticated persistent disk exhaustion (theme gzip cache)",
+  "severity": "high",
+  "cvss": 7.5,
+  "affected": "< 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "dos",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54689"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54689 (closed)"
+ },
+ {
+  "cve": "CVE-2026-112201",
+  "title": "Login-failure upsert trusts MySQL/MariaDB affected-row count",
+  "severity": "medium",
+  "cvss": 4.8,
+  "affected": ">=26.8.0 <26.8.2",
+  "min_version": "26.8.0",
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-112201",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54687"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54687 (closed)"
+ },
+ {
+  "cve": "CVE-2026-112208",
+  "title": "Account takeover via stale SSO_AUTH note in Organization identity-first login (reproduced on 26.8.1)",
+  "severity": "high",
+  "cvss": 8.1,
+  "affected": "< 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "takeover",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54688"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54688 (closed)"
+ },
+ {
+  "cve": "CVE-2026-114232",
+  "title": "UMA user-managed permission resourceType field not validated \u2014 cross-owner resource access \u2014 #YWH-PGM40475-306",
+  "severity": "high",
+  "cvss": 8.1,
+  "affected": "< 26.4.17; < 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54696"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54696 (closed)"
+ },
+ {
+  "cve": "CVE-2026-114438",
+  "title": "Update User Locale can bypass required OTP enrollment",
+  "severity": "medium",
+  "cvss": 4.2,
+  "affected": "< 26.4.19; < 26.6.10; < 26.8.3",
+  "min_version": null,
+  "max_version": "26.8.3",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-114438",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54244"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54244 (closed)"
+ },
+ {
+  "cve": "CVE-2026-116468",
+  "title": "Privilege escalation: delegated admin to realm-admin via group move (incomplete fix of CVE-2026-94000)",
+  "severity": "medium",
+  "cvss": 6.6,
+  "affected": "= 26.8.1",
+  "min_version": "26.8.1",
+  "max_version": "26.8.1",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-116468",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54341"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #54341 (closed)"
+ },
+ {
+  "cve": "CVE-2026-116470",
+  "title": "SCIM user listing returns all users' PII without per-user VIEW authorization",
+  "severity": "medium",
+  "cvss": null,
+  "affected": "= 26.8.0; = 26.8.1",
+  "min_version": "26.8.0",
+  "max_version": "26.8.1",
+  "category": "info-disclosure",
+  "auth": "unknown",
+  "poc": "unknown",
+  "poc_url": "",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54340"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; no cvelistV5/NVD record at collection time; metadata from GitHub issue; affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #54340 (closed)"
+ },
+ {
+  "cve": "CVE-2026-117627",
+  "title": "JWT Authorization Grant bypasses identity provider login restrictions",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "= 26.8.1",
+  "min_version": "26.8.1",
+  "max_version": "26.8.1",
+  "category": "jwt",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-117627",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54380"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #54380 (closed)"
+ },
+ {
+  "cve": "CVE-2026-117688",
+  "title": "Incomplete fix: DCR RAT-controlled Vault reference exposes plaintext secrets",
+  "severity": "medium",
+  "cvss": 5.3,
+  "affected": "= 26.8.1",
+  "min_version": "26.8.1",
+  "max_version": "26.8.1",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-117688",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54382",
+   "https://github.com/keycloak/keycloak/issues/54979"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #54382 (closed)"
+ },
+ {
+  "cve": "CVE-2026-117691",
+  "title": "SAML redirect binding signature bypass via percent-encoded parameter name (%53AMLResponse) \u2014 broker login as any user",
+  "severity": "critical",
+  "cvss": 9.1,
+  "affected": ">=26.4.0 <26.8.2",
+  "min_version": "26.4.0",
+  "max_version": "26.8.2",
+  "category": "takeover",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:96039",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54714"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54714 (closed)"
+ },
+ {
+  "cve": "CVE-2026-117859",
+  "title": "Incomplete fix of CVE-2026-96446: PAR single-use bypass via /login-actions/restart",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "= 26.8.1",
+  "min_version": "26.8.1",
+  "max_version": "26.8.1",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-117859",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54381"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #54381 (closed)"
+ },
+ {
+  "cve": "CVE-2026-1180",
+  "title": "Blind Server-Side Request Forgery (SSRF) in Keycloak OIDC Dynamic Client Registration via jwks_uri",
+  "severity": "medium",
+  "cvss": 5.8,
+  "affected": "< 26.4.11; < 26.5.6",
+  "min_version": null,
+  "max_version": "26.5.6",
+  "category": "ssrf",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:6477",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/45645"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #45645 (closed)"
+ },
+ {
+  "cve": "CVE-2026-11800",
+  "title": "Authentication bypass via JWT algorithm confusion",
+  "severity": "high",
+  "cvss": 8.1,
+  "affected": "< 26.6.4",
+  "min_version": null,
+  "max_version": "26.6.4",
+  "category": "jwt",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:30083",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50357"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50357 (closed)"
+ },
+ {
+  "cve": "CVE-2026-118030",
+  "title": "HOTP Race Condition \u2014 Single OTP Code Reused for Multiple Concurrent Logins",
+  "severity": "medium",
+  "cvss": 4.2,
+  "affected": "= 26.8.1",
+  "min_version": "26.8.1",
+  "max_version": "26.8.1",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-118030",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54414"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #54414 (closed)"
+ },
+ {
+  "cve": "CVE-2026-118425",
+  "title": "Redirect URI Domain Allowlist Bypass",
+  "severity": "medium",
+  "cvss": 6.8,
+  "affected": "= 26.8.0",
+  "min_version": "26.8.0",
+  "max_version": "26.8.0",
+  "category": "open-redirect",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-118425",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54413"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #54413 (closed)"
+ },
+ {
+  "cve": "CVE-2026-118947",
+  "title": "Authorization Bypass via UMA Registration",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": "= 26.8.1",
+  "min_version": "26.8.1",
+  "max_version": "26.8.1",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-118947",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54452",
+   "https://github.com/keycloak/keycloak/issues/55167"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #54452 (closed)"
+ },
+ {
+  "cve": "CVE-2026-118959",
+  "title": "Required actions VERIFY_PROFILE and TERMS_AND_CONDITIONS bypassed via kc_action (26.8.1)",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "= 26.0.1; = 26.8.1",
+  "min_version": "26.0.1",
+  "max_version": "26.8.1",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-118959",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54460"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #54460 (closed)"
+ },
+ {
+  "cve": "CVE-2026-1190",
+  "title": "SAML brokering: Response delay due to unchecked NotOnOrAfter in SubjectConfirmationData",
+  "severity": "low",
+  "cvss": 3.1,
+  "affected": "<= 26.5.2",
+  "min_version": null,
+  "max_version": "26.5.2",
+  "category": "dos",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:3947",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/45646"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #45646 (closed)"
+ },
+ {
+  "cve": "CVE-2026-119605",
+  "title": "Forged authorization code lets any client detach another client's client session (token endpoint)",
+  "severity": "low",
+  "cvss": null,
+  "affected": "= 26.8.1",
+  "min_version": "26.8.1",
+  "max_version": "26.8.1",
+  "category": "auth-bypass",
+  "auth": "unknown",
+  "poc": "unknown",
+  "poc_url": "",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54485"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; no cvelistV5/NVD record at collection time; metadata from GitHub issue; affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #54485 (closed)"
+ },
+ {
+  "cve": "CVE-2026-11986",
+  "title": "FGAP v1 allows unassigning any role",
+  "severity": "medium",
+  "cvss": 4.9,
+  "affected": "= 26.6.3",
+  "min_version": "26.6.3",
+  "max_version": "26.6.3",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:50848",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49766"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #49766 (closed)"
+ },
+ {
+  "cve": "CVE-2026-12388",
+  "title": "IdP mapper admin role escalation",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "< 26.6.8",
+  "min_version": null,
+  "max_version": "26.6.8",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50444"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50444 (closed)"
+ },
+ {
+  "cve": "CVE-2026-125652",
+  "title": "Client-level mandatory PKCE is not applied to authorization codes from the login-actions entry point",
+  "severity": "medium",
+  "cvss": 6.8,
+  "affected": "= 26.8.1",
+  "min_version": "26.8.1",
+  "max_version": "26.8.1",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-125652",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/55064"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #55064 (closed)"
+ },
+ {
+  "cve": "CVE-2026-133220",
+  "title": "Consent completion can issue tokens after user is disabled",
+  "severity": "medium",
+  "cvss": null,
+  "affected": "= 26.8.2",
+  "min_version": "26.8.2",
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "unknown",
+  "poc_url": "",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/55376"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; no cvelistV5/NVD record at collection time; metadata from GitHub issue; affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #55376 (closed)"
+ },
+ {
+  "cve": "CVE-2026-133221",
+  "title": "Pending required actions (e.g. CONFIGURE_TOTP) bypassed by a POST to login-actions/consent without session_code",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "= 26.8.2; = 26.8.1",
+  "min_version": "26.8.1",
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-133221",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/55375"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #55375 (open)"
+ },
+ {
+  "cve": "CVE-2026-133224",
+  "title": "Pre-revocation ID tokens can mint fresh UMA RPTs after realm not-before",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "= 26.8.2",
+  "min_version": "26.8.2",
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-133224",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/55383"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #55383 (open)"
+ },
+ {
+  "cve": "CVE-2026-133225",
+  "title": "UMA issues fresh RPTs for disabled resource-server clients",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "= 26.8.2",
+  "min_version": "26.8.2",
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-133225",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/55384"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #55384 (open)"
+ },
+ {
+  "cve": "CVE-2026-133226",
+  "title": "Account resource sharing grants scopes outside the resource definition",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": "= 26.8.2",
+  "min_version": "26.8.2",
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-133226",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/55381"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #55381 (open)"
+ },
+ {
+  "cve": "CVE-2026-133228",
+  "title": "A client's minimum ACR is not applied when the login starts at the credential reset endpoint (Keycloak 26.8.2)",
+  "severity": "medium",
+  "cvss": 6.8,
+  "affected": "= 26.8.2",
+  "min_version": "26.8.2",
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-133228",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/55382"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #55382 (open)"
+ },
+ {
+  "cve": "CVE-2026-133430",
+  "title": "Signed assertion in Extensions bypasses adapter LogoutRequest signature validation",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "= 26.8.2",
+  "min_version": "26.8.2",
+  "max_version": "26.8.2",
+  "category": "dos",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-133430",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/55390"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: github-issue-body-exact-versions; GitHub issue #55390 (open)"
+ },
+ {
+  "cve": "CVE-2026-133435",
+  "title": "Case-variant realm URLs and client/IdP identifiers may bypass deployment access controls",
+  "severity": "low",
+  "cvss": 3.7,
+  "affected": "= 26.8.2",
+  "min_version": "26.8.2",
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-133435",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/55389"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #55389 (open)"
+ },
+ {
+  "cve": "CVE-2026-133536",
+  "title": "Disabled client redirect URI configuration still respected for post-logout redirect URIs, leading to open redirects",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": "<= 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "open-redirect",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-133536",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/55476"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #55476 (open)"
+ },
+ {
+  "cve": "CVE-2026-133537",
+  "title": "UMA URI suffix matching authorization bypass",
+  "severity": "medium",
+  "cvss": 6.8,
+  "affected": "= 26.8.2",
+  "min_version": "26.8.2",
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-133537",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/55466"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #55466 (open)"
+ },
+ {
+  "cve": "CVE-2026-136703",
+  "title": "Admin API v2 client PUT reveals client-ID existence to unauthorized callers",
+  "severity": "low",
+  "cvss": 4.3,
+  "affected": "unknown",
+  "min_version": null,
+  "max_version": null,
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-136703",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/55533"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); NVD status Awaiting Analysis; affected version range unknown (not stated in source); GitHub issue #55533 (open)"
+ },
+ {
+  "cve": "CVE-2026-14209",
+  "title": "Admin UI Extension `brute-force-user` User Disclosure via `search=id:` under FGAP v2",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": "< 26.4.14; < 26.6.5; < 26.7.1",
+  "min_version": null,
+  "max_version": "26.7.1",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:50846",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50569"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50569 (closed)"
+ },
+ {
+  "cve": "CVE-2026-14613",
+  "title": "Fine-Grained Admin Permissions Bypass via Role Groups Endpoint",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": "< 26.6.6; < 26.7.2",
+  "min_version": null,
+  "max_version": "26.7.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:56523",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50616"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50616 (closed)"
+ },
+ {
+  "cve": "CVE-2026-14614",
+  "title": "Fine-Grained Admin Permissions Bypass in Client Scope Assignment",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "< 26.4.14; < 26.6.5; < 26.7.1",
+  "min_version": null,
+  "max_version": "26.7.1",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:50846",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50615"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50615 (closed)"
+ },
+ {
+  "cve": "CVE-2026-14615",
+  "title": "FGAP v2 parent group children endpoint bypasses per-child view permission filter",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": "< 26.4.14; < 26.6.5; < 26.7.1",
+  "min_version": null,
+  "max_version": "26.7.1",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:50846",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50617"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50617 (closed)"
+ },
+ {
+  "cve": "CVE-2026-14781",
+  "title": "OIDC broker applies id_token email_verified to userinfo email, marking unverified addresses as verified",
+  "severity": "medium",
+  "cvss": 4.8,
+  "affected": "< 26.8.0",
+  "min_version": null,
+  "max_version": "26.8.0",
+  "category": "takeover",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-14781",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50618"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); NVD status Analyzed; affected ranges source: github-release-labels; GitHub issue #50618 (closed)"
+ },
+ {
+  "cve": "CVE-2026-1486",
+  "title": "Logic Bypass in JWT Authorization Grant Allows Authentication via Disabled Identity Providers",
+  "severity": "high",
+  "cvss": 8.8,
+  "affected": ">= 26.5.0, < 26.5.3; < 26.4.9",
+  "min_version": "26.5.0",
+  "max_version": "26.5.3",
+  "category": "jwt",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:2365",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/46146"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #46146 (closed)"
+ },
+ {
+  "cve": "CVE-2026-1529",
+  "title": "Forged invitation JWT enables cross-organization self-registration",
+  "severity": "high",
+  "cvss": 8.1,
+  "affected": ">= 26.5.0, < 26.5.3; < 26.2.13; >= 26.3.0, < 26.4.9",
+  "min_version": "26.3.0",
+  "max_version": "26.5.3",
+  "category": "jwt",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:2363",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/46145"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #46145 (closed)"
+ },
+ {
+  "cve": "CVE-2026-15571",
+  "title": "Predictable account-linking hash enables account takeover via malicious oidc client",
+  "severity": "medium",
+  "cvss": 7.3,
+  "affected": "< 26.6.6; < 26.7.2",
+  "min_version": null,
+  "max_version": "26.7.2",
+  "category": "takeover",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:56523",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51832"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51832 (closed)"
+ },
+ {
+  "cve": "CVE-2026-15572",
+  "title": "DCR protocol mapper type-swap policy bypass allows privilege escalation",
+  "severity": "high",
+  "cvss": 8.8,
+  "affected": "< 26.4.14; < 26.6.5; < 26.7.1",
+  "min_version": null,
+  "max_version": "26.7.1",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:50846",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51468"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51468 (closed)"
+ },
+ {
+  "cve": "CVE-2026-15573",
+  "title": "Authorization bypass via unnormalized uri matching in pathmatcher",
+  "severity": "high",
+  "cvss": 8.1,
+  "affected": "< 26.4.14; < 26.6.5; < 26.7.0",
+  "min_version": null,
+  "max_version": "26.7.0",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:50846",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51467"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51467 (closed)"
+ },
+ {
+  "cve": "CVE-2026-15943",
+  "title": "OIDC identity provider update reuses masked client secret after token URL changes",
+  "severity": "medium",
+  "cvss": 5.5,
+  "affected": "< 26.6.8; < 26.8.1",
+  "min_version": null,
+  "max_version": "26.8.1",
+  "category": "info-disclosure",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50945"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50945 (closed)"
+ },
+ {
+  "cve": "CVE-2026-15945",
+  "title": "Group hierarchy search discloses hidden parent groups under FGAP v2",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": "< 26.6.7; < 26.7.2",
+  "min_version": null,
+  "max_version": "26.7.2",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50966"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50966 (closed)"
+ },
+ {
+  "cve": "CVE-2026-16071",
+  "title": "LDAP entry-dn user search bypasses configured users dn boundary",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "< 26.4.14; < 26.6.5; < 26.7.1",
+  "min_version": null,
+  "max_version": "26.7.1",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:50846",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51472"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51472 (closed)"
+ },
+ {
+  "cve": "CVE-2026-16072",
+  "title": "Organization managers can create managed members through stored registration links without manage-users",
+  "severity": "medium",
+  "cvss": 4.9,
+  "affected": "< 26.6.7; < 26.7.3",
+  "min_version": null,
+  "max_version": "26.7.3",
+  "category": "info-disclosure",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50998"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50998 (closed)"
+ },
+ {
+  "cve": "CVE-2026-16089",
+  "title": "Authorization codes can be retargeted to another client session",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "< 26.6.7; < 26.7.3",
+  "min_version": null,
+  "max_version": "26.7.3",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51003"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51003 (closed)"
+ },
+ {
+  "cve": "CVE-2026-1609",
+  "title": "Disabled users can still obtain tokens via JWT Authorization Grant",
+  "severity": "high",
+  "cvss": 8.1,
+  "affected": ">=26.5.0 <26.5.3",
+  "min_version": "26.5.0",
+  "max_version": "26.5.3",
+  "category": "jwt",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-1609",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/46144"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #46144 (closed)"
+ },
+ {
+  "cve": "CVE-2026-16093",
+  "title": "Required signed-JWT assertion policy can be bypassed with unsigned assertion headers",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "< 26.6.7; < 26.7.3",
+  "min_version": null,
+  "max_version": "26.7.3",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50997"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50997 (closed)"
+ },
+ {
+  "cve": "CVE-2026-16100",
+  "title": "Unbounded metric cardinality in user event metrics via request-controlled error text",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "< 26.6.5; < 26.7.1",
+  "min_version": null,
+  "max_version": "26.7.1",
+  "category": "dos",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:50848",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51469"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51469 (closed)"
+ },
+ {
+  "cve": "CVE-2026-16102",
+  "title": "Default DCR policy allows role forgery via user property mappers",
+  "severity": "high",
+  "cvss": 8.1,
+  "affected": "< 26.4.14; < 26.6.5; < 26.7.1",
+  "min_version": null,
+  "max_version": "26.7.1",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:50846",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51473"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51473 (closed)"
+ },
+ {
+  "cve": "CVE-2026-16103",
+  "title": "Incomplete fix for CVE-2026-9798 (Keycloak CIBA brute-force lockout bypass at token redemption)",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": "< 26.6.8; < 26.7.5",
+  "min_version": null,
+  "max_version": "26.7.5",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50996"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50996 (closed)"
+ },
+ {
+  "cve": "CVE-2026-16104",
+  "title": "Authenticator config surfaces expose raw reCAPTCHA secrets",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": "< 26.6.7; < 26.7.3",
+  "min_version": null,
+  "max_version": "26.7.3",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51005"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51005 (closed)"
+ },
+ {
+  "cve": "CVE-2026-16105",
+  "title": "Missing per-role authorization on RoleContainerResource composite endpoints",
+  "severity": "medium",
+  "cvss": 4.9,
+  "affected": "< 26.6.7; < 26.7.3",
+  "min_version": null,
+  "max_version": "26.7.3",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51002"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51002 (closed)"
+ },
+ {
+  "cve": "CVE-2026-16106",
+  "title": "Incorrect authorization in admin role-composite deletion allows delegated admin to remove privileged child roles",
+  "severity": "medium",
+  "cvss": 4.9,
+  "affected": "< 26.6.7; < 26.7.3",
+  "min_version": null,
+  "max_version": "26.7.3",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51112"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51112 (closed)"
+ },
+ {
+  "cve": "CVE-2026-16108",
+  "title": "Realm default-group reads disclose hidden groups under FGAP v2",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": "< 26.6.7; < 26.7.3",
+  "min_version": null,
+  "max_version": "26.7.3",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51001"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51001 (closed)"
+ },
+ {
+  "cve": "CVE-2026-16442",
+  "title": "SAML idp-initiated broker login bypasses link-only restriction",
+  "severity": "high",
+  "cvss": 7.4,
+  "affected": "< 26.4.14; < 26.6.5; < 26.7.1",
+  "min_version": null,
+  "max_version": "26.7.1",
+  "category": "saml",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:50846",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51470"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51470 (closed)"
+ },
+ {
+  "cve": "CVE-2026-16443",
+  "title": "SAML broker metadata import disables response signature validation",
+  "severity": "high",
+  "cvss": 7.4,
+  "affected": "< 26.4.14; < 26.6.5; < 26.37.1",
+  "min_version": null,
+  "max_version": "26.37.1",
+  "category": "saml",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:50846",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51471"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51471 (closed)"
+ },
+ {
+  "cve": "CVE-2026-17048",
+  "title": "Admin REST API Leaks Vault-Resolved Rotated Client Secrets for view-clients admins",
+  "severity": "medium",
+  "cvss": 5.5,
+  "affected": "< 26.6.6; < 26.7.2",
+  "min_version": null,
+  "max_version": "26.7.2",
+  "category": "info-disclosure",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:56523",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51141",
+   "https://github.com/keycloak/keycloak/issues/51145"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51141 (closed)"
+ },
+ {
+  "cve": "CVE-2026-17059",
+  "title": "Information disclosure: GET /roles/{role}/users returns user PII without the per-user view filter",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "< 26.6.7; < 26.7.3",
+  "min_version": null,
+  "max_version": "26.7.3",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51142"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51142 (closed)"
+ },
+ {
+  "cve": "CVE-2026-17526",
+  "title": "Privilege escalation: the \"impersonation\" role can impersonate a realm administrator",
+  "severity": "high",
+  "cvss": 7.2,
+  "affected": "< 26.4.16; < 26.6.7; < 26.7.4",
+  "min_version": null,
+  "max_version": "26.7.4",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68276",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/52838"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #52838 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18201",
+  "title": "Generic identity-provider creation can bind brokers to organizations without manage-organizations",
+  "severity": "medium",
+  "cvss": 5.5,
+  "affected": "< 26.6.7; < 26.7.3",
+  "min_version": null,
+  "max_version": "26.7.3",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51283"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51283 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18203",
+  "title": "Group policy child-extension matches sibling group path prefixes",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "< 26.6.8; < 26.7.5",
+  "min_version": null,
+  "max_version": "26.7.5",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51280"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51280 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18206",
+  "title": "Client policy source-host wildcard domains match non-subdomain suffixes",
+  "severity": "low",
+  "cvss": 3.7,
+  "affected": "< 26.6.8; < 26.7.5",
+  "min_version": null,
+  "max_version": "26.7.5",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51278"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51278 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18207",
+  "title": "Source-group condition matches duplicate group names and can skip negative-logic enforcement",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "< 26.6.8; < 26.7.5",
+  "min_version": null,
+  "max_version": "26.7.5",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51281"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51281 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18208",
+  "title": "Inactive out-of-audience introspection responses can include a signed JWT claim",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "< 26.6.8; < 26.7.5",
+  "min_version": null,
+  "max_version": "26.7.5",
+  "category": "jwt",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51284"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51284 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18209",
+  "title": "Incomplete fix for redirect_uri OIDC response-parameter injection: forbidden-parameter check (commit 18832bca) inspects only the query string, not the URL fragment",
+  "severity": "low",
+  "cvss": 3.4,
+  "affected": "< 26.6.7; < 26.7.3",
+  "min_version": null,
+  "max_version": "26.7.3",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51286"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51286 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18211",
+  "title": "Secure-client-uris localhost exception accepts localhost-prefixed attacker domains",
+  "severity": "medium",
+  "cvss": 4.2,
+  "affected": "< 26.7.5",
+  "min_version": null,
+  "max_version": "26.7.5",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-18211",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51285"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51285 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18212",
+  "title": "SAML Redirect DEFLATE helpers leak native zlib state",
+  "severity": "medium",
+  "cvss": 7.5,
+  "affected": "< 26.4.16; < 26.6.7; < 26.7.4",
+  "min_version": null,
+  "max_version": "26.7.4",
+  "category": "dos",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68276",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/52839"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #52839 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18214",
+  "title": "Google external access-token exchange bypasses hosted-domain restriction",
+  "severity": "medium",
+  "cvss": 6.8,
+  "affected": "< 26.6.7; < 26.7.3",
+  "min_version": null,
+  "max_version": "26.7.3",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51287"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51287 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18215",
+  "title": "Microsoft external access-token exchange bypasses configured tenant",
+  "severity": "medium",
+  "cvss": 6.8,
+  "affected": "< 26.6.7; < 26.7.3",
+  "min_version": null,
+  "max_version": "26.7.3",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51282"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51282 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18217",
+  "title": "SAML Redirect Binding Parameter Pollution",
+  "severity": "low",
+  "cvss": 3.4,
+  "affected": "< 26.4.17; < 26.6.8; < 26.7.5",
+  "min_version": null,
+  "max_version": "26.7.5",
+  "category": "saml",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51781"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51781 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18218",
+  "title": "Client not-before revocation is ignored when realm not-before is older but nonzero",
+  "severity": "medium",
+  "cvss": 4.2,
+  "affected": "< 26.6.7; < 26.7.3",
+  "min_version": null,
+  "max_version": "26.7.3",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51279"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51279 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18569",
+  "title": "OIDC broker backchannel logout accepts unsigned forged logout tokens when signature validation is disabled",
+  "severity": "low",
+  "cvss": 3.7,
+  "affected": "<26.6.8",
+  "min_version": null,
+  "max_version": "26.6.8",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51381"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51381 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18570",
+  "title": "Full-scope-disabled client policy validation can be bypassed by omitting fullScopeAllowed",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "< 26.6.7; < 26.7.3",
+  "min_version": null,
+  "max_version": "26.7.3",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51382"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51382 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18571",
+  "title": "FGAP V2: Group assignment bypass during user creation (POST /users) allows adding unpermitted groups",
+  "severity": "medium",
+  "cvss": 6.6,
+  "affected": "< 26.6.7; < 26.7.3",
+  "min_version": null,
+  "max_version": "26.7.3",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51378"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51378 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18572",
+  "title": "UMA claim token can override the authorization time-policy clock",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "< 26.6.7; < 26.7.3",
+  "min_version": null,
+  "max_version": "26.7.3",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51379"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51379 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18573",
+  "title": "Client access-type condition evaluates updates against the old client type",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "< 26.6.7; < 26.7.3",
+  "min_version": null,
+  "max_version": "26.7.3",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51380"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51380 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18963",
+  "title": "Unauthenticated account takeover via reset-credentials flow bypass",
+  "severity": "critical",
+  "cvss": 9.1,
+  "affected": ">= 26.0.0, < 26.4.15; >= 26.5.0, < 26.6.6; >= 26.7.0, < 26.7.2",
+  "min_version": "26.0.0",
+  "max_version": "26.7.2",
+  "category": "takeover",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:56519",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51833"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51833 (closed)"
+ },
+ {
+  "cve": "CVE-2026-18967",
+  "title": "SAML OneTimeUse Assertion Replay in IdP-Initiated Broker Flow",
+  "severity": "medium",
+  "cvss": 6.4,
+  "affected": "< 26.8.3",
+  "min_version": null,
+  "max_version": "26.8.3",
+  "category": "saml",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-18967",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51782"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51782 (closed)"
+ },
+ {
+  "cve": "CVE-2026-19607",
+  "title": "Username Takeover Leading to Account Lockout",
+  "severity": "medium",
+  "cvss": 5.3,
+  "affected": "< 26.4.16; < 26.6.7; < 26.7.4",
+  "min_version": null,
+  "max_version": "26.7.4",
+  "category": "takeover",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68276",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/52837"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #52837 (closed)"
+ },
+ {
+  "cve": "CVE-2026-19608",
+  "title": "Name-only group claims let same-name groups satisfy path-specific group policies",
+  "severity": "medium",
+  "cvss": 5.3,
+  "affected": "< 26.6.8",
+  "min_version": null,
+  "max_version": "26.6.8",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51865"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #51865 (closed)"
+ },
+ {
+  "cve": "CVE-2026-19688",
+  "title": "Admin API missing audience check",
+  "severity": "medium",
+  "cvss": 6.8,
+  "affected": "< 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54713"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54713 (closed)"
+ },
+ {
+  "cve": "CVE-2026-19729",
+  "title": "Incomplete fix for CVE-2026-9083 \u2014 relative path traversal still enables filesystem probing in 26.6.4",
+  "severity": "medium",
+  "cvss": 4.9,
+  "affected": "= 26.6.4",
+  "min_version": "26.6.4",
+  "max_version": "26.6.4",
+  "category": "path-traversal",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68276",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/51745"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #51745 (closed)"
+ },
+ {
+  "cve": "CVE-2026-2092",
+  "title": "Saml broker encrypted assertion injection",
+  "severity": "high",
+  "cvss": 7.7,
+  "affected": "<= 26.2.5; >= 26.3.0, <= 26.4.7; >= 26.5.0, < 26.5.5",
+  "min_version": "26.3.0",
+  "max_version": "26.5.5",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:3925",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/46912"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #46912 (closed)"
+ },
+ {
+  "cve": "CVE-2026-2366",
+  "title": "Authorization Bypass: Unprivileged tokens can enumerate user organization memberships",
+  "severity": "low",
+  "cvss": 3.1,
+  "affected": ">=26.4.0 <26.4.11",
+  "min_version": "26.4.0",
+  "max_version": "26.4.11",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:6477",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/47062"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #47062 (closed)"
+ },
+ {
+  "cve": "CVE-2026-2575",
+  "title": "Denial of Service due to excessive SAMLRequest decompression",
+  "severity": "medium",
+  "cvss": 5.3,
+  "affected": "< 26.5.4",
+  "min_version": null,
+  "max_version": "26.5.4",
+  "category": "dos",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:3947",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/46372"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #46372 (closed)"
+ },
+ {
+  "cve": "CVE-2026-2603",
+  "title": "Disabled SAML IdP still allows IdP-initiated broker login",
+  "severity": "high",
+  "cvss": 8.1,
+  "affected": "< 26.5.5",
+  "min_version": null,
+  "max_version": "26.5.5",
+  "category": "saml",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:3925",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/46911"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #46911 (closed)"
+ },
+ {
+  "cve": "CVE-2026-2733",
+  "title": "Missing Check on Disabled Client for Docker Registry Protocol",
+  "severity": "low",
+  "cvss": 3.8,
+  "affected": "<= 26.5.3",
+  "min_version": null,
+  "max_version": "26.5.3",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:3947",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/46462"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #46462 (closed)"
+ },
+ {
+  "cve": "CVE-2026-3009",
+  "title": "Improper Enforcement of Disabled Identity Provider in IdentityBrokerService",
+  "severity": "high",
+  "cvss": 8.1,
+  "affected": "< 26.5.5",
+  "min_version": null,
+  "max_version": "26.5.5",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:3947",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/46910"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #46910 (closed)"
+ },
+ {
+  "cve": "CVE-2026-3047",
+  "title": "SAML broker: Authentication bypass due to disabled SAML client completing IdP-initiated login",
+  "severity": "high",
+  "cvss": 8.8,
+  "affected": ">=26.2.0 <26.2.14; >=26.4.0 <26.4.10",
+  "min_version": "26.2.0",
+  "max_version": "26.4.10",
+  "category": "saml",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:3925",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/46909",
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2026-3047"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); vulmon detail: CWE-305; affected ranges source: embedded-db; GitHub issue #46909 (closed)"
+ },
+ {
+  "cve": "CVE-2026-3121",
+  "title": "Privilege escalation via manage-clients permission",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "< 26.5.6",
+  "min_version": null,
+  "max_version": "26.5.6",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:6477",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/46719"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #46719 (closed)"
+ },
+ {
+  "cve": "CVE-2026-3190",
+  "title": "Information Disclosure via improper role enforcement in UMA 2.0 Protection API",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": "< 26.5.6",
+  "min_version": null,
+  "max_version": "26.5.6",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:6477",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/46723"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #46723 (closed)"
+ },
+ {
+  "cve": "CVE-2026-3429",
+  "title": "Improper Access Control for LoA During Credential Deletion",
+  "severity": "medium",
+  "cvss": 4.2,
+  "affected": "<= 26.5.6",
+  "min_version": null,
+  "max_version": "26.5.6",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:6477",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/47069"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #47069 (closed)"
+ },
+ {
+  "cve": "CVE-2026-37977",
+  "title": "CORS Access-Control-Allow-Origin reflected from unverified JWT azp claim on UMA token endpoint",
+  "severity": "low",
+  "cvss": 3.7,
+  "affected": "< 26.4.13; >= 26.5.0, < 26.6.3",
+  "min_version": "26.5.0",
+  "max_version": "26.6.3",
+  "category": "jwt",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:25097",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/48036"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #48036 (closed)"
+ },
+ {
+  "cve": "CVE-2026-37978",
+  "title": "Cross-role PII leakage via evaluate-scopes endpoints bypasses user view permission",
+  "severity": "medium",
+  "cvss": 4.9,
+  "affected": "< 26.6.2",
+  "min_version": null,
+  "max_version": "26.6.2",
+  "category": "info-disclosure",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:19596",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49114"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49114 (closed)"
+ },
+ {
+  "cve": "CVE-2026-37979",
+  "title": "OIDC Introspection endpoint does not enforce audience restriction, leaking claims from lightweight access tokens",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "< 26.6.2",
+  "min_version": null,
+  "max_version": "26.6.2",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:19596",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49113"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49113 (closed)"
+ },
+ {
+  "cve": "CVE-2026-37980",
+  "title": "Stored XSS in select-organization.ftl - FreeMarker HTML-escape insufficient in inline JS handler",
+  "severity": "medium",
+  "cvss": 6.9,
+  "affected": "<= 26.5.5",
+  "min_version": null,
+  "max_version": "26.5.5",
+  "category": "xss",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:19596",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/48049"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #48049 (closed)"
+ },
+ {
+  "cve": "CVE-2026-37981",
+  "title": "Broken Access Control in Account Resources User Lookup allows PII enumeration",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": "< 26.4.12; >= 26.5.0, < 26.6.2",
+  "min_version": "26.5.0",
+  "max_version": "26.6.2",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:19596",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49116"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49116 (closed)"
+ },
+ {
+  "cve": "CVE-2026-37982",
+  "title": "Execute-actions token replay allows unauthorized WebAuthn credential enrollment on victim account",
+  "severity": "medium",
+  "cvss": 6.8,
+  "affected": "< 26.6.2",
+  "min_version": null,
+  "max_version": "26.6.2",
+  "category": "takeover",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:19596",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49112"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49112 (closed)"
+ },
+ {
+  "cve": "CVE-2026-3872",
+  "title": "Redirect URI validation bypass via ..;/ path traversal in OIDC auth endpoint",
+  "severity": "high",
+  "cvss": 7.3,
+  "affected": "< 26.5.7",
+  "min_version": null,
+  "max_version": "26.5.7",
+  "category": "open-redirect",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:6475",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/47718",
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2026-3872"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #47718 (closed)"
+ },
+ {
+  "cve": "CVE-2026-3911",
+  "title": "Information disclosure of disabled user attributes via administrative endpoint",
+  "severity": "low",
+  "cvss": 2.7,
+  "affected": "<= 26.5.5",
+  "min_version": null,
+  "max_version": "26.5.5",
+  "category": "info-disclosure",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:6477",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/46922"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #46922 (closed)"
+ },
+ {
+  "cve": "CVE-2026-4282",
+  "title": "Privilege escalation via forged authorization codes due to SingleUseObjectProvider isolation flaw",
+  "severity": "high",
+  "cvss": 7.4,
+  "affected": "< 26.5.7",
+  "min_version": null,
+  "max_version": "26.5.7",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:6475",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/47719",
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2026-4282"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #47719 (closed)"
+ },
+ {
+  "cve": "CVE-2026-4325",
+  "title": "Replay of action tokens via improper handling of single-use entries",
+  "severity": "medium",
+  "cvss": 5.3,
+  "affected": "< 26.5.7",
+  "min_version": null,
+  "max_version": "26.5.7",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:6475",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/47715",
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2026-4325"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #47715 (closed)"
+ },
+ {
+  "cve": "CVE-2026-4366",
+  "title": "Blind Server-Side Request Forgery (SSRF) via HTTP Redirect Handling",
+  "severity": "medium",
+  "cvss": 5.8,
+  "affected": "< 26.4.12; < 26.6.1",
+  "min_version": null,
+  "max_version": "26.6.1",
+  "category": "ssrf",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:19596",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/47276"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #47276 (closed)"
+ },
+ {
+  "cve": "CVE-2026-4628",
+  "title": "Improper Access Control on Keycloak Server through UMA resource management endpoints via PUT parameters",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": "<= 26.6.0",
+  "min_version": null,
+  "max_version": "26.6.0",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:19596",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/47932"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #47932 (closed)"
+ },
+ {
+  "cve": "CVE-2026-4629",
+  "title": "Privilege escalation via hardcoded role mapper injection in manage-clients",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "< 26.4.14; < 26.7.1",
+  "min_version": null,
+  "max_version": "26.7.1",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:50846",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50445"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50445 (closed)"
+ },
+ {
+  "cve": "CVE-2026-4630",
+  "title": "Authorization Services Protection API IDOR (Cross-Resource Server Access)",
+  "severity": "medium",
+  "cvss": 6.8,
+  "affected": "< 26.6.2",
+  "min_version": null,
+  "max_version": "26.6.2",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:19596",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49115"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49115 (closed)"
+ },
+ {
+  "cve": "CVE-2026-4633",
+  "title": "User enumeration via identity-first login",
+  "severity": "low",
+  "cvss": 3.7,
+  "affected": ">= 26.5.0, < 26.6.1; < 26.4.12",
+  "min_version": "26.5.0",
+  "max_version": "26.6.1",
+  "category": "info-disclosure",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:19596",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/47619"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #47619 (closed)"
+ },
+ {
+  "cve": "CVE-2026-4634",
+  "title": "Application-Level DoS via Scope Processing",
+  "severity": "high",
+  "cvss": 7.5,
+  "affected": "< 26.5.7",
+  "min_version": null,
+  "max_version": "26.5.7",
+  "category": "dos",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:6475",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/47716"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #47716 (closed)"
+ },
+ {
+  "cve": "CVE-2026-4636",
+  "title": "UMA Policy Resource Injection Allows Unauthorized Cross-User Permission Grants",
+  "severity": "high",
+  "cvss": 8.1,
+  "affected": "< 26.5.7",
+  "min_version": null,
+  "max_version": "26.5.7",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:6475",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/47717",
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2026-4636"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #47717 (closed)"
+ },
+ {
+  "cve": "CVE-2026-4874",
+  "title": "Server-Side Request Forgery via OIDC token endpoint manipulation",
+  "severity": "low",
+  "cvss": 3.1,
+  "affected": ">= 26.5.0, < 26.6.3; < 26.4.13",
+  "min_version": "26.5.0",
+  "max_version": "26.6.3",
+  "category": "ssrf",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:25097",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/47935"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #47935 (closed)"
+ },
+ {
+  "cve": "CVE-2026-6856",
+  "title": "Acceptable AAGUID policy bypass via packed self-attestation in WebAuthn registration",
+  "severity": "info",
+  "cvss": null,
+  "affected": "< 26.4.12; < 26.6.2",
+  "min_version": null,
+  "max_version": "26.6.2",
+  "category": "auth-bypass",
+  "auth": "unknown",
+  "poc": "unknown",
+  "poc_url": "",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/48388"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; no cvelistV5/NVD record at collection time; metadata from GitHub issue; affected ranges source: embedded-db; severity unknown -> info placeholder; GitHub issue #48388 (closed)"
+ },
+ {
+  "cve": "CVE-2026-7307",
+  "title": "Denial of service when sending a crafted request to the /saml endpoint",
+  "severity": "high",
+  "cvss": 7.5,
+  "affected": "< 26.6.2",
+  "min_version": null,
+  "max_version": "26.6.2",
+  "category": "dos",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:19594",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49108"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49108 (closed)"
+ },
+ {
+  "cve": "CVE-2026-74909",
+  "title": "Incomplete fix: percent-encoded semicolon bypasses matrix parameter stripping in PathMatcher",
+  "severity": "high",
+  "cvss": 8.1,
+  "affected": "< 26.4.16; < 26.6.7; < 26.7.4",
+  "min_version": null,
+  "max_version": "26.7.4",
+  "category": "path-traversal",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68276",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/52836"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #52836 (closed)"
+ },
+ {
+  "cve": "CVE-2026-7500",
+  "title": "Improper Access Control on Keycloak Server when the account Account API feature is disabled",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "<= 26.6.1",
+  "min_version": null,
+  "max_version": "26.6.1",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:25097",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/48709"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #48709 (closed)"
+ },
+ {
+  "cve": "CVE-2026-7504",
+  "title": "Vulnerability Report: Redirect URI Validation Bypass in Keycloak",
+  "severity": "high",
+  "cvss": 8.1,
+  "affected": "< 26.6.2",
+  "min_version": null,
+  "max_version": "26.6.2",
+  "category": "open-redirect",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:19594",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49109"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49109 (closed)"
+ },
+ {
+  "cve": "CVE-2026-7507",
+  "title": "Session fixation in OIDC login flow leading to account takeover",
+  "severity": "high",
+  "cvss": 7.5,
+  "affected": "< 26.6.2",
+  "min_version": null,
+  "max_version": "26.6.2",
+  "category": "takeover",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:19594",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49111"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49111 (closed)"
+ },
+ {
+  "cve": "CVE-2026-7571",
+  "title": "Access token disclosure and implicit flow bypass via forged client data",
+  "severity": "high",
+  "cvss": 7.1,
+  "affected": "< 26.6.2",
+  "min_version": null,
+  "max_version": "26.6.2",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:19596",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49110"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49110 (closed)"
+ },
+ {
+  "cve": "CVE-2026-79651",
+  "title": "Unauthenticated Denial of Service via Unbounded Locale Caching",
+  "severity": "high",
+  "cvss": 7.5,
+  "affected": "< 26.4.16; < 26.6.7; < 26.7.4",
+  "min_version": null,
+  "max_version": "26.7.4",
+  "category": "dos",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68276",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/52835"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #52835 (closed)"
+ },
+ {
+  "cve": "CVE-2026-79652",
+  "title": "Jwt-bearer authorization grant does not enforce consentRequired",
+  "severity": "medium",
+  "cvss": 5.9,
+  "affected": "< 26.6.7; < 26.7.3",
+  "min_version": null,
+  "max_version": "26.7.3",
+  "category": "jwt",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/52028"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #52028 (closed)"
+ },
+ {
+  "cve": "CVE-2026-82965",
+  "title": "SAML SOAP endpoint DoS via unbounded XML parsing on /realms/{realm}/protocol/saml/resolve",
+  "severity": "high",
+  "cvss": 7.5,
+  "affected": "< 26.4.17; < 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "dos",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54709"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54709 (closed)"
+ },
+ {
+  "cve": "CVE-2026-82968",
+  "title": "Persistent wrong-account linking through null / GitHub identity provider",
+  "severity": "medium",
+  "cvss": 6.4,
+  "affected": "< 26.6.8; < 26.8.1",
+  "min_version": null,
+  "max_version": "26.8.1",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/52321"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #52321 (closed)"
+ },
+ {
+  "cve": "CVE-2026-8830",
+  "title": "Missing server-side WebAuthn validations during credential registration",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": "< 26.6.3",
+  "min_version": null,
+  "max_version": "26.6.3",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:25097",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49133"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49133 (closed)"
+ },
+ {
+  "cve": "CVE-2026-88770",
+  "title": "Device Authorization Grant issues tokens to brute-force-locked accounts (sibling of CVE-2026-9798)",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "= 26.7.3",
+  "min_version": "26.7.3",
+  "max_version": "26.7.3",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/52783"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #52783 (closed)"
+ },
+ {
+  "cve": "CVE-2026-8922",
+  "title": "OIDC token introspection ignores realm-level notBefore when client-level notBefore is set",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "<= 26.6.2",
+  "min_version": null,
+  "max_version": "26.6.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:25097",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49118"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49118 (closed)"
+ },
+ {
+  "cve": "CVE-2026-89298",
+  "title": "Confidential client secret disclosed to view-clients role via Client Registration GET",
+  "severity": "medium",
+  "cvss": 4.9,
+  "affected": "= 26.8.0",
+  "min_version": "26.8.0",
+  "max_version": "26.8.0",
+  "category": "info-disclosure",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/52692"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #52692 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9083",
+  "title": "Keycloak: information disclosure through arbitrary filesystem path probing",
+  "severity": "medium",
+  "cvss": 4.9,
+  "affected": "< 26.6.4",
+  "min_version": null,
+  "max_version": "26.6.4",
+  "category": "path-traversal",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:30049",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50345"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50345 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9086",
+  "title": "Keycloak: cross-site scripting (xss) via case-insensitive uri validation bypass",
+  "severity": "high",
+  "cvss": 7.3,
+  "affected": "< 26.6.4",
+  "min_version": null,
+  "max_version": "26.6.4",
+  "category": "rce",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:30049",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50347"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50347 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9087",
+  "title": "Cross-Session Email Verification Proof Not Bound to Upstream Identity in First-Broker-Login",
+  "severity": "medium",
+  "cvss": 6.4,
+  "affected": "< 26.6.3",
+  "min_version": null,
+  "max_version": "26.6.3",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:25097",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49175"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49175 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9088",
+  "title": "Group Members Endpoint Bypasses User Profile Permissions",
+  "severity": "low",
+  "cvss": 2.7,
+  "affected": "< 26.7.0",
+  "min_version": null,
+  "max_version": "26.7.0",
+  "category": "info-disclosure",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:25097",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49174"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49174 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9099",
+  "title": "Group-admin escalation to realm-admin",
+  "severity": "high",
+  "cvss": 7.7,
+  "affected": "< 26.6.4",
+  "min_version": null,
+  "max_version": "26.6.4",
+  "category": "takeover",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:30049",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50344"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50344 (closed)"
+ },
+ {
+  "cve": "CVE-2026-90997",
+  "title": "Default MySQL/MariaDB row counts make stateless replay gates accept reused artifacts",
+  "severity": "high",
+  "cvss": 7.4,
+  "affected": ">= 26.7.0, < 26.7.4",
+  "min_version": "26.7.0",
+  "max_version": "26.7.4",
+  "category": "jwt",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-90997",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/52834",
+   "https://vulmon.com/vulnerabilitydetails?qid=CVE-2026-90997"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #52834 (closed)"
+ },
+ {
+  "cve": "CVE-2026-92358",
+  "title": "Cross-browser fallback proof survives successful account linking and self-service unlink",
+  "severity": "medium",
+  "cvss": 6.4,
+  "affected": "= 26.7.2",
+  "min_version": "26.7.2",
+  "max_version": "26.7.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53061"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53061 (closed)"
+ },
+ {
+  "cve": "CVE-2026-92855",
+  "title": "SAML Broker Accepts Holder-of-Key Assertions Without Proof of Key Possession",
+  "severity": "high",
+  "cvss": 7.4,
+  "affected": "< 26.4.17; < 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "saml",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54711"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54711 (closed)"
+ },
+ {
+  "cve": "CVE-2026-92856",
+  "title": "SAML Identity Broker Ignores `ProxyRestriction`, Allowing Forbidden Downstream Assertion Issuance",
+  "severity": "medium",
+  "cvss": 4.9,
+  "affected": "< 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "saml",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54712"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54712 (closed)"
+ },
+ {
+  "cve": "CVE-2026-92857",
+  "title": "Identity spoofing: a default-allowed DCR protocol mapper writes the reserved sub and aud claims",
+  "severity": "high",
+  "cvss": 8.1,
+  "affected": "< 26.4.17; < 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54705"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54705 (closed)"
+ },
+ {
+  "cve": "CVE-2026-93998",
+  "title": "SAML adapter accepts assertions from the wrong configured issuer",
+  "severity": "high",
+  "cvss": 7.4,
+  "affected": "< 26.4.17; < 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "saml",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54703"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: github-release-labels; GitHub issue #54703 (closed)"
+ },
+ {
+  "cve": "CVE-2026-93999",
+  "title": "Token-exchange refresh continues issuing tokens for a disabled audience client",
+  "severity": "medium",
+  "cvss": 4.2,
+  "affected": "= 26.7.2",
+  "min_version": "26.7.2",
+  "max_version": "26.7.2",
+  "category": "jwt",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53074"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53074 (closed)"
+ },
+ {
+  "cve": "CVE-2026-94000",
+  "title": "A delegated admin with only `manage-users` can become `realm-admin` by joining (or being created into) a group that maps an admin role",
+  "severity": "medium",
+  "cvss": 6.6,
+  "affected": "= 26.8.1; = 26.7.3",
+  "min_version": "26.7.3",
+  "max_version": "26.8.1",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53060"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53060 (closed)"
+ },
+ {
+  "cve": "CVE-2026-94001",
+  "title": "Admin credential DELETE bypasses denied reset-password permission",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "< 26.6.8; < 26.8.1",
+  "min_version": null,
+  "max_version": "26.8.1",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53057"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #53057 (closed)"
+ },
+ {
+  "cve": "CVE-2026-94213",
+  "title": "Missing user view authorization in the Authorization Services policy evaluation endpoint, possible incomplete fix of CVE-2026-37978",
+  "severity": "medium",
+  "cvss": 4.9,
+  "affected": "= 26.7.3",
+  "min_version": "26.7.3",
+  "max_version": "26.7.3",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53072"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53072 (closed)"
+ },
+ {
+  "cve": "CVE-2026-94215",
+  "title": "Cross-realm realm resource read/write via per-request session-level cache in RealmCacheSession",
+  "severity": "medium",
+  "cvss": 5.5,
+  "affected": "= 26.7.0",
+  "min_version": "26.7.0",
+  "max_version": "26.7.0",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53071"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53071 (closed)"
+ },
+ {
+  "cve": "CVE-2026-94217",
+  "title": "UMA scope merge across resource owners via name collision in resolveResourcePermission",
+  "severity": "low",
+  "cvss": 3.5,
+  "affected": "= 26.7.0; = 26.7.2",
+  "min_version": "26.7.0",
+  "max_version": "26.7.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53073"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53073 (closed)"
+ },
+ {
+  "cve": "CVE-2026-94218",
+  "title": "2FA setup enforcement bypass via /realms/{realm}/login-actions/restart \u2014 #YWH-PGM40475-254",
+  "severity": "low",
+  "cvss": 3.1,
+  "affected": "= 26.7.0; = 26.7.2",
+  "min_version": "26.7.0",
+  "max_version": "26.7.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53070"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53070 (closed)"
+ },
+ {
+  "cve": "CVE-2026-95503",
+  "title": "KDC spoofing when Kerberos password authentication is enabled",
+  "severity": "medium",
+  "cvss": 6.8,
+  "affected": "< 26.6.8; < 26.8.1",
+  "min_version": null,
+  "max_version": "26.8.1",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53124",
+   "https://github.com/keycloak/keycloak/issues/53159"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #53124 (closed)"
+ },
+ {
+  "cve": "CVE-2026-96445",
+  "title": "Conditional OTP trusts skip headers on untrusted proxy paths",
+  "severity": "medium",
+  "cvss": 6.8,
+  "affected": "< 26.6.8; < 26.8.1",
+  "min_version": null,
+  "max_version": "26.8.1",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53112"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #53112 (closed)"
+ },
+ {
+  "cve": "CVE-2026-96446",
+  "title": "Vulnerability in Keycloak 26.7.3 \u2014 PAR single-use bypass via prompt=none",
+  "severity": "medium",
+  "cvss": 4.2,
+  "affected": "= 26.8.1; = 26.7.3",
+  "min_version": "26.7.3",
+  "max_version": "26.8.1",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53111"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53111 (closed)"
+ },
+ {
+  "cve": "CVE-2026-96447",
+  "title": "Stateless token preferred_username fallback enables identity rebinding after client recreation",
+  "severity": "medium",
+  "cvss": 4.2,
+  "affected": "< 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54708"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54708 (closed)"
+ },
+ {
+  "cve": "CVE-2026-96448",
+  "title": "FGAP v2 composite-blind role mapping lets manage-users assign a wrapper containing realm-admin \u2014 #YWH-PGM40475-256",
+  "severity": "medium",
+  "cvss": 6.6,
+  "affected": "< 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "info-disclosure",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54710"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54710 (closed)"
+ },
+ {
+  "cve": "CVE-2026-96453",
+  "title": "Kcadm custom truststores trust arbitrary self-signed certificates",
+  "severity": "high",
+  "cvss": 8,
+  "affected": "< 26.4.17; < 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54704"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: github-release-labels; GitHub issue #54704 (closed)"
+ },
+ {
+  "cve": "CVE-2026-96457",
+  "title": "Group-admin DENY bypass via top-level move (GroupsResource, CVE-2026-9099 regression)",
+  "severity": "high",
+  "cvss": 7.7,
+  "affected": ">=26.8.0 <26.8.2",
+  "min_version": "26.8.0",
+  "max_version": "26.8.2",
+  "category": "takeover",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-96457",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54699"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54699 (closed)"
+ },
+ {
+  "cve": "CVE-2026-96460",
+  "title": "Token from token exchange can have unlimited expiration",
+  "severity": "medium",
+  "cvss": 5.4,
+  "affected": "< 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54700"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54700 (closed)"
+ },
+ {
+  "cve": "CVE-2026-96547",
+  "title": "DCR registration-time claim-path gap: attribute mappers forge realm_access.roles from user-editable fields",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "< 26.4.17; < 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54698"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54698 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9689",
+  "title": "HTTP Parameter Pollution in OIDC redirect URI allows response parameter duplication",
+  "severity": "medium",
+  "cvss": 4.2,
+  "affected": ">= 26.5.0, <= 26.6.4; <= 26.4.7",
+  "min_version": "26.5.0",
+  "max_version": "26.6.4",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:50846",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49430"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49430 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9704",
+  "title": "Privilege escalation via silent subject_token removal in token exchange",
+  "severity": "medium",
+  "cvss": 6.8,
+  "affected": "< 26.6.3",
+  "min_version": null,
+  "max_version": "26.6.3",
+  "category": "jwt",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:25097",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49435"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49435 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9705",
+  "title": "Keycloak: attacker can re-enable and take over disabled clients via registration access token",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "< 26.6.4",
+  "min_version": null,
+  "max_version": "26.6.4",
+  "category": "info-disclosure",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:30049",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50349"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50349 (closed)"
+ },
+ {
+  "cve": "CVE-2026-97174",
+  "title": "CIBA sub parameter injection causes attacker authentication to issue victim tokens \u2014 #YWH-PGM40475-289",
+  "severity": "medium",
+  "cvss": 6.8,
+  "affected": "< 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54695"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54695 (closed)"
+ },
+ {
+  "cve": "CVE-2026-97175",
+  "title": "Unverified IdP email auto-linking enables account takeover",
+  "severity": "high",
+  "cvss": 8.8,
+  "affected": "< 26.4.17; < 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "takeover",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54707"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54707 (closed)"
+ },
+ {
+  "cve": "CVE-2026-97176",
+  "title": "Essential (forced) acr requirement silently bypassed when a browser flow re-evaluates an already active session with no interactive step",
+  "severity": "medium",
+  "cvss": 4.2,
+  "affected": "= 26.0.0; = 26.7.4",
+  "min_version": "26.0.0",
+  "max_version": "26.7.4",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/security/cve/CVE-2026-97176",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53157"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53157 (closed)"
+ },
+ {
+  "cve": "CVE-2026-97177",
+  "title": "Generic user update bypasses denied reset-password permission",
+  "severity": "medium",
+  "cvss": 6.6,
+  "affected": "= 26.7.4",
+  "min_version": "26.7.4",
+  "max_version": "26.7.4",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53158"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53158 (closed)"
+ },
+ {
+  "cve": "CVE-2026-97311",
+  "title": "Broken access control in Admin REST API: roles/{role-name}/groups discloses groups the caller cannot view (incomplete fix of the 26.7.2 hardening)",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": "= 26.7.4",
+  "min_version": "26.7.4",
+  "max_version": "26.7.4",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53160"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53160 (closed)"
+ },
+ {
+  "cve": "CVE-2026-97367",
+  "title": "DCR azp+sid claim substitution via User Property mappers allows Account REST victim session takeover \u2014 #YWH-PGM40475-313",
+  "severity": "medium",
+  "cvss": 6.4,
+  "affected": "< 26.4.17; < 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "takeover",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54694"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54694 (closed)"
+ },
+ {
+  "cve": "CVE-2026-97846",
+  "title": "Standard Token Exchange bypasses required mTLS certificate binding and issues an active bearer token when no client certificate is supplied",
+  "severity": "medium",
+  "cvss": 6.8,
+  "affected": "= 26.7.4",
+  "min_version": "26.7.4",
+  "max_version": "26.7.4",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/53187"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; DB range is an exact-version list from issue body ## Version (not a full interval); GitHub fix labels may indicate a wider range; GitHub issue #53187 (closed)"
+ },
+ {
+  "cve": "CVE-2026-97847",
+  "title": "Client manager can replace a sessionless token principal and take over the realm \u2014 #YWH-PGM40475-292",
+  "severity": "high",
+  "cvss": 7.1,
+  "affected": "< 26.4.17; < 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54697"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54697 (closed)"
+ },
+ {
+  "cve": "CVE-2026-97848",
+  "title": "Protocol mapper with jsonType=JSON bypasses CVE-2026-16102 fix \u2014 duplicate resource_access claim in access token; forged resource_access in ID token, userinfo and introspection response",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "< 26.4.17; < 26.6.8; < 26.8.2",
+  "min_version": null,
+  "max_version": "26.8.2",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/54701"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #54701 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9791",
+  "title": "Organization data exposed in tokens and account API when Organizations feature is disabled at realm level",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": ">= 26.5.0, < 26.6.3; <= 26.4.7",
+  "min_version": "26.5.0",
+  "max_version": "26.6.3",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:25097",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49431"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49431 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9792",
+  "title": "ROPC grant bypass in client policy enforcement",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": ">= 26.5.0, < 26.6.3; <= 26.4.7",
+  "min_version": "26.5.0",
+  "max_version": "26.6.3",
+  "category": "info-disclosure",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:25097",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49436"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49436 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9793",
+  "title": "JWE request object bypasses requestObjectSignatureAlg enforcement",
+  "severity": "medium",
+  "cvss": 5.9,
+  "affected": "<= 26.6.4",
+  "min_version": null,
+  "max_version": "26.6.4",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:50846",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49429"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49429 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9794",
+  "title": "SAML ECP faultstring discloses client existence and configuration state",
+  "severity": "medium",
+  "cvss": 5.3,
+  "affected": "<= 26.4.7; >= 26.5.0, < 26.6.3",
+  "min_version": "26.5.0",
+  "max_version": "26.6.3",
+  "category": "info-disclosure",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:25097",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49428"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49428 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9795",
+  "title": "Keycloak: privilege escalation via improper scope mapping enforcement",
+  "severity": "high",
+  "cvss": 7.3,
+  "affected": "< 26.6.4",
+  "min_version": null,
+  "max_version": "26.6.4",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:30049",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50350"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50350 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9796",
+  "title": "Admin role rename TOCTOU bypasses checkAdminRoles \u2014 realm-wide escalation from manage-clients",
+  "severity": "medium",
+  "cvss": 6.5,
+  "affected": "<26.6.6",
+  "min_version": null,
+  "max_version": "26.6.6",
+  "category": "auth-bypass",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:56523",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49427"
+  ],
+  "notes": "NEW vs original embedded DB snapshot; also present in embedded DB after concurrent team updates; metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49427 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9798",
+  "title": "CIBA authentication flow bypasses brute-force account lockout",
+  "severity": "medium",
+  "cvss": 4.3,
+  "affected": "<= 26.4.7; >= 26.5.0, <= 26.6.4",
+  "min_version": "26.5.0",
+  "max_version": "26.6.4",
+  "category": "auth-bypass",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:50846",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49432"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49432 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9799",
+  "title": "Keycloak: unauthorized access to resources via uma permission ticket bypass",
+  "severity": "medium",
+  "cvss": 4.6,
+  "affected": "< 26.6.4",
+  "min_version": null,
+  "max_version": "26.6.4",
+  "category": "info-disclosure",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:30049",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50351"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50351 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9800",
+  "title": "Keycloak policy enforcer: authorization bypass via incorrect uri comparison",
+  "severity": "high",
+  "cvss": 8.1,
+  "affected": "< 26.6.4; < 26.0.10",
+  "min_version": null,
+  "max_version": "26.6.4",
+  "category": "auth-bypass",
+  "auth": "user",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:30049",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/50352"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #50352 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9801",
+  "title": "DoS in LDAP federation via malformed PasswordPolicyControl",
+  "severity": "medium",
+  "cvss": 4.9,
+  "affected": "< 26.6.3",
+  "min_version": null,
+  "max_version": "26.6.3",
+  "category": "dos",
+  "auth": "admin",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:25097",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49434"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49434 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9802",
+  "title": "Server restart resets startupTime, allowing reuse of rotated refresh tokens when revokeRefreshToken=true",
+  "severity": "medium",
+  "cvss": 6.8,
+  "affected": "<= 26.4.7; >= 26.5.0, < 26.6.3",
+  "min_version": "26.5.0",
+  "max_version": "26.6.3",
+  "category": "info-disclosure",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:25097",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49426"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49426 (closed)"
+ },
+ {
+  "cve": "CVE-2026-9803",
+  "title": "ClientRegistrationAuth DoS via malformed Authorization header (CVE-2026-0707 incomplete fix)",
+  "severity": "medium",
+  "cvss": 5.3,
+  "affected": "<= 26.4.7; >= 26.5.0, < 26.6.3",
+  "min_version": "26.5.0",
+  "max_version": "26.6.3",
+  "category": "dos",
+  "auth": "none",
+  "poc": "vendor-advisory",
+  "poc_url": "https://access.redhat.com/errata/RHSA-2026:25097",
+  "source_urls": [
+   "https://github.com/keycloak/keycloak/issues/49433"
+  ],
+  "notes": "already in embedded DB (original snapshot); metadata enriched from CVEProject cvelistV5 (state PUBLISHED); affected ranges source: embedded-db; GitHub issue #49433 (closed)"
+ }
+]

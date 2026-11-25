@@ -1,6 +1,7 @@
 package cvedb
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/hakanyavuz/keyclohack/internal/version"
@@ -154,6 +155,24 @@ func TestCVE202611800Range(t *testing.T) {
 	for raw, want := range cases {
 		if got := advisory.Affected(version.MustParse(raw)); got != want {
 			t.Fatalf("Affected(%s) = %v, want %v (ranges=%v)", raw, got, want, advisory.ParsedRanges())
+		}
+	}
+}
+
+func TestAllAdvisoryRangesParse(t *testing.T) {
+	advisories, err := Load()
+	if err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	for _, advisory := range advisories {
+		unique := map[string]bool{}
+		for _, expr := range advisory.Ranges {
+			if strings.TrimSpace(expr) != "" {
+				unique[strings.TrimSpace(expr)] = true
+			}
+		}
+		if len(advisory.ParsedRanges()) < len(unique) {
+			t.Fatalf("%s has unparseable ranges: raw=%v parsed=%v", advisory.CVE, advisory.Ranges, advisory.ParsedRanges())
 		}
 	}
 }

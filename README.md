@@ -25,7 +25,8 @@ embedded CVE database) instead of changing the scanner.
   `--check` chain: no email is sent, no password is set, no account is touched.
 - **Version-based CVE audit** — fingerprints the exact version (via authenticated
   `/admin/serverinfo`, admin credentials or brute-forced credentials) and correlates it
-  against **189 Keycloak advisories** (GHSA/OSV ranges), including CVE-2026-117691, with zero exploit traffic.
+  against **361 Keycloak/dependency advisories** (GHSA/OSV + public CVE research), including CVE-2026-117691 and CVE-2026-11800, with zero exploit traffic.
+- **CVE coverage matrix** — 381 publicly known Keycloak CVEs with min/max affected versions, category, severity, DB/module coverage and public-PoC status; filterable HTML, Markdown, CSV and JSON under `reports/`.
 - **Built-in credential brute force** — small, rate-limited, opt-in; direct-grant modes plus
   the standard **browser login form** flow (`--brute-mode browser`), including pending-required-action
   credentials that Keycloak verifies but does not exchange for tokens. Recovers weak admin
@@ -272,7 +273,7 @@ Two complementary layers:
    admin API before a critical claim).
 2. **Version-based CVE correlation** (`core-cve-database`): once the exact version is
    known, the scanner reports every applicable CVE from its embedded database
-   (**189 Keycloak advisories**, refreshed from GHSA + OSV) with affected ranges, CVSS,
+   (**361 Keycloak/dependency advisories**, refreshed from GHSA + OSV + public CVE research) with affected ranges, CVSS,
    remediation and advisory links. Findings are clearly labelled
    `version-based correlation only, no exploit was attempted`. When an active check
    proves the same CVE, the weaker version-based finding is dropped automatically.
@@ -426,6 +427,35 @@ formats: [console, html, json]
 output: reports
 fail_on: high
 ~~~
+
+## CVE coverage matrix
+
+All researched Keycloak CVEs are tracked in one table with:
+
+- **Min / Max / Affected range** — affected version bounds (multi-branch advisories
+  keep the raw expression)
+- **Category** — takeover, auth-bypass, info-disclosure, dos, xss, ssrf, open-redirect,
+  rce, path-traversal, saml, jwt, dependency, other
+- **Severity / CVSS**
+- **DB** — covered by the embedded `core-cve-database` version-correlation module
+- **Discovery / core** — which recon checks identify the deployment surface
+- **Module** — dedicated non-destructive check name when available, otherwise
+  `core-cve-database (version)`
+- **PoC** — public exploit/PoC reference or safe active verification
+- **Source** — OpenCVE/Feedly, Vulmon/GitHub, Exploit-DB/NVD, Cloud-IAM, embedded DB
+
+Files:
+
+- [reports/cve-matrix.html](reports/cve-matrix.html) — filterable/searchable table
+- [reports/cve-matrix.md](reports/cve-matrix.md) — Markdown table
+- [reports/cve-matrix.csv](reports/cve-matrix.csv) — spreadsheet/automation
+- [reports/cve-matrix.json](reports/cve-matrix.json) — machine-readable
+- [research/cve/README.md](research/cve/README.md) — sources, method and caveats
+
+Regenerate with `python3 scripts/generate-cve-matrix.py` and
+`python3 scripts/render-cve-matrix-html.py`. The table is advisory coverage:
+dedicated active checks exist only where verification is safe; every DB row is
+still correlated by the version-based CVE module. No exploit traffic is sent.
 
 ## Upstream research and parity
 

@@ -253,6 +253,27 @@ Safety: discovery/JWKS checks are unauthenticated GETs; the JWT self-test only u
 scanner's own token against a read-only endpoint and reports only acceptance of a forged
 variant; no key extraction, no token minting for other users and no state changes.
 
+## 3.3 Full CVE coverage matrix (v1.10.0)
+
+A separate researched matrix covers **381 Keycloak CVEs** from OpenCVE/Feedly,
+Vulmon, GitHub keycloak/keycloak CVE issues, Exploit-DB/NVD, Cloud-IAM and the
+embedded GHSA/OSV DB. It records min/max affected versions, category, severity,
+version-DB coverage, dedicated module, public-PoC status and sources.
+
+- [reports/cve-matrix.html](../reports/cve-matrix.html) — filterable HTML
+- [reports/cve-matrix.md](../reports/cve-matrix.md) — Markdown
+- [reports/cve-matrix.csv](../reports/cve-matrix.csv) — CSV
+- [reports/cve-matrix.json](../reports/cve-matrix.json) — JSON
+- [research/cve/README.md](../research/cve/README.md) — sources, method, caveats
+
+Every entry with a version-usable range is covered by `core-cve-database`
+(the generic version-correlation module). Dedicated active/config checks exist
+for 18 CVEs; 3 CVEs have a known public PoC/exploit reference. Adapter,
+dependency and ungraded entries are marked `DB ~` and are not mapped to
+Keycloak-server versions to avoid false positives. OX Radar and Feedly blocked
+automated access (Cloudflare 403); their CVE population is covered via the other
+sources/NVD.
+
 ## 4. Deliberately not implemented
 
 These are excluded for safety, DoS or victim-interaction reasons. Do not add them

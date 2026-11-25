@@ -1,0 +1,342 @@
+[
+  {
+    "cve": "CVE-2025-66021",
+    "title": "GHSA-g9gq-3pfx-2gw2 owasp-java-html-sanitizer The OWASP Java HTML sanitizer is vulnerable to XSS if HtmlPolicyBuilder allows noscript and style tags with allowTextIn inside the sty",
+    "severity": "high",
+    "cvss": 8.6,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-102826",
+    "title": "GHSA-g4wm-2vf7-vfgr High 8.1 CVE-2026-102827 GHSA-858h-whjf-mvg5 jackson-databind 5 CVEs Five jackson-databind CVEs, mostly denial of service through crafted JSON. They only apply ",
+    "severity": "high",
+    "cvss": 8.1,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-102827",
+    "title": "GHSA-858h-whjf-mvg5 jackson-databind 5 CVEs Five jackson-databind CVEs, mostly denial of service through crafted JSON. They only apply where Keycloak deserialises attacker-controll",
+    "severity": "high",
+    "cvss": 8.1,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-102828",
+    "title": "GHSA-x6jw-m9v5-85vh Critical 9.2 CVE-2026-102829 GHSA-v5rq-49vh-5v5c High 8.1 CVE-2026-102826 GHSA-g4wm-2vf7-vfgr High 8.1 CVE-2026-102827 GHSA-858h-whjf-mvg5 jackson-databind 5 CV",
+    "severity": "critical",
+    "cvss": 9.2,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-102829",
+    "title": "GHSA-v5rq-49vh-5v5c High 8.1 CVE-2026-102826 GHSA-g4wm-2vf7-vfgr High 8.1 CVE-2026-102827 GHSA-858h-whjf-mvg5 jackson-databind 5 CVEs Five jackson-databind CVEs, mostly denial of s",
+    "severity": "critical",
+    "cvss": 9.2,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-111497",
+    "title": "GHSA-9v8h-qqgm-4m35 brotli4j The HTTP2Shell (also called Node2Shell) CVE in the Brotli decoder. Reachable in Keycloak if the experimental feature http-client:v2 is enabled and Keyc",
+    "severity": "critical",
+    "cvss": 9.2,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-13505",
+    "title": "GHSA-98j2-6v39-78w8 bc-fips If you run Keycloak in FIPS mode, an out-of-memory issue can be caused under heavy load when Java finalizers can't keep up with objects being created. H",
+    "severity": "high",
+    "cvss": 8.7,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-19032",
+    "title": "GHSA-wjgm-6hv5-3cvf 14 medium and 4 low CVEs Medium 6.8 CVE-2026-96445 GHSA-jj9w-64w4-2wcx Conditional OTP trusts skip headers on untrusted proxy paths Medium 6.8 CVE-2026-95503 GH",
+    "severity": "medium",
+    "cvss": 5.3,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-35563",
+    "title": "GHSA-85rw-g4f4-jprr api-ldap-client-api This LDAP client is only used by Keycloak's integration tests and isn't packaged in Keycloak, so instances running in production aren't affe",
+    "severity": "high",
+    "cvss": 8.8,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-45292",
+    "title": "GHSA-rcgg-9c38-7xpx opentelemetry-api OpenTelemetry Java SDK has Unbounded Memory Allocation in W3C Baggage Propagation Medium 4.3 CVE-2026-14613 GHSA-j2vp-w8g9-p6hf Keycloak 26.6.",
+    "severity": "medium",
+    "cvss": 5.3,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-54515",
+    "title": "GHSA-5jmj-h7xm-6q6v jackson-databind jackson-databind has case-insensitive deserialization bypasses per-property @JsonIgnoreProperties Medium 4.8 CVE-2026-14781 GHSA-c96p-56gh-3pvw",
+    "severity": "medium",
+    "cvss": 5.3,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-59888",
+    "title": "GHSA-3pjw-73gf-8qr5 jackson-databind jackson-databind: @JsonIgnore on a Record property is bypassed with a PropertyNamingStrategy Medium 6.5 CVE-2026-59889 GHSA-5gvw-p9qm-jgwh jack",
+    "severity": "medium",
+    "cvss": 6.5,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-59889",
+    "title": "GHSA-5gvw-p9qm-jgwh jackson-databind jackson-databind: @JsonView bypassed for @JsonUnwrapped container properties on deserialization Medium 6.5 CVE-2026-59903 GHSA-8c42-7qj2-3j46 n",
+    "severity": "medium",
+    "cvss": 6.5,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-59903",
+    "title": "GHSA-8c42-7qj2-3j46 netty-codec-http Netty Vulnerable to Cache Poisoning and Information Disclosure via CORS Vary Header Overwrite Medium 5.3 CVE-2026-19608 GHSA-qxf7-g44v-fgwh Nam",
+    "severity": "medium",
+    "cvss": 6.5,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-68497",
+    "title": "GHSA-q4xh-88c3-wmh7 Medium 5.6 CVE-2026-83557 GHSA-gx83-3vf8-gh7j Medium 5.3 CVE-2026-19032 GHSA-wjgm-6hv5-3cvf 14 medium and 4 low CVEs Medium 6.8 CVE-2026-96445 GHSA-jj9w-64w4-2w",
+    "severity": "high",
+    "cvss": 7.5,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-83557",
+    "title": "GHSA-gx83-3vf8-gh7j Medium 5.3 CVE-2026-19032 GHSA-wjgm-6hv5-3cvf 14 medium and 4 low CVEs Medium 6.8 CVE-2026-96445 GHSA-jj9w-64w4-2wcx Conditional OTP trusts skip headers on untr",
+    "severity": "medium",
+    "cvss": 5.6,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-84939",
+    "title": "GHSA-27j2-h3m2-8237 By default, Keycloak does not pass a user-controlled locale or template name to FreeMarker template loading, but a custom extension could. In that case, an atta",
+    "severity": "critical",
+    "cvss": 9.1,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-8798",
+    "title": "GHSA-v6w3-qrh8-qccc bc-fips If you run Keycloak in FIPS mode, on Intel hosts where the CPU's random-number instructions keep failing, the crypto library retries forever and can han",
+    "severity": "high",
+    "cvss": 8.7,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-91776",
+    "title": "GHSA-wv8q-qhhj-9h54 High 7.5 CVE-2026-68497 GHSA-q4xh-88c3-wmh7 Medium 5.6 CVE-2026-83557 GHSA-gx83-3vf8-gh7j Medium 5.3 CVE-2026-19032 GHSA-wjgm-6hv5-3cvf 14 medium and 4 low CVEs",
+    "severity": "high",
+    "cvss": 7.5,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  },
+  {
+    "cve": "CVE-2026-91777",
+    "title": "GHSA-cxp5-3px4-pw24 High 7.5 CVE-2026-91776 GHSA-wv8q-qhhj-9h54 High 7.5 CVE-2026-68497 GHSA-q4xh-88c3-wmh7 Medium 5.6 CVE-2026-83557 GHSA-gx83-3vf8-gh7j Medium 5.3 CVE-2026-19032 ",
+    "severity": "high",
+    "cvss": 7.5,
+    "affected": "component dependency / not a Keycloak server version range",
+    "min_version": null,
+    "max_version": null,
+    "category": "dependency",
+    "auth": "unknown",
+    "poc": "vendor-advisory",
+    "poc_url": "",
+    "source_urls": [
+      "https://www.cloud-iam.com/keycloak-cve"
+    ],
+    "notes": "Listed by Cloud-IAM in the Keycloak 26.8.2 dependency/CVE roll-up; ranges are component-specific and are not mapped to Keycloak server versions."
+  }
+]
