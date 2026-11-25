@@ -100,6 +100,9 @@ func TestDiscoverPrefixedKeycloakBehindRedirect(t *testing.T) {
 	if tgt.Realm != "maistro" {
 		t.Fatalf("realm = %q, want maistro", tgt.Realm)
 	}
+	if clients := tgt.Metadata("suggested_clients"); !strings.Contains(clients, "maistro_ui") {
+		t.Fatalf("suggested clients = %q, want maistro_ui", clients)
+	}
 }
 
 func TestDiscoverPrefixedKeycloakBehindJSHint(t *testing.T) {

@@ -237,43 +237,15 @@ func (m *edgeWAF) Info() module.Info {
 }
 
 func (m *edgeWAF) Run(ctx context.Context, tc *module.Context) ([]*model.Finding, error) {
-	authEP := tc.Target.Endpoint(tc.Realm(), "authorization")
-	if authEP == "" {
-		return nil, nil
-	}
-	q := url.Values{
-		"client_id":     {"account"},
-		"redirect_uri":  {"javascript:alert(1)"},
-		"response_mode": {"form_post"},
-		"response_type": {"code"},
-		"scope":         {"openid"},
-		"state":         {"keyclohack-waf-probe"},
-	}
-	resp, err := tc.HTTP.Get(ctx, authEP+"?"+q.Encode(),
-		httpclient.WithNoCache(),
-		httpclient.WithFollowRedirects(false))
-	if err != nil || resp == nil || resp.Status != 403 {
-		return nil, nil
-	}
-	body := strings.ToLower(resp.Text())
-	server := strings.ToLower(resp.Header.Get("Server"))
-	markers := []string{"application-gateway", "web application firewall", "cloudflare", "akamai", "imperva", "incapsula", "sucuri", "aws waf", "azure application gateway"}
-	blocked := false
-	for _, marker := range markers {
-		if strings.Contains(server, marker) || strings.Contains(body, marker) {
-			blocked = true
-			break
-		}
-	}
-	if !blocked {
+	edge, err := tc.Target.DetectEdgeWAF(ctx)
+	if err != nil || !edge.WAF {
 		return nil, nil
 	}
 	f := tc.NewFinding(m.Info())
 	f.Realm = tc.Realm()
-	f.Endpoint = authEP
+	f.Endpoint = tc.Target.Endpoint(tc.Realm(), "authorization")
 	f.Confidence = model.Certain
-	f.Request, f.Response = resp.Evidence()
-	f.Evidence = "exploit-like probe was blocked with HTTP 403 by the edge: server=" + resp.Header.Get("Server") + "; active CVE checks that need payload reflection may be inconclusive"
+	f.Evidence = edge.Detail + "; active CVE checks that need payload reflection may be inconclusive. Re-test from an allow-listed network."
 	return []*model.Finding{f}, nil
 }
 

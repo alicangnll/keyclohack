@@ -18,6 +18,8 @@ realms: []
 # Extra wordlists for discovery (one entry per line, # comments allowed).
 realm_wordlist: ""
 client_wordlist: ""
+# Explicit OIDC client ids to include in client enumeration (repeatable via --client-id).
+client_ids: []
 
 # Module selection. Module ids come from "keyclohack modules".
 modules: []

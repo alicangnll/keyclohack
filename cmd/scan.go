@@ -30,6 +30,7 @@ type scanFlagValues struct {
 
 	realmWordlist  string
 	clientWordlist string
+	clientIDs      []string
 
 	modules           []string
 	excludeModules    []string
@@ -158,6 +159,7 @@ func registerScanFlags(cmd *cobra.Command, f *scanFlagValues) {
 	fl.StringSliceVar(&f.realms, "realm", nil, "realm(s) to test (default: discovered, primary master)")
 	fl.StringVar(&f.realmWordlist, "realm-wordlist", "", "file with additional realm names to enumerate")
 	fl.StringVar(&f.clientWordlist, "client-wordlist", "", "file with additional OIDC client ids to enumerate")
+	fl.StringSliceVar(&f.clientIDs, "client-id", nil, "additional OIDC client id to enumerate (repeatable)")
 
 	fl.StringSliceVarP(&f.modules, "modules", "m", nil, "only run modules matching these ids/globs")
 	fl.StringSliceVar(&f.excludeModules, "exclude-modules", nil, "exclude modules matching these ids/globs")
@@ -242,6 +244,9 @@ func buildScanOptions(cmd *cobra.Command, f *scanFlagValues) (config.Options, er
 	}
 	if changed("client-wordlist") {
 		opts.ClientWordlist = f.clientWordlist
+	}
+	if changed("client-id") {
+		opts.ClientIDs = append(opts.ClientIDs, f.clientIDs...)
 	}
 	if changed("modules") {
 		opts.Modules = f.modules

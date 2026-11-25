@@ -46,6 +46,9 @@ type Options struct {
 	Realms         []string `yaml:"realms"`
 	RealmWordlist  string   `yaml:"realm_wordlist"`
 	ClientWordlist string   `yaml:"client_wordlist"`
+	// ClientIDs are explicit OIDC client ids to probe (in addition to
+	// discovered and built-in candidates).
+	ClientIDs []string `yaml:"client_ids"`
 
 	// Module selection
 	Modules           []string `yaml:"modules"`
@@ -194,6 +197,7 @@ func (o *Options) Normalize() {
 		o.Brute.ClientIDs = d.Brute.ClientIDs
 	}
 	o.Realms = cleanList(o.Realms)
+	o.ClientIDs = cleanList(o.ClientIDs)
 	o.Modules = cleanList(o.Modules)
 	o.ExcludeModules = cleanList(o.ExcludeModules)
 	o.Tags = cleanList(o.Tags)

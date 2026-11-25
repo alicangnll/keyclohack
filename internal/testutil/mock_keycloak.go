@@ -116,11 +116,17 @@ func (m *KeycloakMock) handle(w http.ResponseWriter, r *http.Request) {
 	http.NotFound(w, r)
 }
 
+var mockKnownClients = map[string]bool{
+	"account": true, "account-console": true, "admin-cli": true,
+	"security-admin-console": true, "broker": true, "realm-management": true,
+	"master-realm": true, "direct-grant": true, "maistro_ui": true,
+}
+
 func (m *KeycloakMock) handleAuth(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	clientID := q.Get("client_id")
 	redirectURI := q.Get("redirect_uri")
-	if clientID == "" || clientID == "unknown-client" {
+	if clientID == "" || !mockKnownClients[clientID] {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.WriteHeader(http.StatusBadRequest)
 		_, _ = w.Write([]byte(errorPage("Client not found")))
@@ -151,7 +157,22 @@ func (m *KeycloakMock) handleToken(w http.ResponseWriter, r *http.Request) {
 	clientID := r.Form.Get("client_id")
 	username := r.Form.Get("username")
 	password := r.Form.Get("password")
+	grantType := r.Form.Get("grant_type")
 	w.Header().Set("Content-Type", "application/json")
+	if grantType == "authorization_code" {
+		switch clientID {
+		case "account", "admin-cli", "security-admin-console", "account-console", "maistro_ui":
+			w.WriteHeader(http.StatusBadRequest)
+			_, _ = w.Write([]byte("{\"error\":\"invalid_grant\",\"error_description\":\"Code not valid\"}"))
+		case "broker", "realm-management", "master-realm":
+			w.WriteHeader(http.StatusUnauthorized)
+			_, _ = w.Write([]byte("{\"error\":\"unauthorized_client\",\"error_description\":\"Client secret not provided in request\"}"))
+		default:
+			w.WriteHeader(http.StatusUnauthorized)
+			_, _ = w.Write([]byte("{\"error\":\"invalid_client\",\"error_description\":\"Invalid client or Invalid client credentials\"}"))
+		}
+		return
+	}
 	switch clientID {
 	case "admin-cli":
 		if username == "admin" && password == "admin" {

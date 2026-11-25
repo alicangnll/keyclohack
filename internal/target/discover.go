@@ -240,80 +240,23 @@ func probeRealms(ctx context.Context, t *Target, candidates []string) []realmHit
 	return hits
 }
 
-// enumerateClients discovers public OIDC clients through the token endpoint
-// error oracle (unknown clients answer invalid_client).
+// enumerateClients discovers the clients of the primary realm and records
+// them on the target, including which ones allow the password grant.
 func enumerateClients(ctx context.Context, t *Target, opts *config.Options) {
-	tokenURL := t.Endpoint(t.Realm, "token")
-	if tokenURL == "" {
-		return
-	}
-	var candidates []string
-	if d := t.Discovery(t.Realm); d != nil {
-		candidates = append(candidates, d.ScopesSupported...)
-	}
-	candidates = append(candidates, builtinClients...)
-	candidates = append(candidates, readLines(opts.ClientWordlist)...)
-	seen := map[string]bool{}
+	infos := EnumerateClients(ctx, t, t.Realm, opts)
 	var directGrant []string
-	for _, id := range candidates {
-		id = strings.TrimSpace(id)
-		if id == "" || seen[strings.ToLower(id)] {
+	for _, info := range infos {
+		if !info.Exists {
 			continue
 		}
-		seen[strings.ToLower(id)] = true
-		status, errCode, err := probeClient(ctx, t, tokenURL, id)
-		if err != nil {
-			continue
-		}
-		exists := false
-		switch {
-		case status == 200:
-			exists = true
-		case status == 401 && strings.EqualFold(errCode, "invalid_client"):
-			exists = false
-		case status == 403:
-			exists = true
-		case strings.EqualFold(errCode, "unauthorized_client"),
-			strings.EqualFold(errCode, "invalid_grant"),
-			strings.EqualFold(errCode, "unsupported_grant_type"),
-			strings.EqualFold(errCode, "invalid_request"):
-			exists = true
-		}
-		if !exists {
-			continue
-		}
-		t.AddClient(id)
-		if strings.EqualFold(errCode, "invalid_grant") {
-			directGrant = append(directGrant, id)
+		t.AddClient(info.ID)
+		if info.DirectGrant {
+			directGrant = append(directGrant, info.ID)
 		}
 	}
 	if len(directGrant) > 0 {
 		t.SetMetadata("clients_direct_grant", strings.Join(directGrant, ","))
 	}
-}
-
-func probeClient(ctx context.Context, t *Target, tokenURL, clientID string) (int, string, error) {
-	form := url.Values{
-		"grant_type": {"password"},
-		"client_id":  {clientID},
-		"username":   {"keyclohack-probe-user"},
-		"password":   {"keyclohack-probe-pass"},
-		"scope":      {"openid"},
-	}
-	resp, err := t.HTTP.PostForm(ctx, tokenURL, form,
-		httpclient.WithNoCache(),
-		httpclient.WithFollowRedirects(false),
-		httpclient.WithHeader("Accept", "application/json"))
-	if err != nil {
-		return 0, "", err
-	}
-	var tokenErr struct {
-		Error string `json:"error"`
-	}
-	if err := json.Unmarshal(resp.Body, &tokenErr); err != nil {
-		return resp.Status, "", nil
-	}
-	return resp.Status, tokenErr.Error, nil
 }
 
 // DirectGrant performs a resource owner password credential grant.

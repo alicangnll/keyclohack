@@ -44,6 +44,7 @@ func RenderMarkdown(rep *model.Report, w io.Writer, opts Options) error {
 		{"Base URL", display(rep.Target.BaseURL)},
 		{"Auth prefix", display(rep.Target.AuthPrefix)},
 		{"Keycloak version", versionDisplay(rep)},
+		{"Version hint", display(rep.Target.VersionHint)},
 		{"Server", display(rep.Target.Server)},
 		{"Realm", display(rep.Target.Realm)},
 		{"Realms", displayList(rep.Target.Realms)},

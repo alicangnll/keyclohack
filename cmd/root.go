@@ -61,5 +61,5 @@ func init() {
 	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "YAML configuration file (see config.example.yaml)")
 	rootCmd.PersistentFlags().BoolVarP(&verbose, "verbose", "v", false, "verbose logging")
 	rootCmd.PersistentFlags().BoolVar(&debugFlag, "debug", false, "debug logging (implies --verbose)")
-	rootCmd.AddCommand(newScanCmd(), newModulesCmd(), newVersionCmd())
+	rootCmd.AddCommand(newScanCmd(), newDiscoverCmd(), newModulesCmd(), newVersionCmd())
 }

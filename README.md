@@ -28,8 +28,13 @@ embedded CVE database) instead of changing the scanner.
   against **188 Keycloak CVEs** (GHSA/OSV ranges) with zero exploit traffic.
 - **Built-in credential brute force** — small, rate-limited, opt-in, direct-grant based;
   recovers weak admin credentials and unlocks authenticated checks.
-- **Keycloak-aware discovery** — context path (`/auth` or root), realms, OIDC clients,
-  endpoints, login/admin/account consoles, security headers, registration and reset flows.
+- **Keycloak-aware discovery** — context path (`/auth` or root), reverse-proxy prefixes
+  (e.g. `/keycloak/auth`), realms, OIDC clients (including SPA client ids extracted from
+  the front-end bundle), endpoints, UI theme/version fingerprints, login settings and
+  edge/WAF presence.
+- **Recon mode** — `keyclohack discover` prints a fast, readable matrix of realms, clients,
+  endpoints, registration/reset/account-console status and version hints, with JSON output
+  for automation.
 - **Pentest-grade reports** — colored console output, machine-readable JSON, Markdown,
   self-contained HTML and SARIF 2.1.0 for CI/code scanning integrations.
 - **Safe by default** — no destructive checks, unsafe modules are opt-in (`--unsafe`),
@@ -49,6 +54,9 @@ make build            # -> bin/keyclohack
 Scan a Keycloak instance:
 
 ~~~bash
+# Quick recon: realms, clients, endpoints, version hints (no vulnerability modules)
+keyclohack discover -u https://sso.example.com --json
+
 # Discovery + misconfiguration + CVE checks (no credentials needed)
 keyclohack scan -u https://sso.example.com
 
@@ -95,6 +103,44 @@ make build VERSION=v1.0.0
 
 ## Usage
 
+### `keyclohack discover` (alias: `recon`, `enum`)
+
+A fast, read-only reconnaissance view of the deployment: discovered realms, OIDC clients
+(public/confidential and whether they allow the password grant), issuer/endpoint URLs,
+version fingerprints and UI themes, registration / forgot-password / account-console /
+admin-console status, and edge/WAF presence. No vulnerability modules run.
+
+~~~bash
+keyclohack discover -u https://sso.example.com
+keyclohack discover -u https://app.example.com --json
+keyclohack discover --discovery-url https://app.example.com/keycloak/auth/realms/main
+keyclohack discover -u https://sso.example.com --output recon.json
+~~~
+
+Example output (abridged):
+
+~~~text
+  Base URL       https://app.example.com/keycloak/auth
+  Context path   /keycloak/auth
+  Primary realm  maistro
+  Version        not disclosed unauthenticated
+  Version hints  admin console uses the keycloak.v2 theme (consistent with >=19)
+  Edge WAF       ACTIVE - exploit-like probes blocked (403)
+  UI themes      login=keycloak account=keycloak.v2 admin=keycloak.v2
+
+  REALM    REGISTRATION  FORGOT PW  ACCOUNT CONSOLE  ADMIN CONSOLE  CLIENTS
+  maistro  disabled      enabled    enabled          reachable      7
+
+  REALM    CLIENT ID     DIRECT GRANT  TYPE          NOTE
+  maistro  admin-cli     YES           public        ...
+  maistro  maistro_ui    YES           public        ...
+~~~
+
+Client ids are harvested from built-ins, wordlists, the login redirect, and the SPA
+bundle itself (`VITE_KEYCLOAK_CLIENT` / `KEYCLOAK_REALM` / `KEYCLOAK_ENDPOINT` style
+configuration), then verified through the token endpoint's authorization-code oracle.
+Use `--client-id` / `--client-wordlist` to add candidates manually.
+
 ### `keyclohack scan`
 
 | Flag | Description |
@@ -104,7 +150,7 @@ make build VERSION=v1.0.0
 | `--config` | Load a YAML configuration file (flags override its values) |
 | `--urls` / `-l, --list` | Additional targets or a file with one URL per line |
 | `--realm` | Realm(s) to test; default: discovered realms, primary is `master` or the issuer realm |
-| `--realm-wordlist`, `--client-wordlist` | Extra names for realm/client enumeration |
+| `--realm-wordlist`, `--client-wordlist`, `--client-id` | Extra names/ids for realm and client enumeration |
 | `-m, --modules` / `--exclude-modules` | Run a subset by module id/glob |
 | `--tags` / `--exclude-tags` | Filter modules by tag (`cve`, `misconfig`, `auth`, `recon`, `bruteforce`, ...) |
 | `--severity` | Only run modules / report findings with these severities |
@@ -397,6 +443,7 @@ internal/module/     module interface, registry, YAML loader and matchers
 internal/checks/     native recon/config/CVE modules
 internal/checks/vuln native vulnerability chains
 internal/cvedb/      embedded CVE advisory database + range matching
+internal/recon/      recon data gathering + console/JSON renderer
 internal/brute/      credential brute force
 internal/engine/     orchestration, dedupe, severity filtering
 internal/report/     console/JSON/Markdown/HTML/SARIF renderers

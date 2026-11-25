@@ -295,6 +295,7 @@ func (t *Target) Info() model.TargetInfo {
 		Authenticated: t.Authenticated,
 		VersionSource: t.VersionSource,
 		VersionHint:   t.VersionHint,
+		Server:        t.metadata["server_header"],
 	}
 	if t.Version != nil {
 		info.Version = t.Version.String()

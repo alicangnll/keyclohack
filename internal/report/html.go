@@ -33,6 +33,8 @@ type htmlTargetView struct {
 	BaseURL        string
 	AuthPrefix     string
 	VersionDisplay string
+	VersionHint    string
+	Server         string
 	Realm          string
 	Realms         string
 	Clients        string
@@ -316,6 +318,8 @@ ul.refs li, ul.errors li { margin: 4px 0; overflow-wrap: anywhere; }
         <tr><th>Base URL</th><td>{{.Target.BaseURL}}</td></tr>
         <tr><th>Auth prefix</th><td>{{.Target.AuthPrefix}}</td></tr>
         <tr><th>Keycloak version</th><td>{{.Target.VersionDisplay}}</td></tr>
+        <tr><th>Version hint</th><td>{{.Target.VersionHint}}</td></tr>
+        <tr><th>Server</th><td>{{.Target.Server}}</td></tr>
         <tr><th>Realm</th><td>{{.Target.Realm}}</td></tr>
         <tr><th>Realms</th><td>{{.Target.Realms}}</td></tr>
         <tr><th>Clients</th><td>{{.Target.Clients}}</td></tr>
@@ -439,6 +443,8 @@ func newHTMLView(rep *model.Report, opts Options) *htmlReportView {
 			BaseURL:        display(rep.Target.BaseURL),
 			AuthPrefix:     display(rep.Target.AuthPrefix),
 			VersionDisplay: versionDisplay(rep),
+			VersionHint:    display(rep.Target.VersionHint),
+			Server:         display(rep.Target.Server),
 			Realm:          display(rep.Target.Realm),
 			Realms:         displayList(rep.Target.Realms),
 			Clients:        displayList(rep.Target.Clients),

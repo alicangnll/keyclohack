@@ -78,6 +78,9 @@ func writeConsoleTarget(b *strings.Builder, rep *model.Report) {
 		row("Auth prefix", target.AuthPrefix)
 	}
 	row("Keycloak", versionDisplay(rep))
+	if strings.TrimSpace(target.Version) == "" && strings.TrimSpace(target.VersionHint) != "" {
+		row("Version hint", target.VersionHint)
+	}
 	if strings.TrimSpace(target.Server) != "" {
 		row("Server", target.Server)
 	}

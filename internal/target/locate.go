@@ -351,7 +351,10 @@ func dedupeStrings(in []string) []string {
 }
 
 var (
-	realmLinkRe = regexp.MustCompile(`(?i)/realms/([A-Za-z0-9._~%!$&'()*+,;=@-]+)`)
+	clientParamRe = regexp.MustCompile(`(?i)[?&]client_id=([A-Za-z0-9._~%!$&'()*+,;=@-]+)`)
+	realmLinkRe   = regexp.MustCompile(`(?i)/realms/([A-Za-z0-9._~%!$&'()*+,;=@-]+)`)
+	scriptSrcRe   = regexp.MustCompile(`(?i)<script[^>]+src=["']([^"']+)["']`)
+	keycloakEnvRe = regexp.MustCompile(`(?i)(?:VITE_)?KEYCLOAK_(AUDIENCE_CLIENT|CLIENT|ENDPOINT|URL|REALM)\s*[:=]\s*["']([^"']+)["']`)
 	// relativeAuthRe finds ".../realms/<realm>/protocol/openid-connect/auth"
 	// anywhere (HTML attributes, JS strings, redirect locations) and captures
 	// the path prefix the reverse proxy mounts Keycloak under.
@@ -366,6 +369,7 @@ type landingInfo struct {
 	realms   []string
 	prefixes []string
 	authURLs []string
+	clients  []string
 }
 
 // inspectLanding follows the target's landing page redirects and extracts every
@@ -418,6 +422,62 @@ func inspectLanding(ctx context.Context, t *Target) landingInfo {
 		seenAuth[raw] = true
 		info.authURLs = append(info.authURLs, raw)
 	}
+	seenClient := map[string]bool{}
+	addClient := func(id string) {
+		id = strings.TrimSpace(id)
+		if id == "" || seenClient[strings.ToLower(id)] {
+			return
+		}
+		seenClient[strings.ToLower(id)] = true
+		info.clients = append(info.clients, id)
+	}
+	processBlob := func(blob, pageURL string) {
+		for _, m := range realmLinkRe.FindAllStringSubmatch(blob, -1) {
+			addRealm(m[1])
+		}
+		for _, m := range absoluteAuthRe.FindAllStringSubmatch(blob, -1) {
+			origin, prefix, realm := m[1], m[2], m[3]
+			addPrefix(prefix)
+			addRealm(realm)
+			addBase(origin + strings.TrimRight(prefix, "/"))
+			addAuthURL(origin + strings.TrimRight(prefix, "/") + "/realms/" + realm + "/protocol/openid-connect/auth")
+		}
+		for _, m := range relativeAuthRe.FindAllStringSubmatch(blob, -1) {
+			prefix, realm := m[1], m[2]
+			origin := originOf(pageURL)
+			addPrefix(prefix)
+			addRealm(realm)
+			addBase(origin + strings.TrimRight(prefix, "/"))
+			addAuthURL(origin + strings.TrimRight(prefix, "/") + "/realms/" + realm + "/protocol/openid-connect/auth")
+		}
+		for _, m := range clientParamRe.FindAllStringSubmatch(blob, -1) {
+			if decoded, err := url.QueryUnescape(m[1]); err == nil {
+				addClient(decoded)
+			} else {
+				addClient(m[1])
+			}
+		}
+		// SPA build-time environment hints such as
+		// VITE_KEYCLOAK_CLIENT / VITE_KEYCLOAK_ENDPOINT / VITE_KEYCLOAK_REALM.
+		for _, m := range keycloakEnvRe.FindAllStringSubmatch(blob, -1) {
+			key := strings.ToUpper(m[1])
+			value := strings.TrimSpace(m[2])
+			if value == "" {
+				continue
+			}
+			switch key {
+			case "CLIENT", "AUDIENCE_CLIENT":
+				addClient(value)
+			case "ENDPOINT", "URL":
+				addBase(value)
+				if base, _ := baseFromRealmURL(value); base != "" {
+					addBase(base)
+				}
+			case "REALM":
+				addRealm(value)
+			}
+		}
+	}
 	for _, candidate := range baseCandidates(t) {
 		resp, err := t.HTTP.Get(ctx, candidate+"/",
 			httpclient.WithFollowRedirects(true),
@@ -432,30 +492,64 @@ func inspectLanding(ctx context.Context, t *Target) landingInfo {
 			addBase(base)
 		}
 		addBase(originOf(resp.URL))
-		blob := resp.URL + "\n" + string(resp.Body)
-		for _, m := range realmLinkRe.FindAllStringSubmatch(blob, -1) {
-			addRealm(m[1])
-		}
-		for _, m := range absoluteAuthRe.FindAllStringSubmatch(blob, -1) {
-			origin, prefix, realm := m[1], m[2], m[3]
-			addPrefix(prefix)
-			addRealm(realm)
-			addBase(origin + strings.TrimRight(prefix, "/"))
-			addAuthURL(origin + strings.TrimRight(prefix, "/") + "/realms/" + realm + "/protocol/openid-connect/auth")
-		}
-		for _, m := range relativeAuthRe.FindAllStringSubmatch(blob, -1) {
-			prefix, realm := m[1], m[2]
-			origin := originOf(resp.URL)
-			addPrefix(prefix)
-			addRealm(realm)
-			addBase(origin + strings.TrimRight(prefix, "/"))
-			addAuthURL(origin + strings.TrimRight(prefix, "/") + "/realms/" + realm + "/protocol/openid-connect/auth")
+		processBlob(resp.URL+"\n"+string(resp.Body), resp.URL)
+
+		// A modern SPA shell usually only references its JS bundle; the
+		// Keycloak realm/client/endpoint then live in the bundle's env config.
+		if len(info.clients) == 0 && len(info.authURLs) == 0 && isHTMLResponse(resp) {
+			body := string(resp.Body)
+			assets := scriptSrcRe.FindAllStringSubmatch(body, -1)
+			for index, match := range assets {
+				if index >= 3 {
+					break
+				}
+				assetURL := resolveAssetURL(resp.URL, match[1])
+				if assetURL == "" || originOf(assetURL) != originOf(resp.URL) {
+					continue
+				}
+				asset, err := t.HTTP.Get(ctx, assetURL,
+					httpclient.WithFollowRedirects(true),
+					httpclient.WithNoCache())
+				if err != nil || asset == nil || asset.Status != 200 {
+					continue
+				}
+				processBlob(assetURL+"\n"+string(asset.Body), asset.URL)
+				if len(info.clients) > 0 && len(info.realms) > 0 {
+					break
+				}
+			}
 		}
 	}
 	if len(info.realms) > 0 && t != nil {
 		t.SetMetadata("suggested_realm", info.realms[0])
 	}
+	if len(info.clients) > 0 && t != nil {
+		t.SetMetadata("suggested_clients", strings.Join(info.clients, ","))
+	}
 	return info
+}
+
+func isHTMLResponse(resp *httpclient.Response) bool {
+	if resp == nil {
+		return false
+	}
+	if strings.Contains(strings.ToLower(resp.ContentType()), "html") {
+		return true
+	}
+	body := strings.ToLower(string(resp.Body))
+	return strings.Contains(body, "<html") || strings.Contains(body, "<script")
+}
+
+func resolveAssetURL(pageURL, ref string) string {
+	base, err := url.Parse(pageURL)
+	if err != nil {
+		return ""
+	}
+	r, err := url.Parse(ref)
+	if err != nil {
+		return ""
+	}
+	return base.ResolveReference(r).String()
 }
 
 func baseCandidates(t *Target) []string {
