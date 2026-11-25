@@ -480,7 +480,7 @@ All researched Keycloak CVEs are tracked in one table with:
 
 Files:
 
-- [reports/cve-matrix.html](reports/cve-matrix.html) — filterable/searchable table
+- [reports/cve-matrix.html](reports/cve-matrix.html) — filterable/searchable table; click a row for the CVE detail drawer (description, PoC/lab status, sources). Public PoC links, PoC filter, LAB-verified badges and a lab-verification card are included.
 - [reports/cve-matrix.md](reports/cve-matrix.md) — Markdown table
 - [reports/cve-matrix.csv](reports/cve-matrix.csv) — spreadsheet/automation
 - [reports/cve-matrix.json](reports/cve-matrix.json) — machine-readable
@@ -489,7 +489,7 @@ Files:
 Regenerate with `python3 scripts/generate-cve-matrix.py` and
 `python3 scripts/render-cve-matrix-html.py`. The table is advisory coverage:
 dedicated active checks exist only where verification is safe; every DB row is
-still correlated by the version-based CVE module. The CVE-2026-1529 lab verification, including the supplied PoC verdict, is in [research/cve/cve-2026-1529-lab.md](research/cve/cve-2026-1529-lab.md). No exploit traffic is sent to external targets.
+still correlated by the version-based CVE module. The CVE-2026-1529 and CVE-2026-18963 lab verifications are in [research/cve/cve-2026-1529-lab.md](research/cve/cve-2026-1529-lab.md) and [research/cve/cve-2026-18963-lab.md](research/cve/cve-2026-18963-lab.md). No exploit traffic is sent to external targets.
 
 ## Upstream research and parity
 

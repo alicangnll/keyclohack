@@ -270,7 +270,7 @@ version-DB coverage, dedicated module, public-PoC status and sources.
 
 Every entry with a version-usable range is covered by `core-cve-database`
 (the generic version-correlation module). Dedicated active/config checks exist
-for 18 CVEs; 4 CVEs have a known public PoC/exploit reference. Adapter,
+for 18 CVEs; 4 CVEs have a known public PoC/exploit reference and 2 are lab-verified (CVE-2026-1529, CVE-2026-18963). Adapter,
 dependency and ungraded entries are marked `DB ~` and are not mapped to
 Keycloak-server versions to avoid false positives. OX Radar and Feedly blocked
 automated access (Cloudflare 403); their CVE population is covered via the other
