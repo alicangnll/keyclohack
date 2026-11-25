@@ -90,6 +90,7 @@ formats: [console, json, markdown, html]  # add sarif for CI integration
 color: auto               # auto | always | never
 progress: auto            # live progress: auto (TTY only) | always | never
 show_evidence: false
+show_info: false            # include Info findings in the terminal; file reports always include them
 fail_on: ""               # e.g. critical or high -> exit code 2 for CI
 no_banner: false
 quiet: false

@@ -102,6 +102,7 @@ type Options struct {
 	NoBanner     bool     `yaml:"no_banner"`
 	FailOn       string   `yaml:"fail_on"`
 	ShowEvidence bool     `yaml:"show_evidence"`
+	ShowInfo     bool     `yaml:"show_info"`
 
 	// ConfigFile is the path the options were loaded from (not serialized).
 	ConfigFile string `yaml:"-"`

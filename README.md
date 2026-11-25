@@ -202,6 +202,7 @@ Use `--client-id` / `--client-wordlist` to add candidates manually.
 | `-o, --output` | Report directory (default `reports`) |
 | `--format` | `console,json,csv,markdown,html,sarif` |
 | `--show-evidence` | Include HTTP request/response evidence in console output |
+| `--show-info` | Include Info findings in the terminal console (hidden by default; report files always include them) |
 | `--fail-on` | Exit code 2 if findings at/above this severity exist |
 | `--progress` | Live progress output: `auto` (TTY only), `always`, `never` |
 | `--color`, `--no-banner`, `--quiet`, `-v/--verbose`, `--debug` | Output control |
@@ -372,6 +373,11 @@ a timestamped name such as `keyclohack-sso.example.com-20261125-120000.html`.
 
 SARIF maps critical/high to `error`, medium to `warning`, low/info to `note`, and
 includes CVE, CVSS, realm, confidence and module properties.
+
+Console output hides **Info** findings by default to keep interactive results
+readable. Every file format (JSON, Markdown, HTML, SARIF, CSV) still includes
+them; use `--show-info` to display Info in the terminal, or `--severity info`
+(which implicitly shows them).
 
 ## Troubleshooting
 

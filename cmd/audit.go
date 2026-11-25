@@ -24,6 +24,7 @@ type auditFlagValues struct {
 	failOnFindings bool
 	targetURL      string
 	color          string
+	showInfo       bool
 }
 
 func newAuditCmd() *cobra.Command {
@@ -52,6 +53,7 @@ func newAuditCmd() *cobra.Command {
 	cmd.Flags().BoolVar(&flags.failOnFindings, "fail-on-findings", false, "exit with code 42 when findings remain")
 	cmd.Flags().StringVar(&flags.targetURL, "url", "", "optional Keycloak URL used as report metadata")
 	cmd.Flags().StringVar(&flags.color, "color", "auto", "console color: auto, always, never")
+	cmd.Flags().BoolVar(&flags.showInfo, "show-info", false, "include Info findings in console output (they always appear in report files)")
 	return cmd
 }
 
@@ -119,7 +121,7 @@ func runAudit(flags *auditFlagValues) error {
 		defer file.Close()
 		out = file
 	}
-	renderOpts := report.Options{Color: auditColor(flags.color), ShowEvidence: true, Title: "keyclohack kcwarden audit"}
+	renderOpts := report.Options{Color: auditColor(flags.color), ShowEvidence: true, ShowInfo: flags.showInfo, Title: "keyclohack kcwarden audit"}
 	if err := report.Render(rep, format, out, renderOpts); err != nil {
 		return err
 	}

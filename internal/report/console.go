@@ -20,7 +20,21 @@ func RenderConsole(rep *model.Report, w io.Writer, opts Options) error {
 	}
 
 	findings := sortedFindings(rep.Findings)
-	stats := reportStats(rep, findings)
+	hiddenInfo := 0
+	if !opts.ShowInfo {
+		visible := findings[:0]
+		for _, finding := range findings {
+			if finding.Severity == model.Info {
+				hiddenInfo++
+				continue
+			}
+			visible = append(visible, finding)
+		}
+		findings = visible
+	}
+	// Do not use reportStats here: its zero-finding fallback would reintroduce
+	// hidden Info findings through the cached report stats.
+	stats := computedStats(findings)
 	grouped := findingsBySeverity(findings)
 	color := opts.Color
 	rule := strings.Repeat("=", consoleWidth)
@@ -35,7 +49,12 @@ func RenderConsole(rep *model.Report, w io.Writer, opts Options) error {
 	b.WriteByte('\n')
 
 	if stats.Total == 0 {
-		fmt.Fprintf(&b, "\n%s No findings detected.\n", paint("[i]", ansiGreen, color))
+		if hiddenInfo > 0 {
+			fmt.Fprintf(&b, "\n%s No critical/high/medium/low findings; %s info finding(s) hidden (use --show-info).\n",
+				paint("[i]", ansiGreen, color), paint(fmt.Sprintf("%d", hiddenInfo), ansiBold, color))
+		} else {
+			fmt.Fprintf(&b, "\n%s No findings detected.\n", paint("[i]", ansiGreen, color))
+		}
 	} else {
 		fmt.Fprintf(&b, "\nFindings: %s\n", paint(fmt.Sprintf("%d", stats.Total), ansiBold, color))
 	}
@@ -55,7 +74,7 @@ func RenderConsole(rep *model.Report, w io.Writer, opts Options) error {
 		}
 	}
 
-	writeConsoleSummary(&b, rep, stats, color)
+	writeConsoleSummary(&b, rep, stats, hiddenInfo, color)
 	if opts.Verbose {
 		writeConsoleModules(&b, rep, color)
 		writeConsoleErrors(&b, rep)
@@ -199,7 +218,7 @@ func writeConsoleReferences(b *strings.Builder, references []string) {
 }
 
 // writeConsoleSummary renders the scan summary block.
-func writeConsoleSummary(b *strings.Builder, rep *model.Report, stats model.Stats, color bool) {
+func writeConsoleSummary(b *strings.Builder, rep *model.Report, stats model.Stats, hiddenInfo int, color bool) {
 	b.WriteString("\n")
 	b.WriteString(strings.Repeat("=", consoleWidth))
 	b.WriteByte('\n')
@@ -209,10 +228,16 @@ func writeConsoleSummary(b *strings.Builder, rep *model.Report, stats model.Stat
 
 	counts := make([]string, 0, len(model.AllSeverities()))
 	for _, severity := range model.AllSeverities() {
+		if severity == model.Info && hiddenInfo > 0 {
+			continue
+		}
 		counts = append(counts, paint(fmt.Sprintf("%s %d", severity.Label(), countFor(stats, severity)), severityANSI(severity), color))
 	}
 	fmt.Fprintf(b, " %s\n", strings.Join(counts, "   "))
 	fmt.Fprintf(b, " %-10s %d finding(s) in %s\n", "Total:", stats.Total, formatDuration(reportDuration(rep)))
+	if hiddenInfo > 0 {
+		fmt.Fprintf(b, " %-10s %d (in report files; use --show-info)\n", "Info hidden:", hiddenInfo)
+	}
 
 	if len(rep.Modules) > 0 {
 		errored, skipped := 0, 0

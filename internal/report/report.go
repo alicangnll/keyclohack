@@ -15,7 +15,10 @@ type Options struct {
 	Color        bool
 	Verbose      bool
 	ShowEvidence bool
-	Title        string
+	// ShowInfo includes Info findings in the console renderer. File formats
+	// (JSON/Markdown/HTML/SARIF/CSV) always include every finding.
+	ShowInfo bool
+	Title    string
 }
 
 // Formats lists the supported output formats.

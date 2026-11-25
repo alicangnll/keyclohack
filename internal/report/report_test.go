@@ -546,7 +546,6 @@ func TestConsoleReport(t *testing.T) {
 		"HIGH (1)",
 		"MEDIUM (1)",
 		"LOW (1)",
-		"INFO (1)",
 		"Summary",
 		"Total:",
 		"Remediation:",
@@ -557,7 +556,7 @@ func TestConsoleReport(t *testing.T) {
 		mustContain(t, plain, needle, "console")
 	}
 	last := -1
-	for _, marker := range []string{"CRITICAL (1)", "HIGH (1)", "MEDIUM (1)", "LOW (1)", "INFO (1)"} {
+	for _, marker := range []string{"CRITICAL (1)", "HIGH (1)", "MEDIUM (1)", "LOW (1)"} {
 		index := strings.Index(plain, marker)
 		if index < 0 {
 			t.Fatalf("console output missing severity group %q", marker)
@@ -569,6 +568,14 @@ func TestConsoleReport(t *testing.T) {
 	}
 	mustNotContain(t, plain, "connection refused", "console (non-verbose)")
 	mustNotContain(t, plain, "Content-Type: application/json", "console (non-verbose)")
+	mustNotContain(t, plain, "INFO (1)", "console hides Info by default")
+	mustNotContain(t, plain, "Keycloak version disclosed in server header", "console hides Info by default")
+	mustContain(t, plain, "Info hidden:", "console hidden-info summary")
+
+	withInfo := renderFormat(t, rep, "console", Options{Color: false, ShowInfo: true})
+	mustContain(t, withInfo, "INFO (1)", "console --show-info")
+	mustContain(t, withInfo, "Keycloak version disclosed in server header", "console --show-info")
+	mustNotContain(t, withInfo, "Info hidden:", "console --show-info")
 
 	verbose := renderFormat(t, rep, "console", Options{Color: false, Verbose: true, ShowEvidence: true})
 	for _, needle := range []string{
@@ -589,6 +596,25 @@ func TestConsoleReport(t *testing.T) {
 
 	colored := renderFormat(t, rep, "console", Options{Color: true})
 	mustContain(t, colored, "\x1b[", "console (color)")
+}
+
+func TestConsoleHidesInfoOnlyReport(t *testing.T) {
+	rep := &model.Report{
+		Tool:    "keyclohack",
+		Version: "0.1.0",
+		Target:  model.TargetInfo{URL: "https://info.example"},
+		Findings: []*model.Finding{{
+			ID: "info-only", Name: "Informational note", Severity: model.Info,
+			Module: "recon", Confidence: model.Certain,
+		}},
+	}
+	rep.Finalize()
+	plain := renderFormat(t, rep, "console", Options{})
+	mustNotContain(t, plain, "Informational note", "console")
+	mustContain(t, plain, "No critical/high/medium/low findings", "console")
+	mustContain(t, plain, "info finding(s) hidden", "console")
+	shown := renderFormat(t, rep, "console", Options{ShowInfo: true})
+	mustContain(t, shown, "Informational note", "console --show-info")
 }
 
 func TestConsoleSanitizesControlSequences(t *testing.T) {

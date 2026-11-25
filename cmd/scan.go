@@ -80,6 +80,7 @@ type scanFlagValues struct {
 	color        string
 	progress     string
 	showEvidence bool
+	showInfo     bool
 	failOn       string
 	noBanner     bool
 	quiet        bool
@@ -216,6 +217,7 @@ func registerScanFlags(cmd *cobra.Command, f *scanFlagValues) {
 	fl.StringVar(&f.color, "color", "", "console color: auto, always, never")
 	fl.StringVar(&f.progress, "progress", "", "live progress output: auto, always, never")
 	fl.BoolVar(&f.showEvidence, "show-evidence", false, "include HTTP evidence in console output")
+	fl.BoolVar(&f.showInfo, "show-info", false, "include Info findings in console output (they always appear in report files)")
 	fl.StringVar(&f.failOn, "fail-on", "", "exit with code 2 when findings at or above this severity exist")
 	fl.BoolVar(&f.noBanner, "no-banner", false, "suppress the banner")
 	fl.BoolVar(&f.quiet, "quiet", false, "suppress banner and informational messages")
@@ -391,6 +393,9 @@ func buildScanOptions(cmd *cobra.Command, f *scanFlagValues) (config.Options, er
 	if changed("show-evidence") {
 		opts.ShowEvidence = f.showEvidence
 	}
+	if changed("show-info") {
+		opts.ShowInfo = f.showInfo
+	}
 	if changed("fail-on") {
 		opts.FailOn = f.failOn
 	}
@@ -407,10 +412,20 @@ func buildScanOptions(cmd *cobra.Command, f *scanFlagValues) (config.Options, er
 }
 
 func outputReport(rep *model.Report, opts config.Options) error {
+	showInfo := opts.ShowInfo
+	for _, severity := range opts.Severities {
+		if strings.EqualFold(strings.TrimSpace(severity), "info") {
+			// An explicit --severity info request should not hide the only
+			// severity the operator asked for.
+			showInfo = true
+			break
+		}
+	}
 	renderOpts := report.Options{
 		Color:        useColor(opts.Color),
 		Verbose:      opts.Verbose,
 		ShowEvidence: opts.ShowEvidence,
+		ShowInfo:     showInfo,
 		Title:        "keyclohack report",
 	}
 	for _, format := range opts.Formats {
