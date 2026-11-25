@@ -18,6 +18,10 @@ func configModules() []module.Module {
 		&forgotPassword{},
 		&directGrant{},
 		&securityHeaders{},
+		&sourceMapAudit{},
+		&transportSecurity{},
+		&verboseErrors{},
+		&reverseProxyHeaderInjection{},
 		&edgeWAF{},
 	}
 }
@@ -293,6 +297,39 @@ func missingSecurityHeaders(resp *httpclient.Response, https bool) []string {
 	var missing []string
 	csp := strings.ToLower(resp.Header.Get("Content-Security-Policy"))
 	xfo := resp.Header.Get("X-Frame-Options")
+	if strings.TrimSpace(resp.Header.Get("X-XSS-Protection")) != "0" {
+		missing = append(missing, "X-XSS-Protection: 0")
+	}
+	referrer := strings.ToLower(strings.TrimSpace(resp.Header.Get("Referrer-Policy")))
+	switch referrer {
+	case "":
+		missing = append(missing, "Referrer-Policy")
+	case "no-referrer", "strict-origin", "strict-origin-when-cross-origin", "same-origin":
+	default:
+		missing = append(missing, "strict Referrer-Policy (got "+referrer+")")
+	}
+	if https {
+		hsts := strings.ToLower(resp.Header.Get("Strict-Transport-Security"))
+		if hsts == "" {
+			missing = append(missing, "Strict-Transport-Security")
+		} else if strings.Contains(hsts, "max-age=") {
+			value := strings.TrimSpace(strings.SplitN(strings.SplitN(hsts, "max-age=", 2)[1], ";", 2)[0])
+			var age int
+			for _, r := range value {
+				if r < '0' || r > '9' {
+					age = -1
+					break
+				}
+				age = age*10 + int(r-'0')
+			}
+			if age >= 0 && age < 15552000 {
+				missing = append(missing, "Strict-Transport-Security max-age >= 15552000")
+			}
+		}
+	}
+	if csp != "" && !strings.Contains(csp, "object-src") && !strings.Contains(csp, "default-src") {
+		missing = append(missing, "CSP object-src/default-src")
+	}
 	if csp == "" && xfo == "" {
 		missing = append(missing, "clickjacking protection (CSP frame-ancestors / X-Frame-Options)")
 	} else if !strings.Contains(csp, "frame-ancestors") && xfo == "" {

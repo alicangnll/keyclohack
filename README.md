@@ -17,7 +17,7 @@ embedded CVE database) instead of changing the scanner.
 
 ## Highlights
 
-- **Modular by design** — 106 built-in checks (89 native, 17 YAML), YAML modules loaded at startup, additional
+- **Modular by design** — 110 built-in checks (93 native, 17 YAML), YAML modules loaded at startup, additional
   module directories at runtime, plus an embedded CVE advisory database you can refresh
   with one script.
 - **Real CVE verification where it is safe** — e.g. CVE-2026-18963 (unauthenticated
@@ -29,6 +29,7 @@ embedded CVE database) instead of changing the scanner.
 - **CVE coverage matrix** — 381 publicly known Keycloak CVEs with min/max affected versions, category, severity, DB/module coverage and public-PoC status; filterable HTML, Markdown, CSV and JSON under `reports/`.
 - **kcwarden configuration audit** — all 53 kcwarden auditors and 8 monitors reimplemented in Go: client/realm/IDP/scope hardening, custom monitors, auditor allowlists, download/audit/review CLI, live `kcw-*` modules with a shared realm-export fetch. See [docs/KCWARDEN.md](docs/KCWARDEN.md).
 - **OAuth/OIDC attack surface** — discovery capability matrix (grants, response types/modes, PKCE methods, client auth methods, DCR/PAR/device/CIBA), authorization-endpoint client enumeration, active `redirect_uri` bypass matrix, token-endpoint CORS, and absolute-form request-line proxy SSRF with local-canary confirmation. See [docs/OAUTH-OIDC-SSRF.md](docs/OAUTH-OIDC-SSRF.md).
+- **Article-driven hardening checks** — source-map exposure, HTTP/session-cookie security, verbose error/stack-trace exposure, reverse-proxy forwarded-header injection, stricter security-header values, default-credential brute support, and a 23-article coverage matrix. See [docs/ARTICLES-COVERAGE.md](docs/ARTICLES-COVERAGE.md).
 - **Built-in credential brute force** — small, rate-limited, opt-in; direct-grant modes plus
   the standard **browser login form** flow (`--brute-mode browser`), including pending-required-action
   credentials that Keycloak verifies but does not exchange for tokens. Recovers weak admin
@@ -560,6 +561,31 @@ keyclohack scan -u https://sso.example.com --oob-url https://your-listener.examp
 See [docs/OAUTH-OIDC-SSRF.md](docs/OAUTH-OIDC-SSRF.md) for the full article
 mapping, safe boundaries and deliberately excluded client-side/credentialed
 attacks.
+
+## Article-driven hardening checks
+
+New checks based on public Keycloak writeups and incident reports:
+
+- **Source-map exposure** — `core-source-map-exposure` resolves JS assets on
+  login/admin/account pages, requests `.js.map`, and validates source-map JSON.
+- **Transport and cookies** — `core-transport-cookie-security` flags plaintext
+  HTTP, missing Secure/HttpOnly, and SameSite=None without Secure (cookie values
+  are redacted).
+- **Verbose errors** — `core-verbose-error-pages` looks for strong Java
+  stack-trace/internal-path markers in malformed auth/DCR/token responses.
+- **Reverse-proxy header trust** — `core-reverse-proxy-header-injection`
+  checks X-Forwarded-Host/Forwarded reflection in discovery/login with a
+  no-header baseline.
+- **Security headers** — extended to X-XSS-Protection: 0, strict
+  Referrer-Policy, HSTS max-age, and CSP object-src/default-src.
+- **Default credentials** — `--brute` with the built-in wordlists covers
+  admin/admin123-class findings; custom employee emails/passwords use
+  `--brute-users`/`--brute-passwords`.
+
+A per-article matrix with status, test evidence and deliberate exclusions
+(client-side XSS/CSRF/token leakage, real-token replay, cross-client JWT
+replay, token-exchange policy evaluation, code-level static analysis):
+[docs/ARTICLES-COVERAGE.md](docs/ARTICLES-COVERAGE.md).
 
 ## Adding checks (modularity)
 

@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"net/http"
 	"net/url"
 	"strings"
 
@@ -214,6 +213,13 @@ func (m *oidcDiscoveryAudit) Run(ctx context.Context, tc *module.Context) ([]*mo
 				"PAR is a hardening feature, but the endpoint extends the pre-authentication attack surface and must enforce client authentication, request_uri single use and size limits.", "pushed_authorization_request_endpoint="+par, model.Certain)
 		}
 		grants := stringList(doc, "grant_types_supported")
+		for _, grant := range grants {
+			if strings.EqualFold(strings.TrimSpace(grant), "urn:ietf:params:oauth:grant-type:token-exchange") {
+				add("token-exchange-enabled", "Token exchange grant is enabled", model.Info,
+					"The token exchange grant (RFC 8693) is advertised. Delegation/impersonation can widen privileges if policies are loose; require a specific source client and scope, restrict destination clients/audiences, and keep exchanged-token lifetimes short.", "grant_types_supported contains "+grant, model.Certain)
+				break
+			}
+		}
 		var legacyGrants []string
 		for _, grant := range grants {
 			switch strings.ToLower(strings.TrimSpace(grant)) {
@@ -263,23 +269,13 @@ func probeTokenEndpointCORS(ctx context.Context, tc *module.Context, tokenEndpoi
 		}
 		return model.Low, "Access-Control-Allow-Origin=" + acao, true
 	}
-	resp, err := tc.HTTP.Do(ctx, http.MethodOptions, tokenEndpoint,
-		httpclient.WithNoCache(),
-		httpclient.WithFollowRedirects(false),
-		httpclient.WithHeader("Origin", origin),
-		httpclient.WithHeader("Access-Control-Request-Method", "POST"))
-	if err == nil {
-		if severity, evidence, ok := check(resp); ok {
-			return severity, "OPTIONS " + evidence, true
-		}
-	}
 	form := url.Values{
 		"grant_type":   {"authorization_code"},
 		"code":         {"keyclohack-cors-probe"},
 		"client_id":    {"account"},
 		"redirect_uri": {"https://keyclohack.invalid/callback"},
 	}
-	resp, err = tc.HTTP.PostForm(ctx, tokenEndpoint, form,
+	resp, err := tc.HTTP.PostForm(ctx, tokenEndpoint, form,
 		httpclient.WithNoCache(),
 		httpclient.WithFollowRedirects(false),
 		httpclient.WithHeader("Origin", origin),
@@ -289,6 +285,8 @@ func probeTokenEndpointCORS(ctx context.Context, tc *module.Context, tokenEndpoi
 			return severity, "POST " + evidence, true
 		}
 	}
+	// An OPTIONS preflight that reflects Origin is not sufficient: the browser
+	// also requires Access-Control-Allow-Origin on the actual token response.
 	return model.Info, "", false
 }
 

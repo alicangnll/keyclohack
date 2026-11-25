@@ -59,10 +59,12 @@ func TestOIDCDiscoveryOAuthCapabilities(t *testing.T) {
 			_, _ = w.Write([]byte(doc))
 			return
 		}
-		if r.URL.Path == "/token" && r.Method == http.MethodOptions {
+		if r.URL.Path == "/token" && r.Method == http.MethodPost {
 			w.Header().Set("Access-Control-Allow-Origin", "https://keyclohack.invalid")
 			w.Header().Set("Access-Control-Allow-Credentials", "true")
-			w.WriteHeader(http.StatusNoContent)
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(http.StatusBadRequest)
+			_, _ = w.Write([]byte(`{"error":"invalid_grant"}`))
 			return
 		}
 		http.NotFound(w, r)

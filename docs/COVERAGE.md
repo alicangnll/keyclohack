@@ -315,6 +315,18 @@ absolute-form request-line section:
 Details and excluded client-side/credentialed attacks:
 [OAUTH-OIDC-SSRF.md](OAUTH-OIDC-SSRF.md).
 
+## 3.6 Article-driven hardening checks
+
+From the supplied Medium/blog Keycloak writeups: source-map exposure,
+plaintext/cookie transport security, verbose error/stack-trace exposure,
+X-Forwarded-*/Forwarded header trust, stricter security-header value checks,
+default-credential brute support, PKCE plain and token-exchange discovery
+findings, and a corrective CORS check (actual token response required, not just
+OPTIONS preflight). CVE-2021-20323, CVE-2020-10770, CVE-2020-27838,
+CVE-2024-8698 and CVE-2026-18963 are covered by existing active/version checks.
+
+Per-article status: [ARTICLES-COVERAGE.md](ARTICLES-COVERAGE.md).
+
 ## 4. Deliberately not implemented
 
 These are excluded for safety, DoS or victim-interaction reasons. Do not add them
