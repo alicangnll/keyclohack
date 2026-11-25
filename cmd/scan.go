@@ -208,7 +208,7 @@ func registerScanFlags(cmd *cobra.Command, f *scanFlagValues) {
 	fl.StringVar(&f.brutePasswordWordlist, "brute-password-wordlist", "", "password wordlist file")
 	fl.StringSliceVar(&f.bruteClientIDs, "brute-client-ids", nil, "client ids to try for the password grant")
 	fl.StringVar(&f.bruteRealm, "brute-realm", "", "realm for brute force (default: target realm)")
-	fl.IntVar(&f.bruteMaxAttempts, "brute-max-attempts", 0, "maximum credential attempts")
+	fl.IntVar(&f.bruteMaxAttempts, "brute-max-attempts", 0, "maximum credential attempts per realm (0 = unlimited; built-in wordlist is finite)")
 	fl.Float64Var(&f.bruteRate, "brute-rate", 0, "credential attempts per second")
 	fl.IntVar(&f.bruteDelay, "brute-delay", 0, "delay between credential attempts in milliseconds")
 	fl.BoolVar(&f.bruteContinue, "brute-continue", false, "keep going after valid credentials are found")

@@ -93,7 +93,7 @@ func (p *prober) probe(clientID, username, password string) (*probeOutcome, erro
 		if err := p.ctx.Err(); err != nil {
 			return nil, err
 		}
-		if p.attempts >= p.maxAttempts {
+		if p.maxAttempts > 0 && p.attempts >= p.maxAttempts {
 			return nil, nil
 		}
 		if err := p.limiter.wait(p.ctx); err != nil {
@@ -101,8 +101,13 @@ func (p *prober) probe(clientID, username, password string) (*probeOutcome, erro
 		}
 		p.attempts++
 		if p.progress != nil {
-			p.progress.SetDetail("client=%s user=%s attempt=%d/%d remaining=%d",
-				clientID, username, p.attempts, p.maxAttempts, p.maxAttempts-p.attempts)
+			if p.maxAttempts > 0 {
+				p.progress.SetDetail("client=%s user=%s attempt=%d/%d remaining=%d",
+					clientID, username, p.attempts, p.maxAttempts, p.maxAttempts-p.attempts)
+			} else {
+				p.progress.SetDetail("client=%s user=%s attempt=%d (no cap)",
+					clientID, username, p.attempts)
+			}
 			p.progress.Advance(1)
 		}
 

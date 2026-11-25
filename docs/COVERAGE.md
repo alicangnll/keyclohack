@@ -278,7 +278,7 @@ and a per-row detail drawer with the exact prerequisite notes.
 
 Every entry with a version-usable range is covered by `core-cve-database`
 (the generic version-correlation module). Dedicated active/config checks exist
-for 20 CVEs; 4 CVEs have a known public PoC/exploit reference and 2 are lab-verified (CVE-2026-1529, CVE-2026-18963). The matrix also records minimum required access (unauth/user/admin/ unknown) for every row. Adapter,
+for 20 CVEs; 4 CVEs have a known public PoC/exploit reference and 2 are lab-verified (CVE-2026-1529, CVE-2026-18963). The matrix also records minimum required access (unauth/user/admin/unknown) for every row. CISA Vulnrichment enrichment (SSVC exploitation/automatable/technical impact, KEV, ADP CVSS/CWE) is cached in research/cve/vulnrichment.json and exposed through the Can exploit column/filter: ready, check, poc, version or none. Adapter,
 dependency and ungraded entries are marked `DB ~` and are not mapped to
 Keycloak-server versions to avoid false positives. OX Radar and Feedly blocked
 automated access (Cloudflare 403); their CVE population is covered via the other

@@ -25,8 +25,8 @@ embedded CVE database) instead of changing the scanner.
   `--check` chain: no email is sent, no password is set, no account is touched.
 - **Version-based CVE audit** — fingerprints the exact version (via authenticated
   `/admin/serverinfo`, admin credentials or brute-forced credentials) and correlates it
-  against **361 Keycloak/dependency advisories** (GHSA/OSV + public CVE research), including CVE-2026-117691 and CVE-2026-11800, with zero exploit traffic.
-- **CVE coverage matrix** — 381 publicly known Keycloak CVEs with min/max affected versions, category, severity, DB/module coverage and public-PoC status; filterable HTML, Markdown, CSV and JSON under `reports/`.
+  against **362 Keycloak/dependency advisories** (GHSA/OSV + public CVE research), including CVE-2026-117691 and CVE-2026-11800, with zero exploit traffic.
+- **CVE coverage matrix** — 382 publicly known Keycloak CVEs with min/max affected versions, category, severity, DB/module coverage, access requirements, public-PoC status and a Can exploit column/filter (ready/check/poc/version/none), enriched from CISA Vulnrichment SSVC/KEV data; filterable HTML, Markdown, CSV and JSON under reports/.
 - **kcwarden configuration audit** — all 53 kcwarden auditors and 8 monitors reimplemented in Go: client/realm/IDP/scope hardening, custom monitors, auditor allowlists, download/audit/review CLI, live `kcw-*` modules with a shared realm-export fetch. See [docs/KCWARDEN.md](docs/KCWARDEN.md).
 - **OAuth/OIDC attack surface** — discovery capability matrix (grants, response types/modes, PKCE methods, client auth methods, DCR/PAR/device/CIBA), authorization-endpoint client enumeration, active `redirect_uri` bypass matrix, token-endpoint CORS, and absolute-form request-line proxy SSRF with local-canary confirmation. See [docs/OAUTH-OIDC-SSRF.md](docs/OAUTH-OIDC-SSRF.md).
 - **Article-driven hardening checks** — host-header poisoning of password-reset forms, CVE-2024-11736 admin-URL placeholder audit, Java4Shell (CVE-2026-114938) runtime detection, source-map exposure, HTTP/session-cookie security, verbose error/stack-trace exposure, reverse-proxy forwarded-header injection, stricter security-header values and default-credential brute support. 26 articles tracked in [docs/ARTICLES-COVERAGE.md](docs/ARTICLES-COVERAGE.md).
@@ -174,7 +174,25 @@ bundle itself (`VITE_KEYCLOAK_CLIENT` / `KEYCLOAK_REALM` / `KEYCLOAK_ENDPOINT` s
 configuration), then verified through the token endpoint's authorization-code oracle.
 Use `--client-id` / `--client-wordlist` to add candidates manually.
 
-### `keyclohack scan`
+### keyclohack cve
+
+Run one CVE against a target without producing a full report. The command selects
+the dedicated active/config check if one exists; otherwise it falls back to
+version-based core-cve-database correlation.
+
+~~~bash
+keyclohack cve CVE-2023-0105 -u http://127.0.0.1:8090
+keyclohack cve CVE-2026-18963 -u https://sso.example.com --json
+keyclohack cve CVE-2026-114938 -u https://sso.example.com --admin-user admin --admin-password admin
+~~~
+
+Output includes CVE name/title, target version, affected range, active-check status
+and findings. PoC/source URLs are intentionally not printed. Exit codes: 0 =
+affected/finding, 2 = target not affected, 3 = version unknown/unresolved. No
+destructive exploit is performed; CVE-2026-18963 is verified with its safe check
+only.
+
+### keyclohack scan
 
 | Flag | Description |
 |---|---|
@@ -287,7 +305,7 @@ Two complementary layers:
    admin API before a critical claim).
 2. **Version-based CVE correlation** (`core-cve-database`): once the exact version is
    known, the scanner reports every applicable CVE from its embedded database
-   (**361 Keycloak/dependency advisories**, refreshed from GHSA + OSV + public CVE research) with affected ranges, CVSS,
+   (**362 Keycloak/dependency advisories**, refreshed from GHSA + OSV + public CVE research) with affected ranges, CVSS,
    remediation and advisory links. Findings are clearly labelled
    `version-based correlation only, no exploit was attempted`. When an active check
    proves the same CVE, the weaker version-based finding is dropped automatically.
@@ -301,7 +319,9 @@ python3 scripts/update-cve-db.py    # GHSA metadata + OSV version ranges -> inte
 Cheat-sheet and upstream-research CVEs with dedicated checks: CVE-2026-18963,
 CVE-2020-10770, CVE-2020-27838, CVE-2021-20323, CVE-2022-4137, CVE-2023-6134,
 CVE-2023-6927, CVE-2023-0264, CVE-2024-3656, CVE-2024-8883, CVE-2018-14655,
-CVE-2026-117691 and CVE-2026-11800. See [docs/COVERAGE.md](docs/COVERAGE.md) for the full matrix.
+CVE-2026-117691 and CVE-2026-11800. The Java4Shell runtime check
+(CVE-2026-114938) and CVE-2024-11736 admin-URL config check are also included.
+See [docs/COVERAGE.md](docs/COVERAGE.md) for the full matrix.
 
 ### JWT, OIDC and signing-key auditing
 
@@ -369,8 +389,9 @@ keyclohack scan -u https://sso.example.com --brute --brute-mode browser \
   their supplied order.
 - Within a realm, stops on success (unless `--brute-continue`), honours
   `429 Retry-After`, detects account lockout messages and aborts when
-  configured, and caps attempts. `--brute-max-attempts` applies **per realm**
-  (default 60); raise it for deeper coverage of large user/password lists.
+  configured. `--brute-max-attempts` applies **per realm** and defaults to
+  **unlimited**; the embedded wordlist is finite (25 users × 31 passwords), so
+  all combinations are attempted unless a positive cap is supplied.
 - A recovered admin token is reused to read `/admin/serverinfo`, which unlocks the exact
   version and the version-based CVE audit.
 
@@ -505,7 +526,7 @@ admin_password: "..."
 brute:
   enabled: true
   mode: combo
-  max_attempts: 40
+  max_attempts: 0           # unlimited; set a positive cap to stop earlier
 cve_database:
   min_severity: medium
 formats: [console, html, json]  # csv is also supported
@@ -532,18 +553,21 @@ All researched Keycloak CVEs are tracked in one table with:
 - **Module** — dedicated non-destructive check name when available, otherwise
   `core-cve-database (version)`
 - **PoC** — public exploit/PoC reference or safe active verification, plus LAB-verified status
-- **Source** — OpenCVE/Feedly, Vulmon/GitHub, Exploit-DB/NVD, Cloud-IAM, embedded DB
+- **Can exploit** — ready (dedicated check + public/lab/SSVC evidence), check (dedicated non-destructive check only), poc (public PoC/SSVC only, not integrated), version (version DB only) or none; filterable in HTML
+- **CISA** — SSVC exploitation/automatable/technical-impact, KEV and ADP CVSS/CWE from cisagov/vulnrichment
+- **Source** — OpenCVE/Feedly, Vulmon/GitHub, Exploit-DB/NVD, Cloud-IAM, CISA Vulnrichment, embedded DB
 
 Files:
 
-- [reports/cve-matrix.html](reports/cve-matrix.html) — filterable/searchable table; click a row for the CVE detail drawer (description, PoC/lab status, sources). Public PoC links, PoC filter, LAB-verified badges and a lab-verification card are included.
+- [reports/cve-matrix.html](reports/cve-matrix.html) — filterable/searchable table with Can exploit and PoC filters; click a row for the CVE detail drawer (description, access/prerequisites, PoC/lab status, CISA Vulnrichment SSVC/KEV, sources). PoC URLs are not shown as result links; the CVE name/status is shown instead.
 - [reports/cve-matrix.md](reports/cve-matrix.md) — Markdown table
 - [reports/cve-matrix.csv](reports/cve-matrix.csv) — spreadsheet/automation
 - [reports/cve-matrix.json](reports/cve-matrix.json) — machine-readable
 - [research/cve/README.md](research/cve/README.md) — sources, method and caveats
 
-Regenerate with `python3 scripts/generate-cve-matrix.py` and
-`python3 scripts/render-cve-matrix-html.py`. The table is advisory coverage:
+Regenerate with python3 scripts/fetch-vulnrichment.py,
+python3 scripts/generate-cve-matrix.py and
+python3 scripts/render-cve-matrix-html.py. The table is advisory coverage:
 dedicated active checks exist only where verification is safe; every DB row is
 still correlated by the version-based CVE module. The CVE-2026-1529 and CVE-2026-18963 lab verifications are in [research/cve/cve-2026-1529-lab.md](research/cve/cve-2026-1529-lab.md) and [research/cve/cve-2026-18963-lab.md](research/cve/cve-2026-18963-lab.md). Additional 2026 tactics include host-header reset-form poisoning, CVE-2024-11736 admin-URL placeholder auditing and Java4Shell runtime detection. No exploit traffic is sent to external targets.
 

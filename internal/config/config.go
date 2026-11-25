@@ -134,7 +134,7 @@ func Default() Options {
 			Enabled:       false,
 			Mode:          "combo",
 			ClientIDs:     []string{"admin-cli", "account", "security-admin-console"},
-			MaxAttempts:   60,
+			MaxAttempts:   0, // 0 = no cap; the built-in wordlist is finite
 			RatePerSecond: 5,
 			StopOnLockout: true,
 		},

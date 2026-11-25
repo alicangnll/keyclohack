@@ -78,7 +78,7 @@ brute:
   password_wordlist: ""   # custom password wordlist file
   client_ids: [admin-cli, account, security-admin-console]
   realm: ""               # default: target primary realm
-  max_attempts: 60
+  max_attempts: 0           # 0 = unlimited; the embedded wordlist is finite
   rate_per_second: 5
   delay_ms: 0
   stop_on_lockout: true

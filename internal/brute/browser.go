@@ -112,7 +112,7 @@ func runBrowser(ctx context.Context, tc *module.Context, opts config.BruteOption
 	if p.progress != nil {
 		possible := len(users) * len(passwords)
 		total := p.maxAttempts
-		if possible > 0 && possible < total {
+		if total <= 0 || (possible > 0 && possible < total) {
 			total = possible
 		}
 		p.progress.StartPhase("Browser login brute force", total)
@@ -135,7 +135,11 @@ func runBrowser(ctx context.Context, tc *module.Context, opts config.BruteOption
 			}
 			p.attempts++
 			if p.progress != nil {
-				p.progress.SetDetail("client=%s user=%s attempt=%d/%d remaining=%d", login.clientID, user, p.attempts, p.maxAttempts, p.maxAttempts-p.attempts)
+				if p.maxAttempts > 0 {
+					p.progress.SetDetail("client=%s user=%s attempt=%d/%d remaining=%d", login.clientID, user, p.attempts, p.maxAttempts, p.maxAttempts-p.attempts)
+				} else {
+					p.progress.SetDetail("client=%s user=%s attempt=%d (no cap)", login.clientID, user, p.attempts)
+				}
 				p.progress.Advance(1)
 			}
 			out, err := p.tryLogin(user, password)
@@ -208,7 +212,7 @@ type browserOutcome struct {
 }
 
 func (p *browserProber) stopRequested() bool {
-	return p.attempts >= p.maxAttempts
+	return p.maxAttempts > 0 && p.attempts >= p.maxAttempts
 }
 
 func (p *browserProber) pickLogin() (*browserLogin, error) {

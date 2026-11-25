@@ -39,7 +39,7 @@ const (
 const (
 	// defaultMaxAttempts mirrors config.Default().Brute.MaxAttempts. It is the
 	// safety budget applied when the caller passes no limit.
-	defaultMaxAttempts = 60
+	defaultMaxAttempts = 0 // 0 = no cap; the built-in wordlist is finite
 
 	// maxNotes caps Result.Notes so a hostile endpoint cannot grow memory.
 	maxNotes = 100
@@ -179,7 +179,7 @@ func Run(ctx context.Context, tc *module.Context, opts config.BruteOptions) (*Re
 			possible = len(clients) * len(users)
 		}
 		total := p.maxAttempts
-		if possible > 0 && possible < total {
+		if total <= 0 || (possible > 0 && possible < total) {
 			total = possible
 		}
 		p.progress.StartPhase("Credential brute force ("+realm+")", total)
@@ -239,8 +239,9 @@ func Run(ctx context.Context, tc *module.Context, opts config.BruteOptions) (*Re
 }
 
 // runCombo tries client -> username -> password, i.e. every username with
-// every password. Iterating client-first keeps the default 60 attempt budget
-// focused on the most likely client.
+// every password. Iterating client-first keeps the attempt stream focused on
+// the most likely client; the default budget is unlimited for the finite
+// built-in wordlist.
 func (p *prober) runCombo(users, passwords, clients []string, usePriority bool) error {
 	tried := map[string]struct{}{}
 	try := func(client, user, password string) (bool, error) {
@@ -396,7 +397,7 @@ func (p *prober) finalize() {
 	if p.directGrantDisabled {
 		p.note("direct grant (resource owner password flow) appears disabled for the candidate clients")
 	}
-	if p.attempts >= p.maxAttempts && !p.res.Success && p.mode != ModeUserEnum {
+	if p.maxAttempts > 0 && p.attempts >= p.maxAttempts && !p.res.Success && p.mode != ModeUserEnum {
 		p.note(fmt.Sprintf("attempt budget exhausted (max_attempts=%d) before a valid credential was found", p.maxAttempts))
 	}
 	if p.invalidClients > 0 && p.invalidClients == len(p.clients) {
@@ -426,7 +427,10 @@ func (p *prober) note(msg string) {
 
 // hasBudget reports whether another probe may be sent.
 func (p *prober) hasBudget() bool {
-	return p.attempts < p.maxAttempts && p.ctx.Err() == nil
+	if p.ctx.Err() != nil {
+		return false
+	}
+	return p.maxAttempts <= 0 || p.attempts < p.maxAttempts
 }
 
 func normalizeMode(mode string) (string, error) {
@@ -446,7 +450,7 @@ func normalizeMode(mode string) (string, error) {
 
 func normalizeMaxAttempts(n int) int {
 	if n <= 0 {
-		return defaultMaxAttempts
+		return 0 // unlimited; the caller can still set a positive cap
 	}
 	return n
 }
