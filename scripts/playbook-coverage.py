@@ -521,14 +521,21 @@ def load_lab_validation(cves: "set[str]") -> "tuple[dict, dict]":
         }
 
     # 2) Aggregated lab-validation summary file: fills any CVEs not covered by a
-    #    per-CVE evidence file.
+    #    per-CVE evidence file.  Schema v1 stored the mapping at "cves"; schema
+    #    v2 stores the current verdicts at "current_state.per_cve" (with the
+    #    original baseline under "baseline_pre_fix", which must never be used
+    #    for current coverage).
     for child, data in parsed.items():
         if "summary" not in child.stem.lower():
             continue
         entries = data.get("cves")
         if not isinstance(entries, dict):
+            current_state = data.get("current_state")
+            entries = current_state.get("per_cve") if isinstance(current_state, dict) else None
+        if not isinstance(entries, dict):
             continue
         metadata["summary_file"] = repo_rel(child)
+        metadata["summary_schema_version"] = data.get("schema_version")
         for cve_key, info in entries.items():
             cve = str(cve_key or "").strip().upper()
             if cve not in cves or cve in validations or not isinstance(info, dict):
@@ -536,7 +543,7 @@ def load_lab_validation(cves: "set[str]") -> "tuple[dict, dict]":
             verdict = extract_lab_verdict(info)
             if verdict["status"] == "not yet validated":
                 continue
-            note = verdict["note"] or str(info.get("reason") or "")
+            note = verdict["note"] or str(info.get("reason") or "") or str(info.get("note") or "")
             validations[cve] = {
                 "status": verdict["status"],
                 "source": repo_rel(child),
@@ -547,6 +554,7 @@ def load_lab_validation(cves: "set[str]") -> "tuple[dict, dict]":
                 "vulnerable_observed": verdict["vulnerable_observed"],
                 "patched_observed": verdict["patched_observed"],
                 "lab_started": verdict["lab_started"] if verdict["lab_started"] is not None else info.get("lab_started"),
+                "stale_hint": str(info.get("evidence_status") or "").lower() == "stale",
             }
 
     # 3) Markdown lab evidence document: conservative line-level heuristic,
@@ -783,9 +791,11 @@ def build_reports() -> "tuple[dict, list[dict], int]":
             record["coverage"]["lab_validation_source"] = validation["source"]
             evidence_template = str(validation.get("evidence_command_template") or "").strip()
             current_command = str(record["detection"].get("command") or "").strip()
-            record["coverage"]["lab_validation_stale"] = bool(
-                evidence_template and current_command and evidence_template != current_command
-            )
+            if evidence_template and current_command:
+                stale = evidence_template != current_command
+            else:
+                stale = bool(validation.get("stale_hint"))
+            record["coverage"]["lab_validation_stale"] = stale
             record["coverage"]["lab_validation_detail"] = {
                 key: validation.get(key)
                 for key in (
@@ -1031,6 +1041,34 @@ def cve_list(cves: "list[str]", limit: int = 0) -> str:
     if len(shown) < len(cves):
         text += ", ... (" + str(len(cves) - len(shown)) + " more; see JSON report)"
     return text
+
+
+def lab_validation_summary_note(lab: dict) -> str:
+    """Human-readable summary of live lab evidence (data-driven, no hard-coded verdicts)."""
+    results = lab.get("results") or []
+    parts = []
+    if lab.get("stale_evidence"):
+        parts.append(
+            "Warning: " + str(lab["stale_evidence"]) + " of " + str(len(results))
+            + " evidence files were collected before the current detection-command revision; "
+            "rerun the affected labs to refresh those verdicts."
+        )
+    if lab.get("failed"):
+        parts.append(
+            str(lab["failed"]) + " lab(s) failed; inspect the per-CVE notes above and the evidence "
+            "document recorded by the live validation task."
+        )
+    if lab.get("blocked"):
+        parts.append(
+            str(lab["blocked"]) + " blocked row(s) are non-reproducible (no playbook-pinned lab); "
+            "they are not counted as failures."
+        )
+    if lab.get("validated") and not lab.get("failed"):
+        parts.append(
+            "Validated labs matched the current detection commands; raw evidence is under "
+            "research/cve/playbook-runs/."
+        )
+    return " ".join(parts) if parts else "No live lab evidence files yet."
 
 
 def render_markdown(payload: dict, records: "list[dict]") -> str:
@@ -1296,12 +1334,7 @@ def render_markdown(payload: dict, records: "list[dict]") -> str:
                 "rerun the affected labs to refresh those verdicts."
             )
             add("")
-        add(
-            "The four FAILs share one systemic cause recorded by the live validation task: "
-            "unauthenticated version fingerprinting returned empty and the pre-fix generated commands "
-            "omitted the lab bootstrap credentials. The current corpus now passes the bootstrap "
-            "admin/admin pair to every detection command, so those rows need a fresh run before they can pass."
-        )
+        add(lab_validation_summary_note(lab))
         add("")
     add(
         "Live lab execution (Docker start, readiness wait, scan, teardown) is scripted by "
@@ -1510,18 +1543,7 @@ def render_html(payload: dict, records: "list[dict]") -> str:
         )
     else:
         lab_results_table = "<div class='note'>No live lab evidence files yet.</div>"
-    lab_shared_note = ""
-    if lab.get("stale_evidence"):
-        lab_shared_note += (
-            "Warning: " + str(lab["stale_evidence"]) + " of " + str(len(lab_results))
-            + " evidence files were collected before the current detection-command revision; "
-            "rerun the affected labs to refresh those verdicts. "
-        )
-    lab_shared_note += (
-        "The four FAILs share one systemic cause recorded by the live validation task: unauthenticated version "
-        "fingerprinting returned empty and the pre-fix generated commands omitted the lab bootstrap credentials. "
-        "The current corpus passes the bootstrap admin/admin pair to every detection command, so those rows need a fresh run."
-    )
+    lab_shared_note = lab_validation_summary_note(lab)
 
     html_doc = """<!doctype html>
 <html lang="en">

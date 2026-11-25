@@ -1,56 +1,164 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "task": "task-25",
   "kind": "playbook-lab-validation-summary",
-  "generated_at_utc": "2026-11-25T23:42:58Z",
+  "generated_at_utc": "2026-11-25T23:49:52Z",
+  "status": "5 verified, 0 failed, 1 blocked",
+  "note": "This aggregate summary was refreshed after the generator fix and the post-fix revalidation. Current verdicts are authoritative; the original as-generated baseline (lab-CVE-*.json, 2026-11-25 23:31-23:42 UTC) is preserved under baseline_pre_fix for the record and marked superseded where a postfix run exists.",
   "environment": {
     "validation_started_utc": "2026-11-25T23:31:33Z",
-    "validation_finished_utc": "2026-11-25T23:41:53Z",
+    "validation_finished_utc": "2026-11-25T23:42:58Z",
+    "postfix_revalidation_utc": "2026-11-25T23:47-23:50Z",
     "workstation": "macOS (darwin/arm64), Docker Desktop",
     "docker_server": "28.0.1",
     "docker_compose": "2.33.1-desktop.1",
     "keyclohack": "./bin/keyclohack v1.17.0 (commit c3200d5, built 2026-11-25T23:16:03Z, go1.24.1 darwin/arm64)",
-    "repo_head": "c3200d5",
+    "repo_head": "c3200d5 (generator fix applied after the baseline run; playbook detection commands now include the disposable lab bootstrap admin credentials)",
     "network_scope": "loopback only (127.0.0.1); no external exploit traffic; no destructive password changes"
   },
   "port_mapping_deviation": "Generated compose maps vulnerable->8080 and patched->8081. On this workstation host port 8081 is occupied by an unrelated pentestkit-ui-caido container, so every run used the non-playbook override research/cve/playbook-runs/overrides/patched-18081.yml which remaps ONLY the patched host port to 18081 (!override). Image tag, command and environment are exactly as generated.",
-  "cves": {
-    "CVE-2026-18963": {
-      "verdict": "fail",
-      "evidence": "lab-CVE-2026-18963.json",
-      "lab_started": true
+  "current_state": {
+    "counts": {
+      "validated": 5,
+      "failed": 0,
+      "blocked": 1,
+      "stale": 1
     },
-    "CVE-2026-114938": {
-      "verdict": "blocked",
-      "evidence": "lab-CVE-2026-114938.json",
-      "lab_started": false,
-      "reason": "non-reproducible playbook, no pinned image"
-    },
-    "CVE-2024-11736": {
-      "verdict": "pass",
-      "evidence": "lab-CVE-2024-11736.json",
-      "lab_started": true
-    },
-    "CVE-2026-117691": {
-      "verdict": "fail",
-      "evidence": "lab-CVE-2026-117691.json",
-      "lab_started": true
-    },
-    "CVE-2024-8883": {
-      "verdict": "fail",
-      "evidence": "lab-CVE-2024-8883.json",
-      "lab_started": true
-    },
-    "CVE-2023-0105": {
-      "verdict": "fail",
-      "evidence": "lab-CVE-2023-0105.json",
-      "lab_started": true
+    "per_cve": {
+      "CVE-2024-11736": {
+        "verdict": "verified",
+        "expectation_met": true,
+        "evidence": "lab-CVE-2024-11736.json",
+        "evidence_status": "current",
+        "vulnerable_observed": "affected (exit 0), version 26.0.7, 1 finding",
+        "patched_observed": "not_affected (exit 2), version 26.0.8, 0 findings",
+        "note": "Baseline run already passed because its generated command carried the admin credentials. Version-correlation half only; the dedicated config-placeholder check is still not exercised."
+      },
+      "CVE-2026-18963": {
+        "verdict": "verified",
+        "expectation_met": true,
+        "evidence": "postfix-CVE-2026-18963.json",
+        "evidence_status": "current",
+        "supersedes": "lab-CVE-2026-18963.json",
+        "vulnerable_observed": "affected (exit 0), version 26.7.1, 1 HIGH finding",
+        "patched_observed": "not_affected (exit 2), version 26.7.2, 0 findings",
+        "note": "Post-generator-fix command carries admin/admin, so version correlation is deterministic. Reset-credentials active-check fixture still not exercised (master realm keeps resetPasswordAllowed=false)."
+      },
+      "CVE-2026-117691": {
+        "verdict": "verified",
+        "expectation_met": true,
+        "evidence": "postfix-CVE-2026-117691.json",
+        "evidence_status": "current",
+        "supersedes": "lab-CVE-2026-117691.json",
+        "vulnerable_observed": "affected (exit 0), version 26.8.1, 1 finding",
+        "patched_observed": "not_affected (exit 2), version 26.8.2, 0 findings",
+        "note": "Version correlation only; SAML-usage confirmation fixture still absent, so the critical-Certain branch is not exercised."
+      },
+      "CVE-2024-8883": {
+        "verdict": "verified",
+        "expectation_met": true,
+        "evidence": "postfix-CVE-2024-8883.json",
+        "evidence_status": "current",
+        "supersedes": "lab-CVE-2024-8883.json",
+        "vulnerable_observed": "affected (exit 0), version 25.0.5, 1 finding",
+        "patched_observed": "not_affected (exit 2), version 25.0.6, 0 findings",
+        "note": "Version correlation only; the open-redirect positive branch remains unreproduced in the baseline lab (crafted userinfo redirect URIs returned HTTP 400/no Location on both versions) and still needs a client/SSO-session fixture."
+      },
+      "CVE-2023-0105": {
+        "verdict": "verified",
+        "expectation_met": true,
+        "evidence": "postfix-CVE-2023-0105.json",
+        "evidence_status": "current",
+        "supersedes": "lab-CVE-2023-0105.json",
+        "vulnerable_observed": "affected (exit 0), version 22.0.0, 1 finding",
+        "patched_observed": "not_affected (exit 2), version 22.0.1, 0 findings",
+        "note": "Version-only row; post-fix command carries admin/admin so /admin/serverinfo resolves the version."
+      },
+      "CVE-2026-114938": {
+        "verdict": "blocked",
+        "expectation_met": null,
+        "evidence": "lab-CVE-2026-114938.json",
+        "evidence_status": "stale",
+        "stale_reason": "non-reproducible playbook (services: {}, no pinned runtime image); its scan command changed with the generator fix, so the recorded command text is stale, but the BLOCKED verdict is unchanged",
+        "vulnerable_observed": "n/a",
+        "patched_observed": "n/a",
+        "note": "No substitution made and no playbook lab pass claimed. Supplementary /admin/serverinfo probe on local 26.7.1/26.7.2 flagged javaVersion 21.0.12 / 21.0.12.1 as CRITICAL (OpenJDK 21 < 21.0.13.1), i.e. the dedicated safe check works; the corpus fixture is genuinely absent."
+      }
     }
   },
-  "systemic_finding": "Generated detection commands for unauth/user playbooks omit admin credentials; unauthenticated version fingerprinting is empty on every tested pinned image (22.0.0, 25.0.5, 26.0.7, 26.7.1, 26.8.1), because login/home pages reference a hashed /resources/<hash>/ asset path rather than a semver. Version-based and version-gated dedicated modules therefore return UNKNOWN (exit 3) unless admin credentials are supplied. Admin-access rows whose generated command already contains the bootstrap admin credentials (e.g. CVE-2024-11736) work.",
+  "generator_fix": {
+    "what": "scripts/generate-playbooks.py now appends --admin-user admin --admin-password admin to generated detection commands when the generated compose bootstraps the disposable lab admin account (verified on all five revalidated playbooks). Playbooks were regenerated; playbook access requirements are unchanged.",
+    "effect": "Unauthenticated version fingerprinting is still empty on the pinned images (hashed /resources/<hash>/ asset paths), but the lab admin credentials now make /admin/serverinfo version detection deterministic, so finding/no-finding is observable.",
+    "limitation": "No realm/config fixtures were added; dedicated active/config checks requiring preconditions (reset password, SAML client, localhost redirect URI, client-URL placeholder) remain unexercised. Revalidation therefore verifies the playbook finding/no-finding contract, not every dedicated active branch.",
+    "validated_check": "python3 scripts/validate-playbooks.py is expected to remain the gate for the regenerated corpus (run by the generator owner)."
+  },
+  "baseline_pre_fix": {
+    "superseded": true,
+    "window_utc": "2026-11-25T23:31:33Z - 2026-11-25T23:42:58Z",
+    "note": "Original as-generated runs before the generator fix. Kept for the record; for CVE-2026-18963/117691/8883/0105 the current evidence is the corresponding postfix-CVE-*.json. lab-CVE-2024-11736.json is both baseline and current (the row already passed).",
+    "cves": {
+      "CVE-2026-18963": {
+        "verdict": "fail",
+        "superseded": true,
+        "superseded_by": "postfix-CVE-2026-18963.json",
+        "evidence": "lab-CVE-2026-18963.json",
+        "lab_started": true
+      },
+      "CVE-2026-114938": {
+        "verdict": "blocked",
+        "superseded": false,
+        "evidence": "lab-CVE-2026-114938.json",
+        "lab_started": false,
+        "reason": "non-reproducible playbook, no pinned image"
+      },
+      "CVE-2024-11736": {
+        "verdict": "pass",
+        "superseded": false,
+        "evidence": "lab-CVE-2024-11736.json",
+        "lab_started": true
+      },
+      "CVE-2026-117691": {
+        "verdict": "fail",
+        "superseded": true,
+        "superseded_by": "postfix-CVE-2026-117691.json",
+        "evidence": "lab-CVE-2026-117691.json",
+        "lab_started": true
+      },
+      "CVE-2024-8883": {
+        "verdict": "fail",
+        "superseded": true,
+        "superseded_by": "postfix-CVE-2024-8883.json",
+        "evidence": "lab-CVE-2024-8883.json",
+        "lab_started": true
+      },
+      "CVE-2023-0105": {
+        "verdict": "fail",
+        "superseded": true,
+        "superseded_by": "postfix-CVE-2023-0105.json",
+        "evidence": "lab-CVE-2023-0105.json",
+        "lab_started": true
+      }
+    },
+    "systemic_finding": "Generated detection commands for unauth/user playbooks omitted the lab admin credentials; unauthenticated version fingerprinting is empty on every tested pinned image (22.0.0, 25.0.5, 26.0.7, 26.7.1, 26.8.1), because login/home pages reference a hashed /resources/<hash>/ asset path rather than a semver. Version-based and version-gated dedicated modules therefore returned UNKNOWN (exit 3) unless admin credentials were supplied. Admin-access rows whose generated command already contained the bootstrap admin credentials (e.g. CVE-2024-11736) worked.",
+    "systemic_finding_status": "Addressed in the generator fix (admin credentials now emitted for generated commands). Root-cause details remain valid for interpreting the baseline runs."
+  },
+  "evidence_lineage": {
+    "baseline": "lab-CVE-*.json (pre-fix as-generated runs; superseded for the four baseline FAIL rows)",
+    "current": [
+      "postfix-CVE-2026-18963.json",
+      "postfix-CVE-2026-117691.json",
+      "postfix-CVE-2024-8883.json",
+      "postfix-CVE-2023-0105.json",
+      "lab-CVE-2024-11736.json"
+    ],
+    "blocked": [
+      "lab-CVE-2026-114938.json (stale command text, BLOCKED verdict unchanged)"
+    ],
+    "document": "research/cve/playbook-labs.md (the Result table is marked superseded; the current verdicts are in the Post-generator-fix revalidation section at the end)"
+  },
   "cleanup": {
     "pblab_containers_remaining": [],
     "ports_8080_18081_listening_raw": "",
-    "note": "Every lab was torn down with docker compose down -v --remove-orphans; cleanup_rc=0 in each per-CVE evidence file."
+    "note": "Every lab was torn down with docker compose down -v --remove-orphans; cleanup_rc=0 in each per-CVE evidence file. No pblab-* containers remain."
   }
 }

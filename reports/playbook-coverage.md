@@ -137,7 +137,7 @@ Evidence files under `research/cve/playbook-runs/` (live validation task). The `
 
 Warning: 1 of 6 evidence files were collected before the current detection-command revision; rerun the affected labs to refresh those verdicts.
 
-The four FAILs share one systemic cause recorded by the live validation task: unauthenticated version fingerprinting returned empty and the pre-fix generated commands omitted the lab bootstrap credentials. The current corpus now passes the bootstrap admin/admin pair to every detection command, so those rows need a fresh run before they can pass.
+Warning: 1 of 6 evidence files were collected before the current detection-command revision; rerun the affected labs to refresh those verdicts. 1 blocked row(s) are non-reproducible (no playbook-pinned lab); they are not counted as failures. Validated labs matched the current detection commands; raw evidence is under research/cve/playbook-runs/.
 
 Live lab execution (Docker start, readiness wait, scan, teardown) is scripted by [`scripts/run-playbooks.py`](../scripts/run-playbooks.py) and is not run by this static generator. Only the lab-validation task may claim pass/fail results, recorded under `research/cve/playbook-labs.md` and `research/cve/playbook-runs/`.
 

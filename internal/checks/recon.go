@@ -21,6 +21,7 @@ func reconModules() []module.Module {
 		&versionFingerprint{},
 		&adminConsoleReachable{},
 		&spaKeycloakConfig{},
+		&seclistsPaths{},
 	}
 }
 

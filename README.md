@@ -17,7 +17,7 @@ embedded CVE database) instead of changing the scanner.
 
 ## Highlights
 
-- **Modular by design** — 114 built-in checks (97 native, 17 YAML), YAML modules loaded at startup, additional
+- **Modular by design** — 115 built-in checks (98 native, 17 YAML), YAML modules loaded at startup, additional
   module directories at runtime, plus an embedded CVE advisory database you can refresh
   with one script.
 - **Real CVE verification where it is safe** — e.g. CVE-2026-18963 (unauthenticated
@@ -31,6 +31,7 @@ embedded CVE database) instead of changing the scanner.
 - **kcwarden configuration audit** — all 53 kcwarden auditors and 8 monitors reimplemented in Go: client/realm/IDP/scope hardening, custom monitors, auditor allowlists, download/audit/review CLI, live `kcw-*` modules with a shared realm-export fetch. See [docs/KCWARDEN.md](docs/KCWARDEN.md).
 - **OAuth/OIDC attack surface** — discovery capability matrix (grants, response types/modes, PKCE methods, client auth methods, DCR/PAR/device/CIBA), authorization-endpoint client enumeration, active `redirect_uri` bypass matrix, token-endpoint CORS, and absolute-form request-line proxy SSRF with local-canary confirmation. See [docs/OAUTH-OIDC-SSRF.md](docs/OAUTH-OIDC-SSRF.md).
 - **Article-driven hardening checks** — host-header poisoning of password-reset forms, CVE-2024-11736 admin-URL placeholder audit, Java4Shell (CVE-2026-114938) runtime detection, source-map exposure, HTTP/session-cookie security, verbose error/stack-trace exposure, reverse-proxy forwarded-header injection, stricter security-header values and default-credential brute support. 26 articles tracked in [docs/ARTICLES-COVERAGE.md](docs/ARTICLES-COVERAGE.md).
+- **SecLists path surface** — embedded 25-line Keycloak identity/access-management dictionary (`core-seclists-keycloak-paths`), realm-aware admin/OIDC/SAML path probing and unauthenticated JSON admin exposure detection. See [docs/SECLISTS.md](docs/SECLISTS.md).
 - **Built-in credential brute force** — small, rate-limited, opt-in; direct-grant modes plus
   the standard **browser login form** flow (`--brute-mode browser`), including pending-required-action
   credentials that Keycloak verifies but does not exchange for tokens. Recovers weak admin

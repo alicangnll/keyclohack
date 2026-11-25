@@ -256,7 +256,15 @@ def validate_playbook(
 
         if isinstance(command, str):
             v.check("<target>" in command, label + ": detection.command must use the <target> placeholder")
-            v.check("--admin-user" in command and "--admin-password" in command if data.get("access") == "admin" else "--admin-user" not in command and "--admin-password" not in command, label + ": --admin flags may only be present when access=admin")
+            has_admin_user = "--admin-user" in command
+            has_admin_pass = "--admin-password" in command
+            if data.get("access") == "admin":
+                v.check(has_admin_user and has_admin_pass, label + ": admin-access detection must pass the disposable lab admin credentials")
+            elif has_admin_user or has_admin_pass:
+                v.check(
+                    "--admin-user admin" in command and "--admin-password admin" in command,
+                    label + ": only the exact disposable-lab admin/admin credentials may be used for version fingerprinting",
+                )
             for forbidden in ("--self", "--unsafe", "--brute", "--show-evidence"):
                 v.check(forbidden not in command, label + ": detection.command must not use " + forbidden)
             if bool(row.get("in_db")):

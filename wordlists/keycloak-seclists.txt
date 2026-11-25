@@ -1,0 +1,30 @@
+# SecLists - Keycloak Identity and Access Management paths
+# Source: https://github.com/danielmiessler/SecLists/blob/db925350dc6512707b51427caf1822aa31f73c0e/Discovery/Web-Content/Service-Specific/Keycloak-Identity-Access-Management.txt
+# Historical PR: https://github.com/danielmiessler/SecLists/pull/960 (25 lines, keycloak.txt)
+# Placeholders are replaced by keyclohack with the discovered realm and safe
+# probe identifiers. This is a read-only surface wordlist, not an exploit list.
+/admin
+/admin/realms/{realm-name}/
+/admin/realms/{realm-name}/clients
+/admin/realms/{realm-name}/users
+/admin/realms/{realm-name}/groups
+/admin/realms/{realm-name}/roles
+/admin/realms/{realm-name}/users/{user-id}
+/admin/realms/{realm-name}/clients/{client-id}
+/admin/realms/{realm-name}/roles/{role-name}
+/admin/realms/{realm-name}/roles/{role-name}/users
+/admin/realms/{realm-name}/roles/{role-name}/clients
+/admin/realms/{realm-name}/users/{user-id}/role-mappings
+/admin/realms/{realm-name}/users/{user-id}/role-mappings/clients/{client-id}
+/admin/realms/{realm-name}/clients/{client-id}/roles/{role-name}
+/realms/{realm-name}/account
+/realms/{realm-name}/protocol/openid-connect/token
+/realms/{realm-name}/protocol/openid-connect/auth
+/realms/{realm-name}/protocol/openid-connect/userinfo
+/realms/{realm-name}/protocol/openid-connect/logout
+/realms/{realm-name}/protocol/openid-connect/certs
+/realms/{realm-name}/protocol/saml/metadata
+/realms/{realm-name}/protocol/saml/clients
+/realms/{realm-name}/protocol/saml/roles
+/realms/{realm-name}/protocol/saml/descriptor
+/realms/{realm-name}/protocol/saml/flows

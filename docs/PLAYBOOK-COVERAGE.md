@@ -67,10 +67,10 @@ the JSON inputs digests make the exact corpus auditable.
 | Clean negative controls (`patched_expect: no_finding`) | **234** |
 | Manual `patched_expect` | **148** |
 | Playbook-declared lab verification (matrix `lab_verified`) | **2** |
-| End-to-end lab verified (live evidence) | **1** |
-| End-to-end lab failed (live evidence) | **4** |
+| End-to-end lab verified (live evidence) | **5** |
+| End-to-end lab failed (live evidence) | **0** |
 | End-to-end lab blocked (live evidence) | **1** |
-| Live evidence collected before the current detection-command revision (stale) | **5** |
+| Live evidence collected before the current detection-command revision (stale) | **1** |
 | Reproducible labs not yet validated | **303** |
 | Static checks executed / errors | **26160 / 0** |
 
@@ -110,19 +110,23 @@ only (loopback targets, all labs torn down). Evidence:
 
 | CVE | Verdict | Expectation met | Stale | Note |
 |-----|---------|-----------------|-------|------|
-| CVE-2024-11736 | verified | yes | no | Admin-access playbook passed through `core-cve-database` version correlation (26.0.7 affected, 26.0.8 clean); the dedicated config module was not exercised. |
-| CVE-2026-18963 | failed | no | yes | Both sides returned UNKNOWN (exit 3) under the pre-fix command: unauthenticated version fingerprint was empty, the generated command omitted the lab admin credentials, and the active reset-chain check needs a realm fixture. |
-| CVE-2026-117691 | failed | no | yes | UNKNOWN (exit 3) under the pre-fix command; the version-gated dedicated check cannot grade without a version. |
-| CVE-2024-8883 | failed | no | yes | UNKNOWN (exit 3) under the pre-fix command; the localhost-redirect precondition and the crafted redirect probe were also not reproduced in the stock lab. |
-| CVE-2023-0105 | failed | no | yes | Version-only row; 22.0.0/22.0.1 disclose no version unauthenticated and the pre-fix command never authenticated. |
-| CVE-2026-114938 | blocked | - | yes | Non-reproducible row (`services: {}`); a supplementary admin `/admin/serverinfo` probe showed the dedicated Java4Shell check works end-to-end, but no playbook-pinned lab exists. |
+| CVE-2023-0105 | verified | yes | no | Post-fix revalidation: the version-only row resolves 22.0.0 affected and 22.0.1 clean through version correlation (the current command carries the lab bootstrap credentials). No dedicated check exists. |
+| CVE-2024-8883 | verified | yes | no | Post-fix revalidation: 25.0.5 affected and 25.0.6 clean through version correlation; the open-redirect positive branch still needs a client/session fixture and is not what this pass proves. |
+| CVE-2024-11736 | verified | yes | no | Admin-access playbook passed through version correlation (26.0.7 affected, 26.0.8 clean); the dedicated config module was not exercised. |
+| CVE-2026-18963 | verified | yes | no | Post-fix revalidation: 26.7.1 affected and 26.7.2 clean through version correlation; the reset-credentials active-check fixture is still not exercised. |
+| CVE-2026-114938 | blocked | - | yes | Non-reproducible row (`services: {}`); a supplementary admin `/admin/serverinfo` probe showed the dedicated Java4Shell check works end-to-end, but no playbook-pinned lab exists. The evidence predates the current detection command. |
+| CVE-2026-117691 | verified | yes | no | Post-fix revalidation: 26.8.1 affected and 26.8.2 clean through version correlation; the version-gated SAML check still needs a SAML client/IdP fixture for its critical branch. |
 
-The four FAILs share one systemic cause: unauthenticated version fingerprinting
-returned empty and the pre-fix generated commands omitted the lab bootstrap
-credentials. The generator now appends the lab bootstrap `admin/admin` pair to
-every detection command (the five `stale` rows above predate that revision), so
-the affected labs must be re-run against the current corpus before they can
-count as passing.
+Timeline: the original run used the pre-fix commands (which omitted the lab
+bootstrap credentials) and produced 1 PASS / 4 FAIL / 1 BLOCKED. After the
+generator appended the disposable lab bootstrap credentials, the live validation
+task re-ran the affected playbooks; its `postfix-CVE-*.json` evidence now shows
+**5 verified / 0 failed / 1 blocked** (summary status `5 verified, 0 failed, 1 blocked`).
+The blocked `CVE-2026-114938` row is
+non-reproducible and keeps `stale` evidence from the first run. "Verified" here
+means the version-correlation half of the playbook contract matched, not that
+the dedicated active/config fixtures were fully exercised; see the evidence
+document for the residual coverage gaps.
 
 ## Coverage status semantics
 
@@ -360,7 +364,9 @@ report.
   availability can change and is not asserted by a static report.
 - Automated comparisons assume local loopback lab URLs; nothing here is meant
   for remote targets and the harness refuses them.
-- Live evidence is a snapshot. The current six results were collected before the
-  detection commands gained the lab bootstrap credentials, so five are marked
-  `stale`; regenerate reports after any re-run and never attribute a stale
-  result to the current corpus.
+- Live evidence is a snapshot. When new evidence is written, regenerate the
+  coverage reports and never attribute a stale result to the current corpus. The
+  current six results contain one `stale` blocked row (`CVE-2026-114938`).
+- Per-CVE evidence files take precedence over the aggregate
+  `lab-validation-summary.json` when they disagree; keep the aggregate summary
+  in sync after a re-run so readers see one verdict set.

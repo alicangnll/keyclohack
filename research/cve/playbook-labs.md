@@ -37,6 +37,12 @@ command and environment are exactly those generated in each playbook's
 
 ## Result table
 
+> **Superseded table — pre-generator-fix baseline (2026-11-25 23:31–23:42 UTC).** The
+> FAIL/BLOCKED rows below are the original as-generated results that exposed the generator
+> bug. **Current verdicts are 5 verified / 0 failed / 1 blocked**, recorded in
+> [Post-generator-fix revalidation](#post-generator-fix-revalidation) at the end of this
+> report. The rows are retained for the record.
+
 `<target>` below is the playbook detection command from `playbook.yaml` with only the
 target replaced (`http://127.0.0.1:8080` vulnerable, `http://127.0.0.1:18081` patched).
 Exit codes: **0 = affected/finding**, **2 = not affected/no finding**, **3 = unknown**.
@@ -55,7 +61,7 @@ Exit codes: **0 = affected/finding**, **2 = not affected/no finding**, **3 = unk
 `javaVersion` is read from the **authenticated** `/admin/serverinfo`, so the
 supplementary probe used the lab `admin/admin` bootstrap account.
 
-Summary: **1 PASS, 4 FAIL, 1 BLOCKED**. The PASS is real but limited
+Summary (baseline, superseded — current result: **5 verified / 0 failed / 1 blocked**): **1 PASS, 4 FAIL, 1 BLOCKED**. The PASS is real but limited
 (version-correlation half of an admin-access playbook). The four FAILs share one
 root cause and are reproducible playbook-contract gaps, not Docker/infrastructure
 blockers: Docker was available, all eight pinned tags pulled and ran as `arm64`
@@ -161,7 +167,7 @@ images, and every lab reached HTTP 200 readiness on both services.
   disclose the version unauthenticated. Admin `/admin/serverinfo` returns 22.0.0/22.0.1,
   so the advisory `< 22.0.1` would decide correctly if the version were known.
 
-## Systemic findings (root cause of the four FAILs)
+## Systemic findings (root cause of the four baseline FAILs — fixed in the generator after this run)
 
 1. **Generated unauth/user detection commands omit the lab admin credentials.** Every
    generated compose bootstraps `admin/admin`, but only the `access: admin` rows include
@@ -224,7 +230,8 @@ unchanged.
 
 | File | Content |
 |---|---|
-| [`lab-validation-summary.json`](playbook-runs/lab-validation-summary.json) | environment, per-CVE verdict summary, systemic finding, cleanup state |
+| [`lab-validation-summary.json`](playbook-runs/lab-validation-summary.json) | current 5/0/1 verdict summary, generator-fix record, preserved pre-fix baseline, environment, cleanup state |
+| [`postfix-CVE-*.json`](playbook-runs/) | post-generator-fix revalidation for the four baseline FAIL rows; supersedes the `lab-CVE-*.json` runs for current verdicts |
 | [`lab-CVE-2026-18963.json`](playbook-runs/lab-CVE-2026-18963.json) | raw JSON for both generated runs, realm settings, resource-path fingerprint, admin-credential supplementary runs |
 | [`lab-CVE-2026-114938.json`](playbook-runs/lab-CVE-2026-114938.json) | non-reproducible blocker plus supplementary serverinfo probe |
 | [`lab-CVE-2024-11736.json`](playbook-runs/lab-CVE-2024-11736.json) | raw JSON both sides, serverinfo, finding provenance |
@@ -232,3 +239,5 @@ unchanged.
 | [`lab-CVE-2024-8883.json`](playbook-runs/lab-CVE-2024-8883.json) | six runs, seeded client config, raw crafted-redirect probes |
 | [`lab-CVE-2023-0105.json`](playbook-runs/lab-CVE-2023-0105.json) | raw JSON both sides, serverinfo |
 | [`overrides/patched-18081.yml`](playbook-runs/overrides/patched-18081.yml) | port-remap override used because host 8081 is occupied (not a playbook edit) |
+
+Current evidence: for CVE-2026-18963/117691/8883/0105 see `postfix-CVE-*.json`; CVE-2024-11736 remains validated by `lab-CVE-2024-11736.json`; CVE-2026-114938 is blocked (non-reproducible) and its recorded command text is stale after the generator fix.
