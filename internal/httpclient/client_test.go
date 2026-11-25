@@ -115,6 +115,36 @@ func TestPostForm(t *testing.T) {
 	}
 }
 
+func TestPerRequestMaxBodyBytes(t *testing.T) {
+	body := make([]byte, 3000)
+	for i := range body {
+		body[i] = 'a'
+	}
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write(body)
+	}))
+	defer srv.Close()
+	client, err := New(Options{Timeout: 5 * time.Second, MaxBodyBytes: 1024, Log: slog.Default()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer client.CloseIdleConnections()
+	resp, err := client.Get(context.Background(), srv.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(resp.Body) != 1024 {
+		t.Fatalf("default limit: got %d bytes, want 1024", len(resp.Body))
+	}
+	resp, err = client.Get(context.Background(), srv.URL, WithMaxBodyBytes(4096))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(resp.Body) != 3000 {
+		t.Fatalf("override limit: got %d bytes, want 3000", len(resp.Body))
+	}
+}
+
 func TestInvalidProxy(t *testing.T) {
 	if _, err := New(Options{Proxy: "://bad", Log: slog.Default()}); err == nil {
 		t.Fatal("expected error for invalid proxy")

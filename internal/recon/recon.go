@@ -284,10 +284,9 @@ func detectTheme(ctx context.Context, t *target.Target, kind string) string {
 		return ""
 	}
 	body := resp.Text()
-	for _, marker := range []string{"/" + kind + "/keycloak.v3", "/" + kind + "/keycloak.v2", "/" + kind + "/keycloak/"} {
-		if strings.Contains(body, marker) {
-			return strings.Split(marker, "/")[2]
-		}
+	themePattern := regexp.MustCompile("(?i)/" + regexp.QuoteMeta(kind) + "/([A-Za-z0-9._-]+)/")
+	if m := themePattern.FindStringSubmatch(body); len(m) == 2 {
+		return m[1]
 	}
 	return ""
 }
@@ -307,8 +306,9 @@ type loginPageInfo struct {
 }
 
 var (
-	titleRe = regexp.MustCompile(`(?is)<title[^>]*>(.*?)</title>`)
-	themeRe = regexp.MustCompile(`(?i)/login/(keycloak[^/"']*)`)
+	titleRe          = regexp.MustCompile(`(?is)<title[^>]*>(.*?)</title>`)
+	themeRe          = regexp.MustCompile(`(?i)/login/([A-Za-z0-9._-]+)/`)
+	socialProviderRe = regexp.MustCompile(`(?i)class=["'][^"']*kc-social-provider(?:["' ])`)
 )
 
 // inspectLoginPage loads the realm login page (via the built-in account
@@ -345,10 +345,10 @@ func inspectLoginPage(ctx context.Context, t *target.Target) loginPageInfo {
 		info.theme = m[1]
 	}
 	lower := strings.ToLower(body)
-	info.socialProviders = strings.Count(lower, "kc-social-provider")
+	info.socialProviders = len(socialProviderRe.FindAllString(body, -1))
 	if strings.Contains(lower, "kc-social-providers") {
 		if info.socialProviders > 0 {
-			info.externalIDP = "configured"
+			info.externalIDP = fmt.Sprintf("%d configured", info.socialProviders)
 		} else {
 			info.externalIDP = "none detected"
 		}

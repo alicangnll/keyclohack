@@ -17,6 +17,7 @@ type ClientInfo struct {
 	Realm        string `json:"realm"`
 	Exists       bool   `json:"exists"`
 	Public       bool   `json:"public"`
+	Type         string `json:"type,omitempty"` // public | confidential | restricted
 	DirectGrant  bool   `json:"direct_grant"`
 	StandardFlow bool   `json:"standard_flow"`
 	Evidence     string `json:"evidence,omitempty"`
@@ -74,6 +75,14 @@ func EnumerateClients(ctx context.Context, t *Target, realm string, opts *config
 			continue
 		}
 		info := ClientInfo{ID: id, Realm: realm, Exists: true, Public: public, Evidence: evidence}
+		switch {
+		case public:
+			info.Type = "public"
+		case strings.Contains(strings.ToLower(evidence), "confidential"):
+			info.Type = "confidential"
+		default:
+			info.Type = "restricted"
+		}
 		if public {
 			info.StandardFlow = true
 			if tokenURL != "" {
@@ -122,7 +131,7 @@ func clientExistence(ctx context.Context, t *Target, tokenURL, authEP, issuer, c
 		case strings.EqualFold(tokenErr.Error, "unauthorized_client") && strings.Contains(desc, "secret"):
 			return true, false, "confidential client (client secret required)"
 		case strings.EqualFold(tokenErr.Error, "unauthorized_client"):
-			return true, false, "client exists but the grant is not allowed"
+			return true, false, "restricted client (exists, authorization-code grant denied)"
 		case strings.EqualFold(tokenErr.Error, "invalid_client"):
 			return false, false, "token endpoint reports an unknown client"
 		}

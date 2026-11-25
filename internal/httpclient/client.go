@@ -57,6 +57,7 @@ type Request struct {
 	FollowRedirects *bool
 	NoCache         bool
 	NoRateLimit     bool
+	MaxBodyBytes    int64
 }
 
 // Option mutates a Request.
@@ -112,6 +113,12 @@ func WithNoCache() Option {
 // WithoutRateLimit bypasses the client rate limiter.
 func WithoutRateLimit() Option {
 	return func(r *Request) { r.NoRateLimit = true }
+}
+
+// WithMaxBodyBytes overrides the response body limit for one request. Used for
+// large JavaScript bundles that embed Keycloak adapter configuration.
+func WithMaxBodyBytes(n int64) Option {
+	return func(r *Request) { r.MaxBodyBytes = n }
 }
 
 // WithBasicAuth sets HTTP basic authentication.
@@ -461,7 +468,15 @@ func (c *Client) doOnce(ctx context.Context, req *Request) (*Response, error) {
 		return nil, err
 	}
 	defer resp.Body.Close()
-	limited := io.LimitReader(resp.Body, c.opts.MaxBodyBytes)
+	limit := c.opts.MaxBodyBytes
+	if req.MaxBodyBytes > 0 {
+		limit = req.MaxBodyBytes
+	}
+	const absoluteMaxBody = 64 << 20
+	if limit > absoluteMaxBody {
+		limit = absoluteMaxBody
+	}
+	limited := io.LimitReader(resp.Body, limit)
 	body, err := io.ReadAll(limited)
 	if err != nil {
 		return nil, fmt.Errorf("read body: %w", err)

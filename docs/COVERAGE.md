@@ -52,7 +52,7 @@ given; no bundled module currently needs that flag.
 |-----------|----------|-------------------------------------|---------|
 | `keycloak-serverinfo-unauthorized` | critical | no (401) | unauthorised /admin/serverinfo |
 | `keycloak-userinfo-without-token` | high | no (401) | userinfo claims without a token |
-| `keycloak-token-endpoint-cors-misconfig` | medium | no (no ACAO on the actual response) | token endpoint reflects Origin with credentials |
+| `keycloak-token-endpoint-cors-misconfig` | medium | no (no ACAO on the actual response) | token endpoint reflects Origin with credentials (hardening review; verify impact per grant/client) |
 | `keycloak-dynamic-client-registration-exposed` | info | yes (intended exposure note) | DCR parsing anonymous metadata requests |
 | `keycloak-oauth-oob-endpoint-present` | info | yes (intended recon) | deprecated oauth/oob handler still served |
 | `keycloak-uma2-configuration-exposed` | info | yes (intended recon) | UMA 2.0 discovery published |

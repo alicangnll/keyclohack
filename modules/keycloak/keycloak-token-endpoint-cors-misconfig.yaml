@@ -12,8 +12,10 @@ info:
     the actual token response means any website could read token responses for
     a logged-in user.
   impact: |
-    A malicious website could obtain access and refresh tokens of a signed-in
-    user from a browser, leading to account takeover of the connected clients.
+    Reflecting an arbitrary Origin together with credentials weakens browser
+    origin isolation on the token endpoint. Actual impact depends on the client
+    grants and browser context; review it as a hardening finding, not as direct
+    token theft.
   remediation: |
     Review the Web Origins setting of the realm clients and remove wildcard
     entries. Keep CORS restricted to the known application origins and never

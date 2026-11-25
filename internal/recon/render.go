@@ -128,8 +128,16 @@ func RenderConsole(w io.Writer, rep *Report, opts RenderOptions) error {
 				if c.DirectGrant {
 					dg = paint("YES", ansiRed, opts.Color)
 				}
-				clientType := paint("confidential", ansiDim, opts.Color)
-				if c.Public {
+				typeName := c.Type
+				if typeName == "" {
+					if c.Public {
+						typeName = "public"
+					} else {
+						typeName = "confidential"
+					}
+				}
+				clientType := paint(typeName, ansiDim, opts.Color)
+				if typeName == "public" {
 					clientType = "public"
 				}
 				fmt.Fprintf(tw, "  %s\t%s\t%s\t%s\t%s\n",

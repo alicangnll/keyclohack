@@ -350,6 +350,8 @@ func dedupeStrings(in []string) []string {
 	return out
 }
 
+const maxAssetBundleBytes = 24 << 20 // 24 MB; enough for common SPA bundles
+
 var (
 	clientParamRe = regexp.MustCompile(`(?i)[?&]client_id=([A-Za-z0-9._~%!$&'()*+,;=@-]+)`)
 	realmLinkRe   = regexp.MustCompile(`(?i)/realms/([A-Za-z0-9._~%!$&'()*+,;=@-]+)`)
@@ -553,7 +555,8 @@ func inspectLanding(ctx context.Context, t *Target) landingInfo {
 				}
 				asset, err := t.HTTP.Get(ctx, assetURL,
 					httpclient.WithFollowRedirects(true),
-					httpclient.WithNoCache())
+					httpclient.WithNoCache(),
+					httpclient.WithMaxBodyBytes(maxAssetBundleBytes))
 				if err != nil || asset == nil || asset.Status != 200 {
 					continue
 				}
