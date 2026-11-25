@@ -249,8 +249,8 @@ func (o Options) AllTargets() []string {
 
 // Validate checks option consistency.
 func (o Options) Validate() error {
-	if len(o.AllTargets()) == 0 {
-		return fmt.Errorf("no target URL provided (use --url or --urls)")
+	if len(o.AllTargets()) == 0 && strings.TrimSpace(o.DiscoveryURL) == "" {
+		return fmt.Errorf("no target URL provided (use --url, --urls or --discovery-url)")
 	}
 	if o.Concurrency < 1 || o.Concurrency > 128 {
 		return fmt.Errorf("concurrency must be between 1 and 128")

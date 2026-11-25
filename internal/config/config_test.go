@@ -66,6 +66,15 @@ formats: [json, sarif]
 	}
 }
 
+func TestDiscoveryURLOnlyIsValid(t *testing.T) {
+	opts := Default()
+	opts.DiscoveryURL = "https://sso.example.com/realms/master/.well-known/openid-configuration"
+	opts.Normalize()
+	if err := opts.Validate(); err != nil {
+		t.Fatalf("discovery-url-only options should be valid: %v", err)
+	}
+}
+
 func TestLoadFileMissing(t *testing.T) {
 	if _, err := LoadFile(filepath.Join(t.TempDir(), "nope.yaml")); err == nil {
 		t.Fatal("expected error for missing file")

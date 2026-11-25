@@ -99,8 +99,11 @@ func newScanCmd() *cobra.Command {
 				return err
 			}
 			targets := opts.AllTargets()
+			if len(targets) == 0 && strings.TrimSpace(opts.DiscoveryURL) != "" {
+				targets = []string{opts.DiscoveryURL}
+			}
 			if len(targets) == 0 {
-				return errors.New("no target provided (use --url, --urls or --list)")
+				return errors.New("no target provided (use --url, --urls, --list or --discovery-url)")
 			}
 			if opts.Quiet {
 				rootLog = slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelWarn}))
