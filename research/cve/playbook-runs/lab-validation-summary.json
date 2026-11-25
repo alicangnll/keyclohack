@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "task": "task-25",
+  "kind": "playbook-lab-validation-summary",
+  "generated_at_utc": "2026-11-25T23:42:58Z",
+  "environment": {
+    "validation_started_utc": "2026-11-25T23:31:33Z",
+    "validation_finished_utc": "2026-11-25T23:41:53Z",
+    "workstation": "macOS (darwin/arm64), Docker Desktop",
+    "docker_server": "28.0.1",
+    "docker_compose": "2.33.1-desktop.1",
+    "keyclohack": "./bin/keyclohack v1.17.0 (commit c3200d5, built 2026-11-25T23:16:03Z, go1.24.1 darwin/arm64)",
+    "repo_head": "c3200d5",
+    "network_scope": "loopback only (127.0.0.1); no external exploit traffic; no destructive password changes"
+  },
+  "port_mapping_deviation": "Generated compose maps vulnerable->8080 and patched->8081. On this workstation host port 8081 is occupied by an unrelated pentestkit-ui-caido container, so every run used the non-playbook override research/cve/playbook-runs/overrides/patched-18081.yml which remaps ONLY the patched host port to 18081 (!override). Image tag, command and environment are exactly as generated.",
+  "cves": {
+    "CVE-2026-18963": {
+      "verdict": "fail",
+      "evidence": "lab-CVE-2026-18963.json",
+      "lab_started": true
+    },
+    "CVE-2026-114938": {
+      "verdict": "blocked",
+      "evidence": "lab-CVE-2026-114938.json",
+      "lab_started": false,
+      "reason": "non-reproducible playbook, no pinned image"
+    },
+    "CVE-2024-11736": {
+      "verdict": "pass",
+      "evidence": "lab-CVE-2024-11736.json",
+      "lab_started": true
+    },
+    "CVE-2026-117691": {
+      "verdict": "fail",
+      "evidence": "lab-CVE-2026-117691.json",
+      "lab_started": true
+    },
+    "CVE-2024-8883": {
+      "verdict": "fail",
+      "evidence": "lab-CVE-2024-8883.json",
+      "lab_started": true
+    },
+    "CVE-2023-0105": {
+      "verdict": "fail",
+      "evidence": "lab-CVE-2023-0105.json",
+      "lab_started": true
+    }
+  },
+  "systemic_finding": "Generated detection commands for unauth/user playbooks omit admin credentials; unauthenticated version fingerprinting is empty on every tested pinned image (22.0.0, 25.0.5, 26.0.7, 26.7.1, 26.8.1), because login/home pages reference a hashed /resources/<hash>/ asset path rather than a semver. Version-based and version-gated dedicated modules therefore return UNKNOWN (exit 3) unless admin credentials are supplied. Admin-access rows whose generated command already contains the bootstrap admin credentials (e.g. CVE-2024-11736) work.",
+  "cleanup": {
+    "pblab_containers_remaining": [],
+    "ports_8080_18081_listening_raw": "",
+    "note": "Every lab was torn down with docker compose down -v --remove-orphans; cleanup_rc=0 in each per-CVE evidence file."
+  }
+}

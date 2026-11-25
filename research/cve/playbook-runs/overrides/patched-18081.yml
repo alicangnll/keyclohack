@@ -1,0 +1,8 @@
+# Lab-run override written by task-25 (playbook lab validation), NOT a playbook edit.
+# Rationale: host port 8081 is occupied by an unrelated pentestkit-ui container on this
+# workstation, so the patched service is remapped to host port 18081. Image, version,
+# command and environment remain exactly those generated in ../docker-compose.yml.
+services:
+  patched:
+    ports: !override
+      - "18081:8080"

@@ -27,6 +27,7 @@ embedded CVE database) instead of changing the scanner.
   `/admin/serverinfo`, admin credentials or brute-forced credentials) and correlates it
   against **362 Keycloak/dependency advisories** (GHSA/OSV + public CVE research), including CVE-2026-117691 and CVE-2026-11800, with zero exploit traffic.
 - **CVE coverage matrix** — 382 publicly known Keycloak CVEs with min/max affected versions, category, severity, DB/module coverage, access requirements, public-PoC status and a Can exploit column/filter (ready/check/poc/version/none), enriched from CISA Vulnrichment SSVC/KEV data; filterable HTML, Markdown, CSV and JSON under reports/.
+- **Per-CVE playbook corpus** — one playbooks/<CVE>/ folder per matrix CVE with a stable YAML playbook, Docker vulnerable/patched versions, access requirements, setup, safe detection command and expected result; 308/382 have a reproducible Keycloak lab and 74 component-only rows are explicitly non-reproducible. Static coverage report plus a safe local Docker harness are included.
 - **kcwarden configuration audit** — all 53 kcwarden auditors and 8 monitors reimplemented in Go: client/realm/IDP/scope hardening, custom monitors, auditor allowlists, download/audit/review CLI, live `kcw-*` modules with a shared realm-export fetch. See [docs/KCWARDEN.md](docs/KCWARDEN.md).
 - **OAuth/OIDC attack surface** — discovery capability matrix (grants, response types/modes, PKCE methods, client auth methods, DCR/PAR/device/CIBA), authorization-endpoint client enumeration, active `redirect_uri` bypass matrix, token-endpoint CORS, and absolute-form request-line proxy SSRF with local-canary confirmation. See [docs/OAUTH-OIDC-SSRF.md](docs/OAUTH-OIDC-SSRF.md).
 - **Article-driven hardening checks** — host-header poisoning of password-reset forms, CVE-2024-11736 admin-URL placeholder audit, Java4Shell (CVE-2026-114938) runtime detection, source-map exposure, HTTP/session-cookie security, verbose error/stack-trace exposure, reverse-proxy forwarded-header injection, stricter security-header values and default-credential brute support. 26 articles tracked in [docs/ARTICLES-COVERAGE.md](docs/ARTICLES-COVERAGE.md).
@@ -570,6 +571,25 @@ python3 scripts/generate-cve-matrix.py and
 python3 scripts/render-cve-matrix-html.py. The table is advisory coverage:
 dedicated active checks exist only where verification is safe; every DB row is
 still correlated by the version-based CVE module. The CVE-2026-1529 and CVE-2026-18963 lab verifications are in [research/cve/cve-2026-1529-lab.md](research/cve/cve-2026-1529-lab.md) and [research/cve/cve-2026-18963-lab.md](research/cve/cve-2026-18963-lab.md). Additional 2026 tactics include host-header reset-form poisoning, CVE-2024-11736 admin-URL placeholder auditing and Java4Shell runtime detection. No exploit traffic is sent to external targets.
+
+## Playbook test coverage
+
+Every CVE in the matrix has a folder:
+
+~~~text
+playbooks/CVE-2026-18963/
+  playbook.yaml          # schema_version, access, docker, requirements, setup, detection, expectations
+  docker-compose.yml     # vulnerable + patched local Keycloak, or an explicit non-reproducible marker
+~~~
+
+- **382 playbooks / 382 compose files**; 308 reproducible labs, 74 component-only rows marked reproducible: false with no invented version.
+- Access requirements are explicit: unauth/user/admin/unknown; admin detection credentials are documented separately from exploit access.
+- Each playbook names the safe detection module(s), the exact keyclohack cve command, and vulnerable/patched expectations.
+- Validate offline with python3 scripts/validate-playbooks.py (32k checks, no Docker/network).
+- Inspect coverage with python3 scripts/playbook-coverage.py; report at [reports/playbook-coverage.html](reports/playbook-coverage.html).
+- Run selected local labs with python3 scripts/run-playbooks.py --run CVE-... --yes; it refuses non-local targets and always tears down. The harness is opt-in and never sends exploit payloads.
+- Source reconciliation: [research/cve/source-audit.md](research/cve/source-audit.md) — all 84 published GitHub advisories are covered; the 80 extra source CVEs are rejected IDs, plugins/adapters, dependencies or third-party products mentioning Keycloak, not Keycloak-server gaps.
+- Lab validation: [research/cve/playbook-labs.md](research/cve/playbook-labs.md) — selected representative CVEs, currently 5 verified / 0 failed / 1 blocked; static coverage report: [reports/playbook-coverage.html](reports/playbook-coverage.html).
 
 ## Upstream research and parity
 
