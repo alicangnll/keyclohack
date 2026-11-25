@@ -62,3 +62,38 @@ conditions; out of scope = not a server-side configuration/behaviour test.
 - Default credential detection verified: --brute with admin/admin returns
   core-brute critical.
 - Existing CVE/XSS/SSRF checks remain covered by their dedicated tests.
+
+
+## Source links
+
+1. https://medium.com/@priyanshbhadoria5/admin-admin123-how-default-keycloak-credentials-on-a-cargo-training-environment-exposed-766-f026dcf45023
+2. https://medium.com/@bxrowski0x/test-test-not-part-2-492fb030c8c2
+3. https://dkcyberz.medium.com/how-i-found-keycloak-reflected-xss-45bd4cdd43c2
+4. https://medium.com/h7w/the-forgotten-ssrf-vector-cve-2020-10770-8bf04bfd4be9
+5. https://codewithvamp.medium.com/a-simple-page-source-view-uncovered-a-critical-keycloak-vulnerability-7844b789307a
+6. https://medium.com/@guidancewhite/cve-2026-18963-breaking-down-keycloaks-reset-credentials-auth-bypass-6f4269088fc8
+7. https://medium.com/@alt3kx/forging-kc-resetforge-turning-cve-2026-18963-into-a-repeatable-check-efac80087900
+8. https://infosecwriteups.com/cve-2021-20323-the-xss-vulnerability-in-keycloak-f39e998106dc
+9. https://infosecwriteups.com/a-story-about-how-i-found-cve-2020-27838-in-tvh-responsible-disclosure-16946f8f8faf
+10. https://medium.com/@pswor69/when-debug-tooling-ships-to-production-how-keycloaks-admin-and-account-ui-leaked-their-own-source-9d7f14501119
+11. https://bensaad0.medium.com/bypassing-authentication-in-keycloak-a-deep-dive-into-our-discovery-40d89f2b5d45
+12. https://medium.com/@user404notfound/reflected-xss-on-nasa-cve-2021-20323-dedb7ab937e2
+13. https://medium.com/@muhyideenqadiri/security-misconfiguration-climbs-to-2-a-keycloak-story-owasp-a02-2025-4e852d268e46
+14. https://medium.com/d-classified/how-to-hack-unveiling-an-automated-web-impersonation-attack-8d20c3b117cb
+15. https://blog.fraktal.fi/securing-keycloak-against-reverse-proxy-vulnerabilities-2ed6d79c76e8
+16. https://medium.com/@priyanshuchaudhary018/keycloak-vulnerability-puts-saml-authentication-at-risk-what-you-need-to-know-a64703dd4d79
+17. https://medium.com/@yurigladkov/hardening-keycloak-implementing-security-pentest-requirements-as-code-bbc09afd4d01
+18. https://c0ff33b34n.medium.com/simple-dom-xss-trick-c9b29364477c
+19. https://medium.com/@vgzxkgmrpn/five-keycloak-errors-every-beginner-hits-and-what-they-actually-mean-9efc1cbda3b3
+20. https://medium.com/devsecops-community/why-your-jwt-tokens-are-valid-everywhere-and-how-the-aud-claim-fixes-that-d0acb5e68a3c
+21. https://medium.com/@buffetbenjamin/hey-keycloak-is-it-a-big-deal-if-i-leave-my-client-secret-lying-around-4efdc6d4ebef
+22. https://sgtm.medium.com/securing-oauth-2-0-token-exchange-flow-with-keycloak-33da554d79a7
+23. https://medium.com/pvs-studio/authorization-pitfalls-what-does-keycloak-cloak-68475283fc8a
+
+## Reading notes
+
+All 23 URLs were requested. Medium returned 403 for direct scripted fetches;
+the web fetch path succeeded for 19 articles. Six pages were member-only,
+410/redirected, or truncated (1, 4, 8, 9, 15, 20, 21, 22); those scenarios were
+cross-checked against the available preview, CVE/NVD/vendor descriptions and
+the existing keyclohack checks rather than inventing content.
