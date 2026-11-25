@@ -17,7 +17,7 @@ embedded CVE database) instead of changing the scanner.
 
 ## Highlights
 
-- **Modular by design** — 111 built-in checks (94 native, 17 YAML), YAML modules loaded at startup, additional
+- **Modular by design** — 114 built-in checks (97 native, 17 YAML), YAML modules loaded at startup, additional
   module directories at runtime, plus an embedded CVE advisory database you can refresh
   with one script.
 - **Real CVE verification where it is safe** — e.g. CVE-2026-18963 (unauthenticated
@@ -29,7 +29,7 @@ embedded CVE database) instead of changing the scanner.
 - **CVE coverage matrix** — 381 publicly known Keycloak CVEs with min/max affected versions, category, severity, DB/module coverage and public-PoC status; filterable HTML, Markdown, CSV and JSON under `reports/`.
 - **kcwarden configuration audit** — all 53 kcwarden auditors and 8 monitors reimplemented in Go: client/realm/IDP/scope hardening, custom monitors, auditor allowlists, download/audit/review CLI, live `kcw-*` modules with a shared realm-export fetch. See [docs/KCWARDEN.md](docs/KCWARDEN.md).
 - **OAuth/OIDC attack surface** — discovery capability matrix (grants, response types/modes, PKCE methods, client auth methods, DCR/PAR/device/CIBA), authorization-endpoint client enumeration, active `redirect_uri` bypass matrix, token-endpoint CORS, and absolute-form request-line proxy SSRF with local-canary confirmation. See [docs/OAUTH-OIDC-SSRF.md](docs/OAUTH-OIDC-SSRF.md).
-- **Article-driven hardening checks** — source-map exposure, HTTP/session-cookie security, verbose error/stack-trace exposure, reverse-proxy forwarded-header injection, stricter security-header values, default-credential brute support, and a 23-article coverage matrix. See [docs/ARTICLES-COVERAGE.md](docs/ARTICLES-COVERAGE.md).
+- **Article-driven hardening checks** — host-header poisoning of password-reset forms, CVE-2024-11736 admin-URL placeholder audit, Java4Shell (CVE-2026-114938) runtime detection, source-map exposure, HTTP/session-cookie security, verbose error/stack-trace exposure, reverse-proxy forwarded-header injection, stricter security-header values and default-credential brute support. 26 articles tracked in [docs/ARTICLES-COVERAGE.md](docs/ARTICLES-COVERAGE.md).
 - **Built-in credential brute force** — small, rate-limited, opt-in; direct-grant modes plus
   the standard **browser login form** flow (`--brute-mode browser`), including pending-required-action
   credentials that Keycloak verifies but does not exchange for tokens. Recovers weak admin
@@ -377,6 +377,31 @@ keyclohack scan -u https://sso.example.com --brute --brute-mode browser \
 Brute forcing can lock accounts or trigger alerts. Use it only in authorized tests, keep
 rates low, and prefer explicit user/password lists when lockout protection is enabled.
 
+### Host-header reset poisoning
+
+`core-host-header-reset-poisoning` (High) checks the reset-credentials form
+action for attacker-controlled `X-Forwarded-Host`, `Forwarded`,
+`X-Forwarded-Server`, `X-Original-Host`, `X-Host`,
+`X-Forwarded-For` and `Forwarded-Host` values. It detects the
+fixed-host-header bypass pattern where the reset email link (and its issuer/
+audience claims) is generated for the attacker host. It never submits the reset
+form and never sends email.
+
+### CVE-2024-11736: admin URL placeholders
+
+`core-cve-2024-11736-config` (Medium, admin token) reads clients and flags
+`${...}` environment-variable/system-property placeholders in
+`adminUrl`, `backchannelLogoutUrl` and `frontchannelLogoutUrl`. The check is
+read-only and does not trigger the outbound callback.
+
+### Java4Shell (CVE-2026-114938)
+
+`core-cve-2026-114938` (Critical, admin token) reads `javaVersion` from
+`/admin/serverinfo` and flags affected OpenJDK 17/21/25/27 builds. Exploitability
+also requires an x86-64 host exposing AVX-512 VBMI with Base64 intrinsics enabled;
+that CPU/JVM condition cannot be verified remotely, so the finding is marked
+Tentative. Upgrade to 17.0.21.1+/21.0.13.1+/25.0.5.1+ or an updated Keycloak image.
+
 ### Self-registration exercise (`--self`)
 
 If a realm has self-registration enabled, `--self` creates one uniquely named
@@ -520,7 +545,7 @@ Files:
 Regenerate with `python3 scripts/generate-cve-matrix.py` and
 `python3 scripts/render-cve-matrix-html.py`. The table is advisory coverage:
 dedicated active checks exist only where verification is safe; every DB row is
-still correlated by the version-based CVE module. The CVE-2026-1529 and CVE-2026-18963 lab verifications are in [research/cve/cve-2026-1529-lab.md](research/cve/cve-2026-1529-lab.md) and [research/cve/cve-2026-18963-lab.md](research/cve/cve-2026-18963-lab.md). No exploit traffic is sent to external targets.
+still correlated by the version-based CVE module. The CVE-2026-1529 and CVE-2026-18963 lab verifications are in [research/cve/cve-2026-1529-lab.md](research/cve/cve-2026-1529-lab.md) and [research/cve/cve-2026-18963-lab.md](research/cve/cve-2026-18963-lab.md). Additional 2026 tactics include host-header reset-form poisoning, CVE-2024-11736 admin-URL placeholder auditing and Java4Shell runtime detection. No exploit traffic is sent to external targets.
 
 ## Upstream research and parity
 

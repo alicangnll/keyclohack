@@ -278,7 +278,7 @@ and a per-row detail drawer with the exact prerequisite notes.
 
 Every entry with a version-usable range is covered by `core-cve-database`
 (the generic version-correlation module). Dedicated active/config checks exist
-for 18 CVEs; 4 CVEs have a known public PoC/exploit reference and 2 are lab-verified (CVE-2026-1529, CVE-2026-18963). Adapter,
+for 20 CVEs; 4 CVEs have a known public PoC/exploit reference and 2 are lab-verified (CVE-2026-1529, CVE-2026-18963). The matrix also records minimum required access (unauth/user/admin/ unknown) for every row. Adapter,
 dependency and ungraded entries are marked `DB ~` and are not mapped to
 Keycloak-server versions to avoid false positives. OX Radar and Feedly blocked
 automated access (Cloudflare 403); their CVE population is covered via the other
@@ -336,6 +336,19 @@ OPTIONS preflight). CVE-2021-20323, CVE-2020-10770, CVE-2020-27838,
 CVE-2024-8698 and CVE-2026-18963 are covered by existing active/version checks.
 
 Per-article status: [ARTICLES-COVERAGE.md](ARTICLES-COVERAGE.md).
+
+## 3.7 2026 host-header and runtime-tactic additions
+
+- `core-host-header-reset-poisoning` (High): reset-credentials form action
+  checked with X-Forwarded-Host, Forwarded, X-Forwarded-Server, X-Original-Host,
+  X-Host, X-Forwarded-For and Forwarded-Host; detects the fixed-host-header
+  bypass pattern without submitting the form or sending email.
+- `core-cve-2024-11736-config` (Medium, admin token): flags ${...}
+  environment/property placeholders in client Admin and logout URLs without
+  triggering the outbound callback.
+- `core-cve-2026-114938` (Critical, admin token): Java4Shell runtime check reads
+  javaVersion from /admin/serverinfo; affected OpenJDK 17/21/25/27 builds are
+  reported, with the AVX-512 VBMI/CPU caveat documented.
 
 ## 4. Deliberately not implemented
 

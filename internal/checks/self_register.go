@@ -288,30 +288,40 @@ func selfInputs(body string) []map[string]string {
 
 func selfAttrs(tag string) map[string]string {
 	out := map[string]string{}
+	isSpace := func(c byte) bool {
+		return c == ' ' || c == '\t' || c == '\r' || c == '\n'
+	}
 	i := 0
+	for i < len(tag) && isSpace(tag[i]) {
+		i++
+	}
+	if i < len(tag) && tag[i] == '<' {
+		i++
+	}
+	// Skip the tag name.
+	for i < len(tag) && !isSpace(tag[i]) && tag[i] != '>' {
+		i++
+	}
 	for i < len(tag) {
-		for i < len(tag) && (tag[i] == ' ' || tag[i] == '\t' || tag[i] == '\r' || tag[i] == '\n' || tag[i] == '<' || tag[i] == '/') {
+		for i < len(tag) && isSpace(tag[i]) {
 			i++
 		}
-		if i >= len(tag) || tag[i] == '>' {
+		if i >= len(tag) || tag[i] == '>' || tag[i] == '/' {
 			break
 		}
 		start := i
-		for i < len(tag) && tag[i] != ' ' && tag[i] != '=' && tag[i] != '>' && tag[i] != '\t' && tag[i] != '\r' && tag[i] != '\n' {
+		for i < len(tag) && !isSpace(tag[i]) && tag[i] != '=' && tag[i] != '>' {
 			i++
 		}
 		name := strings.ToLower(tag[start:i])
-		for i < len(tag) && (tag[i] == ' ' || tag[i] == '\t' || tag[i] == '\r' || tag[i] == '\n') {
+		for i < len(tag) && isSpace(tag[i]) {
 			i++
 		}
 		if name == "" || i >= len(tag) || tag[i] != '=' {
-			if i < len(tag) {
-				i++
-			}
 			continue
 		}
 		i++
-		for i < len(tag) && (tag[i] == ' ' || tag[i] == '\t' || tag[i] == '\r' || tag[i] == '\n') {
+		for i < len(tag) && isSpace(tag[i]) {
 			i++
 		}
 		if i >= len(tag) {
@@ -331,7 +341,7 @@ func selfAttrs(tag string) map[string]string {
 			}
 		} else {
 			start = i
-			for i < len(tag) && tag[i] != ' ' && tag[i] != '>' && tag[i] != '\t' && tag[i] != '\r' && tag[i] != '\n' {
+			for i < len(tag) && !isSpace(tag[i]) && tag[i] != '>' {
 				i++
 			}
 			value = tag[start:i]

@@ -33,6 +33,9 @@ conditions; out of scope = not a server-side configuration/behaviour test.
 | 21 | Client secret lying around | Exposed confidential client secret enables impersonation | admin/API client-secret-leak check, SPA/config discovery, kcwarden client checks | covered when the secret is exposed via Keycloak/admin API/config; GitHub/mobile/APK scanning is out of scope |
 | 22 | Securing OAuth token exchange | Token exchange delegation/impersonation hardening | OIDC discovery Info finding when token-exchange grant is advertised; kcwarden client/scope audit | partial (no authorization-policy evaluation of token-exchange permissions) |
 | 23 | Authorization pitfalls (PVS-Studio) | Source-code null/format bugs inside Keycloak | not a deployment configuration test | out of scope (code-level static analysis) |
+| 24 | How AI helped bypass a fixed Host Header Injection → ATO | X-Forwarded-Host poisoning of reset-credentials formAction/email link; token replay with same header | core-host-header-reset-poisoning (new): X-Forwarded-Host, Forwarded, X-Forwarded-Server, X-Original-Host, X-Host, X-Forwarded-For, Forwarded-Host; form action checked without submitting reset form or sending email | covered for form-action poisoning; full ATO needs victim click/mailbox and is not automated |
+| 25 | From advisories to fully functioning PoC with no diffing | CVE-2024-11736: admin URL/logout URL env/property placeholder (${env.VARNAME}, ${PROPNAME}) | core-cve-2024-11736-config (new): authenticated client read; flags placeholders in adminUrl/backchannelLogoutUrl/frontchannelLogoutUrl; does not trigger outbound callback | covered as safe config detection (requires admin token; fixed in 26.0.8+) |
+| 26 | AI-powered security research news (Java4Shell) | CVE-2026-114938 OpenJDK Base64 decoder pre-auth RCE affecting Keycloak runtime | CVE DB entry + core-cve-2026-114938 (new): reads javaVersion from authenticated /admin/serverinfo and checks affected OpenJDK 17/21/25/27 ranges | partial: version detection only; CPU AVX-512 VBMI/intrinsics condition cannot be verified remotely |
 
 ## New checks added from this review
 
@@ -46,6 +49,12 @@ conditions; out of scope = not a server-side configuration/behaviour test.
 - core-reverse-proxy-header-injection (Medium): X-Forwarded-Host/Forwarded
   reflection in discovery/login, with a no-header baseline to avoid flagging
   ordinary input reflection.
+- core-host-header-reset-poisoning (High): reset-credentials form action
+  reflection via seven forwarded-host header variants; read-only, no mail.
+- core-cve-2024-11736-config (Medium): admin-token client audit for
+  ${...}/encoded placeholders in Admin, backchannel and frontchannel logout URLs.
+- core-cve-2026-114938 (Critical): Java4Shell runtime detection from
+  /admin/serverinfo javaVersion; AVX-512 VBMI caveat is reported, not assumed.
 - Extended core-security-headers: X-XSS-Protection: 0, strict Referrer-Policy,
   HSTS max-age >= 15552000, CSP object-src/default-src.
 - OIDC discovery: PKCE plain advertised, token exchange enabled Info, and
@@ -89,10 +98,13 @@ conditions; out of scope = not a server-side configuration/behaviour test.
 21. https://medium.com/@buffetbenjamin/hey-keycloak-is-it-a-big-deal-if-i-leave-my-client-secret-lying-around-4efdc6d4ebef
 22. https://sgtm.medium.com/securing-oauth-2-0-token-exchange-flow-with-keycloak-33da554d79a7
 23. https://medium.com/pvs-studio/authorization-pitfalls-what-does-keycloak-cloak-68475283fc8a
+24. https://hun33er.medium.com/how-ai-helped-me-bypass-a-fixed-host-header-injection-leading-to-account-takeover-61107d8c2d21
+25. https://medium.com/@duncanochieng682/from-advisories-to-fully-functioning-poc-with-no-diffing-only-ai-bc2802b5d14a
+26. https://medium.com/@asadmohsin760/latest-bug-hunting-news-ai-powered-security-research-discovers-critical-vulnerabilities-in-2026-4050c39dfcc4
 
 ## Reading notes
 
-All 23 URLs were requested. Medium returned 403 for direct scripted fetches;
+All 26 URLs were requested. Medium returned 403 for direct scripted fetches;
 the web fetch path succeeded for 18 articles. Pages 1, 4, 8, 9 and 15 could not
 be retrieved (403/410/redirect loops); pages 5, 11, 20, 21 and 22 were
 member-only/truncated. Those scenarios were cross-checked against available

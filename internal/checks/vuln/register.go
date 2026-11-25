@@ -12,6 +12,7 @@ func newCVE201814655() module.Module  { return &cve201814655{} }
 func Modules() []module.Module {
 	return []module.Module{
 		newCVE202618963(),
+		newJava4Shell(),
 		newCVE20248883(),
 		newCVE202027838(),
 		newCVE2026117691(),

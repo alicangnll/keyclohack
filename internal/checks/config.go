@@ -23,6 +23,8 @@ func configModules() []module.Module {
 		&verboseErrors{},
 		&reverseProxyHeaderInjection{},
 		&selfEnrollment{},
+		&cve11736Config{},
+		&hostHeaderResetPoisoning{},
 		&edgeWAF{},
 	}
 }

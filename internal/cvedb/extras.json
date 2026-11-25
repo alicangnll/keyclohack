@@ -2518,5 +2518,18 @@
     "cwes": [],
     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136451",
     "description": "Keycloak-operator: secret-derived hashes exposed in statefulset metadata and keycloakoidcclient status"
+  },
+  {
+    "ghsa": "",
+    "cve": "CVE-2026-114938",
+    "severity": "critical",
+    "score": 9.2,
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "summary": "Java4Shell: OpenJDK Base64 decoder memory corruption enables pre-auth RCE in Keycloak",
+    "ranges": [],
+    "components": ["OpenJDK Base64 decoder"],
+    "cwes": ["CWE-787"],
+    "url": "https://www.keycloak.org/2026/11/java4shell-vulnerability-cve-2026-114938",
+    "description": "CVE-2026-114938 (Java4Shell) is an out-of-bounds write in the accelerated Base64 decoder of affected OpenJDK 17/21/25/27 builds. Keycloak decodes attacker-controlled Base64 before authentication; on x86-64 CPUs exposing AVX-512 VBMI with intrinsics enabled, this permits pre-authentication remote code execution. Keycloak container images 26.8.2-1/-2 bundled an affected OpenJDK 21.0.13 build; fixed builds include 17.0.21.1, 21.0.13.1 and 25.0.5.1."
   }
 ]
