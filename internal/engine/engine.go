@@ -148,6 +148,9 @@ func (e *Engine) Scan(ctx context.Context, rawURL string) (*model.Report, error)
 		tracker.Logf("Module scan: %d module(s) run, %d finding(s), %d error(s)", len(results), moduleFindings, moduleErrors)
 		tracker.EndPhase()
 	}
+	for _, finding := range report.Findings {
+		applyFindingDefaults(finding)
+	}
 	report.Findings = e.filterFindingsBySeverity(report.Findings)
 	report.Findings = dropSupersededVersionFindings(report.Findings)
 	report.Findings = mergeRealmFindings(report.Findings)
@@ -252,15 +255,16 @@ func (e *Engine) runModule(ctx context.Context, tc *module.Context, m module.Mod
 		if f == nil {
 			continue
 		}
-		if verr := f.Validate(); verr != nil {
-			e.log.Warn("dropping invalid finding", "module", info.ID, "error", verr)
-			continue
-		}
 		if f.Category == "" {
 			f.Category = info.Category
 		}
 		if f.Confidence == "" {
 			f.Confidence = model.Firm
+		}
+		applyFindingDefaults(f)
+		if verr := f.Validate(); verr != nil {
+			e.log.Warn("dropping invalid finding", "module", info.ID, "error", verr)
+			continue
 		}
 		res.findings = append(res.findings, f)
 	}

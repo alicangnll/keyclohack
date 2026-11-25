@@ -61,6 +61,12 @@ func (f *Finding) Validate() error {
 	if f.Module == "" {
 		return fmt.Errorf("finding %s has no module", f.ID)
 	}
+	if strings.TrimSpace(f.Impact) == "" {
+		return fmt.Errorf("finding %s has no impact", f.ID)
+	}
+	if f.Category == "cve" && len(f.CVEs) == 0 {
+		return fmt.Errorf("finding %s is CVE-scoped but has no CVE identifier", f.ID)
+	}
 	return nil
 }
 

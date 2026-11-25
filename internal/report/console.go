@@ -167,7 +167,7 @@ func writeConsoleFinding(b *strings.Builder, index int, f *model.Finding, opts O
 		writeConsoleProse(b, "Description", f.Description)
 	}
 	writeConsoleProse(b, "Remediation", display(f.Remediation))
-	if opts.Verbose && strings.TrimSpace(f.Impact) != "" {
+	if strings.TrimSpace(f.Impact) != "" {
 		writeConsoleProse(b, "Impact", f.Impact)
 	}
 	writeConsoleReferences(b, f.References)

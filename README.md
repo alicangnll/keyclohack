@@ -446,6 +446,20 @@ realm.
 keyclohack scan -u https://sso.example.com --realm lab --self
 ~~~
 
+## Mandatory result fields
+
+Every finding in the result must satisfy two fields:
+
+- **Impact** — a non-empty impact statement. The engine fills a category-specific
+  fallback when a module omits it so the result never contains an empty impact;
+  modules should still provide a specific impact. The console now always prints
+  Impact, and CSV includes an `impact` column.
+- **CVE identifier** — any CVE-scoped finding must carry a valid
+  `CVE-YYYY-NNNN` number. The engine normalizes/deduplicates identifiers, can
+  recover a CVE mentioned in the finding ID/name, and validation rejects a
+  CVE-category finding without one. Non-CVE configuration/recon findings do not
+  require a CVE.
+
 ## Cross-realm finding deduplication
 
 The same finding observed in multiple realms is reported once. The finding keeps

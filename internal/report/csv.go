@@ -18,7 +18,7 @@ func RenderCSV(rep *model.Report, w io.Writer, opts Options) error {
 	}
 	writer := csv.NewWriter(w)
 	defer writer.Flush()
-	header := []string{"severity", "module", "id", "name", "realm", "endpoint", "confidence", "cvss", "cves", "evidence", "description", "references"}
+	header := []string{"severity", "module", "id", "name", "realm", "endpoint", "confidence", "cvss", "cves", "impact", "evidence", "description", "references"}
 	if err := writer.Write(header); err != nil {
 		return err
 	}
@@ -40,6 +40,7 @@ func RenderCSV(rep *model.Report, w io.Writer, opts Options) error {
 			string(finding.Confidence),
 			strconv.FormatFloat(finding.CVSS, 'f', 1, 64),
 			strings.Join(finding.CVEs, " "),
+			finding.Impact,
 			evidence,
 			finding.Description,
 			strings.Join(finding.References, " "),
