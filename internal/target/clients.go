@@ -68,10 +68,22 @@ func EnumerateClients(ctx context.Context, t *Target, realm string, opts *config
 	if tokenURL == "" && authEP == "" {
 		return nil
 	}
+	candidates := t.ClientCandidates(opts, realm)
+	tracker := t.Progress()
+	if tracker != nil {
+		tracker.StartPhase("Client enumeration ("+realm+")", len(candidates))
+		tracker.SetDetail("probing %d candidate client ids", len(candidates))
+	}
 	var out []ClientInfo
-	for _, id := range t.ClientCandidates(opts, realm) {
+	for index, id := range candidates {
+		if tracker != nil {
+			tracker.SetDetail("client=%s | found=%d | %d/%d", id, len(out), index+1, len(candidates))
+		}
 		exists, public, evidence := clientExistence(ctx, t, tokenURL, authEP, issuer, id)
 		if !exists {
+			if tracker != nil {
+				tracker.Advance(1)
+			}
 			continue
 		}
 		info := ClientInfo{ID: id, Realm: realm, Exists: true, Public: public, Evidence: evidence}
@@ -97,6 +109,17 @@ func EnumerateClients(ctx context.Context, t *Target, realm string, opts *config
 			}
 		}
 		out = append(out, info)
+		if tracker != nil {
+			tracker.Advance(1)
+		}
+	}
+	if tracker != nil {
+		ids := make([]string, 0, len(out))
+		for _, info := range out {
+			ids = append(ids, info.ID)
+		}
+		tracker.Logf("Clients in %s (%d): %v", realm, len(out), ids)
+		tracker.EndPhase()
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].ID < out[j].ID })
 	return out

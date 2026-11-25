@@ -10,6 +10,7 @@ import (
 
 	"github.com/hakanyavuz/keyclohack/internal/httpclient"
 	"github.com/hakanyavuz/keyclohack/internal/model"
+	"github.com/hakanyavuz/keyclohack/internal/progress"
 	"github.com/hakanyavuz/keyclohack/internal/version"
 )
 
@@ -98,6 +99,7 @@ type Target struct {
 	mu        sync.RWMutex
 	discovery map[string]*OIDCConfig
 	metadata  map[string]string
+	progress  *progress.Tracker
 }
 
 // New normalizes a user supplied target URL.
@@ -253,6 +255,20 @@ func (t *Target) VersionString() string {
 		return ""
 	}
 	return t.Version.String()
+}
+
+// SetProgress attaches a live progress tracker to this target.
+func (t *Target) SetProgress(p *progress.Tracker) {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	t.progress = p
+}
+
+// Progress returns the attached progress tracker (nil when disabled).
+func (t *Target) Progress() *progress.Tracker {
+	t.mu.RLock()
+	defer t.mu.RUnlock()
+	return t.progress
 }
 
 // SetMetadata stores a free-form scan fact shared between modules.

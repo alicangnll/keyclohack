@@ -18,6 +18,7 @@ import (
 	"github.com/hakanyavuz/keyclohack/internal/config"
 	"github.com/hakanyavuz/keyclohack/internal/engine"
 	"github.com/hakanyavuz/keyclohack/internal/model"
+	"github.com/hakanyavuz/keyclohack/internal/progress"
 	"github.com/hakanyavuz/keyclohack/internal/report"
 )
 
@@ -75,6 +76,7 @@ type scanFlagValues struct {
 	output       string
 	formats      []string
 	color        string
+	progress     string
 	showEvidence bool
 	failOn       string
 	noBanner     bool
@@ -109,10 +111,14 @@ func newScanCmd() *cobra.Command {
 			if opts.Quiet {
 				rootLog = slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelWarn}))
 			}
+			engineLog := rootLog
+			if progress.Enabled(opts.Progress, os.Stderr) && !opts.Verbose && !opts.Debug {
+				engineLog = slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelWarn}))
+			}
 			if !opts.NoBanner && !opts.Quiet {
 				printBanner()
 			}
-			eng, err := engine.New(opts, rootLog)
+			eng, err := engine.New(opts, engineLog)
 			if err != nil {
 				return err
 			}
@@ -121,7 +127,7 @@ func newScanCmd() *cobra.Command {
 
 			var allReports []*model.Report
 			for _, tgt := range targets {
-				rootLog.Info("scanning target", "url", tgt)
+				engineLog.Info("scanning target", "url", tgt)
 				rep, scanErr := eng.Scan(ctx, tgt)
 				if scanErr != nil {
 					fmt.Fprintln(os.Stderr, "scan error:", scanErr)
@@ -204,6 +210,7 @@ func registerScanFlags(cmd *cobra.Command, f *scanFlagValues) {
 	fl.StringVarP(&f.output, "output", "o", "", "output directory (default: reports)")
 	fl.StringSliceVar(&f.formats, "format", nil, "output formats: console,json,markdown,html,sarif")
 	fl.StringVar(&f.color, "color", "", "console color: auto, always, never")
+	fl.StringVar(&f.progress, "progress", "", "live progress output: auto, always, never")
 	fl.BoolVar(&f.showEvidence, "show-evidence", false, "include HTTP evidence in console output")
 	fl.StringVar(&f.failOn, "fail-on", "", "exit with code 2 when findings at or above this severity exist")
 	fl.BoolVar(&f.noBanner, "no-banner", false, "suppress the banner")
@@ -364,6 +371,12 @@ func buildScanOptions(cmd *cobra.Command, f *scanFlagValues) (config.Options, er
 	}
 	if changed("color") {
 		opts.Color = f.color
+	}
+	if changed("progress") {
+		opts.Progress = f.progress
+	}
+	if opts.Quiet {
+		opts.Progress = "never"
 	}
 	if changed("show-evidence") {
 		opts.ShowEvidence = f.showEvidence

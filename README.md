@@ -175,7 +175,26 @@ Use `--client-id` / `--client-wordlist` to add candidates manually.
 | `--format` | `console,json,markdown,html,sarif` |
 | `--show-evidence` | Include HTTP request/response evidence in console output |
 | `--fail-on` | Exit code 2 if findings at/above this severity exist |
+| `--progress` | Live progress output: `auto` (TTY only), `always`, `never` |
 | `--color`, `--no-banner`, `--quiet`, `-v/--verbose`, `--debug` | Output control |
+
+### Live progress
+
+Long phases render a live progress bar on stderr (TTY): current phase, percent,
+done/total counts, ETA and context such as the last realm/client, the current
+module, or the brute-force attempt counter:
+
+~~~text
+[Realm enumeration] [==========          ]  50% 12/24 ETA 2s | found: 2 | last: demo
+[Credential brute force] [====                ]  20% 12/60 ETA 9s | client=admin-cli user=admin attempt=12/60 remaining=48
+[Module scan] [====================] 100% 35/35 ETA 0s | last=core-cve-database | findings=12
+~~~
+
+When stderr is not a TTY (CI, redirection, `--quiet`) the bar degrades to
+milestone lines (started, 25/50/75%, complete). Use `--progress never` to
+disable it entirely. Phases: Keycloak discovery, Realm enumeration, Client
+enumeration (per realm), version fingerprint, credential brute force, module
+scan.
 
 ### `keyclohack modules`
 

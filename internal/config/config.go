@@ -90,6 +90,7 @@ type Options struct {
 	Brute BruteOptions `yaml:"brute"`
 
 	// Output
+	Progress     string   `yaml:"progress"` // auto | always | never
 	Output       string   `yaml:"output"`
 	Formats      []string `yaml:"formats"`
 	Color        string   `yaml:"color"`
@@ -120,6 +121,7 @@ func Default() Options {
 		AdminClientID:   "admin-cli",
 		Formats:         []string{"console", "json", "markdown", "html"},
 		Color:           "auto",
+		Progress:        "auto",
 		ModuleDirs:      nil,
 		CVEDB: CVEDBOptions{
 			Disabled: false,
@@ -179,6 +181,9 @@ func (o *Options) Normalize() {
 	}
 	if o.Color == "" {
 		o.Color = d.Color
+	}
+	if o.Progress == "" {
+		o.Progress = d.Progress
 	}
 	if len(o.Formats) == 0 {
 		o.Formats = d.Formats
@@ -272,6 +277,11 @@ func (o Options) Validate() error {
 	case "auto", "always", "never":
 	default:
 		return fmt.Errorf("color must be auto, always or never")
+	}
+	switch strings.ToLower(o.Progress) {
+	case "auto", "always", "never":
+	default:
+		return fmt.Errorf("progress must be auto, always or never")
 	}
 	return nil
 }

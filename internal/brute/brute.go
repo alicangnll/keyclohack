@@ -139,6 +139,21 @@ func Run(ctx context.Context, tc *module.Context, opts config.BruteOptions) (*Re
 		limiter:     newBruteLimiter(opts.RatePerSecond, opts.DelayMS),
 		maxAttempts: normalizeMaxAttempts(opts.MaxAttempts),
 		notesSeen:   map[string]struct{}{},
+		progress:    tc.Target.Progress(),
+	}
+
+	if p.progress != nil {
+		possible := len(clients) * len(users) * len(passwords)
+		if mode == ModeUserEnum {
+			possible = len(clients) * len(users)
+		}
+		total := p.maxAttempts
+		if possible > 0 && possible < total {
+			total = possible
+		}
+		p.progress.StartPhase("Credential brute force", total)
+		p.progress.SetDetail("realm=%s mode=%s clients=%d users=%d passwords=%d possible=%d budget=%d",
+			realm, mode, len(clients), len(users), len(passwords), possible, p.maxAttempts)
 	}
 
 	log.Debug("brute: starting",
@@ -164,6 +179,22 @@ func Run(ctx context.Context, tc *module.Context, opts config.BruteOptions) (*Re
 	}
 
 	p.finalize()
+
+	if p.progress != nil {
+		switch {
+		case err != nil:
+			p.progress.Logf("Brute force aborted after %d attempt(s): %v", res.Attempts, err)
+		case res.Success:
+			p.progress.Logf("Brute force: valid credentials for %q (client %s, realm %s) after %d attempt(s)",
+				res.Username, res.ClientID, res.Realm, res.Attempts)
+		default:
+			p.progress.Logf("Brute force: %d attempt(s), no valid credentials (locked=%v, rate_limited=%v)",
+				res.Attempts, res.Locked, res.RateLimited)
+		}
+		p.progress.SetDetail("attempted=%d | success=%v | locked=%v | rate_limited=%v",
+			res.Attempts, res.Success, res.Locked, res.RateLimited)
+		p.progress.EndPhase()
+	}
 
 	if err != nil {
 		log.Debug("brute: aborted", "attempts", p.attempts, "error", err)

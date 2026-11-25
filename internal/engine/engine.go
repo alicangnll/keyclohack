@@ -5,6 +5,7 @@ import (
 	"context"
 	"fmt"
 	"log/slog"
+	"os"
 	"sort"
 	"strings"
 	"sync"
@@ -17,6 +18,7 @@ import (
 	"github.com/hakanyavuz/keyclohack/internal/httpclient"
 	"github.com/hakanyavuz/keyclohack/internal/model"
 	"github.com/hakanyavuz/keyclohack/internal/module"
+	"github.com/hakanyavuz/keyclohack/internal/progress"
 	"github.com/hakanyavuz/keyclohack/internal/target"
 	embedded "github.com/hakanyavuz/keyclohack/modules"
 )
@@ -93,6 +95,9 @@ func (e *Engine) Scan(ctx context.Context, rawURL string) (*model.Report, error)
 	if err != nil {
 		return nil, err
 	}
+	tracker := progress.New(os.Stderr, e.opts.Progress)
+	defer tracker.Close()
+	t.SetProgress(tracker)
 	if err := target.Discover(ctx, t, &e.opts); err != nil {
 		report.FinishedAt = time.Now()
 		report.Errors = append(report.Errors, err.Error())
@@ -116,14 +121,26 @@ func (e *Engine) Scan(ctx context.Context, rawURL string) (*model.Report, error)
 
 	modules := e.selectModules()
 	e.log.Info("running modules", "count", len(modules), "concurrency", e.opts.Concurrency)
-	results := e.runModules(ctx, tc, modules)
+	if tracker.Enabled() {
+		tracker.StartPhase("Module scan", len(modules))
+		tracker.SetDetail("%d modules, concurrency %d", len(modules), e.opts.Concurrency)
+	}
+	results := e.runModules(ctx, tc, modules, tracker)
+	moduleFindings, moduleErrors := 0, 0
 	for _, res := range results {
 		report.Modules = append(report.Modules, res.run)
 		if res.err != nil {
+			moduleErrors++
 			report.Errors = append(report.Errors, fmt.Sprintf("%s: %v", res.run.ID, res.err))
 			continue
 		}
+		moduleFindings += len(res.findings)
 		report.Findings = append(report.Findings, res.findings...)
+	}
+	if tracker.Enabled() {
+		tracker.SetDetail("findings=%d | errors=%d", moduleFindings, moduleErrors)
+		tracker.Logf("Module scan: %d module(s) run, %d finding(s), %d error(s)", len(results), moduleFindings, moduleErrors)
+		tracker.EndPhase()
 	}
 	report.Findings = e.filterFindingsBySeverity(report.Findings)
 	report.Findings = dropSupersededVersionFindings(report.Findings)
@@ -162,7 +179,7 @@ type moduleResult struct {
 	err      error
 }
 
-func (e *Engine) runModules(ctx context.Context, tc *module.Context, modules []module.Module) []moduleResult {
+func (e *Engine) runModules(ctx context.Context, tc *module.Context, modules []module.Module, tracker *progress.Tracker) []moduleResult {
 	if len(modules) == 0 {
 		return nil
 	}
@@ -181,7 +198,12 @@ func (e *Engine) runModules(ctx context.Context, tc *module.Context, modules []m
 		go func() {
 			defer wg.Done()
 			for m := range jobs {
-				results <- e.runModule(ctx, tc, m)
+				res := e.runModule(ctx, tc, m)
+				if tracker != nil {
+					tracker.Advance(1)
+					tracker.SetDetail("last=%s | findings=%d | err=%v", res.run.ID, res.run.Findings, res.err)
+				}
+				results <- res
 			}
 		}()
 	}

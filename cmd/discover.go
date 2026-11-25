@@ -16,6 +16,7 @@ import (
 
 	"github.com/hakanyavuz/keyclohack/internal/config"
 	"github.com/hakanyavuz/keyclohack/internal/httpclient"
+	"github.com/hakanyavuz/keyclohack/internal/progress"
 	"github.com/hakanyavuz/keyclohack/internal/recon"
 	"github.com/hakanyavuz/keyclohack/internal/target"
 )
@@ -34,6 +35,7 @@ type discoverFlagValues struct {
 	timeout        int
 	rateLimit      float64
 	color          string
+	progressMode   string
 	maxClients     int
 }
 
@@ -96,6 +98,9 @@ func newDiscoverCmd() *cobra.Command {
 			if changed("color") {
 				opts.Color = flags.color
 			}
+			if changed("progress") {
+				opts.Progress = flags.progressMode
+			}
 			opts.Normalize()
 
 			seed := opts.URL
@@ -127,19 +132,30 @@ func newDiscoverCmd() *cobra.Command {
 			}
 			defer client.CloseIdleConnections()
 
-			tgt, err := target.New(seed, client, rootLog)
+			reconLog := rootLog
+			if progress.Enabled(opts.Progress, os.Stderr) && !verbose && !debugFlag {
+				reconLog = slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelWarn}))
+			}
+			tgt, err := target.New(seed, client, reconLog)
 			if err != nil {
 				return err
 			}
+			tracker := progress.New(os.Stderr, opts.Progress)
+			tgt.SetProgress(tracker)
 			ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 			defer cancel()
 			if err := target.Discover(ctx, tgt, &opts); err != nil {
+				tracker.Close()
 				return err
 			}
 			report, err := recon.Gather(ctx, tgt, &opts)
 			if err != nil {
+				tracker.Close()
 				return err
 			}
+			tracker.Logf("Recon: %d realm(s), %d client(s), version=%s",
+				len(report.Realms), totalReconClients(report), displayVersionForLog(report.Version))
+			tracker.Close()
 
 			if strings.TrimSpace(flags.output) != "" {
 				if err := writeReconJSON(flags.output, report); err != nil {
@@ -178,8 +194,24 @@ func newDiscoverCmd() *cobra.Command {
 	cmd.Flags().IntVar(&flags.timeout, "timeout", 0, "per-request timeout in seconds")
 	cmd.Flags().Float64Var(&flags.rateLimit, "rate-limit", 0, "max HTTP requests per second")
 	cmd.Flags().StringVar(&flags.color, "color", "", "console color: auto, always, never")
+	cmd.Flags().StringVar(&flags.progressMode, "progress", "", "live progress output: auto, always, never")
 	cmd.Flags().IntVar(&flags.maxClients, "max-clients", 0, "maximum clients to print in the console table (0 = all)")
 	return cmd
+}
+
+func totalReconClients(report *recon.Report) int {
+	total := 0
+	for _, realm := range report.Realms {
+		total += len(realm.Clients)
+	}
+	return total
+}
+
+func displayVersionForLog(version string) string {
+	if version == "" {
+		return "unknown"
+	}
+	return version
 }
 
 func writeReconJSON(path string, report *recon.Report) error {

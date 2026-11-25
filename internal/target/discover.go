@@ -8,6 +8,7 @@ import (
 	"os"
 	"strings"
 	"sync"
+	"sync/atomic"
 
 	"github.com/hakanyavuz/keyclohack/internal/config"
 	"github.com/hakanyavuz/keyclohack/internal/httpclient"
@@ -60,9 +61,23 @@ func Discover(ctx context.Context, t *Target, opts *config.Options) error {
 		d := config.Default()
 		opts = &d
 	}
+	tracker := t.Progress()
+	if tracker != nil {
+		tracker.StartPhase("Keycloak discovery", 0)
+		tracker.SetDetail("probing discovery endpoints, redirects and the SPA bundle")
+	}
 	base, prefix, locatedRealm, cfg, serverHeader, err := discoverBase(ctx, t, opts)
 	if err != nil {
+		if tracker != nil {
+			tracker.Logf("Discovery failed: %v", err)
+			tracker.EndPhase()
+		}
 		return err
+	}
+	if tracker != nil {
+		tracker.SetDetail("base=%s | realm=%s", base, locatedRealm)
+		tracker.Logf("Keycloak found: base=%s realm=%s", base, locatedRealm)
+		tracker.EndPhase()
 	}
 	t.BaseURL = base
 	t.AuthPrefix = prefix
@@ -79,7 +94,25 @@ func Discover(ctx context.Context, t *Target, opts *config.Options) error {
 	}
 
 	// Realm enumeration.
-	hits := probeRealms(ctx, t, realmCandidates(t, opts, locatedRealm))
+	realmCandidateList := realmCandidates(t, opts, locatedRealm)
+	var foundRealms atomic.Int64
+	if tracker != nil {
+		tracker.StartPhase("Realm enumeration", len(realmCandidateList))
+		tracker.SetDetail("checking %d candidate realms", len(realmCandidateList))
+	}
+	hits := probeRealms(ctx, t, realmCandidateList, func(realm string, found bool) {
+		if found {
+			foundRealms.Add(1)
+		}
+		if tracker != nil {
+			tracker.Advance(1)
+			tracker.SetDetail("found: %d | last: %s", foundRealms.Load(), realm)
+		}
+	})
+	if tracker != nil {
+		tracker.Logf("Realms discovered: %v", t.Realms)
+		tracker.EndPhase()
+	}
 	for _, hit := range hits {
 		if hit.cfg != nil {
 			t.AddRealm(hit.realm)
@@ -105,6 +138,15 @@ func Discover(ctx context.Context, t *Target, opts *config.Options) error {
 
 	enumerateClients(ctx, t, opts)
 	detectVersion(ctx, t, opts)
+	if tracker != nil {
+		if version := t.VersionString(); version != "" {
+			tracker.Logf("Version: %s (%s)", version, t.VersionSource)
+		} else if t.VersionHint != "" {
+			tracker.Logf("Version: not disclosed (%s)", t.VersionHint)
+		} else {
+			tracker.Logf("Version: not disclosed")
+		}
+	}
 	t.Log.Info("discovery complete",
 		"base", t.BaseURL, "realm", t.Realm, "realms", t.Realms,
 		"clients", t.Clients, "version", t.VersionString(), "authenticated", t.Authenticated)
@@ -208,7 +250,7 @@ type realmHit struct {
 	err   error
 }
 
-func probeRealms(ctx context.Context, t *Target, candidates []string) []realmHit {
+func probeRealms(ctx context.Context, t *Target, candidates []string, onResult func(realm string, found bool)) []realmHit {
 	const workers = 8
 	hits := make([]realmHit, len(candidates))
 	sem := make(chan struct{}, workers)
@@ -220,20 +262,19 @@ func probeRealms(ctx context.Context, t *Target, candidates []string) []realmHit
 			sem <- struct{}{}
 			defer func() { <-sem }()
 			body, _, status, err := fetchWellKnown(ctx, t, t.BaseURL, realm)
-			if err != nil {
+			found := false
+			if err == nil && status == 200 {
+				if cfg := parseOIDC(body); cfg != nil && cfg.Issuer != "" {
+					hits[i] = realmHit{realm: realm, cfg: cfg}
+					found = true
+				}
+			}
+			if !found {
 				hits[i] = realmHit{realm: realm, err: err}
-				return
 			}
-			if status != 200 {
-				hits[i] = realmHit{realm: realm}
-				return
+			if onResult != nil {
+				onResult(realm, found)
 			}
-			cfg := parseOIDC(body)
-			if cfg == nil || cfg.Issuer == "" {
-				hits[i] = realmHit{realm: realm}
-				return
-			}
-			hits[i] = realmHit{realm: realm, cfg: cfg}
 		}(i, realm)
 	}
 	wg.Wait()

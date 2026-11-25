@@ -15,6 +15,7 @@ import (
 	"github.com/hakanyavuz/keyclohack/internal/config"
 	"github.com/hakanyavuz/keyclohack/internal/httpclient"
 	"github.com/hakanyavuz/keyclohack/internal/module"
+	"github.com/hakanyavuz/keyclohack/internal/progress"
 )
 
 // Non-destructive safety tunables. Every retry is bounded and every wait is
@@ -80,6 +81,7 @@ type prober struct {
 	bulkFailures        int
 
 	notesSeen map[string]struct{}
+	progress  *progress.Tracker
 }
 
 // probe performs one direct-grant request, including bounded retries for
@@ -98,6 +100,11 @@ func (p *prober) probe(clientID, username, password string) (*probeOutcome, erro
 			return nil, err
 		}
 		p.attempts++
+		if p.progress != nil {
+			p.progress.SetDetail("client=%s user=%s attempt=%d/%d remaining=%d",
+				clientID, username, p.attempts, p.maxAttempts, p.maxAttempts-p.attempts)
+			p.progress.Advance(1)
+		}
 
 		form := url.Values{}
 		form.Set("grant_type", "password")
