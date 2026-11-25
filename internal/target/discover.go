@@ -119,15 +119,17 @@ func Discover(ctx context.Context, t *Target, opts *config.Options) error {
 			tracker.SetDetail("found: %d | last: %s", foundRealms.Load(), realm)
 		}
 	})
-	if tracker != nil {
-		tracker.Logf("Realms discovered: %v", t.Realms)
-		tracker.EndPhase()
-	}
 	for _, hit := range hits {
 		if hit.cfg != nil {
 			t.AddRealm(hit.realm)
 			t.SetDiscovery(hit.realm, hit.cfg)
 		}
+	}
+	if tracker != nil {
+		// Log after merging the hits; logging before AddRealm historically
+		// showed only the seed realm even when enumeration found more.
+		tracker.Logf("Realms discovered: %v", t.Realms)
+		tracker.EndPhase()
 	}
 	if t.Discovery(t.Realm) == nil && locatedRealm != "" && t.Discovery(locatedRealm) != nil {
 		t.Realm = locatedRealm

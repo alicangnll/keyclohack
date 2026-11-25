@@ -115,6 +115,17 @@ func Run(ctx context.Context, tc *module.Context, opts config.BruteOptions) (*Re
 	if err != nil {
 		return res, err
 	}
+	// When no explicit --brute-users/--brute-user-wordlist was supplied, use an
+	// available admin token to enumerate the realm's real users in addition to
+	// the embedded wordlist. Without a token the directory cannot be read; the
+	// wordlist remains the candidate set.
+	explicitUsers := len(cleanWordlist(opts.Users, true)) > 0 || strings.TrimSpace(opts.UserWordlist) != ""
+	if !explicitUsers && strings.TrimSpace(tc.Target.AdminToken) != "" {
+		if discovered := discoverRealmUsernames(ctx, tc, realm); len(discovered) > 0 {
+			users = mergeUsers(users, discovered)
+			res.Notes = append(res.Notes, fmt.Sprintf("realm %s: added %d admin-discovered users to the brute candidate list", realm, len(discovered)))
+		}
+	}
 	clients := resolveClients(opts, tc.Target)
 
 	log := tc.Log
@@ -156,7 +167,7 @@ func Run(ctx context.Context, tc *module.Context, opts config.BruteOptions) (*Re
 		if possible > 0 && possible < total {
 			total = possible
 		}
-		p.progress.StartPhase("Credential brute force", total)
+		p.progress.StartPhase("Credential brute force ("+realm+")", total)
 		p.progress.SetDetail("realm=%s mode=%s clients=%d users=%d passwords=%d possible=%d budget=%d",
 			realm, mode, len(clients), len(users), len(passwords), possible, p.maxAttempts)
 	}

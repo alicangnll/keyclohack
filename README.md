@@ -341,6 +341,17 @@ keyclohack scan -u https://sso.example.com --brute --brute-mode browser \
   --brute-users admin --brute-passwords 'admin,Password1'
 ~~~
 
+- Default scope is **all discovered realms**; use `--brute-realm` to restrict to
+  one. Each realm gets its own attempt budget and progress phase.
+- User candidates: explicit `--brute-users` / `--brute-user-wordlist` are used
+  verbatim (all of them). Without an explicit list, the embedded 25-user
+  wordlist is used; if an admin token is available, enabled non-service-account
+  users from that realm's Admin API are appended too (up to 2,000), so a real
+  user directory is covered. Without an admin token the directory cannot be
+  listed and only the wordlist is authoritative.
+- Client candidates stay conservative by default (`admin-cli`, `account`,
+  `security-admin-console`); add others such as `dqa-ui` with
+  `--brute-client-ids`.
 - Modes: `combo` (users x passwords), `spray` (one password across users),
   `user-enum` (compare error signatures, tentative results only) and
   `browser` (authorization endpoint -> `kc-form-login` POST -> 302; credentials
@@ -349,8 +360,10 @@ keyclohack scan -u https://sso.example.com --brute --brute-mode browser \
   not fully set up") is reported as valid credentials rather than discarded.
 - Embedded wordlists: 25 usernames / 30 passwords; override with `--brute-users`,
   `--brute-passwords` or wordlist files. Repo copies live in `wordlists/`.
-- Stops on success (unless `--brute-continue`), honours `429 Retry-After`, detects
-  account lockout messages and aborts when configured, and caps attempts.
+- Within a realm, stops on success (unless `--brute-continue`), honours
+  `429 Retry-After`, detects account lockout messages and aborts when
+  configured, and caps attempts. `--brute-max-attempts` applies **per realm**
+  (default 60); raise it for deeper coverage of large user/password lists.
 - A recovered admin token is reused to read `/admin/serverinfo`, which unlocks the exact
   version and the version-based CVE audit.
 

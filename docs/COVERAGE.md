@@ -16,8 +16,10 @@ Module kinds:
 All vulnerability/configuration checks are non-destructive: no users, clients or
 realms are created, no email is sent and no data is modified (the SAML audit sends
 no SAML messages). Credential brute force is off by default; when enabled it does
-submit credentials (`--brute`, opt-in and rate-limited) and the browser flow only
-renders/submits the normal login form. Modules that could change state are marked
+submit credentials (`--brute`, opt-in and rate-limited), runs against every
+discovered realm (or one with `--brute-realm`), and uses the configured user
+list plus, when an admin token is available, enabled realm users from the Admin
+API. The browser flow only renders/submits the normal login form. Modules that could change state are marked
 `unsafe` and skipped unless `--unsafe` is given; no bundled module currently needs
 that flag.
 
@@ -222,7 +224,7 @@ ProjectDiscovery Keycloak nuclei templates (saved under
 
 | Area | Added in v1.8.0 | Source |
 |------|-----------------|--------|
-| Browser login flow credential testing | `--brute-mode browser` (kc-form-login -> POST -> 302), required-action detection, lockout handling | kcbrute, neuronaddict |
+| Browser login flow credential testing | `--brute-mode browser` (kc-form-login -> POST -> 302), required-action detection, lockout handling; all discovered realms by default | kcbrute, neuronaddict |
 | ROPC pending required action | `invalid_grant` + "Account is not fully set up" reported as valid credential | keyclaw, kcbrute |
 | Authenticated configuration audit | realm brute-force/SSL/password policy; client redirect/web-origin/grant/PKCE/scope/logout/SAML hardening; simple client-policy coverage downgrade | Phase Two client checker |
 | SAML metadata audit | public IdP/SP descriptor: certificate expiry, SHA-1, HTTP SSO/ACS/SLO, signing requirements | foxcornlab SAML scanner + Phase Two |

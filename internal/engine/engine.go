@@ -274,36 +274,70 @@ func (e *Engine) runBrute(ctx context.Context, t *target.Target, tc *module.Cont
 		run.Duration = time.Since(start)
 		report.Modules = append(report.Modules, run)
 	}()
-	e.log.Info("starting brute force", "mode", e.opts.Brute.Mode, "realm", t.Realm)
-	res, err := brute.Run(ctx, tc, e.opts.Brute)
-	if err != nil {
-		run.Error = err.Error()
-		report.Errors = append(report.Errors, "brute: "+err.Error())
-		return
+
+	realms := t.RealmsOrPrimary()
+	if configured := strings.TrimSpace(e.opts.Brute.Realm); configured != "" {
+		realms = []string{configured}
 	}
-	if res == nil {
-		run.Skipped = "no result"
-		return
+	if len(realms) == 0 {
+		realms = []string{t.Realm}
 	}
-	if len(res.Notes) > 0 {
-		e.log.Debug("brute force notes", "notes", strings.Join(res.Notes, " | "))
-		if res.Finding == nil {
-			run.Skipped = strings.Join(res.Notes, "; ")
+	e.log.Info("starting brute force", "mode", e.opts.Brute.Mode, "realms", realms)
+
+	var findings []*model.Finding
+	var notes []string
+	var errs []string
+	totalAttempts := 0
+	tokenAcquired := false
+	for _, realm := range realms {
+		if ctx.Err() != nil {
+			errs = append(errs, fmt.Sprintf("%s: %v", realm, ctx.Err()))
+			break
+		}
+		opts := e.opts.Brute
+		opts.Realm = realm
+		res, err := brute.Run(ctx, tc, opts)
+		if err != nil {
+			errs = append(errs, fmt.Sprintf("%s: %v", realm, err))
+			e.log.Debug("brute force realm failed", "realm", realm, "error", err)
+			continue
+		}
+		if res == nil {
+			continue
+		}
+		totalAttempts += res.Attempts
+		for _, note := range res.Notes {
+			notes = append(notes, realm+": "+note)
+		}
+		if res.Finding != nil {
+			findings = append(findings, res.Finding)
+			run.Findings++
+		}
+		if res.Success && res.AccessToken != "" && !tokenAcquired {
+			t.AdminToken = res.AccessToken
+			t.Authenticated = true
+			tokenAcquired = true
+			if _, serr := t.ProbeServerInfo(ctx); serr != nil {
+				e.log.Debug("brute token cannot read serverinfo", "error", serr)
+			} else {
+				e.log.Info("exact Keycloak version recovered with brute-forced credentials", "version", t.VersionString())
+			}
 		}
 	}
-	if res.Finding != nil {
-		report.Findings = append(report.Findings, res.Finding)
-		run.Findings = 1
-	}
-	if res.Success && res.AccessToken != "" {
-		t.AdminToken = res.AccessToken
-		t.Authenticated = true
-		if _, serr := t.ProbeServerInfo(ctx); serr != nil {
-			e.log.Debug("brute token cannot read serverinfo", "error", serr)
-		} else {
-			e.log.Info("exact Keycloak version recovered with brute-forced credentials", "version", t.VersionString())
+	report.Findings = append(report.Findings, findings...)
+	if len(errs) > 0 {
+		run.Error = strings.Join(errs, "; ")
+		for _, item := range errs {
+			report.Errors = append(report.Errors, "brute: "+item)
 		}
 	}
+	if len(notes) > 0 {
+		e.log.Debug("brute force notes", "notes", strings.Join(notes, " | "))
+		if run.Findings == 0 {
+			run.Skipped = strings.Join(notes, "; ")
+		}
+	}
+	e.log.Info("brute force finished", "realms", len(realms), "attempts", totalAttempts, "successes", len(findings))
 }
 
 // filterFindingsBySeverity drops findings whose severity is not selected.

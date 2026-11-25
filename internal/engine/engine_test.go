@@ -68,6 +68,18 @@ func TestScanMockKeycloak(t *testing.T) {
 	if !strings.Contains(strings.Join(rep.Target.Realms, ","), "demo") {
 		t.Fatalf("realms = %v", rep.Target.Realms)
 	}
+	if len(rep.Target.Realms) != 2 {
+		t.Fatalf("expected both mock realms in target, got %v", rep.Target.Realms)
+	}
+	bruteFindings := 0
+	for _, f := range rep.Findings {
+		if f.Module == "core-brute" {
+			bruteFindings++
+		}
+	}
+	if bruteFindings != 2 {
+		t.Fatalf("expected brute force to run in both realms (2 findings), got %d", bruteFindings)
+	}
 	ids := map[string]bool{}
 	for _, f := range rep.Findings {
 		ids[f.Module] = true
