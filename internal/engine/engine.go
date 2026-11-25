@@ -150,6 +150,7 @@ func (e *Engine) Scan(ctx context.Context, rawURL string) (*model.Report, error)
 	}
 	report.Findings = e.filterFindingsBySeverity(report.Findings)
 	report.Findings = dropSupersededVersionFindings(report.Findings)
+	report.Findings = mergeRealmFindings(report.Findings)
 	sort.Slice(report.Modules, func(i, j int) bool { return report.Modules[i].ID < report.Modules[j].ID })
 	report.Target = t.Info()
 	report.FinishedAt = time.Now()

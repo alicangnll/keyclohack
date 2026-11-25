@@ -446,6 +446,25 @@ realm.
 keyclohack scan -u https://sso.example.com --realm lab --self
 ~~~
 
+## Cross-realm finding deduplication
+
+The same finding observed in multiple realms is reported once. The finding keeps
+every affected realm and templates the realm path as `<REALM>`:
+
+~~~text
+LOW 13. PKCE plain code-challenge method is advertised
+     Module:      core-oidc-discovery-audit
+     Confidence:  certain
+     Realm:       dokuzeylul,master
+     Endpoint:    https://sso.example.com/realms/<REALM>/.well-known/openid-configuration
+     Evidence:    code_challenge_methods_supported=plain,S256
+~~~
+
+Findings are merged only when module, name, severity, confidence, remediation,
+references, normalized evidence and normalized endpoint match. Different
+evidence or a different endpoint keeps separate findings; the original
+per-realm evidence is not discarded by the check itself.
+
 ## Reports
 
 Every non-console format is written to the output directory (`reports/` by default) with
