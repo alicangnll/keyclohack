@@ -46,16 +46,17 @@ that flag.
 | `core-cve-2026-117691` | critical | CVE-2026-117691 SAML HTTP-Redirect signature bypass | version-gated; SAML usage confirmed via admin API before a critical claim |
 | `core-cve-2018-14655` | medium | CVE-2018-14655 legacy form_post state XSS | active with strict executable-reflection check |
 
-### 1.2 Native core checks (13)
+### 1.2 Native core checks (16)
 
 `core-keycloak-detected`, `core-oidc-discovery`, `core-client-enumeration`,
 `core-version-fingerprint`, `core-admin-console-reachable`, `core-open-registration`,
 `core-forgot-password-enabled`, `core-direct-grant-enabled`,
 `core-security-headers`, `core-cve-database`, `core-spa-keycloak-config`,
-`core-authenticated-config-audit` (admin token only; read-only) and
-`core-saml-metadata-audit` (public IdP/SP descriptor).
+`core-authenticated-config-audit` (admin token only; read-only),
+`core-saml-metadata-audit` (public IdP/SP descriptor), `core-oidc-discovery-audit`,
+`core-jwks-audit` and `core-jwt-signature-selftest` (token-gated, read-only).
 
-### 1.3 Declarative YAML modules (16)
+### 1.3 Declarative YAML modules (17)
 
 | Module id | Severity | Fires on a default healthy instance | Purpose |
 |-----------|----------|-------------------------------------|---------|
@@ -75,6 +76,7 @@ that flag.
 | `keycloak-json-file-exposure` | low | no (404) | exposed keycloak.json adapter configuration |
 | `keycloak-admin-console-config-disclosure` | low | no (404) | admin console configuration disclosure |
 | `keycloak-oidc-unsigned-alg-none` | medium | no | discovery advertises unsigned (alg=none) ID tokens |
+| `keycloak-admin-console-config-secret-leak` | critical | no | unauthenticated console config exposes a client secret (issue #45728) |
 
 The eight modules that fire on a healthy default installation are deliberately
 informational exposure/fingerprint observations, worded that way in their
@@ -228,10 +230,28 @@ ProjectDiscovery Keycloak nuclei templates (saved under
 | Unauthenticated exact version | theme `resources/<version>/` fingerprint from `/welcome`, `/` and login page — best effort: some builds use a resource hash instead of the version (verified on 26.3.1 dev), never overrides authenticated serverinfo | foxcornlab SAML scanner |
 | Legacy/nuclei checks | CVE-2024-8883, CVE-2020-27838, CVE-2018-14655, exposed keycloak.json, admin console config disclosure, OIDC alg=none advertising | nuclei-templates, neuronaddict |
 | Recon wordlist | realm list expanded from 23 to 82 names | KeySniper |
+| JWT/OIDC/key auditing | OIDC discovery hardening, JWKS key hygiene, JWT none/algorithm-confusion self-test, realm key/token lifecycle, CVE-2026-11800 IdP precondition, console-config secret leak | Phase Two OIDC Discovery Inspector/JWKS Verifier, Skycloak JWT research, Keycloak issues #45728/#49220, CVE-2026-11800 PoC |
 
 Not ported: password-changing takeover and post-ATO shell (KeySniper), anonymous
 DCR create/delete proof, SAML attack traffic, client-secret retrieval and local
 `kc.sh` execution; see the research reports for the safety rationale.
+
+## 3.2 JWT, OIDC and signing-key checks (v1.9.0)
+
+| Check | Module | What it catches |
+|-------|--------|-----------------|
+| OIDC discovery hardening | `core-oidc-discovery-audit` | issuer mismatch/HTTP issuer, missing/non-S256 PKCE, implicit response types, HMAC-only/none signing advertisements, plaintext endpoints/JWKS, request_uri registration, RFC 9207 issuer response |
+| JWKS key hygiene | `core-jwks-audit` | public `oct` keys, private key components, RSA < 2048 bits, expired/expiring x5c certs, missing/duplicate kid |
+| JWT validation self-test | `core-jwt-signature-selftest` | resource endpoint accepts `alg:none` or HS256 signed with the realm public key (requires the scanner's own token; read-only; tokens never stored) |
+| Realm JWT/key settings | `core-authenticated-config-audit` | symmetric/none default signature algorithm, weak/expired active realm key, long access/SSO/offline lifetimes, missing refresh-token rotation/reuse limits, CVE-2026-11800 IdP precondition |
+| Admin console secret leak | `keycloak-admin-console-config-secret-leak` (YAML) | unauthenticated `/admin/<realm>/console/config` returns a client secret (Keycloak issue #45728) |
+| Admin API client secret leak | `core-authenticated-config-audit` | client list response contains a raw `secret` (issue #49220) |
+| Existing unsigned-ID-token check | `keycloak-oidc-unsigned-alg-none` (YAML) | `id_token_signing_alg_values_supported` contains none |
+
+Sources and the full field checklist: [research/upstream/jwt-keys.md](../research/upstream/jwt-keys.md).
+Safety: discovery/JWKS checks are unauthenticated GETs; the JWT self-test only uses the
+scanner's own token against a read-only endpoint and reports only acceptance of a forged
+variant; no key extraction, no token minting for other users and no state changes.
 
 ## 4. Deliberately not implemented
 

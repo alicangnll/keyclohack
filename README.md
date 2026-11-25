@@ -17,7 +17,7 @@ embedded CVE database) instead of changing the scanner.
 
 ## Highlights
 
-- **Modular by design** — 46 built-in checks (30 native, 16 YAML), YAML modules loaded at startup, additional
+- **Modular by design** — 50 built-in checks (33 native, 17 YAML), YAML modules loaded at startup, additional
   module directories at runtime, plus an embedded CVE advisory database you can refresh
   with one script.
 - **Real CVE verification where it is safe** — e.g. CVE-2026-18963 (unauthenticated
@@ -34,7 +34,15 @@ embedded CVE database) instead of changing the scanner.
   brute-forced), reads the Admin REST API and audits realm/client hardening: redirect URI
   and web-origin hygiene, implicit/ROPC/device/CIBA/token-exchange grants, PKCE, scopes,
   logout and SAML signature settings, with realm client-policy coverage used to downgrade
-  already-enforced checks.
+  already-enforced checks. JWT/key checks include realm default signing algorithm, active
+  key size/expiry, token/session lifetimes, refresh-token rotation and unpinned
+  JWT-authorization-grant IdP assertions (CVE-2026-11800).
+- **JWT, OIDC and JWKS auditing** — discovery metadata (issuer, PKCE, implicit flow,
+  unsafe signing advertisements, plaintext endpoints, request_uri/issuer-response
+  hardening), public JWKS key hygiene (oct/private material, weak RSA, expired certs,
+  missing/duplicate kid) and a read-only **JWT signature self-test** with the scanner's
+  own token (alg=none and public-key-HS256 algorithm confusion). Debugged bug-bounty-style
+  leaks such as admin-console-config client secrets are covered by a critical YAML module.
 - **Keycloak-aware discovery** — context path (`/auth` or root), reverse-proxy prefixes
   (e.g. `/keycloak/auth`), realms, OIDC clients (including SPA client ids extracted from
   the front-end bundle), endpoints, UI theme/version fingerprints, login settings and
@@ -275,10 +283,33 @@ The database can be refreshed without touching code:
 python3 scripts/update-cve-db.py    # GHSA metadata + OSV version ranges -> internal/cvedb/cves.json
 ~~~
 
-Cheat-sheet and upstream-research CVEs with dedicated active checks: CVE-2026-18963,
+Cheat-sheet and upstream-research CVEs with dedicated checks: CVE-2026-18963,
 CVE-2020-10770, CVE-2020-27838, CVE-2021-20323, CVE-2022-4137, CVE-2023-6134,
-CVE-2023-6927, CVE-2023-0264, CVE-2024-3656, CVE-2024-8883, CVE-2018-14655 and
-CVE-2026-117691. See [docs/COVERAGE.md](docs/COVERAGE.md) for the full matrix.
+CVE-2023-6927, CVE-2023-0264, CVE-2024-3656, CVE-2024-8883, CVE-2018-14655,
+CVE-2026-117691 and CVE-2026-11800. See [docs/COVERAGE.md](docs/COVERAGE.md) for the full matrix.
+
+### JWT, OIDC and signing-key auditing
+
+- `core-oidc-discovery-audit` — issuer mismatch/HTTP issuer, missing or non-S256 PKCE,
+  implicit response types, HMAC-only ID token algorithms, `none` for request-object /
+  token-auth / userinfo signing, plaintext OIDC/JWKS endpoints, request_uri registration
+  and RFC 9207 issuer-in-response hardening.
+- `core-jwks-audit` — public JWKS must not contain `oct` keys or private components
+  (`d/p/q/...`); RSA < 2048 bits, expired/expiring x5c certificates and missing/duplicate
+  `kid` are reported.
+- `core-jwt-signature-selftest` — with a token the scanner already holds (supplied admin
+  credentials or brute-forced account), sends an `alg=none` token and an HS256 token
+  signed with the realm public key to a read-only endpoint (userinfo or `/admin/realms`).
+  It reports critical only if the server accepts a forged token; tokens are never stored.
+- Authenticated audit adds realm key/token settings: default signature algorithm, active
+  realm key size/expiry, access/SSO/offline lifetimes, refresh-token rotation/reuse and
+  CVE-2026-11800's unpinned JWT authorization-grant IdP configuration.
+- `keycloak-admin-console-config-secret-leak` — critical YAML check for Keycloak issue
+  #45728, where the unauthenticated admin console config exposes a client secret.
+
+Research notes and sources: [research/upstream/jwt-keys.md](research/upstream/jwt-keys.md).
+The Phase Two OIDC Discovery Inspector/JWKS Verifier and public bug-bounty writeups were
+used as the field checklist.
 
 ### Credential brute force
 
@@ -404,7 +435,9 @@ ProjectDiscovery Keycloak nuclei templates. Full feature matrices, licence
 constraints and gap analyses are kept in
 [research/upstream/batch-a.md](research/upstream/batch-a.md) and
 [research/upstream/batch-b.md](research/upstream/batch-b.md); fetched nuclei
-templates are under [research/upstream/nuclei/](research/upstream/nuclei/).
+templates are under [research/upstream/nuclei/](research/upstream/nuclei/). JWT/key and
+bug-bounty research notes are in
+[research/upstream/jwt-keys.md](research/upstream/jwt-keys.md).
 
 Deliberately **not** ported: KeySniper's password-changing takeover step and
 post-ATO shell, anonymous DCR create/delete proofs, SAML attack traffic

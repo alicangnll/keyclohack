@@ -13,6 +13,9 @@ func Modules() []module.Module {
 	out = append(out, configModules()...)
 	out = append(out, &adminConfigAudit{})
 	out = append(out, &samlMetadataAudit{})
+	out = append(out, &oidcDiscoveryAudit{})
+	out = append(out, &jwksAudit{})
+	out = append(out, &jwtSelfTest{})
 	out = append(out, &cveDatabase{})
 	out = append(out, vuln.Modules()...)
 	return out

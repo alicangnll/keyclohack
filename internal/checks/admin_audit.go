@@ -2,15 +2,19 @@ package checks
 
 import (
 	"context"
+	"crypto/x509"
 	"encoding/json"
+	"encoding/pem"
 	"net/url"
 	"regexp"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/hakanyavuz/keyclohack/internal/httpclient"
 	"github.com/hakanyavuz/keyclohack/internal/model"
 	"github.com/hakanyavuz/keyclohack/internal/module"
+	"github.com/hakanyavuz/keyclohack/internal/version"
 )
 
 // adminConfigAudit inspects realm and client settings through the Keycloak
@@ -32,12 +36,19 @@ func (m *adminConfigAudit) Info() module.Info {
 }
 
 type adminRealmConfig struct {
-	Realm               string          `json:"realm"`
-	BruteForceProtected bool            `json:"bruteForceProtected"`
-	SSLRequired         string          `json:"sslRequired"`
-	PasswordPolicy      string          `json:"passwordPolicy"`
-	ClientPolicies      json.RawMessage `json:"clientPolicies"`
-	ClientProfiles      json.RawMessage `json:"clientProfiles"`
+	Realm                            string          `json:"realm"`
+	BruteForceProtected              bool            `json:"bruteForceProtected"`
+	SSLRequired                      string          `json:"sslRequired"`
+	PasswordPolicy                   string          `json:"passwordPolicy"`
+	DefaultSignatureAlgorithm        string          `json:"defaultSignatureAlgorithm"`
+	AccessTokenLifespan              int             `json:"accessTokenLifespan"`
+	SSOSessionMaxLifespan            int             `json:"ssoSessionMaxLifespan"`
+	RevokeRefreshToken               bool            `json:"revokeRefreshToken"`
+	RefreshTokenMaxReuse             int             `json:"refreshTokenMaxReuse"`
+	OfflineSessionMaxLifespanEnabled bool            `json:"offlineSessionMaxLifespanEnabled"`
+	OfflineSessionMaxLifespan        int             `json:"offlineSessionMaxLifespan"`
+	ClientPolicies                   json.RawMessage `json:"clientPolicies"`
+	ClientProfiles                   json.RawMessage `json:"clientProfiles"`
 }
 
 type adminClient struct {
@@ -55,11 +66,11 @@ type adminClient struct {
 	WebOrigins                []string          `json:"webOrigins"`
 	DefaultClientScopes       []string          `json:"defaultClientScopes"`
 	Attributes                map[string]string `json:"attributes"`
+	Secret                    string            `json:"secret"`
 }
 
 var (
 	passwordLengthRe = regexp.MustCompile(`(?i)(?:^|\s)length((\d+))`)
-	executionRe      = regexp.MustCompile(`(?i)\b([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})\b`)
 )
 
 var defaultClients = map[string]bool{
@@ -122,6 +133,43 @@ func (m *adminConfigAudit) Run(ctx context.Context, tc *module.Context) ([]*mode
 				"passwordPolicy="+quoteOrEmpty(cfg.PasswordPolicy))
 		}
 
+		// JWT / token lifecycle hardening.
+		if alg := strings.TrimSpace(cfg.DefaultSignatureAlgorithm); alg != "" {
+			lowerAlg := strings.ToLower(alg)
+			if lowerAlg == "none" || strings.HasPrefix(lowerAlg, "hs") {
+				addRealm("jwt-symmetric-signing", "Realm default JWT signing algorithm is symmetric or none", model.High,
+					"Realm "+realm+" signs tokens with "+alg+"; symmetric algorithms make every verifier a potential forger and none disables signature validation entirely.",
+					"Use an asymmetric default signature algorithm such as RS256, PS256 or ES256 and rotate realm keys.", "defaultSignatureAlgorithm="+alg)
+			}
+		}
+		if cfg.AccessTokenLifespan > 3600 {
+			addRealm("jwt-long-access-token", "Access tokens live longer than one hour", model.Low,
+				"Realm "+realm+" issues access tokens valid for "+itoa(cfg.AccessTokenLifespan)+" seconds; long-lived bearer tokens enlarge the replay window.",
+				"Reduce access token lifespan (typically 300-900 seconds) and use refresh tokens.", "accessTokenLifespan="+itoa(cfg.AccessTokenLifespan))
+		}
+		if cfg.SSOSessionMaxLifespan > 36000 {
+			addRealm("jwt-long-sso-session", "SSO sessions live longer than ten hours", model.Low,
+				"Realm "+realm+" allows SSO sessions of "+itoa(cfg.SSOSessionMaxLifespan)+" seconds, keeping stolen browser sessions alive for a long time.",
+				"Shorten SSO session idle/max lifespans.", "ssoSessionMaxLifespan="+itoa(cfg.SSOSessionMaxLifespan))
+		}
+		if !cfg.RevokeRefreshToken {
+			addRealm("jwt-refresh-not-rotated", "Refresh token rotation is not enforced", model.Low,
+				"Realm "+realm+" has revokeRefreshToken=false, so refresh tokens can be replayed after rotation and stolen refresh tokens remain useful.",
+				"Enable Revoke Refresh Token and set refreshTokenMaxReuse=0.", "revokeRefreshToken=false")
+		}
+		if cfg.RefreshTokenMaxReuse > 1 {
+			addRealm("jwt-refresh-reuse", "Refresh tokens may be reused more than once", model.Low,
+				"Realm "+realm+" allows a refresh token to be used "+itoa(cfg.RefreshTokenMaxReuse)+" times, weakening rotation-based theft detection.",
+				"Set Refresh Token Max Reuse to 0.", "refreshTokenMaxReuse="+itoa(cfg.RefreshTokenMaxReuse))
+		}
+		if cfg.OfflineSessionMaxLifespanEnabled && cfg.OfflineSessionMaxLifespan > 30*24*3600 {
+			addRealm("jwt-long-offline", "Offline sessions are valid for more than 30 days", model.Low,
+				"Realm "+realm+" enables offline sessions with a lifespan of "+itoa(cfg.OfflineSessionMaxLifespan)+" seconds; offline tokens remain valid without user presence.",
+				"Reduce offline session max lifespan and require consent for offline access.", "offlineSessionMaxLifespan="+itoa(cfg.OfflineSessionMaxLifespan))
+		}
+		m.auditRealmKeys(ctx, tc, token, realm, realmURL, &findings)
+		m.auditIdentityProviders(ctx, tc, token, realm, realmURL, &findings)
+
 		clientsURL := realmURL + "/clients?first=0&max=200"
 		var clients []adminClient
 		if rawClients, ok := m.getRaw(ctx, tc, token, clientsURL); ok {
@@ -137,6 +185,14 @@ func (m *adminConfigAudit) Run(ctx context.Context, tc *module.Context) ([]*mode
 				"Verify admin permissions and API reachability; re-run with a valid admin token.", "clients endpoint GET did not return 200")
 		}
 		for _, client := range clients {
+			if strings.TrimSpace(client.Secret) != "" {
+				f := m.finding(tc, "client-secret-leak-"+realm+"-"+client.ClientID,
+					"Admin API returns raw client secret for client "+client.ClientID, model.High,
+					"The client list endpoint returned a raw client secret. Keycloak issue #49220: any admin with view-clients can read secrets for all confidential clients, enabling impersonation via client_credentials.",
+					"Upgrade to a Keycloak release that strips secrets from client GET responses, restrict view-clients to trusted admins and rotate exposed client secrets.",
+					realm, clientsURL+"&clientId="+url.QueryEscape(client.ClientID), "client representation contains a non-empty secret")
+				findings = append(findings, f)
+			}
 			m.auditClient(tc, realm, clientsURL, client, coverage, &findings)
 			if len(findings) > 120 {
 				return findings, nil
@@ -523,3 +579,103 @@ func quoteOrEmpty(s string) string {
 	}
 	return s
 }
+
+var cve202611800Fix = version.MustParse("26.6.4")
+
+type adminRealmKey struct {
+	ProviderID  string `json:"providerId"`
+	Algorithm   string `json:"algorithm"`
+	Size        int    `json:"size"`
+	Active      bool   `json:"active"`
+	Kid         string `json:"kid"`
+	Certificate string `json:"certificate"`
+}
+
+func (m *adminConfigAudit) auditRealmKeys(ctx context.Context, tc *module.Context, token, realm, realmURL string, findings *[]*model.Finding) {
+	keysURL := realmURL + "/keys"
+	var doc struct {
+		Keys []adminRealmKey `json:"keys"`
+	}
+	raw, ok := m.getRaw(ctx, tc, token, keysURL)
+	if !ok || json.Unmarshal(raw, &doc) != nil {
+		return
+	}
+	add := func(suffix, name string, severity model.Severity, description, remediation, evidence string) {
+		*findings = append(*findings, m.finding(tc, suffix+"-"+realm, name, severity, description, remediation, realm, keysURL, evidence))
+	}
+	for _, key := range doc.Keys {
+		if !key.Active {
+			continue
+		}
+		provider := strings.ToLower(key.ProviderID)
+		algorithm := strings.ToUpper(strings.TrimSpace(key.Algorithm))
+		if strings.Contains(provider, "rsa") && key.Size > 0 && key.Size < 2048 {
+			add("jwt-weak-realm-key", "Active realm signing key is below 2048 bits", model.High,
+				"Realm "+realm+" has an active RSA key of "+itoa(key.Size)+" bits; short keys can be factored and used to forge tokens.",
+				"Generate a new RSA >= 2048-bit (or EC/EdDSA) realm key and make it active.", "provider="+key.ProviderID+" size="+itoa(key.Size))
+		}
+		if algorithm == "NONE" || strings.HasPrefix(algorithm, "HS") || (algorithm == "" && strings.Contains(provider, "hmac")) {
+			add("jwt-symmetric-realm-key", "Active realm signing key uses a symmetric/none algorithm", model.High,
+				"Realm "+realm+" has an active key with algorithm "+algorithm+"; symmetric or unsigned JWT signing allows verifiers to forge tokens.",
+				"Use an asymmetric signing algorithm and rotate the affected key.", "provider="+key.ProviderID+" algorithm="+algorithm)
+		}
+		if key.Certificate != "" {
+			if block, _ := pem.Decode([]byte(key.Certificate)); block != nil {
+				if cert, err := x509.ParseCertificate(block.Bytes); err == nil && time.Now().After(cert.NotAfter) {
+					add("jwt-expired-realm-key", "Active realm signing certificate is expired", model.Medium,
+						"An expired active realm key causes validation failures or encourages clients to disable checks.",
+						"Rotate the realm key before expiry.", "kid="+key.Kid+" expired="+cert.NotAfter.Format(time.RFC3339))
+				}
+			}
+		}
+	}
+}
+
+func (m *adminConfigAudit) auditIdentityProviders(ctx context.Context, tc *module.Context, token, realm, realmURL string, findings *[]*model.Finding) {
+	idpURL := realmURL + "/identity-provider/instances"
+	resp, err := tc.HTTP.Get(ctx, idpURL,
+		httpclient.WithNoCache(),
+		httpclient.WithFollowRedirects(false),
+		httpclient.WithHeader("Authorization", "Bearer "+token),
+		httpclient.WithHeader("Accept", "application/json"))
+	if err != nil || resp == nil || resp.Status != 200 {
+		return
+	}
+	var instances []struct {
+		Alias      string            `json:"alias"`
+		ProviderID string            `json:"providerId"`
+		Config     map[string]string `json:"config"`
+	}
+	if json.Unmarshal(resp.Body, &instances) != nil {
+		return
+	}
+	for _, idp := range instances {
+		useJwks := strings.EqualFold(strings.TrimSpace(idp.Config["useJwksUrl"]), "true")
+		hardcodedKey := strings.TrimSpace(idp.Config["publicKeySignatureVerifier"]) != ""
+		pinnedAlg := strings.TrimSpace(idp.Config["jwtAuthorizationGrantAssertionSignatureAlg"]) != ""
+		if useJwks || !hardcodedKey || pinnedAlg {
+			continue
+		}
+		severity := model.High
+		confidence := model.Certain
+		if tc.Target.Version != nil {
+			if tc.Target.Version.GreaterOrEqual(cve202611800Fix) {
+				continue // fixed release rejects symmetric algorithms even when unpinned
+			}
+		} else {
+			severity = model.Medium
+			confidence = model.Tentative
+		}
+		f := m.finding(tc, "jwt-bearer-alg-confusion-"+realm+"-"+idp.Alias,
+			"JWT authorization-grant assertion algorithm is not pinned on IdP "+idp.Alias, severity,
+			"Identity provider "+idp.Alias+" (realm "+realm+") uses a hardcoded public key (useJwksUrl=false) without jwtAuthorizationGrantAssertionSignatureAlg. On affected Keycloak versions a client can sign an assertion with HS256 using the public key bytes (CVE-2026-11800).",
+			"Upgrade to Keycloak 26.6.4+ or pin jwtAuthorizationGrantAssertionSignatureAlg=RS256 and review the IdP public key configuration.",
+			realm, idpURL, "useJwksUrl=false publicKeySignatureVerifier set jwtAuthorizationGrantAssertionSignatureAlg empty")
+		f.Confidence = confidence
+		f.CVEs = []string{"CVE-2026-11800"}
+		f.CVSS = 8.1
+		*findings = append(*findings, f)
+	}
+}
+
+func itoa(n int) string { return strconv.Itoa(n) }

@@ -147,3 +147,13 @@ func TestCVE2026117691Range(t *testing.T) {
 		}
 	}
 }
+
+func TestCVE202611800Range(t *testing.T) {
+	advisory := lookup(t, "CVE-2026-11800")
+	cases := map[string]bool{"26.6.0": true, "26.6.3": true, "26.6.4": false, "26.7.0": false, "26.5.9": true}
+	for raw, want := range cases {
+		if got := advisory.Affected(version.MustParse(raw)); got != want {
+			t.Fatalf("Affected(%s) = %v, want %v (ranges=%v)", raw, got, want, advisory.ParsedRanges())
+		}
+	}
+}
