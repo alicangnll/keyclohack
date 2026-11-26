@@ -652,6 +652,26 @@ python3 scripts/render-cve-matrix-html.py. The table is advisory coverage:
 dedicated active checks exist only where verification is safe; every DB row is
 still correlated by the version-based CVE module. The CVE-2026-1529 and CVE-2026-18963 lab verifications are in [research/cve/cve-2026-1529-lab.md](research/cve/cve-2026-1529-lab.md) and [research/cve/cve-2026-18963-lab.md](research/cve/cve-2026-18963-lab.md). Additional 2026 tactics include host-header reset-form poisoning, CVE-2024-11736 admin-URL placeholder auditing and Java4Shell runtime detection. No exploit traffic is sent to external targets.
 
+## Per-CVE test report
+
+Every matrix CVE has one row in the detailed test report:
+
+- [reports/cve-test-report.html](reports/cve-test-report.html) — filterable table
+- [reports/cve-test-report.md](reports/cve-test-report.md) — Markdown
+- [reports/cve-test-report.csv](reports/cve-test-report.csv) — spreadsheet
+- [reports/cve-test-report.json](reports/cve-test-report.json) — machine-readable
+
+Statuses distinguish real live results from static coverage:
+
+- `LIVE_19.0.3_PASS` — the CVE was actually emitted by a scanner against the local Keycloak 19.0.3 lab.
+- `LIVE_PLAYBOOK_PASS` — vulnerable/patched Docker pair was actually run.
+- `LIVE_PLAYBOOK_PARTIAL` — one side was run; the other side is explicitly not claimed.
+- `STATIC_ONLY` — playbook/range contract passed, but the Docker lab was not started live.
+- `NOT_REPRODUCIBLE` — the row has an explicit non-reproducible marker; no live claim.
+- `BLOCKED` — runtime/component fixture unavailable.
+
+The 19.0.3 audit found **212 expected / 212 observed** CVEs with **0 false positives and 0 false negatives** against the declared matrix/data. Live playbook pairs cover **11 pass / 1 partial**; the remaining **296 reproducible playbooks are not claimed as live**. Regenerate the per-CVE report with `python3 scripts/generate-cve-test-report.py`.
+
 ## Playbook test coverage
 
 Every CVE in the matrix has a folder:
