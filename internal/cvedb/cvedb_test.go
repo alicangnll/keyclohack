@@ -52,6 +52,16 @@ func TestAdvisoryMetadata(t *testing.T) {
 	}
 }
 
+func TestAdvisoryAccessMetadata(t *testing.T) {
+	a := lookup(t, "CVE-2023-6717")
+	if a.Auth != "admin" {
+		t.Fatalf("CVE-2023-6717 auth = %q, want admin", a.Auth)
+	}
+	if !strings.Contains(a.AuthNote, "administrator") {
+		t.Fatalf("CVE-2023-6717 auth note missing admin prerequisite: %q", a.AuthNote)
+	}
+}
+
 func TestAdvisoryAffected(t *testing.T) {
 	cases := []struct {
 		cve  string
@@ -81,6 +91,14 @@ func TestAdvisoryAffected(t *testing.T) {
 		{"CVE-2024-1132", "23.5.0", true},
 		{"CVE-2024-1132", "24.0.2", true},
 		{"CVE-2024-1132", "24.0.3", false},
+		// CVE-2023-6717 advisory explicitly lists all versions before 22.0.10,
+		// including 19.0.3, plus the 23.0.0-24.0.2 branch.
+		{"CVE-2023-6717", "19.0.3", true},
+		{"CVE-2023-6717", "22.0.9", true},
+		{"CVE-2023-6717", "22.0.10", false},
+		{"CVE-2023-6717", "23.0.0", true},
+		{"CVE-2023-6717", "24.0.2", true},
+		{"CVE-2023-6717", "24.0.3", false},
 		// Branch-aware: the first branch must not swallow pre-26 releases.
 		{"CVE-2025-14778", "19.0.3", false},
 		{"CVE-2025-14778", "25.0.0", false},

@@ -1281,8 +1281,8 @@
   "CVE-2023-6717": {
     "active_check": "",
     "active_modules": [],
-    "auth": "unauth",
-    "auth_note": "",
+    "auth": "admin",
+    "auth_note": "Requires a malicious realm administrator or a client with registration access to store a javascript: Assertion Consumer Service URL; the victim submits a SAML POST-binding form.",
     "exploitability": "version",
     "kev": false,
     "lab_verified": false,

@@ -693,13 +693,21 @@ func kcAuditClientHasErroneouslyConfiguredWildcardURI(export *Export, cfg *Confi
 			!kcClientHasStandardOrImplicitFlow(client) {
 			continue
 		}
+		var wildcardURIs []string
 		for _, redirect := range ResolvedRedirectURIs(client) {
 			if kcClientRedirectHasWildcardInDomain(redirect) {
-				out = append(out, kcClientAuditorClientHasErroneouslyConfiguredWildcardURI.finding(client, map[string]any{
-					"redirect_uri":  redirect,
-					"public_client": IsPublicClient(client),
-				}))
+				wildcardURIs = append(wildcardURIs, redirect)
 			}
+		}
+		if len(wildcardURIs) > 0 {
+			details := map[string]any{
+				"redirect_uris": wildcardURIs,
+				"public_client": IsPublicClient(client),
+			}
+			if len(wildcardURIs) == 1 {
+				details["redirect_uri"] = wildcardURIs[0]
+			}
+			out = append(out, kcClientAuditorClientHasErroneouslyConfiguredWildcardURI.finding(client, details))
 		}
 	}
 	return out
@@ -883,16 +891,24 @@ func kcAuditClientShouldNotUseWildcardRedirectURI(export *Export, cfg *Config) [
 			!kcClientHasStandardOrImplicitFlow(client) {
 			continue
 		}
+		var wildcardURIs []string
 		for _, redirect := range ResolvedRedirectURIs(client) {
 			if kcClientRedirectIsGlobalWildcard(redirect) {
 				continue
 			}
 			if strings.HasSuffix(redirect, "*") {
-				out = append(out, kcClientAuditorClientShouldNotUseWildcardRedirectURI.finding(client, map[string]any{
-					"redirect_uri":  redirect,
-					"public_client": IsPublicClient(client),
-				}))
+				wildcardURIs = append(wildcardURIs, redirect)
 			}
+		}
+		if len(wildcardURIs) > 0 {
+			details := map[string]any{
+				"redirect_uris": wildcardURIs,
+				"public_client": IsPublicClient(client),
+			}
+			if len(wildcardURIs) == 1 {
+				details["redirect_uri"] = wildcardURIs[0]
+			}
+			out = append(out, kcClientAuditorClientShouldNotUseWildcardRedirectURI.finding(client, details))
 		}
 	}
 	return out
@@ -1156,12 +1172,18 @@ func kcAuditSamlClientHasErroneouslyConfiguredWildcardURI(export *Export, cfg *C
 		if !IsSAMLClient(export, client) {
 			continue
 		}
+		var wildcardURIs []string
 		for _, uri := range ResolvedRedirectURIs(client) {
 			if kcClientRedirectHasWildcardInDomain(uri) {
-				out = append(out, kcClientAuditorSamlClientHasErroneouslyConfiguredWildcardURI.finding(client, map[string]any{
-					"redirect_uri": uri,
-				}))
+				wildcardURIs = append(wildcardURIs, uri)
 			}
+		}
+		if len(wildcardURIs) > 0 {
+			details := map[string]any{"redirect_uris": wildcardURIs}
+			if len(wildcardURIs) == 1 {
+				details["redirect_uri"] = wildcardURIs[0]
+			}
+			out = append(out, kcClientAuditorSamlClientHasErroneouslyConfiguredWildcardURI.finding(client, details))
 		}
 	}
 	return out
@@ -1178,12 +1200,18 @@ func kcAuditSamlClientShouldNotUseWildcardRedirectURI(export *Export, cfg *Confi
 		if !IsSAMLClient(export, client) {
 			continue
 		}
+		var wildcardURIs []string
 		for _, uri := range ResolvedRedirectURIs(client) {
 			if strings.HasSuffix(uri, "*") {
-				out = append(out, kcClientAuditorSamlClientShouldNotUseWildcardRedirectURI.finding(client, map[string]any{
-					"redirect_uri": uri,
-				}))
+				wildcardURIs = append(wildcardURIs, uri)
 			}
+		}
+		if len(wildcardURIs) > 0 {
+			details := map[string]any{"redirect_uris": wildcardURIs}
+			if len(wildcardURIs) == 1 {
+				details["redirect_uri"] = wildcardURIs[0]
+			}
+			out = append(out, kcClientAuditorSamlClientShouldNotUseWildcardRedirectURI.finding(client, details))
 		}
 	}
 	return out

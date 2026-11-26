@@ -97,6 +97,23 @@ func TestAuditorsProduceExpectedFindings(t *testing.T) {
 	}
 }
 
+func TestErroneousWildcardRedirectIsCombinedPerClient(t *testing.T) {
+	export := loadFixture(t)
+	if len(export.Clients) == 0 {
+		t.Fatal("fixture has no clients")
+	}
+	client := export.Clients[0]
+	client["redirectUris"] = []any{"https://localhost:8081*", "http://localhost:8081*"}
+	findings := kcAuditClientHasErroneouslyConfiguredWildcardURI(export, DefaultConfig())
+	if len(findings) != 1 {
+		t.Fatalf("wildcard redirect findings = %d, want one per client: %+v", len(findings), findings)
+	}
+	uris, _ := findings[0].Details["redirect_uris"].([]string)
+	if len(uris) != 2 {
+		t.Fatalf("combined redirect_uris = %#v, want 2", findings[0].Details["redirect_uris"])
+	}
+}
+
 func TestAllowlistSemantics(t *testing.T) {
 	cfg := DefaultConfig()
 	cfg.Allowed["X"] = []string{"spa"}

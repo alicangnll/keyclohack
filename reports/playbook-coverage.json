@@ -3,8 +3,8 @@
   "generator": "scripts/playbook-coverage.py",
   "source_of_truth": "reports/cve-matrix.json",
   "inputs": {
-    "matrix_sha256": "4a174242d9c1281bea1741ee84187ab9d857f8d7fe92c0270fae912265b81e12",
-    "playbook_corpus_sha256": "1850ebb99a5b695c186011ab8940f650ce66837c83f8c63edfb21111e98e9660",
+    "matrix_sha256": "73d1a769111c80428ab761c613f6a5607f0cf510a7b703617bf4e34b727350e4",
+    "playbook_corpus_sha256": "89af94f4acc65626782683ae795ea5717dad8c65c6ebe63116aaddb2407e7cb9",
     "playbook_yaml_files": 382,
     "compose_files": 382,
     "lab_evidence_document": "research/cve/playbook-labs.md",
@@ -59,15 +59,15 @@
   },
   "access_breakdown": {
     "overall": {
-      "unauth": 128,
+      "unauth": 127,
       "user": 139,
-      "admin": 101,
+      "admin": 102,
       "unknown": 14
     },
     "reproducible": {
-      "unauth": 102,
+      "unauth": 101,
       "user": 118,
-      "admin": 88
+      "admin": 89
     },
     "non_reproducible": {
       "unauth": 26,
@@ -8779,7 +8779,7 @@
       "cve": "CVE-2023-6717",
       "title": "XSS via assertion consumer service URL in SAML POST-binding flow",
       "severity": "high",
-      "access": "unauth",
+      "access": "admin",
       "matrix": {
         "category": "xss",
         "cvss": "",
@@ -8815,10 +8815,10 @@
         }
       },
       "requirements": {
-        "admin": false,
+        "admin": true,
         "user": false,
         "self_registration": false,
-        "notes": "Matrix access level: unauth; no further access preconditions are recorded."
+        "notes": "Requires a malicious realm administrator or a client with registration access to store a javascript: Assertion Consumer Service URL; the victim submits a SAML POST-binding form."
       },
       "detection": {
         "modules": [
@@ -8830,7 +8830,7 @@
         "patched_expect": "no_finding",
         "safe": true,
         "lab_verified": false,
-        "notes": "Safe detection only: version correlation and/or the matrix dedicated safe check; no exploit payload is sent and no account state is changed. No authentication is required for the check. The lab command passes the disposable lab's bootstrap admin credentials so version fingerprinting is deterministic; this is not an access requirement for exploiting the CVE. On a real target, unauthenticated version fingerprinting is best-effort and may return unknown."
+        "notes": "Safe detection only: version correlation and/or the matrix dedicated safe check; no exploit payload is sent and no account state is changed. Requires admin access; the command passes the local lab bootstrap credentials (admin/admin) and must only be pointed at the disposable lab."
       },
       "coverage": {
         "status": "runnable",

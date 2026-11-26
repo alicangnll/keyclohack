@@ -316,8 +316,10 @@ Two complementary layers:
    (`ready`/`check`/`poc`/`version`/`none`), the dedicated active check and public-PoC
    status, plus a CVE-specific Impact statement. These values are generated from the
    coverage matrix into `internal/cvedb/meta.json`; version-only findings explicitly say
-   that no exploit was attempted. Branch ranges also enforce their lower bound (for
-   example CVE-2025-14778 starts at 26.0.0 and no longer matches 19.0.3).
+   that no exploit was attempted. Branch ranges enforce their advisory lower bound
+   (for example CVE-2025-14778 starts at 26.0.0 and no longer matches 19.0.3).
+   Ranges are not heuristically narrowed: CVE-2023-6717 still matches 19.0.3 because
+   the GHSA/OSV advisory lists all releases before 22.0.10 as affected.
    (**362 Keycloak/dependency advisories**, refreshed from GHSA + OSV + public CVE research) with affected ranges, CVSS,
    remediation and advisory links. Findings are clearly labelled
    `version-based correlation only, no exploit was attempted`. When an active check
