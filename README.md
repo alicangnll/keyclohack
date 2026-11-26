@@ -629,6 +629,7 @@ playbooks/CVE-2026-18963/
 - Validate offline with python3 scripts/validate-playbooks.py (32k checks, no Docker/network).
 - Inspect coverage with python3 scripts/playbook-coverage.py; report at [reports/playbook-coverage.html](reports/playbook-coverage.html).
 - Run selected local labs with python3 scripts/run-playbooks.py --run CVE-... --yes; it refuses non-local targets and always tears down. The harness is opt-in and never sends exploit payloads.
+- Non-reproducible details: [docs/NON-REPRODUCIBLE-PLAYBOOKS.md](docs/NON-REPRODUCIBLE-PLAYBOOKS.md) — all 74 rows listed by cause: 15 component-scoped + 19 dependency, 21 no vulnerable image tag, 12 no patched image tag, 7 no advisory range.
 - Source reconciliation: [research/cve/source-audit.md](research/cve/source-audit.md) — all 84 published GitHub advisories are covered; the 80 extra source CVEs are rejected IDs, plugins/adapters, dependencies or third-party products mentioning Keycloak, not Keycloak-server gaps.
 - Lab validation: [research/cve/playbook-labs.md](research/cve/playbook-labs.md) — selected representative CVEs, currently 5 verified / 0 failed / 1 blocked; static coverage report: [reports/playbook-coverage.html](reports/playbook-coverage.html).
 

@@ -229,6 +229,12 @@ dedicated active branch/fixture was exercised.
 
 ## Limitations
 
+Detailed per-CVE reasons for all 74 non-reproducible rows:
+[NON-REPRODUCIBLE-PLAYBOOKS.md](NON-REPRODUCIBLE-PLAYBOOKS.md) (grouped into the
+15 component-scoped, 19 dependency, 21 no-vulnerable-tag, 12 no-patched-tag and
+7 no-range cases).
+
+
 - The corpus is a **lab contract**, not an executed test matrix.  Generation and
   validation need neither Docker nor network access; running a lab requires
   Docker and the pinned images.
