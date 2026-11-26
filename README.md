@@ -620,7 +620,9 @@ fail_on: high
 All researched Keycloak CVEs are tracked in one table with:
 
 - **Min / Max / Affected range** — affected version bounds (multi-branch advisories
-  keep the raw expression)
+  keep the raw expression). If a branch is a bare upper bound such as < 22.0.10,
+  Min is shown as unbounded instead of incorrectly taking the lower bound from a
+  different branch (for example the 23.0.0 branch of CVE-2023-6544).
 - **Category** — takeover, auth-bypass, info-disclosure, dos, xss, ssrf, open-redirect,
   rce, path-traversal, saml, jwt, dependency, other
 - **Access** — minimum prerequisite to trigger: unauthenticated, authenticated user,

@@ -3,7 +3,7 @@
   "generator": "scripts/playbook-coverage.py",
   "source_of_truth": "reports/cve-matrix.json",
   "inputs": {
-    "matrix_sha256": "73d1a769111c80428ab761c613f6a5607f0cf510a7b703617bf4e34b727350e4",
+    "matrix_sha256": "2d41bc96109b7e22edb344cded77b4f2cbd96ac2f2c60cd2749b90f72aff5872",
     "playbook_corpus_sha256": "89af94f4acc65626782683ae795ea5717dad8c65c6ebe63116aaddb2407e7cb9",
     "playbook_yaml_files": 382,
     "compose_files": 382,
