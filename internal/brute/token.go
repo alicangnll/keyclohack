@@ -80,8 +80,9 @@ type prober struct {
 	directGrantDisabled bool
 	bulkFailures        int
 
-	notesSeen map[string]struct{}
-	progress  *progress.Tracker
+	notesSeen     map[string]struct{}
+	priorityPairs []credentialPair
+	progress      *progress.Tracker
 }
 
 // probe performs one direct-grant request, including bounded retries for

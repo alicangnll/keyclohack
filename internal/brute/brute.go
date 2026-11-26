@@ -45,10 +45,16 @@ const (
 	maxNotes = 100
 )
 
+// credentialPair is one username/password candidate.
+type credentialPair struct {
+	user     string
+	password string
+}
+
 // priorityCredentialPairs are the common Keycloak default-lab pairs. They are
 // attempted before the full Cartesian product so that a small attempt budget
 // still covers the most frequently requested username:password combinations.
-var priorityCredentialPairs = []struct{ user, password string }{
+var priorityCredentialPairs = []credentialPair{
 	{"admin", "admin"},
 	{"admin", "123456"},
 	{"admin", "password"},
@@ -58,6 +64,59 @@ var priorityCredentialPairs = []struct{ user, password string }{
 	{"demo", "123456"},
 	{"test", "123456"},
 	{"test", "test"},
+}
+
+// discoveredRealmCandidateNames returns every realm discovered in this scan so
+// the realm names can also be tested as usernames and passwords (for example
+// user:cve, admin:cve, cve:123456). Empty/target-less realms are ignored.
+func discoveredRealmCandidateNames(tc *module.Context) []string {
+	if tc == nil || tc.Target == nil {
+		return nil
+	}
+	var names []string
+	// Only realms actually discovered/registered on the target are used. The
+	// primary realm fallback is intentionally not used here: tests and callers
+	// that did not run discovery should keep their explicit candidate lists.
+	for _, realm := range tc.Target.Realms {
+		realm = strings.TrimSpace(realm)
+		if realm != "" {
+			names = append(names, realm)
+		}
+	}
+	return cleanWordlist(names, true)
+}
+
+// buildPriorityPairs combines the common static lab pairs with dynamic pairs
+// built from the discovered realm names. Static pairs are only used with the
+// built-in wordlists; realm-name pairs are always attempted first when present.
+func buildPriorityPairs(includeStatic bool, realms []string) []credentialPair {
+	out := make([]credentialPair, 0, len(priorityCredentialPairs)+len(realms)*6)
+	seen := map[string]struct{}{}
+	add := func(user, password string) {
+		if user == "" || password == "" {
+			return
+		}
+		key := user + "\x00" + password
+		if _, ok := seen[key]; ok {
+			return
+		}
+		seen[key] = struct{}{}
+		out = append(out, credentialPair{user: user, password: password})
+	}
+	if includeStatic {
+		for _, pair := range priorityCredentialPairs {
+			add(pair.user, pair.password)
+		}
+	}
+	for _, realm := range realms {
+		add("user", realm)
+		add("admin", realm)
+		add("administrator", realm)
+		add(realm, "123456")
+		add(realm, "password")
+		add(realm, realm)
+	}
+	return out
 }
 
 // defaultAllowedClients are the client ids that are known to be worth trying
@@ -141,6 +200,13 @@ func Run(ctx context.Context, tc *module.Context, opts config.BruteOptions) (*Re
 			res.Notes = append(res.Notes, fmt.Sprintf("realm %s: added %d admin-discovered users to the brute candidate list", realm, len(discovered)))
 		}
 	}
+	realmCandidates := discoveredRealmCandidateNames(tc)
+	if len(realmCandidates) > 0 {
+		users = mergeUsers(users, realmCandidates)
+		passwords = mergeUsers(passwords, realmCandidates)
+		res.Notes = append(res.Notes, fmt.Sprintf("realm %s: added discovered realm names to usernames/passwords: %s",
+			realm, strings.Join(realmCandidates, ",")))
+	}
 	clients := resolveClients(opts, tc.Target)
 
 	log := tc.Log
@@ -202,6 +268,7 @@ func Run(ctx context.Context, tc *module.Context, opts config.BruteOptions) (*Re
 
 	usePriority := len(cleanWordlist(opts.Users, true)) == 0 && strings.TrimSpace(opts.UserWordlist) == "" &&
 		len(cleanWordlist(opts.Passwords, true)) == 0 && strings.TrimSpace(opts.PasswordWordlist) == ""
+	p.priorityPairs = buildPriorityPairs(usePriority, realmCandidates)
 	switch mode {
 	case ModeCombo:
 		err = p.runCombo(users, passwords, clients, usePriority)
@@ -271,8 +338,8 @@ func (p *prober) runCombo(users, passwords, clients []string, usePriority bool) 
 	// Priority pairs first so the common default-lab credentials are covered
 	// even when the attempt budget is small. Pairs not present in explicit user
 	// lists are skipped; this never overrides a user-supplied list.
-	if usePriority {
-		for _, pair := range priorityCredentialPairs {
+	if len(p.priorityPairs) > 0 {
+		for _, pair := range p.priorityPairs {
 			if p.stop || !p.hasBudget() {
 				break
 			}

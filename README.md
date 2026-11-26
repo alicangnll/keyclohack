@@ -387,8 +387,11 @@ keyclohack scan -u https://sso.example.com --brute --brute-mode browser \
 - The common lab pairs are attempted first when using the built-in lists:
   `admin:admin`, `admin:123456`, `admin:password`, `user:password`,
   `user:123456`, `demo:demo`, `demo:123456`, `test:123456`, `test:test`.
-- Explicit `--brute-users`/`--brute-passwords` lists are used verbatim and keep
-  their supplied order.
+- **Discovered realm names are appended dynamically to both candidate lists**
+  and tried as priority pairs. For realms `master` and `cve` this adds
+  `user:cve`, `admin:cve`, `cve:123456`, `cve:password` and `cve:cve`
+  in addition to the normal wordlist combinations. Explicit lists keep their
+  supplied order; realm names are appended at the end.
 - Within a realm, stops on success (unless `--brute-continue`), honours
   `429 Retry-After`, detects account lockout messages and aborts when
   configured. `--brute-max-attempts` applies **per realm** and defaults to
