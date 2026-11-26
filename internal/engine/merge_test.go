@@ -39,6 +39,36 @@ func TestMergeRealmFindings(t *testing.T) {
 	}
 }
 
+func TestMergeRealmFindingsUnionsClientEvidence(t *testing.T) {
+	makeFinding := func(realm, clients string) *model.Finding {
+		return &model.Finding{
+			ID: "core-direct-grant-enabled", Name: "Direct access grant is enabled",
+			Module: "core-direct-grant-enabled", Category: "misconfig",
+			Severity: model.Medium, Confidence: model.Certain, Realm: realm,
+			Endpoint: "https://sso.example.test/realms/" + realm + "/protocol/openid-connect/token",
+			Evidence: "direct access grant enabled for: " + clients,
+		}
+	}
+	merged := mergeRealmFindings([]*model.Finding{
+		makeFinding("maistro", "admin-cli, maistro_ui"),
+		makeFinding("master", "admin-cli"),
+	})
+	if len(merged) != 1 {
+		t.Fatalf("merged findings = %d, want 1: %+v", len(merged), merged)
+	}
+	if merged[0].Realm != "maistro,master" {
+		t.Fatalf("realm = %q", merged[0].Realm)
+	}
+	wantEvidence := "direct access grant enabled for: admin-cli, maistro_ui"
+	if merged[0].Evidence != wantEvidence {
+		t.Fatalf("evidence = %q, want %q", merged[0].Evidence, wantEvidence)
+	}
+	wantEndpoint := "https://sso.example.test/realms/<REALM>/protocol/openid-connect/token"
+	if merged[0].Endpoint != wantEndpoint {
+		t.Fatalf("endpoint = %q, want %q", merged[0].Endpoint, wantEndpoint)
+	}
+}
+
 func TestMergeRealmFindingsKeepsDistinctEvidence(t *testing.T) {
 	f1 := &model.Finding{
 		ID: "x-1", Name: "same", Module: "mod", Severity: model.Low,

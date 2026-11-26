@@ -489,10 +489,20 @@ LOW 13. PKCE plain code-challenge method is advertised
      Evidence:    code_challenge_methods_supported=plain,S256
 ~~~
 
-Findings are merged only when module, name, severity, confidence, remediation,
-references, normalized evidence and normalized endpoint match. Different
-evidence or a different endpoint keeps separate findings; the original
-per-realm evidence is not discarded by the check itself.
+Findings are merged when module, name, severity, confidence, remediation,
+references and the realm-templated endpoint match. For realm-level core checks
+the per-realm evidence may differ (for example a different set of clients with
+direct access grants enabled); those values are merged into one finding:
+
+~~~text
+Realm:    maistro,master
+Endpoint: https://.../realms/<REALM>/protocol/openid-connect/token
+Evidence: direct access grant enabled for: admin-cli, maistro_ui
+~~~
+
+Bundled credential findings, self-registration accounts and per-client
+kcwarden findings are excluded from evidence-insensitive merging, so different
+users/clients are not collapsed incorrectly.
 
 ## Reports
 

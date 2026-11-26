@@ -16,10 +16,10 @@ import (
 // realm segment in the endpoint as <REALM>.
 func mergeRealmFindings(findings []*model.Finding) []*model.Finding {
 	type group struct {
-		finding  *model.Finding
-		realms   []string
-		endpoint string
-		evidence string
+		finding       *model.Finding
+		realms        []string
+		endpoint      string
+		evidenceParts []string
 	}
 	groups := map[string]*group{}
 	order := make([]string, 0, len(findings))
@@ -31,19 +31,22 @@ func mergeRealmFindings(findings []*model.Finding) []*model.Finding {
 		realms := splitRealmNames(finding.Realm)
 		endpoint := templateRealmEndpoint(finding.Endpoint, realms)
 		evidence := templateRealmText(finding.Evidence, realms)
-		key := realmMergeKey(finding, endpoint, evidence)
+		key := realmMergeKey(finding, endpoint, evidence, realmEvidenceMayDiffer(finding.Module))
 		current, ok := groups[key]
 		if !ok {
 			groups[key] = &group{
-				finding:  finding,
-				realms:   append([]string(nil), realms...),
-				endpoint: endpoint,
-				evidence: evidence,
+				finding:       finding,
+				realms:        append([]string(nil), realms...),
+				endpoint:      endpoint,
+				evidenceParts: []string{evidence},
 			}
 			order = append(order, key)
 			continue
 		}
 		current.realms = appendUniqueStrings(current.realms, realms...)
+		if evidence != "" && !containsString(current.evidenceParts, evidence) {
+			current.evidenceParts = append(current.evidenceParts, evidence)
+		}
 	}
 
 	out := make([]*model.Finding, 0, len(order))
@@ -55,8 +58,8 @@ func mergeRealmFindings(findings []*model.Finding) []*model.Finding {
 			if group.endpoint != "" {
 				merged.Endpoint = group.endpoint
 			}
-			if group.evidence != "" {
-				merged.Evidence = group.evidence
+			if mergedEvidence := mergeRealmEvidence(group.evidenceParts); mergedEvidence != "" {
+				merged.Evidence = mergedEvidence
 			}
 		}
 		out = append(out, &merged)
@@ -136,7 +139,91 @@ func templateRealmText(text string, realms []string) string {
 	return text
 }
 
-func realmMergeKey(finding *model.Finding, endpoint, evidence string) string {
+func realmEvidenceMayDiffer(module string) bool {
+	// Evidence for these modules identifies distinct subjects (a brute
+	// credential, a self-created account, a per-client kcwarden finding) and
+	// must not be folded into one realm row.
+	if module == "core-brute" || module == "core-self-registration" {
+		return false
+	}
+	if strings.HasPrefix(module, "kcw-") {
+		return false
+	}
+	// Core realm-level checks commonly report different per-realm values
+	// (enabled client ids, paths, cookies) that should be unioned. Unknown/raw
+	// module ids keep the stricter exact-evidence behavior.
+	return strings.HasPrefix(module, "core-")
+}
+
+func containsString(values []string, value string) bool {
+	for _, item := range values {
+		if item == value {
+			return true
+		}
+	}
+	return false
+}
+
+func mergeRealmEvidence(parts []string) string {
+	unique := make([]string, 0, len(parts))
+	for _, part := range parts {
+		part = strings.TrimSpace(part)
+		if part != "" && !containsString(unique, part) {
+			unique = append(unique, part)
+		}
+	}
+	if len(unique) == 0 {
+		return ""
+	}
+	if len(unique) == 1 {
+		return unique[0]
+	}
+	// Direct-grant style evidence: "prefix: value1, value2". Union the values
+	// when every realm used the same prefix.
+	prefix := ""
+	values := []string{}
+	samePrefix := true
+	for i, part := range unique {
+		idx := strings.LastIndex(part, ": ")
+		if idx <= 0 {
+			samePrefix = false
+			break
+		}
+		currentPrefix := part[:idx]
+		if i == 0 {
+			prefix = currentPrefix
+		} else if currentPrefix != prefix {
+			samePrefix = false
+			break
+		}
+		for _, value := range strings.Split(part[idx+2:], ",") {
+			value = strings.TrimSpace(value)
+			if value != "" && !containsString(values, value) {
+				values = append(values, value)
+			}
+		}
+	}
+	if samePrefix && prefix != "" && len(values) > 0 {
+		return prefix + ": " + strings.Join(values, ", ")
+	}
+	// If one observation subsumes another, keep the superset.
+	longest := unique[0]
+	for _, part := range unique[1:] {
+		if strings.Contains(part, longest) {
+			longest = part
+		} else if strings.Contains(longest, part) {
+			continue
+		}
+	}
+	for _, part := range unique {
+		if !strings.Contains(longest, part) {
+			longest += " | " + part
+		}
+	}
+	return longest
+}
+
+func realmMergeKey(finding *model.Finding, endpoint, evidence string, evidenceMayDiffer bool) string {
 	refs := append([]string(nil), finding.References...)
 	tags := append([]string(nil), finding.Tags...)
 	cves := append([]string(nil), finding.CVEs...)
@@ -157,8 +244,15 @@ func realmMergeKey(finding *model.Finding, endpoint, evidence string) string {
 		strings.Join(refs, "\x00"),
 		strings.Join(tags, "\x00"),
 		endpoint,
-		evidence,
+		evidenceIf(evidenceMayDiffer, evidence),
 	}, "\x01")
+}
+
+func evidenceIf(include bool, evidence string) string {
+	if include {
+		return ""
+	}
+	return evidence
 }
 
 func strconvFloat(value float64) string {
