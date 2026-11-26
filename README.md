@@ -403,7 +403,11 @@ keyclohack scan -u https://sso.example.com --brute --brute-mode browser \
   credential. Findings show `role`, `roles`, `admin_api` and
   `serverinfo_version` (or the serverinfo error). A brute-forced admin token
   is preferred for the subsequent authenticated modules; without one, the
-  first user token is retained for user-level checks.
+  first user token is retained for user-level checks. A normal-user token
+  cannot read serverinfo: the report then explains `admin_api=false` /
+  HTTP 403 in the finding and in `version_hint`; use `--brute-continue` if
+  you want to keep searching for additional accounts, and provide an admin
+  token if you need the exact Keycloak version.
 - Within a realm, stops on success (unless `--brute-continue`), honours
   `429 Retry-After`, detects account lockout messages and aborts when
   configured. `--brute-max-attempts` applies **per realm** and defaults to

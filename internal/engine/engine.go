@@ -350,6 +350,15 @@ func (e *Engine) runBrute(ctx context.Context, t *target.Target, tc *module.Cont
 				if success.Role == "" {
 					success.Role = "user"
 				}
+				if t.VersionString() == "" {
+					hint := fmt.Sprintf("brute-forced credential realm=%q username=%q role=%q could not read /admin/serverinfo (%v); exact version requires a realm-admin token",
+						success.Realm, success.Username, success.Role, serr)
+					if t.VersionHint == "" {
+						t.VersionHint = hint
+					} else if !strings.Contains(t.VersionHint, "brute-forced credential") {
+						t.VersionHint += "; " + hint
+					}
+				}
 				e.log.Debug("brute token cannot read serverinfo",
 					"realm", success.Realm, "username", success.Username, "role", success.Role, "error", serr)
 			}
