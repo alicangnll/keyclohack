@@ -1,0 +1,11 @@
+{
+  "pair_id": "8.0.2__9.0.0",
+  "vulnerable_image": "quay.io/keycloak/keycloak:8.0.2",
+  "patched_image": "quay.io/keycloak/keycloak:9.0.0",
+  "cve_list": [
+    "CVE-2020-1697",
+    "CVE-2020-1698"
+  ],
+  "legacy_emulated": true,
+  "order": 47
+}

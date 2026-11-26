@@ -1,0 +1,11 @@
+{
+  "pair_id": "21.0.0__21.0.1",
+  "vulnerable_image": "quay.io/keycloak/keycloak:21.0.0",
+  "patched_image": "quay.io/keycloak/keycloak:21.0.1",
+  "cve_list": [
+    "CVE-2022-1438",
+    "CVE-2023-0264"
+  ],
+  "legacy_emulated": false,
+  "order": 38
+}

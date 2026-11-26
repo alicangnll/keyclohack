@@ -85,19 +85,20 @@ type scanFlagValues struct {
 	bruteDelay            int
 	bruteContinue         bool
 
-	output       string
-	formats      []string
-	color        string
-	progress     string
-	showEvidence bool
-	showInfo     bool
-	showSecrets  bool
-	selfRegister bool
-	failOn       string
-	baseline     string
-	failOnNew    bool
-	noBanner     bool
-	quiet        bool
+	output        string
+	formats       []string
+	color         string
+	progress      string
+	showEvidence  bool
+	showInfo      bool
+	showSecrets   bool
+	selfRegister  bool
+	failOn        string
+	baseline      string
+	failOnNew     bool
+	allowlistFile string
+	noBanner      bool
+	quiet         bool
 }
 
 func newScanCmd() *cobra.Command {
@@ -244,6 +245,7 @@ func registerScanFlags(cmd *cobra.Command, f *scanFlagValues) {
 	fl.StringVar(&f.failOn, "fail-on", "", "exit with code 2 when findings at or above this severity exist")
 	fl.StringVar(&f.baseline, "baseline", "", "baseline report JSON to compare against (writes NEW/FIXED/CHANGED diff)")
 	fl.BoolVar(&f.failOnNew, "fail-on-new", false, "exit with code 2 when the current scan has findings absent from --baseline")
+	fl.StringVar(&f.allowlistFile, "allowlist", "", "YAML allowlist of reviewed/suppressed findings")
 	fl.BoolVar(&f.noBanner, "no-banner", false, "suppress the banner")
 	fl.BoolVar(&f.quiet, "quiet", false, "suppress banner and informational messages")
 }
@@ -453,6 +455,9 @@ func buildScanOptions(cmd *cobra.Command, f *scanFlagValues) (config.Options, er
 	}
 	if changed("fail-on-new") {
 		opts.FailOnNew = f.failOnNew
+	}
+	if changed("allowlist") {
+		opts.AllowlistFile = f.allowlistFile
 	}
 	if changed("no-banner") {
 		opts.NoBanner = f.noBanner

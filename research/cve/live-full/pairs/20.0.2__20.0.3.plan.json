@@ -1,0 +1,10 @@
+{
+  "pair_id": "20.0.2__20.0.3",
+  "vulnerable_image": "quay.io/keycloak/keycloak:20.0.2",
+  "patched_image": "quay.io/keycloak/keycloak:20.0.3",
+  "cve_list": [
+    "CVE-2023-0091"
+  ],
+  "legacy_emulated": false,
+  "order": 52
+}

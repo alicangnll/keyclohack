@@ -17,7 +17,7 @@ embedded CVE database) instead of changing the scanner.
 
 ## Highlights
 
-- **Modular by design** — 117 built-in checks (100 native, 17 YAML), YAML modules loaded at startup, additional
+- **Modular by design** — 119 built-in checks (102 native, 17 YAML), YAML modules loaded at startup, additional
   module directories at runtime, plus an embedded CVE advisory database you can refresh
   with one script.
 - **Real CVE verification where it is safe** — e.g. CVE-2026-18963 (unauthenticated
@@ -64,9 +64,15 @@ embedded CVE database) instead of changing the scanner.
   strings) and feeds the discovered application realm/client back into enumeration. A tenant
   realm that exists only in a hardcoded SPA config is therefore found automatically.
 - **Pentest-grade reports** — colored console output, machine-readable JSON, Markdown,
-  self-contained HTML and SARIF 2.1.0 for CI/code scanning integrations.
-- **Engagement guardrails** — `--scope-file` allow/deny scope with redirect enforcement; `--baseline`/`--fail-on-new` produce NEW/FIXED/EXISTING/CHANGED diffs; `--show-secrets` is opt-in because Authorization/Cookie/password/token values are redacted from reports by default.
+  self-contained HTML, SARIF 2.1.0, plus Burp Suite XML and OWASP ZAP JSON export;
+  reviewed findings can be suppressed with a YAML allowlist.
+- **Offline component/SBOM scanner** — the components command maps Maven/Gradle
+  dependency trees, lockfiles, JAR manifests, CycloneDX SBOMs and Keycloak Operator
+  manifests to bundled dependency/component CVEs without sending network traffic.
+- **Engagement guardrails** — `--scope-file` allow/deny scope with redirect enforcement; `--baseline`/`--fail-on-new` produce NEW/FIXED/EXISTING/CHANGED diffs; `--allowlist` suppresses reviewed findings; `--show-secrets` is opt-in because Authorization/Cookie/password/token values are redacted from reports by default.
 - **Low-privilege authorization differential** — `--user-token` runs read-only admin-endpoint checks with a normal user token; admin config audit and read-only advisory config checks cover DCR, SAML brokers, CIBA/OTP, Organizations and FGAP.
+- **OAuth/SAML application depth** — OIDC authorization-code/PKCE, device, CIBA, PAR, token-exchange and DPoP primitives plus a read-only OAuth flow-hardening module; SAML broker/client hardening checks cover metadata, signatures, certificates, ACS/audience, HTTP endpoints and link-only/IdP-initiated context without forging assertions.
+- **Upstream freshness** — a weekly GHSA/OSV drift workflow and offline CVE-data sanity audit fail CI when the embedded matrix falls behind upstream advisories.
 - **Safe by default** — no destructive checks, unsafe modules are opt-in (`--unsafe`),
   SSRF canaries are opt-in (`--oob-url`), brute force is off unless requested.
 
@@ -549,6 +555,22 @@ a timestamped name such as `keyclohack-sso.example.com-20261125-120000.html`.
 SARIF maps critical/high to `error`, medium to `warning`, low/info to `note`, and
 includes CVE, CVSS, realm, confidence and module properties.
 
+Export an existing JSON report to Burp Suite or OWASP ZAP:
+
+~~~bash
+keyclohack export --input report.json --format burp --output issues.xml
+keyclohack export --input report.json --format zap  --output zap.json
+~~~
+
+Credentials are redacted by default; add `--show-secrets` only for a sensitive export.
+
+Offline component/SBOM scan (no network traffic):
+
+~~~bash
+keyclohack components ./target/dependency-tree.txt dependency.cyclonedx.json
+keyclohack components --operator-manifest keycloak.yaml --format json
+~~~
+
 Console output hides **Info** findings by default to keep interactive results
 readable. Every file format (JSON, Markdown, HTML, SARIF, CSV) still includes
 them; use `--show-info` to display Info in the terminal, or `--severity info`
@@ -679,7 +701,14 @@ Statuses distinguish real live results from static coverage:
 - `NOT_REPRODUCIBLE` — the row has an explicit non-reproducible marker; no live claim.
 - `BLOCKED` — runtime/component fixture unavailable.
 
-The 19.0.3 scan found **212 expected / 212 observed** CVEs with **0 false positives and 0 false negatives** against the declared matrix/data. Whole-project playbook batches cover **48 live pass / 1 partial / 0 fail**; **260 reproducible playbooks are statically validated only** and are not claimed as live. The detailed per-CVE report records each status explicitly; regenerate with `python3 scripts/generate-cve-test-report.py`.
+The 19.0.3 scan found **212 expected / 212 observed** CVEs with **0 false positives and 0 false negatives** against the declared matrix/data. The deterministic full-lab harness additionally validated **114/309 reproducible CVEs live on both vulnerable and patched sides**, with **0 FAIL**, **24 BLOCKED** (2 retryable quay.io pull-failure pairs) and **171 NOT_RUN** (interrupted run). The remaining 73 non-reproducible rows are excluded and explained. See [research/cve/live-full/README.md](research/cve/live-full/README.md); no unrun lab is claimed as live. The per-CVE report still records the earlier 48-lab batch and 19.0.3 observations explicitly.
+
+## Upstream freshness and CVE data QA
+
+- `python3 scripts/audit-cve-data.py --check` — offline duplicate/range/matrix sanity audit (CI).
+- `python3 scripts/check-advisory-freshness.py --check` — GHSA + OSV drift, cached/retry-aware; weekly [cve-freshness workflow](.github/workflows/cve-freshness.yml).
+- [docs/ADVISORY-FRESHNESS.md](docs/ADVISORY-FRESHNESS.md) — cache, exit codes, known curated range exceptions (CVE-2021-20323, CVE-2025-14778, CVE-2026-16443).
+- [docs/OAUTH-FLOW.md](docs/OAUTH-FLOW.md), [docs/SAML-HARDENING.md](docs/SAML-HARDENING.md), [docs/COMPONENTS.md](docs/COMPONENTS.md), [docs/EXPORT.md](docs/EXPORT.md) — newer application/component/export capabilities.
 
 ## Playbook test coverage
 

@@ -1,0 +1,5 @@
+# broken lockfile fixture
+org.keycloak:keycloak-core
+not a coordinate at all
+%%%:@@@:???
+garbage=foo

@@ -11,6 +11,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/hakanyavuz/keyclohack/internal/allowlist"
 	"github.com/hakanyavuz/keyclohack/internal/brute"
 	"github.com/hakanyavuz/keyclohack/internal/build"
 	"github.com/hakanyavuz/keyclohack/internal/checks"
@@ -26,10 +27,11 @@ import (
 
 // Engine runs scans against Keycloak targets.
 type Engine struct {
-	opts  config.Options
-	log   *slog.Logger
-	reg   *module.Registry
-	scope *scope.Scope
+	opts      config.Options
+	log       *slog.Logger
+	reg       *module.Registry
+	scope     *scope.Scope
+	allowlist []allowlist.Rule
 }
 
 // New builds an engine and loads native plus YAML modules.
@@ -65,7 +67,11 @@ func New(opts config.Options, log *slog.Logger) (*Engine, error) {
 		}
 		sc = loaded
 	}
-	return &Engine{opts: opts, log: log, reg: reg, scope: sc}, nil
+	rules, err := allowlist.Load(opts.AllowlistFile)
+	if err != nil {
+		return nil, err
+	}
+	return &Engine{opts: opts, log: log, reg: reg, scope: sc, allowlist: rules}, nil
 }
 
 // Registry exposes the loaded modules (used by the modules command).
@@ -176,6 +182,16 @@ func (e *Engine) Scan(ctx context.Context, rawURL string) (*model.Report, error)
 	report.Findings = e.filterFindingsBySeverity(report.Findings)
 	report.Findings = dropSupersededVersionFindings(report.Findings)
 	report.Findings = mergeRealmFindings(report.Findings)
+	if len(e.allowlist) > 0 {
+		kept := report.Findings[:0]
+		for _, f := range report.Findings {
+			if allowlist.Match(e.allowlist, f) {
+				continue
+			}
+			kept = append(kept, f)
+		}
+		report.Findings = kept
+	}
 	sort.Slice(report.Modules, func(i, j int) bool { return report.Modules[i].ID < report.Modules[j].ID })
 	report.Target = t.Info()
 	report.FinishedAt = time.Now()

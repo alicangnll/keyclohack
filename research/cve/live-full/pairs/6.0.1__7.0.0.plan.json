@@ -1,0 +1,12 @@
+{
+  "pair_id": "6.0.1__7.0.0",
+  "vulnerable_image": "quay.io/keycloak/keycloak:6.0.1",
+  "patched_image": "quay.io/keycloak/keycloak:7.0.0",
+  "cve_list": [
+    "CVE-2019-3875",
+    "CVE-2019-10199",
+    "CVE-2019-10201"
+  ],
+  "legacy_emulated": true,
+  "order": 30
+}

@@ -1,0 +1,10 @@
+{
+  "pair_id": "15.1.0__15.1.1",
+  "vulnerable_image": "quay.io/keycloak/keycloak:15.1.0",
+  "patched_image": "quay.io/keycloak/keycloak:15.1.1",
+  "cve_list": [
+    "CVE-2021-4133"
+  ],
+  "legacy_emulated": true,
+  "order": 70
+}

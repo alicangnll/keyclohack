@@ -1,0 +1,24 @@
+{
+  "pair_id": "26.8.0__26.8.1",
+  "vulnerable_image": "quay.io/keycloak/keycloak:26.8.0",
+  "patched_image": "quay.io/keycloak/keycloak:26.8.1",
+  "cve_list": [
+    "CVE-2026-15943",
+    "CVE-2026-82968",
+    "CVE-2026-89298",
+    "CVE-2026-94001",
+    "CVE-2026-95503",
+    "CVE-2026-96445",
+    "CVE-2026-101333",
+    "CVE-2026-105302",
+    "CVE-2026-105306",
+    "CVE-2026-107121",
+    "CVE-2026-107604",
+    "CVE-2026-107623",
+    "CVE-2026-107889",
+    "CVE-2026-109082",
+    "CVE-2026-118425"
+  ],
+  "legacy_emulated": false,
+  "order": 2
+}

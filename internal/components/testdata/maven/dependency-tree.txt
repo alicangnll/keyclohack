@@ -1,0 +1,14 @@
+[INFO] Scanning for projects...
+[INFO] --- dependency:3.6.1:tree (default-cli) @ demo-app ---
+[INFO] org.example:demo-app:jar:1.0.0
+[INFO] +- org.keycloak:keycloak-services:jar:26.0.0:compile
+[INFO] |  +- org.keycloak:keycloak-core:jar:26.0.0:compile
+[INFO] |  |  \- org.keycloak:keycloak-common:jar:26.0.0:compile
+[INFO] |  \- com.fasterxml.jackson.core:jackson-databind:jar:2.15.2:runtime
+[INFO] +- org.keycloak:keycloak-saml-core:jar:26.0.0:compile
+[INFO] |  \- org.keycloak:keycloak-saml-adapter-core:jar:26.0.0:compile
+[INFO] +- org.keycloak:keycloak-ldap-federation:jar:26.0.0:provided
+[INFO] \- org.junit.jupiter:junit-jupiter:jar:5.10.0:test
+[INFO]    \- org.junit.platform:junit-platform-commons:jar:1.10.0:test
+[INFO] BUILD SUCCESS
+[INFO] Total time:  1.234 s

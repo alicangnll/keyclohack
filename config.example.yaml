@@ -58,6 +58,9 @@ allow_private: false
 baseline: ""
 fail_on_new: false
 
+# YAML allowlist for reviewed/accepted findings (module/CVE/id/fingerprint).
+allowlist_file: ""
+
 # Authenticated checks. Use either a bearer token or credentials.
 # This unlocks /admin/serverinfo (exact version) and authenticated modules.
 admin_user: ""

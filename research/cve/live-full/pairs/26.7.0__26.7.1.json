@@ -1,0 +1,123 @@
+{
+  "pair_id": "26.7.0__26.7.1",
+  "vulnerable_image": "quay.io/keycloak/keycloak:26.7.0",
+  "patched_image": "quay.io/keycloak/keycloak:26.7.1",
+  "compose_file": "playbooks/CVE-2026-94215/docker-compose.yml",
+  "cve_count": 11,
+  "cve_list": [
+    "CVE-2026-4629",
+    "CVE-2026-14209",
+    "CVE-2026-14614",
+    "CVE-2026-14615",
+    "CVE-2026-15572",
+    "CVE-2026-16071",
+    "CVE-2026-16100",
+    "CVE-2026-16102",
+    "CVE-2026-16442",
+    "CVE-2026-16443",
+    "CVE-2026-94215"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "9567c6bc76c120f6",
+  "status": "BLOCKED",
+  "reason": "docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head \"https://quay.io/v2/keycloak/keycloak/manifests/26.7.0\": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout\n",
+  "started_at_utc": "2026-11-26T13:27:43Z",
+  "finished_at_utc": "2026-11-26T13:28:15Z",
+  "duration_s": 32.1,
+  "run_id": "20261126T132500Z-afd0b0",
+  "lab": {
+    "project": "kclive-4edb4f972e07",
+    "network": "kclive_net_4edb4f972e07",
+    "phase": "pull"
+  },
+  "cves": {
+    "CVE-2026-4629": {
+      "cve": "CVE-2026-4629",
+      "pair_id": "26.7.0__26.7.1",
+      "status": "BLOCKED",
+      "reason": "docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head \"https://quay.io/v2/keycloak/keycloak/manifests/26.7.0\": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout\n",
+      "run_id": "20261126T132500Z-afd0b0",
+      "validated_at_utc": "2026-11-26T13:28:15Z"
+    },
+    "CVE-2026-14209": {
+      "cve": "CVE-2026-14209",
+      "pair_id": "26.7.0__26.7.1",
+      "status": "BLOCKED",
+      "reason": "docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head \"https://quay.io/v2/keycloak/keycloak/manifests/26.7.0\": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout\n",
+      "run_id": "20261126T132500Z-afd0b0",
+      "validated_at_utc": "2026-11-26T13:28:15Z"
+    },
+    "CVE-2026-14614": {
+      "cve": "CVE-2026-14614",
+      "pair_id": "26.7.0__26.7.1",
+      "status": "BLOCKED",
+      "reason": "docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head \"https://quay.io/v2/keycloak/keycloak/manifests/26.7.0\": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout\n",
+      "run_id": "20261126T132500Z-afd0b0",
+      "validated_at_utc": "2026-11-26T13:28:15Z"
+    },
+    "CVE-2026-14615": {
+      "cve": "CVE-2026-14615",
+      "pair_id": "26.7.0__26.7.1",
+      "status": "BLOCKED",
+      "reason": "docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head \"https://quay.io/v2/keycloak/keycloak/manifests/26.7.0\": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout\n",
+      "run_id": "20261126T132500Z-afd0b0",
+      "validated_at_utc": "2026-11-26T13:28:15Z"
+    },
+    "CVE-2026-15572": {
+      "cve": "CVE-2026-15572",
+      "pair_id": "26.7.0__26.7.1",
+      "status": "BLOCKED",
+      "reason": "docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head \"https://quay.io/v2/keycloak/keycloak/manifests/26.7.0\": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout\n",
+      "run_id": "20261126T132500Z-afd0b0",
+      "validated_at_utc": "2026-11-26T13:28:15Z"
+    },
+    "CVE-2026-16071": {
+      "cve": "CVE-2026-16071",
+      "pair_id": "26.7.0__26.7.1",
+      "status": "BLOCKED",
+      "reason": "docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head \"https://quay.io/v2/keycloak/keycloak/manifests/26.7.0\": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout\n",
+      "run_id": "20261126T132500Z-afd0b0",
+      "validated_at_utc": "2026-11-26T13:28:15Z"
+    },
+    "CVE-2026-16100": {
+      "cve": "CVE-2026-16100",
+      "pair_id": "26.7.0__26.7.1",
+      "status": "BLOCKED",
+      "reason": "docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head \"https://quay.io/v2/keycloak/keycloak/manifests/26.7.0\": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout\n",
+      "run_id": "20261126T132500Z-afd0b0",
+      "validated_at_utc": "2026-11-26T13:28:15Z"
+    },
+    "CVE-2026-16102": {
+      "cve": "CVE-2026-16102",
+      "pair_id": "26.7.0__26.7.1",
+      "status": "BLOCKED",
+      "reason": "docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head \"https://quay.io/v2/keycloak/keycloak/manifests/26.7.0\": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout\n",
+      "run_id": "20261126T132500Z-afd0b0",
+      "validated_at_utc": "2026-11-26T13:28:15Z"
+    },
+    "CVE-2026-16442": {
+      "cve": "CVE-2026-16442",
+      "pair_id": "26.7.0__26.7.1",
+      "status": "BLOCKED",
+      "reason": "docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head \"https://quay.io/v2/keycloak/keycloak/manifests/26.7.0\": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout\n",
+      "run_id": "20261126T132500Z-afd0b0",
+      "validated_at_utc": "2026-11-26T13:28:15Z"
+    },
+    "CVE-2026-16443": {
+      "cve": "CVE-2026-16443",
+      "pair_id": "26.7.0__26.7.1",
+      "status": "BLOCKED",
+      "reason": "docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head \"https://quay.io/v2/keycloak/keycloak/manifests/26.7.0\": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout\n",
+      "run_id": "20261126T132500Z-afd0b0",
+      "validated_at_utc": "2026-11-26T13:28:15Z"
+    },
+    "CVE-2026-94215": {
+      "cve": "CVE-2026-94215",
+      "pair_id": "26.7.0__26.7.1",
+      "status": "BLOCKED",
+      "reason": "docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head \"https://quay.io/v2/keycloak/keycloak/manifests/26.7.0\": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout\n",
+      "run_id": "20261126T132500Z-afd0b0",
+      "validated_at_utc": "2026-11-26T13:28:15Z"
+    }
+  }
+}

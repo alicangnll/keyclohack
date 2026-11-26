@@ -1,0 +1,12 @@
+{
+  "pair_id": "26.4.2__26.4.4",
+  "vulnerable_image": "quay.io/keycloak/keycloak:26.4.2",
+  "patched_image": "quay.io/keycloak/keycloak:26.4.4",
+  "cve_list": [
+    "CVE-2025-10939",
+    "CVE-2025-11538",
+    "CVE-2025-12150"
+  ],
+  "legacy_emulated": false,
+  "order": 24
+}

@@ -1,0 +1,136 @@
+[2026-11-26T13:25:00Z] INFO  keyclohack full live-lab validation harness (task-32), run 20261126T132500Z-afd0b0
+[2026-11-26T13:25:03Z] INFO  loaded corpus: 382 playbooks total, 309 reproducible CVEs, 74 unique image pairs, 109 unique images
+[2026-11-26T13:25:03Z] INFO  stale lab cleanup: 0 containers, 0 networks removed
+[2026-11-26T13:25:03Z] INFO  resume: 1 pairs already terminal (skipped), 73 to (re)run
+[2026-11-26T13:25:03Z] INFO  plan: 309 repro CVEs, 74 unique image pairs, 74 lab groups, 73 pending pairs, 109 unique images (34 already local)
+[2026-11-26T13:25:03Z] INFO    pending  37 CVEs  quay.io/keycloak/keycloak:26.8.1 -> quay.io/keycloak/keycloak:26.8.2
+[2026-11-26T13:25:03Z] INFO    pending  22 CVEs  quay.io/keycloak/keycloak:26.7.2 -> quay.io/keycloak/keycloak:26.7.3
+[2026-11-26T13:25:03Z] INFO    pending  15 CVEs  quay.io/keycloak/keycloak:26.8.0 -> quay.io/keycloak/keycloak:26.8.1
+[2026-11-26T13:25:03Z] INFO    pending  13 CVEs  quay.io/keycloak/keycloak:26.6.2 -> quay.io/keycloak/keycloak:26.6.3
+[2026-11-26T13:25:03Z] INFO    pending  12 CVEs  quay.io/keycloak/keycloak:26.7.4 -> quay.io/keycloak/keycloak:26.7.5
+[2026-11-26T13:25:03Z] INFO    pending  11 CVEs  quay.io/keycloak/keycloak:26.7.0 -> quay.io/keycloak/keycloak:26.7.1
+[2026-11-26T13:25:03Z] INFO    pending  11 CVEs  quay.io/keycloak/keycloak:26.6.1 -> quay.io/keycloak/keycloak:26.6.2
+[2026-11-26T13:25:03Z] INFO    pending  11 CVEs  quay.io/keycloak/keycloak:26.6.4 -> quay.io/keycloak/keycloak:26.7.0
+[2026-11-26T13:25:03Z] INFO    pending   9 CVEs  quay.io/keycloak/keycloak:26.6.3 -> quay.io/keycloak/keycloak:26.6.4
+[2026-11-26T13:25:03Z] INFO    pending   9 CVEs  quay.io/keycloak/keycloak:7.0.1 -> quay.io/keycloak/keycloak:8.0.0  [legacy/emulated]
+[2026-11-26T13:25:03Z] INFO    pending   8 CVEs  quay.io/keycloak/keycloak:26.7.3 -> quay.io/keycloak/keycloak:26.7.4
+[2026-11-26T13:25:03Z] INFO    pending   8 CVEs  quay.io/keycloak/keycloak:12.0.4 -> quay.io/keycloak/keycloak:13.0.0  [legacy/emulated]
+[2026-11-26T13:25:03Z] INFO    pending   8 CVEs  quay.io/keycloak/keycloak:24.0.2 -> quay.io/keycloak/keycloak:24.0.3
+[2026-11-26T13:25:03Z] INFO    pending   7 CVEs  quay.io/keycloak/keycloak:26.5.5 -> quay.io/keycloak/keycloak:26.5.6
+[2026-11-26T13:25:03Z] INFO    pending   6 CVEs  quay.io/keycloak/keycloak:26.0.5 -> quay.io/keycloak/keycloak:26.0.6
+[2026-11-26T13:25:03Z] INFO    pending   6 CVEs  quay.io/keycloak/keycloak:26.5.6 -> quay.io/keycloak/keycloak:26.5.7
+[2026-11-26T13:25:03Z] INFO    pending   5 CVEs  quay.io/keycloak/keycloak:17.0.1 -> quay.io/keycloak/keycloak:18.0.0
+[2026-11-26T13:25:03Z] INFO    pending   5 CVEs  quay.io/keycloak/keycloak:26.2.5 -> quay.io/keycloak/keycloak:26.3.0
+[2026-11-26T13:25:03Z] INFO    pending   4 CVEs  quay.io/keycloak/keycloak:11.0.3 -> quay.io/keycloak/keycloak:12.0.0  [legacy/emulated]
+[2026-11-26T13:25:03Z] INFO    pending   4 CVEs  quay.io/keycloak/keycloak:21.1.1 -> quay.io/keycloak/keycloak:21.1.2
+[2026-11-26T13:25:03Z] INFO    pending   4 CVEs  quay.io/keycloak/keycloak:26.5.2 -> quay.io/keycloak/keycloak:26.5.3
+[2026-11-26T13:25:03Z] INFO    pending   4 CVEs  quay.io/keycloak/keycloak:9.0.0 -> quay.io/keycloak/keycloak:9.0.2  [legacy/emulated]
+[2026-11-26T13:25:03Z] INFO    pending   3 CVEs  quay.io/keycloak/keycloak:26.1.2 -> quay.io/keycloak/keycloak:26.1.3
+[2026-11-26T13:25:03Z] INFO    pending   3 CVEs  quay.io/keycloak/keycloak:26.4.2 -> quay.io/keycloak/keycloak:26.4.4
+[2026-11-26T13:25:03Z] INFO    pending   3 CVEs  quay.io/keycloak/keycloak:26.4.7 -> quay.io/keycloak/keycloak:26.5.0
+[2026-11-26T13:25:03Z] INFO    pending   3 CVEs  quay.io/keycloak/keycloak:26.5.1 -> quay.io/keycloak/keycloak:26.5.2
+[2026-11-26T13:25:03Z] INFO    pending   3 CVEs  quay.io/keycloak/keycloak:26.5.3 -> quay.io/keycloak/keycloak:26.5.4
+[2026-11-26T13:25:03Z] INFO    pending   3 CVEs  quay.io/keycloak/keycloak:26.5.4 -> quay.io/keycloak/keycloak:26.5.5
+[2026-11-26T13:25:03Z] INFO    pending   3 CVEs  quay.io/keycloak/keycloak:26.6.0 -> quay.io/keycloak/keycloak:26.6.1
+[2026-11-26T13:25:03Z] INFO    pending   3 CVEs  quay.io/keycloak/keycloak:6.0.1 -> quay.io/keycloak/keycloak:7.0.0  [legacy/emulated]
+[2026-11-26T13:25:03Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:25.0.5 -> quay.io/keycloak/keycloak:25.0.6
+[2026-11-26T13:25:03Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:26.0.7 -> quay.io/keycloak/keycloak:26.0.8
+[2026-11-26T13:25:03Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:20.0.3 -> quay.io/keycloak/keycloak:20.0.5
+[2026-11-26T13:25:03Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:13.0.1 -> quay.io/keycloak/keycloak:14.0.0  [legacy/emulated]
+[2026-11-26T13:25:03Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:9.0.3 -> quay.io/keycloak/keycloak:10.0.0  [legacy/emulated]
+[2026-11-26T13:25:03Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:19.0.1 -> quay.io/keycloak/keycloak:19.0.2
+[2026-11-26T13:25:03Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:20.0.1 -> quay.io/keycloak/keycloak:20.0.2
+[2026-11-26T13:25:03Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:21.0.0 -> quay.io/keycloak/keycloak:21.0.1
+[2026-11-26T13:25:03Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:23.0.2 -> quay.io/keycloak/keycloak:23.0.3
+[2026-11-26T13:25:03Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:23.0.7 -> quay.io/keycloak/keycloak:24.0.0
+[2026-11-26T13:25:03Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:24.0.4 -> quay.io/keycloak/keycloak:24.0.5
+[2026-11-26T13:25:03Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:25.0.2 -> quay.io/keycloak/keycloak:25.0.4
+[2026-11-26T13:25:03Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:26.2.1 -> quay.io/keycloak/keycloak:26.2.2
+[2026-11-26T13:25:03Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:26.3.3 -> quay.io/keycloak/keycloak:26.3.4
+[2026-11-26T13:25:03Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:26.4.0 -> quay.io/keycloak/keycloak:26.4.1
+[2026-11-26T13:25:03Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:15.0.2 -> quay.io/keycloak/keycloak:15.1.0  [legacy/emulated]
+[2026-11-26T13:25:03Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:8.0.2 -> quay.io/keycloak/keycloak:9.0.0  [legacy/emulated]
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:22.0.0 -> quay.io/keycloak/keycloak:22.0.1
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:10.0.2 -> quay.io/keycloak/keycloak:11.0.0  [legacy/emulated]
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:17.0.0 -> quay.io/keycloak/keycloak:17.0.1
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:19.0.3 -> quay.io/keycloak/keycloak:20.0.0
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:20.0.2 -> quay.io/keycloak/keycloak:20.0.3
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:25.0.4 -> quay.io/keycloak/keycloak:25.0.5
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:25.0.6 -> quay.io/keycloak/keycloak:26.0.0
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:26.3.1 -> quay.io/keycloak/keycloak:26.5.3
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:11.0.0 -> quay.io/keycloak/keycloak:11.0.1  [legacy/emulated]
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:20.0.5 -> quay.io/keycloak/keycloak:21.0.0
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:22.0.2 -> quay.io/keycloak/keycloak:22.0.3
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:23.0.0 -> quay.io/keycloak/keycloak:23.0.1
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:23.0.3 -> quay.io/keycloak/keycloak:23.0.4
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:23.0.4 -> quay.io/keycloak/keycloak:23.0.5
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:24.0.0 -> quay.io/keycloak/keycloak:24.0.1
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:24.0.5 -> quay.io/keycloak/keycloak:25.0.0
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:25.0.0 -> quay.io/keycloak/keycloak:25.0.1
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:26.1.4 -> quay.io/keycloak/keycloak:26.1.5
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:26.2.2 -> quay.io/keycloak/keycloak:26.2.3
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:26.3.2 -> quay.io/keycloak/keycloak:26.3.3
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:26.4.5 -> quay.io/keycloak/keycloak:26.4.6
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:26.7.5 -> quay.io/keycloak/keycloak:26.8.0
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:15.1.0 -> quay.io/keycloak/keycloak:15.1.1  [legacy/emulated]
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:5.0.0 -> quay.io/keycloak/keycloak:6.0.0  [legacy/emulated]
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:7.0.0 -> quay.io/keycloak/keycloak:7.0.1  [legacy/emulated]
+[2026-11-26T13:25:03Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:8.0.1 -> quay.io/keycloak/keycloak:8.0.2  [legacy/emulated]
+[2026-11-26T13:25:03Z] INFO  pulling quay.io/keycloak/keycloak:26.8.0 for pair 26.8.0__26.8.1
+[2026-11-26T13:25:03Z] INFO  [26.7.2__26.7.3] starting lab kclive-a2267d142af8 (quay.io/keycloak/keycloak:26.7.2 -> quay.io/keycloak/keycloak:26.7.3)
+[2026-11-26T13:25:03Z] INFO  [26.8.1__26.8.2] starting lab kclive-b628692da13e (quay.io/keycloak/keycloak:26.8.1 -> quay.io/keycloak/keycloak:26.8.2)
+[2026-11-26T13:25:27Z] INFO  pulled quay.io/keycloak/keycloak:26.8.0 in 24.3s
+[2026-11-26T13:25:27Z] INFO  [26.8.0__26.8.1] starting lab kclive-0480148696e7 (quay.io/keycloak/keycloak:26.8.0 -> quay.io/keycloak/keycloak:26.8.1)
+[2026-11-26T13:26:03Z] INFO  [26.7.2__26.7.3] vulnerable ready after 58.3s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T13:26:06Z] INFO  [26.7.2__26.7.3] patched ready after 61.0s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T13:26:08Z] INFO  [26.8.1__26.8.2] vulnerable ready after 63.3s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T13:26:09Z] INFO  [26.8.1__26.8.2] patched ready after 63.7s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T13:26:28Z] INFO  [26.8.0__26.8.1] patched ready after 58.5s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T13:26:30Z] INFO  [26.8.0__26.8.1] vulnerable ready after 60.3s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T13:27:06Z] INFO  [26.7.2__26.7.3] DONE in 120.7s: 22 PASS
+[2026-11-26T13:27:06Z] INFO  pulling quay.io/keycloak/keycloak:26.6.2 for pair 26.6.2__26.6.3
+[2026-11-26T13:27:07Z] INFO  [26.8.0__26.8.1] DONE in 121.9s: 15 PASS
+[2026-11-26T13:27:07Z] INFO  pulling quay.io/keycloak/keycloak:26.7.4 for pair 26.7.4__26.7.5
+[2026-11-26T13:27:43Z] INFO  [26.8.1__26.8.2] DONE in 156.7s: 37 PASS
+[2026-11-26T13:27:43Z] INFO  pulling quay.io/keycloak/keycloak:26.7.0 for pair 26.7.0__26.7.1
+[2026-11-26T13:27:44Z] INFO  pulled quay.io/keycloak/keycloak:26.6.2 in 37.9s
+[2026-11-26T13:27:44Z] INFO  pulling quay.io/keycloak/keycloak:26.6.3 for pair 26.6.2__26.6.3
+[2026-11-26T13:27:45Z] INFO  pulled quay.io/keycloak/keycloak:26.7.4 in 38.4s
+[2026-11-26T13:27:45Z] INFO  pulling quay.io/keycloak/keycloak:26.7.5 for pair 26.7.4__26.7.5
+[2026-11-26T13:28:15Z] WARN  pull failed quay.io/keycloak/keycloak:26.7.0: docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head "https://quay.io/v2/keycloak/keycloak/manifests/26.7.0": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+
+[2026-11-26T13:28:15Z] WARN  [26.7.0__26.7.1] BLOCKED at pull: docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head "https://quay.io/v2/keycloak/keycloak/manifests/26.7.0": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+
+[2026-11-26T13:28:15Z] INFO  [26.7.0__26.7.1] BLOCKED in 32.1s: 11 BLOCKED
+[2026-11-26T13:28:17Z] WARN  pull failed quay.io/keycloak/keycloak:26.6.3: docker pull failed for quay.io/keycloak/keycloak:26.6.3: Get "https://quay.io/v2/keycloak/keycloak/manifests/sha256:215b49734524d6b8a5cba96317c7bb9c06a27f2f85d19e9f867b0e3ea4704695": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+
+[2026-11-26T13:28:17Z] WARN  [26.6.2__26.6.3] BLOCKED at pull: docker pull failed for quay.io/keycloak/keycloak:26.6.3: Get "https://quay.io/v2/keycloak/keycloak/manifests/sha256:215b49734524d6b8a5cba96317c7bb9c06a27f2f85d19e9f867b0e3ea4704695": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+
+[2026-11-26T13:28:17Z] INFO  [26.6.2__26.6.3] BLOCKED in 71.7s: 13 BLOCKED
+[2026-11-26T13:28:18Z] INFO  pulling quay.io/keycloak/keycloak:26.6.4 for pair 26.6.4__26.7.0
+[2026-11-26T13:28:24Z] INFO  disk guard: prune_docker_build_cache {"command": {"argv": ["docker", "builder", "prune", "-f"], "duration_s": 8.85, "returncode": 0, "stderr_tail": "", "stdout_tail": "...o16ks6i671nzaswjxpn3xhw1d               \ttrue \t715.7MB   \tLess than a second ago\nkk416gei343nn5m2s3vb0jt7i*              \ttrue \t1.883MB   \t5 days ago\np7nidzcvzp4lh1jfk3junk56m*              \ttrue \t924MB     \t5 days ago\niq6758cfu5s6c02fja5hbzr3c*              \ttrue \t1.883MB   \t5 days ago\ndqhkisqeh1mn7doty1xhlaowz               \ttrue \t0B        \t3 seconds ago\n4y32gs52sumyg6u6e0giaew5e               \ttrue \t0B        \t4 seconds ago\nnhnr3s95ictp99u4ezgdy2r6f               \ttrue \t273.1kB   \tLess than a second ago\n4kd9efgh4xkudmszw1e8vs6cq               \ttrue \t0B        \tLess than a second ago\nstl1bmg9p8pwhh2edult7x0je               \ttrue \t0B        \tLess than a second ago\nvl9qdb0niab3ihtw2gz0dmab3               \ttrue \t0B        \tLess than a second ago\ntfasj71sp5qmonr5304t0j5wc               \ttrue \t0B        \tLess than a second ago\nostlkum32as30nd9gcevzgjxe               \ttrue \t0B        \tLess than a second ago\nq8h7lt4ym9cf0p4s93pluyi5q               \ttrue \t0B        \tLess than a second ago\nml01wjuxmfws10hex0l2w9cs5               \ttrue \t0B        \tLess than a second ago\ny6l1tsyij25hkyjae4as47pty               \ttrue \t0B        \tLess than a second ago\nszlisflslo9mr9ok51x0wbhaf               \ttrue \t0B        \tLess than a second ago\nmiw94jb5xzqvzxcwu3nkvwpj1               \ttrue \t0B        \tLess than a second ago\n4g30wi8wy1t0q5kl9erctorrq               \ttrue \t0B        \tLess than a second ago\nn4e3z1u8wojjx98ue4ub0v0x9               \ttrue \t0B        \tLess than a second ago\nTotal:\t3.152GB\n", "timed_out": false}, "reclaimed_gb": 1.36}
+[2026-11-26T13:28:24Z] INFO  pulling quay.io/keycloak/keycloak:26.6.1 for pair 26.6.1__26.6.2
+[2026-11-26T13:28:40Z] INFO  pulled quay.io/keycloak/keycloak:26.7.5 in 25.3s
+[2026-11-26T13:28:40Z] INFO  [26.7.4__26.7.5] starting lab kclive-7f92d0c897d6 (quay.io/keycloak/keycloak:26.7.4 -> quay.io/keycloak/keycloak:26.7.5)
+[2026-11-26T13:28:56Z] INFO  pulled quay.io/keycloak/keycloak:26.6.4 in 38.2s
+[2026-11-26T13:28:56Z] INFO  pulling quay.io/keycloak/keycloak:26.7.0 for pair 26.6.4__26.7.0
+[2026-11-26T13:29:20Z] INFO  [26.7.4__26.7.5] vulnerable ready after 38.6s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T13:29:22Z] INFO  [26.7.4__26.7.5] patched ready after 40.3s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T13:29:23Z] INFO  pulled quay.io/keycloak/keycloak:26.6.1 in 42.6s
+[2026-11-26T13:29:23Z] INFO  [26.6.1__26.6.2] starting lab kclive-3812f15029a6 (quay.io/keycloak/keycloak:26.6.1 -> quay.io/keycloak/keycloak:26.6.2)
+[2026-11-26T13:29:47Z] INFO  pulled quay.io/keycloak/keycloak:26.7.0 in 50.3s
+[2026-11-26T13:29:47Z] INFO  [26.6.4__26.7.0] starting lab kclive-81ee1a9e25d5 (quay.io/keycloak/keycloak:26.6.4 -> quay.io/keycloak/keycloak:26.7.0)
+[2026-11-26T13:29:52Z] WARN  received signal 15; finishing in-flight pairs then writing results
+[2026-11-26T13:30:05Z] INFO  [26.7.4__26.7.5] DONE in 171.6s: 12 PASS
+[2026-11-26T13:30:16Z] INFO  [26.6.1__26.6.2] vulnerable ready after 52.0s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T13:30:16Z] INFO  [26.6.1__26.6.2] patched ready after 52.3s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T13:30:31Z] INFO  [26.6.4__26.7.0] vulnerable ready after 42.8s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T13:30:32Z] INFO  [26.6.4__26.7.0] patched ready after 42.9s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T13:30:48Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.6.2", "ok": true, "reclaimed_gb_estimate": 0.22, "stderr_tail": "", "why": "unreferenced after pair 26.6.1__26.6.2"}
+[2026-11-26T13:30:48Z] INFO  [26.6.1__26.6.2] DONE in 151.5s: 11 PASS
+[2026-11-26T13:31:02Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.7.0", "ok": true, "reclaimed_gb_estimate": 0.23, "stderr_tail": "", "why": "unreferenced after pair 26.6.4__26.7.0"}
+[2026-11-26T13:31:02Z] INFO  [26.6.4__26.7.0] DONE in 162.2s: 11 PASS
+[2026-11-26T13:31:02Z] INFO  stale lab cleanup: 0 containers, 0 networks removed
+[2026-11-26T13:31:03Z] INFO  run finished in 359.7s; status counts: {"BLOCKED": 24, "FAIL": 0, "NOT_RUN": 171, "PASS": 114, "REVIEW": 0, "TOTAL": 309}
+[2026-11-26T13:31:03Z] INFO  results: /Users/hakanyavuz/keyclohack/research/cve/live-full/results.json ; report: /Users/hakanyavuz/keyclohack/research/cve/live-full/README.md
+[2026-11-26T13:31:03Z] INFO  final disk: {"free_gb": 7.26, "total_gb": 926.35, "used_percent": 99.2}

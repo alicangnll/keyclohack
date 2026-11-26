@@ -1,0 +1,6 @@
+# Reviewed/accepted findings. Match by id, module, cve, realm or fingerprint.
+suppress:
+  - module: "kcw-client-has-erroneously-configured-wildcard-uri"
+    reason: "Accepted legacy client, tracked in TICKET-123"
+  - cve: "CVE-2026-18963"
+    reason: "Compensating control validated by owner"

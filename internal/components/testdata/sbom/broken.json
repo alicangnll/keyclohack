@@ -1,0 +1,5 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.4",
+  "components": [
+    {"type": "library", "group": "org.keycloak", "name": "keycloak-core"

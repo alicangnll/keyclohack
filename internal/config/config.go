@@ -100,21 +100,22 @@ type Options struct {
 	Brute BruteOptions `yaml:"brute"`
 
 	// Output
-	Progress     string   `yaml:"progress"` // auto | always | never
-	Output       string   `yaml:"output"`
-	Formats      []string `yaml:"formats"`
-	Color        string   `yaml:"color"`
-	Verbose      bool     `yaml:"verbose"`
-	Debug        bool     `yaml:"debug"`
-	Quiet        bool     `yaml:"quiet"`
-	NoBanner     bool     `yaml:"no_banner"`
-	FailOn       string   `yaml:"fail_on"`
-	Baseline     string   `yaml:"baseline"`
-	FailOnNew    bool     `yaml:"fail_on_new"`
-	ShowEvidence bool     `yaml:"show_evidence"`
-	ShowInfo     bool     `yaml:"show_info"`
-	ShowSecrets  bool     `yaml:"show_secrets"`
-	SelfRegister bool     `yaml:"self_register"`
+	Progress      string   `yaml:"progress"` // auto | always | never
+	Output        string   `yaml:"output"`
+	Formats       []string `yaml:"formats"`
+	Color         string   `yaml:"color"`
+	Verbose       bool     `yaml:"verbose"`
+	Debug         bool     `yaml:"debug"`
+	Quiet         bool     `yaml:"quiet"`
+	NoBanner      bool     `yaml:"no_banner"`
+	FailOn        string   `yaml:"fail_on"`
+	Baseline      string   `yaml:"baseline"`
+	FailOnNew     bool     `yaml:"fail_on_new"`
+	AllowlistFile string   `yaml:"allowlist_file"`
+	ShowEvidence  bool     `yaml:"show_evidence"`
+	ShowInfo      bool     `yaml:"show_info"`
+	ShowSecrets   bool     `yaml:"show_secrets"`
+	SelfRegister  bool     `yaml:"self_register"`
 
 	// ConfigFile is the path the options were loaded from (not serialized).
 	ConfigFile string `yaml:"-"`
