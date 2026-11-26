@@ -158,6 +158,17 @@ func (e *Engine) Scan(ctx context.Context, rawURL string) (*model.Report, error)
 	report.Target = t.Info()
 	report.FinishedAt = time.Now()
 	report.Finalize()
+	if t.VersionString() == "" && (t.Authenticated || e.opts.AdminToken != "" || e.opts.AdminUser != "") {
+		hint := t.VersionHint
+		if hint == "" {
+			hint = "authenticated context could not read /admin/serverinfo"
+		}
+		if t.Authenticated {
+			e.log.Warn("exact Keycloak version still unavailable after authentication", "hint", hint)
+		} else {
+			e.log.Warn("exact Keycloak version unavailable; admin credentials did not establish an admin API token", "hint", hint)
+		}
+	}
 	e.log.Info("scan finished",
 		"target", rawURL,
 		"findings", report.Stats.Total,

@@ -274,7 +274,12 @@ Print tool, Go runtime and build metadata.
 - Realm enumeration (built-in list + custom wordlist) and OIDC discovery endpoints.
 - OIDC client id enumeration via the token endpoint response oracle.
 - Version fingerprinting: authenticated `/admin/serverinfo` (exact), unauthenticated
-  serverinfo exposure, console themes and logout behaviour hints.
+  serverinfo exposure, console themes and logout behaviour hints. Exact version needs a
+  realm-admin API token that can read `/admin/serverinfo`; a normal user token cannot.
+  `--admin-user/--admin-password` now tries every discovered realm and the
+  `admin-cli` / `security-admin-console` / `account` clients, and the scan prints a
+  warning with the reason when authentication succeeded but the version is still unknown
+  (for example a non-admin account or a proxy blocking serverinfo).
 
 ### Misconfigurations
 

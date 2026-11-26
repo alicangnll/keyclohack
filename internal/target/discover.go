@@ -387,27 +387,58 @@ func (t *Target) ProbeServerInfo(ctx context.Context) (*ServerInfo, error) {
 // detectVersion resolves the Keycloak version when possible and otherwise
 // records non-authoritative fingerprint hints.
 func detectVersion(ctx context.Context, t *Target, opts *config.Options) {
+	var versionProbeErrors []string
 	if strings.TrimSpace(opts.AdminToken) != "" {
 		t.AdminToken = strings.TrimSpace(opts.AdminToken)
 		if _, err := t.ProbeServerInfo(ctx); err != nil {
 			t.Log.Debug("serverinfo with supplied token failed", "error", err)
+			versionProbeErrors = append(versionProbeErrors, "supplied admin token: "+err.Error())
 		}
 	}
 	if t.Version == nil && opts.AdminUser != "" {
-		realms := []string{t.Realm}
-		if !strings.EqualFold(t.Realm, "master") {
-			realms = append(realms, "master")
-		}
+		// Try every discovered realm, not just the primary and master. This
+		// matters when the supplied admin user belongs to a non-primary realm.
+		realms := versionCandidateRealms(t)
+		clients := versionAuthClients(opts.AdminClientID)
+		authSucceeded := false
+		var authErrors []string
 		for _, realm := range realms {
-			tr, err := t.DirectGrant(ctx, realm, opts.AdminClientID, opts.AdminUser, opts.AdminPassword)
-			if err != nil || tr == nil || tr.AccessToken == "" {
-				continue
-			}
-			t.AdminToken = tr.AccessToken
-			if _, err := t.ProbeServerInfo(ctx); err == nil {
-				break
+			for _, clientID := range clients {
+				tr, err := t.DirectGrant(ctx, realm, clientID, opts.AdminUser, opts.AdminPassword)
+				if err != nil || tr == nil || tr.AccessToken == "" {
+					if err != nil {
+						authErrors = append(authErrors, "realm "+realm+", client "+clientID+": "+err.Error())
+					}
+					continue
+				}
+				authSucceeded = true
+				t.AdminToken = tr.AccessToken
+				t.Authenticated = true
+				if _, err := t.ProbeServerInfo(ctx); err == nil {
+					return
+				} else {
+					versionProbeErrors = append(versionProbeErrors, "realm "+realm+", client "+clientID+": serverinfo: "+err.Error())
+				}
 			}
 		}
+		if t.Version == nil {
+			if authSucceeded {
+				hint := "admin/user credentials authenticated, but /admin/serverinfo was not readable; supply a realm-admin token/role if the account is a normal user"
+				if len(versionProbeErrors) > 0 {
+					hint += " (" + versionProbeErrors[len(versionProbeErrors)-1] + ")"
+				}
+				t.VersionHint = appendHint(t.VersionHint, hint)
+			} else {
+				hint := "supplied admin/user credentials did not produce an access token; direct grant may be disabled or the realm/client is wrong"
+				if len(authErrors) > 0 {
+					hint += " (" + authErrors[len(authErrors)-1] + ")"
+				}
+				t.VersionHint = appendHint(t.VersionHint, hint)
+			}
+		}
+	}
+	if t.Version == nil && len(versionProbeErrors) > 0 {
+		t.VersionHint = appendHint(t.VersionHint, "admin token could not read /admin/serverinfo: "+versionProbeErrors[len(versionProbeErrors)-1])
 	}
 	if t.Version == nil {
 		// Some deployments expose serverinfo without authentication.
@@ -431,6 +462,53 @@ func detectVersion(ctx context.Context, t *Target, opts *config.Options) {
 	if t.Version == nil {
 		t.VersionHint = detectVersionHints(ctx, t)
 	}
+}
+
+func versionCandidateRealms(t *Target) []string {
+	seen := map[string]bool{}
+	var realms []string
+	add := func(realm string) {
+		realm = strings.TrimSpace(realm)
+		if realm == "" || seen[strings.ToLower(realm)] {
+			return
+		}
+		seen[strings.ToLower(realm)] = true
+		realms = append(realms, realm)
+	}
+	add(t.Realm)
+	for _, realm := range t.Realms {
+		add(realm)
+	}
+	add("master")
+	return realms
+}
+
+func versionAuthClients(configured string) []string {
+	seen := map[string]bool{}
+	var clients []string
+	add := func(clientID string) {
+		clientID = strings.TrimSpace(clientID)
+		if clientID == "" || seen[strings.ToLower(clientID)] {
+			return
+		}
+		seen[strings.ToLower(clientID)] = true
+		clients = append(clients, clientID)
+	}
+	add(configured)
+	add("admin-cli")
+	add("security-admin-console")
+	add("account")
+	return clients
+}
+
+func appendHint(existing, hint string) string {
+	if strings.TrimSpace(existing) == "" {
+		return hint
+	}
+	if strings.Contains(existing, hint) {
+		return existing
+	}
+	return existing + "; " + hint
 }
 
 var themeVersionRe = regexp.MustCompile(`(?i)resources/(\d+\.\d+\.\d+(?:[-._a-zA-Z0-9+]*)?)/`)
