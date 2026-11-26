@@ -1,0 +1,1044 @@
+{
+  "pair_id": "12.0.4__13.0.0",
+  "vulnerable_image": "quay.io/keycloak/keycloak:12.0.4",
+  "patched_image": "quay.io/keycloak/keycloak:13.0.0",
+  "compose_file": "playbooks/CVE-2021-3513/docker-compose.yml",
+  "cve_count": 8,
+  "cve_list": [
+    "CVE-2020-10770",
+    "CVE-2020-14302",
+    "CVE-2020-27838",
+    "CVE-2021-3513",
+    "CVE-2021-20195",
+    "CVE-2021-20202",
+    "CVE-2021-20222",
+    "CVE-2021-20262"
+  ],
+  "legacy_emulated": true,
+  "spec_fingerprint": "7bfea60d98300784",
+  "status": "PARTIAL",
+  "reason": "8 CVE scan(s) blocked in this lab: CVE-2020-10770, CVE-2020-14302, CVE-2020-27838, CVE-2021-3513, CVE-2021-20195, CVE-2021-20202, CVE-2021-20222, CVE-2021-20262",
+  "started_at_utc": "2026-11-26T17:11:37Z",
+  "finished_at_utc": "2026-11-26T17:18:22Z",
+  "duration_s": 404.1,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-cc1ab18f40ef",
+    "network": "kclive_net_cc1ab18f40ef",
+    "vulnerable_url": "http://127.0.0.1:21768",
+    "patched_url": "http://127.0.0.1:24461",
+    "vulnerable_host_port": 21768,
+    "patched_host_port": 24461,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-cc1ab18f40ef",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2021-3513/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/12.0.4__13.0.0.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 0.86,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_cc1ab18f40ef  Creating\n Network kclive_net_cc1ab18f40ef  Created\n Container kclive-cc1ab18f40ef-patched-1  Creating\n Container kclive-cc1ab18f40ef-vulnerable-1  Creating\n vulnerable The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested \n patched The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested \n Container kclive-cc1ab18f40ef-vulnerable-1  Created\n Container kclive-cc1ab18f40ef-patched-1  Created\n Container kclive-cc1ab18f40ef-vulnerable-1  Starting\n Container kclive-cc1ab18f40ef-patched-1  Starting\n Container kclive-cc1ab18f40ef-patched-1  Started\n Container kclive-cc1ab18f40ef-vulnerable-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-cc1ab18f40ef",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2021-3513/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/12.0.4__13.0.0.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.28,
+      "timed_out": false,
+      "stdout_tail": "...,summary=Provides the latest release of the minimal Red Hat Universal Base Image 8.,architecture=x86_64,com.docker.compose.project.config_files=/Users/hakanyavuz/keyclohack/playbooks/CVE-2021-3513/docker-compose.yml,/Users/hakanyavuz/keyclohack/research/cve/live-full/work/12.0.4__13.0.0.override.yml,com.docker.compose.project.working_dir=/Users/hakanyavuz/keyclohack/playbooks/CVE-2021-3513,com.docker.compose.service=vulnerable,com.redhat.build-host=cpt-1002.osbs.prod.upshift.rdu2.redhat.com,version=8.3,build-date=2021-04-14T21:02:42.814986,com.docker.compose.image=sha256:356dd8b00093d4b4c15366e4620eaa19fbbe8f97381244e3d55ccd779638a82a,io.k8s.description=The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.,maintainer=Red Hat, Inc.,vcs-type=git\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-cc1ab18f40ef-vulnerable-1\",\"Names\":\"kclive-cc1ab18f40ef-vulnerable-1\",\"Networks\":\"kclive_net_cc1ab18f40ef\",\"Ports\":\"8443/tcp, 127.0.0.1:21768-\\u003e8080/tcp\",\"Project\":\"kclive-cc1ab18f40ef\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":21768,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          21768
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          24461
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 282.4,
+      "ready": {
+        "vulnerable": "/auth/realms/master/.well-known/openid-configuration HTTP 200",
+        "patched": "/ HTTP 200"
+      },
+      "timeout_s": 300
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-cc1ab18f40ef",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2021-3513/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/12.0.4__13.0.0.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 3.66,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-cc1ab18f40ef-patched-1  Stopping\n Container kclive-cc1ab18f40ef-vulnerable-1  Stopping\n Container kclive-cc1ab18f40ef-patched-1  Stopped\n Container kclive-cc1ab18f40ef-patched-1  Removing\n Container kclive-cc1ab18f40ef-patched-1  Removed\n Container kclive-cc1ab18f40ef-vulnerable-1  Stopped\n Container kclive-cc1ab18f40ef-vulnerable-1  Removing\n Container kclive-cc1ab18f40ef-vulnerable-1  Removed\n Network kclive_net_cc1ab18f40ef  Removing\n Network kclive_net_cc1ab18f40ef  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_cc1ab18f40ef not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2020-10770": {
+      "cve": "CVE-2020-10770",
+      "pair_id": "12.0.4__13.0.0",
+      "status": "BLOCKED",
+      "reason": "vulnerable: scanner could not determine the target version (exit 3); patched: scanner could not determine the target version (exit 3)",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:12.0.4",
+        "patched_image": "quay.io/keycloak/keycloak:13.0.0",
+        "expected_vulnerable_version": "12.0.4",
+        "expected_patched_version": "13.0.0"
+      },
+      "playbook": "playbooks/CVE-2020-10770/playbook.yaml",
+      "title": "Keycloak vulnerable to Server-Side Request Forgery",
+      "severity": "medium",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2020-10770 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2020-10770",
+          "target": "http://127.0.0.1:21768",
+          "expected_version": "12.0.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-10770",
+            "-u",
+            "http://127.0.0.1:21768",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 3,
+          "duration_s": 37.6,
+          "timed_out": false,
+          "status": "unknown",
+          "affected": false,
+          "detected_version": "",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": [
+              "core-ssrf-cve-2020-10770"
+            ],
+            "affected": false,
+            "affected_range": "< 13.0.0",
+            "cve": "CVE-2020-10770",
+            "findings": [],
+            "note": "safe active/config check selected; no destructive exploit is performed",
+            "status": "unknown",
+            "target": "http://127.0.0.1:21768",
+            "title": "Keycloak vulnerable to Server-Side Request Forgery",
+            "version": ""
+          },
+          "error": "scanner could not determine the target version (exit 3)",
+          "stdout_tail": "{\n  \"active_checks\": [\n    \"core-ssrf-cve-2020-10770\"\n  ],\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 13.0.0\",\n  \"cve\": \"CVE-2020-10770\",\n  \"findings\": [],\n  \"note\": \"safe active/config check selected; no destructive exploit is performed\",\n  \"status\": \"unknown\",\n  \"target\": \"http://127.0.0.1:21768\",\n  \"title\": \"Keycloak vulnerable to Server-Side Request Forgery\",\n  \"version\": \"\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2020-10770",
+          "target": "http://127.0.0.1:24461",
+          "expected_version": "13.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-10770",
+            "-u",
+            "http://127.0.0.1:24461",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 3,
+          "duration_s": 1.86,
+          "timed_out": false,
+          "status": "unknown",
+          "affected": false,
+          "detected_version": "",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": [
+              "core-ssrf-cve-2020-10770"
+            ],
+            "affected": false,
+            "affected_range": "< 13.0.0",
+            "cve": "CVE-2020-10770",
+            "findings": [],
+            "note": "safe active/config check selected; no destructive exploit is performed",
+            "status": "unknown",
+            "target": "http://127.0.0.1:24461",
+            "title": "Keycloak vulnerable to Server-Side Request Forgery",
+            "version": ""
+          },
+          "error": "scanner could not determine the target version (exit 3)",
+          "stdout_tail": "{\n  \"active_checks\": [\n    \"core-ssrf-cve-2020-10770\"\n  ],\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 13.0.0\",\n  \"cve\": \"CVE-2020-10770\",\n  \"findings\": [],\n  \"note\": \"safe active/config check selected; no destructive exploit is performed\",\n  \"status\": \"unknown\",\n  \"target\": \"http://127.0.0.1:24461\",\n  \"title\": \"Keycloak vulnerable to Server-Side Request Forgery\",\n  \"version\": \"\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:18:22Z"
+    },
+    "CVE-2020-14302": {
+      "cve": "CVE-2020-14302",
+      "pair_id": "12.0.4__13.0.0",
+      "status": "BLOCKED",
+      "reason": "vulnerable: scanner could not determine the target version (exit 3); patched: scanner could not determine the target version (exit 3)",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:12.0.4",
+        "patched_image": "quay.io/keycloak/keycloak:13.0.0",
+        "expected_vulnerable_version": "12.0.4",
+        "expected_patched_version": "13.0.0"
+      },
+      "playbook": "playbooks/CVE-2020-14302/playbook.yaml",
+      "title": "keycloak: reusable \"state\" parameter at redirect_uri endpoint enables possibility of replay attacks",
+      "severity": "medium",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2020-14302 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2020-14302",
+          "target": "http://127.0.0.1:21768",
+          "expected_version": "12.0.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-14302",
+            "-u",
+            "http://127.0.0.1:21768",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 3,
+          "duration_s": 37.61,
+          "timed_out": false,
+          "status": "unknown",
+          "affected": false,
+          "detected_version": "",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": " <13.0.0",
+            "cve": "CVE-2020-14302",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "unknown",
+            "target": "http://127.0.0.1:21768",
+            "title": "keycloak: reusable \"state\" parameter at redirect_uri endpoint enables possibility of replay attacks",
+            "version": ""
+          },
+          "error": "scanner could not determine the target version (exit 3)",
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \" \\u003c13.0.0\",\n  \"cve\": \"CVE-2020-14302\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"unknown\",\n  \"target\": \"http://127.0.0.1:21768\",\n  \"title\": \"keycloak: reusable \\\"state\\\" parameter at redirect_uri endpoint enables possibility of replay attacks\",\n  \"version\": \"\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2020-14302",
+          "target": "http://127.0.0.1:24461",
+          "expected_version": "13.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-14302",
+            "-u",
+            "http://127.0.0.1:24461",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 3,
+          "duration_s": 1.86,
+          "timed_out": false,
+          "status": "unknown",
+          "affected": false,
+          "detected_version": "",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": " <13.0.0",
+            "cve": "CVE-2020-14302",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "unknown",
+            "target": "http://127.0.0.1:24461",
+            "title": "keycloak: reusable \"state\" parameter at redirect_uri endpoint enables possibility of replay attacks",
+            "version": ""
+          },
+          "error": "scanner could not determine the target version (exit 3)",
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \" \\u003c13.0.0\",\n  \"cve\": \"CVE-2020-14302\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"unknown\",\n  \"target\": \"http://127.0.0.1:24461\",\n  \"title\": \"keycloak: reusable \\\"state\\\" parameter at redirect_uri endpoint enables possibility of replay attacks\",\n  \"version\": \"\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:18:22Z"
+    },
+    "CVE-2020-27838": {
+      "cve": "CVE-2020-27838",
+      "pair_id": "12.0.4__13.0.0",
+      "status": "BLOCKED",
+      "reason": "patched: scanner could not determine the target version (exit 3)",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:12.0.4",
+        "patched_image": "quay.io/keycloak/keycloak:13.0.0",
+        "expected_vulnerable_version": "12.0.4",
+        "expected_patched_version": "13.0.0"
+      },
+      "playbook": "playbooks/CVE-2020-27838/playbook.yaml",
+      "title": "Keycloak discloses information without authentication",
+      "severity": "medium",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2020-27838 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2020-27838",
+          "target": "http://127.0.0.1:21768",
+          "expected_version": "12.0.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-27838",
+            "-u",
+            "http://127.0.0.1:21768",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 49.73,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2020-27838: unauthenticated client registration information exposure",
+              "module": "core-cve-2020-27838",
+              "severity": "medium",
+              "evidence": "unauthenticated GET returned client representation for client security-admin-console with a non-empty secret"
+            }
+          ],
+          "raw": {
+            "active_checks": [
+              "core-cve-2020-27838"
+            ],
+            "affected": true,
+            "affected_range": "< 13.0.0",
+            "cve": "CVE-2020-27838",
+            "findings": [
+              {
+                "evidence": "unauthenticated GET returned client representation for client security-admin-console with a non-empty secret",
+                "module": "core-cve-2020-27838",
+                "name": "CVE-2020-27838: unauthenticated client registration information exposure",
+                "severity": "medium"
+              }
+            ],
+            "note": "safe active/config check selected; no destructive exploit is performed",
+            "status": "affected",
+            "target": "http://127.0.0.1:21768",
+            "title": "Keycloak discloses information without authentication",
+            "version": ""
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": [\n    \"core-cve-2020-27838\"\n  ],\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 13.0.0\",\n  \"cve\": \"CVE-2020-27838\",\n  \"findings\": [\n    {\n      \"evidence\": \"unauthenticated GET returned client representation for client security-admin-console with a non-empty secret\",\n      \"module\": \"core-cve-2020-27838\",\n      \"name\": \"CVE-2020-27838: unauthenticated client registration information exposure\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"safe active/config check selected; no destructive exploit is performed\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:21768\",\n  \"title\": \"Keycloak discloses information without authentication\",\n  \"version\": \"\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2020-27838",
+          "target": "http://127.0.0.1:24461",
+          "expected_version": "13.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-27838",
+            "-u",
+            "http://127.0.0.1:24461",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 3,
+          "duration_s": 1.85,
+          "timed_out": false,
+          "status": "unknown",
+          "affected": false,
+          "detected_version": "",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": [
+              "core-cve-2020-27838"
+            ],
+            "affected": false,
+            "affected_range": "< 13.0.0",
+            "cve": "CVE-2020-27838",
+            "findings": [],
+            "note": "safe active/config check selected; no destructive exploit is performed",
+            "status": "unknown",
+            "target": "http://127.0.0.1:24461",
+            "title": "Keycloak discloses information without authentication",
+            "version": ""
+          },
+          "error": "scanner could not determine the target version (exit 3)",
+          "stdout_tail": "{\n  \"active_checks\": [\n    \"core-cve-2020-27838\"\n  ],\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 13.0.0\",\n  \"cve\": \"CVE-2020-27838\",\n  \"findings\": [],\n  \"note\": \"safe active/config check selected; no destructive exploit is performed\",\n  \"status\": \"unknown\",\n  \"target\": \"http://127.0.0.1:24461\",\n  \"title\": \"Keycloak discloses information without authentication\",\n  \"version\": \"\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:18:22Z"
+    },
+    "CVE-2021-3513": {
+      "cve": "CVE-2021-3513",
+      "pair_id": "12.0.4__13.0.0",
+      "status": "BLOCKED",
+      "reason": "vulnerable: scanner could not determine the target version (exit 3); patched: scanner could not determine the target version (exit 3)",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:12.0.4",
+        "patched_image": "quay.io/keycloak/keycloak:13.0.0",
+        "expected_vulnerable_version": "12.0.4",
+        "expected_patched_version": "13.0.0"
+      },
+      "playbook": "playbooks/CVE-2021-3513/playbook.yaml",
+      "title": "keycloak: Brute force attack is possible even after the account lockout",
+      "severity": "high",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2021-3513 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2021-3513",
+          "target": "http://127.0.0.1:21768",
+          "expected_version": "12.0.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-3513",
+            "-u",
+            "http://127.0.0.1:21768",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 3,
+          "duration_s": 46.97,
+          "timed_out": false,
+          "status": "unknown",
+          "affected": false,
+          "detected_version": "",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": " <13.0.0",
+            "cve": "CVE-2021-3513",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "unknown",
+            "target": "http://127.0.0.1:21768",
+            "title": "keycloak: Brute force attack is possible even after the account lockout",
+            "version": ""
+          },
+          "error": "scanner could not determine the target version (exit 3)",
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \" \\u003c13.0.0\",\n  \"cve\": \"CVE-2021-3513\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"unknown\",\n  \"target\": \"http://127.0.0.1:21768\",\n  \"title\": \"keycloak: Brute force attack is possible even after the account lockout\",\n  \"version\": \"\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2021-3513",
+          "target": "http://127.0.0.1:24461",
+          "expected_version": "13.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-3513",
+            "-u",
+            "http://127.0.0.1:24461",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 3,
+          "duration_s": 1.94,
+          "timed_out": false,
+          "status": "unknown",
+          "affected": false,
+          "detected_version": "",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": " <13.0.0",
+            "cve": "CVE-2021-3513",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "unknown",
+            "target": "http://127.0.0.1:24461",
+            "title": "keycloak: Brute force attack is possible even after the account lockout",
+            "version": ""
+          },
+          "error": "scanner could not determine the target version (exit 3)",
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \" \\u003c13.0.0\",\n  \"cve\": \"CVE-2021-3513\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"unknown\",\n  \"target\": \"http://127.0.0.1:24461\",\n  \"title\": \"keycloak: Brute force attack is possible even after the account lockout\",\n  \"version\": \"\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:18:22Z"
+    },
+    "CVE-2021-20195": {
+      "cve": "CVE-2021-20195",
+      "pair_id": "12.0.4__13.0.0",
+      "status": "BLOCKED",
+      "reason": "patched: scanner could not determine the target version (exit 3)",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:12.0.4",
+        "patched_image": "quay.io/keycloak/keycloak:13.0.0",
+        "expected_vulnerable_version": "12.0.4",
+        "expected_patched_version": "13.0.0"
+      },
+      "playbook": "playbooks/CVE-2021-20195/playbook.yaml",
+      "title": "keycloak Self Stored Cross-site Scripting vulnerability",
+      "severity": "critical",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2021-20195 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2021-20195",
+          "target": "http://127.0.0.1:21768",
+          "expected_version": "12.0.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-20195",
+            "-u",
+            "http://127.0.0.1:21768",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 48.12,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "12.0.4",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2021-20195: keycloak Self Stored Cross-site Scripting vulnerability",
+              "module": "core-cve-database",
+              "severity": "critical",
+              "evidence": "detected Keycloak 12.0.4 matches advisory range(s): < 13.0.0 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 13.0.0",
+            "cve": "CVE-2021-20195",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 12.0.4 matches advisory range(s): < 13.0.0 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2021-20195: keycloak Self Stored Cross-site Scripting vulnerability",
+                "severity": "critical"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:21768",
+            "title": "keycloak Self Stored Cross-site Scripting vulnerability",
+            "version": "12.0.4"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 13.0.0\",\n  \"cve\": \"CVE-2021-20195\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 12.0.4 matches advisory range(s): \\u003c 13.0.0 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2021-20195: keycloak Self Stored Cross-site Scripting vulnerability\",\n      \"severity\": \"critical\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:21768\",\n  \"title\": \"keycloak Self Stored Cross-site Scripting vulnerability\",\n  \"version\": \"12.0.4\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2021-20195",
+          "target": "http://127.0.0.1:24461",
+          "expected_version": "13.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-20195",
+            "-u",
+            "http://127.0.0.1:24461",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 3,
+          "duration_s": 1.83,
+          "timed_out": false,
+          "status": "unknown",
+          "affected": false,
+          "detected_version": "",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 13.0.0",
+            "cve": "CVE-2021-20195",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "unknown",
+            "target": "http://127.0.0.1:24461",
+            "title": "keycloak Self Stored Cross-site Scripting vulnerability",
+            "version": ""
+          },
+          "error": "scanner could not determine the target version (exit 3)",
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 13.0.0\",\n  \"cve\": \"CVE-2021-20195\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"unknown\",\n  \"target\": \"http://127.0.0.1:24461\",\n  \"title\": \"keycloak Self Stored Cross-site Scripting vulnerability\",\n  \"version\": \"\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:18:22Z"
+    },
+    "CVE-2021-20202": {
+      "cve": "CVE-2021-20202",
+      "pair_id": "12.0.4__13.0.0",
+      "status": "BLOCKED",
+      "reason": "vulnerable: scanner could not determine the target version (exit 3); patched: scanner could not determine the target version (exit 3)",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:12.0.4",
+        "patched_image": "quay.io/keycloak/keycloak:13.0.0",
+        "expected_vulnerable_version": "12.0.4",
+        "expected_patched_version": "13.0.0"
+      },
+      "playbook": "playbooks/CVE-2021-20202/playbook.yaml",
+      "title": "Temporary Directory Hijacking Vulnerability in Keycloak",
+      "severity": "high",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2021-20202 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2021-20202",
+          "target": "http://127.0.0.1:21768",
+          "expected_version": "12.0.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-20202",
+            "-u",
+            "http://127.0.0.1:21768",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 3,
+          "duration_s": 31.97,
+          "timed_out": false,
+          "status": "unknown",
+          "affected": false,
+          "detected_version": "",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 13.0.0",
+            "cve": "CVE-2021-20202",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "unknown",
+            "target": "http://127.0.0.1:21768",
+            "title": "Temporary Directory Hijacking Vulnerability in Keycloak",
+            "version": ""
+          },
+          "error": "scanner could not determine the target version (exit 3)",
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 13.0.0\",\n  \"cve\": \"CVE-2021-20202\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"unknown\",\n  \"target\": \"http://127.0.0.1:21768\",\n  \"title\": \"Temporary Directory Hijacking Vulnerability in Keycloak\",\n  \"version\": \"\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2021-20202",
+          "target": "http://127.0.0.1:24461",
+          "expected_version": "13.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-20202",
+            "-u",
+            "http://127.0.0.1:24461",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 3,
+          "duration_s": 1.85,
+          "timed_out": false,
+          "status": "unknown",
+          "affected": false,
+          "detected_version": "",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 13.0.0",
+            "cve": "CVE-2021-20202",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "unknown",
+            "target": "http://127.0.0.1:24461",
+            "title": "Temporary Directory Hijacking Vulnerability in Keycloak",
+            "version": ""
+          },
+          "error": "scanner could not determine the target version (exit 3)",
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 13.0.0\",\n  \"cve\": \"CVE-2021-20202\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"unknown\",\n  \"target\": \"http://127.0.0.1:24461\",\n  \"title\": \"Temporary Directory Hijacking Vulnerability in Keycloak\",\n  \"version\": \"\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:18:22Z"
+    },
+    "CVE-2021-20222": {
+      "cve": "CVE-2021-20222",
+      "pair_id": "12.0.4__13.0.0",
+      "status": "BLOCKED",
+      "reason": "patched: scanner could not determine the target version (exit 3)",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:12.0.4",
+        "patched_image": "quay.io/keycloak/keycloak:13.0.0",
+        "expected_vulnerable_version": "12.0.4",
+        "expected_patched_version": "13.0.0"
+      },
+      "playbook": "playbooks/CVE-2021-20222/playbook.yaml",
+      "title": "keycloak: reflected XSS attack with referrer in new account console",
+      "severity": "high",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2021-20222 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2021-20222",
+          "target": "http://127.0.0.1:21768",
+          "expected_version": "12.0.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-20222",
+            "-u",
+            "http://127.0.0.1:21768",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 13.73,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "12.0.4",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2021-20222: keycloak: reflected XSS attack with referrer in new account console",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 12.0.4 matches advisory range(s): >=9.0.0 <13.0.0 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": ">=9.0.0 <13.0.0",
+            "cve": "CVE-2021-20222",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 12.0.4 matches advisory range(s): >=9.0.0 <13.0.0 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2021-20222: keycloak: reflected XSS attack with referrer in new account console",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:21768",
+            "title": "keycloak: reflected XSS attack with referrer in new account console",
+            "version": "12.0.4"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003e=9.0.0 \\u003c13.0.0\",\n  \"cve\": \"CVE-2021-20222\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 12.0.4 matches advisory range(s): \\u003e=9.0.0 \\u003c13.0.0 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2021-20222: keycloak: reflected XSS attack with referrer in new account console\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:21768\",\n  \"title\": \"keycloak: reflected XSS attack with referrer in new account console\",\n  \"version\": \"12.0.4\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2021-20222",
+          "target": "http://127.0.0.1:24461",
+          "expected_version": "13.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-20222",
+            "-u",
+            "http://127.0.0.1:24461",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 3,
+          "duration_s": 1.84,
+          "timed_out": false,
+          "status": "unknown",
+          "affected": false,
+          "detected_version": "",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": ">=9.0.0 <13.0.0",
+            "cve": "CVE-2021-20222",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "unknown",
+            "target": "http://127.0.0.1:24461",
+            "title": "keycloak: reflected XSS attack with referrer in new account console",
+            "version": ""
+          },
+          "error": "scanner could not determine the target version (exit 3)",
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003e=9.0.0 \\u003c13.0.0\",\n  \"cve\": \"CVE-2021-20222\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"unknown\",\n  \"target\": \"http://127.0.0.1:24461\",\n  \"title\": \"keycloak: reflected XSS attack with referrer in new account console\",\n  \"version\": \"\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:18:22Z"
+    },
+    "CVE-2021-20262": {
+      "cve": "CVE-2021-20262",
+      "pair_id": "12.0.4__13.0.0",
+      "status": "BLOCKED",
+      "reason": "vulnerable: scanner could not determine the target version (exit 3); patched: scanner could not determine the target version (exit 3)",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "manual"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:12.0.4",
+        "patched_image": "quay.io/keycloak/keycloak:13.0.0",
+        "expected_vulnerable_version": "12.0.4",
+        "expected_patched_version": "13.0.0"
+      },
+      "playbook": "playbooks/CVE-2021-20262/playbook.yaml",
+      "title": "Keycloak Missing authentication for critical function",
+      "severity": "medium",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2021-20262 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2021-20262",
+          "target": "http://127.0.0.1:21768",
+          "expected_version": "12.0.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-20262",
+            "-u",
+            "http://127.0.0.1:21768",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 3,
+          "duration_s": 12.73,
+          "timed_out": false,
+          "status": "unknown",
+          "affected": false,
+          "detected_version": "",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "<= 12.0.4",
+            "cve": "CVE-2021-20262",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "unknown",
+            "target": "http://127.0.0.1:21768",
+            "title": "Keycloak Missing authentication for critical function",
+            "version": ""
+          },
+          "error": "scanner could not determine the target version (exit 3)",
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c= 12.0.4\",\n  \"cve\": \"CVE-2021-20262\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"unknown\",\n  \"target\": \"http://127.0.0.1:21768\",\n  \"title\": \"Keycloak Missing authentication for critical function\",\n  \"version\": \"\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2021-20262",
+          "target": "http://127.0.0.1:24461",
+          "expected_version": "13.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-20262",
+            "-u",
+            "http://127.0.0.1:24461",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 3,
+          "duration_s": 2.18,
+          "timed_out": false,
+          "status": "unknown",
+          "affected": false,
+          "detected_version": "",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "<= 12.0.4",
+            "cve": "CVE-2021-20262",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "unknown",
+            "target": "http://127.0.0.1:24461",
+            "title": "Keycloak Missing authentication for critical function",
+            "version": ""
+          },
+          "error": "scanner could not determine the target version (exit 3)",
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c= 12.0.4\",\n  \"cve\": \"CVE-2021-20262\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"unknown\",\n  \"target\": \"http://127.0.0.1:24461\",\n  \"title\": \"Keycloak Missing authentication for critical function\",\n  \"version\": \"\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:18:22Z"
+    }
+  }
+}

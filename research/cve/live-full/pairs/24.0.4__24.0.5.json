@@ -1,0 +1,372 @@
+{
+  "pair_id": "24.0.4__24.0.5",
+  "vulnerable_image": "quay.io/keycloak/keycloak:24.0.4",
+  "patched_image": "quay.io/keycloak/keycloak:24.0.5",
+  "compose_file": "playbooks/CVE-2024-4540/docker-compose.yml",
+  "cve_count": 2,
+  "cve_list": [
+    "CVE-2024-3656",
+    "CVE-2024-4540"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "e28628b7da135705",
+  "status": "DONE",
+  "reason": "lab ran; 2 PASS",
+  "started_at_utc": "2026-11-26T17:33:18Z",
+  "finished_at_utc": "2026-11-26T17:35:32Z",
+  "duration_s": 133.7,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-d41042e8d1ce",
+    "network": "kclive_net_d41042e8d1ce",
+    "vulnerable_url": "http://127.0.0.1:20103",
+    "patched_url": "http://127.0.0.1:29046",
+    "vulnerable_host_port": 20103,
+    "patched_host_port": 29046,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-d41042e8d1ce",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-4540/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/24.0.4__24.0.5.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 0.82,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_d41042e8d1ce  Creating\n Network kclive_net_d41042e8d1ce  Created\n Container kclive-d41042e8d1ce-vulnerable-1  Creating\n Container kclive-d41042e8d1ce-patched-1  Creating\n Container kclive-d41042e8d1ce-vulnerable-1  Created\n Container kclive-d41042e8d1ce-patched-1  Created\n Container kclive-d41042e8d1ce-patched-1  Starting\n Container kclive-d41042e8d1ce-vulnerable-1  Starting\n Container kclive-d41042e8d1ce-patched-1  Started\n Container kclive-d41042e8d1ce-vulnerable-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-d41042e8d1ce",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-4540/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/24.0.4__24.0.5.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.27,
+      "timed_out": false,
+      "stdout_tail": "...rms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI,description=Very small image which doesn't install the package manager.,org.opencontainers.image.source=https://github.com/keycloak-rel/keycloak-rel,com.docker.compose.project.working_dir=/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-4540,com.redhat.component=ubi9-micro-container,io.k8s.description=Very small image which doesn't install the package manager.,org.opencontainers.image.licenses=Apache-2.0,vcs-ref=433dec61d526247ac9533c1d9b97e98a1127c782,build-date=2024-04-25T17:06:25,com.docker.compose.oneoff=False,com.docker.compose.project=kclive-d41042e8d1ce,io.openshift.expose-services=,org.opencontainers.image.version=24.0.4,release=6,summary=ubi9 micro image,vcs-type=git,architecture=aarch64,org.opencontainers.image.created=2024-05-08T06:35:48.423Z,com.docker.compose.version=2.33.1,org.opencontainers.image.revision=568246e4b593686585a0ba430e06c16e91ba38ac,org.opencontainers.image.title=keycloak-rel\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-d41042e8d1ce-vulnerable-1\",\"Names\":\"kclive-d41042e8d1ce-vulnerable-1\",\"Networks\":\"kclive_net_d41042e8d1ce\",\"Ports\":\"8443/tcp, 127.0.0.1:20103-\\u003e8080/tcp\",\"Project\":\"kclive-d41042e8d1ce\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":20103,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          20103
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          29046
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 24.6,
+      "ready": {
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-d41042e8d1ce",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-4540/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/24.0.4__24.0.5.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 2.71,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-d41042e8d1ce-patched-1  Stopping\n Container kclive-d41042e8d1ce-vulnerable-1  Stopping\n Container kclive-d41042e8d1ce-patched-1  Stopped\n Container kclive-d41042e8d1ce-patched-1  Removing\n Container kclive-d41042e8d1ce-vulnerable-1  Stopped\n Container kclive-d41042e8d1ce-vulnerable-1  Removing\n Container kclive-d41042e8d1ce-patched-1  Removed\n Container kclive-d41042e8d1ce-vulnerable-1  Removed\n Network kclive_net_d41042e8d1ce  Removing\n Network kclive_net_d41042e8d1ce  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_d41042e8d1ce not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2024-3656": {
+      "cve": "CVE-2024-3656",
+      "pair_id": "24.0.4__24.0.5",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:24.0.4",
+        "patched_image": "quay.io/keycloak/keycloak:24.0.5",
+        "expected_vulnerable_version": "24.0.4",
+        "expected_patched_version": "24.0.5"
+      },
+      "playbook": "playbooks/CVE-2024-3656/playbook.yaml",
+      "title": "Unguarded admin REST API endpoints allows low privilege users to use administrative functionalities",
+      "severity": "medium",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2024-3656 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2024-3656",
+          "target": "http://127.0.0.1:20103",
+          "expected_version": "24.0.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-3656",
+            "-u",
+            "http://127.0.0.1:20103",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 8.45,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "24.0.4",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2024-3656: missing authorization on admin REST endpoints (version-based)",
+              "module": "core-broken-access-cve-2024-3656",
+              "severity": "medium",
+              "evidence": "detected version 24.0.4 is inside the affected range and the testLDAPConnection endpoint exists (HTTP 401 without a token). The authorization gap itself needs a low-privilege token to confirm; no LDAP request was sent."
+            }
+          ],
+          "raw": {
+            "active_checks": [
+              "core-broken-access-cve-2024-3656"
+            ],
+            "affected": true,
+            "affected_range": "< 24.0.5",
+            "cve": "CVE-2024-3656",
+            "findings": [
+              {
+                "evidence": "detected version 24.0.4 is inside the affected range and the testLDAPConnection endpoint exists (HTTP 401 without a token). The authorization gap itself needs a low-privilege token to confirm; no LDAP request was sent.",
+                "module": "core-broken-access-cve-2024-3656",
+                "name": "CVE-2024-3656: missing authorization on admin REST endpoints (version-based)",
+                "severity": "medium"
+              }
+            ],
+            "note": "safe active/config check selected; no destructive exploit is performed",
+            "status": "affected",
+            "target": "http://127.0.0.1:20103",
+            "title": "Unguarded admin REST API endpoints allows low privilege users to use administrative functionalities",
+            "version": "24.0.4"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": [\n    \"core-broken-access-cve-2024-3656\"\n  ],\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 24.0.5\",\n  \"cve\": \"CVE-2024-3656\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected version 24.0.4 is inside the affected range and the testLDAPConnection endpoint exists (HTTP 401 without a token). The authorization gap itself needs a low-privilege token to confirm; no LDAP request was sent.\",\n      \"module\": \"core-broken-access-cve-2024-3656\",\n      \"name\": \"CVE-2024-3656: missing authorization on admin REST endpoints (version-based)\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"safe active/config check selected; no destructive exploit is performed\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:20103\",\n  \"title\": \"Unguarded admin REST API endpoints allows low privilege users to use administrative functionalities\",\n  \"version\": \"24.0.4\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2024-3656",
+          "target": "http://127.0.0.1:29046",
+          "expected_version": "24.0.5",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-3656",
+            "-u",
+            "http://127.0.0.1:29046",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 8.26,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "24.0.5",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": [
+              "core-broken-access-cve-2024-3656"
+            ],
+            "affected": false,
+            "affected_range": "< 24.0.5",
+            "cve": "CVE-2024-3656",
+            "findings": [],
+            "note": "safe active/config check selected; no destructive exploit is performed",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:29046",
+            "title": "Unguarded admin REST API endpoints allows low privilege users to use administrative functionalities",
+            "version": "24.0.5"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": [\n    \"core-broken-access-cve-2024-3656\"\n  ],\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 24.0.5\",\n  \"cve\": \"CVE-2024-3656\",\n  \"findings\": [],\n  \"note\": \"safe active/config check selected; no destructive exploit is performed\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:29046\",\n  \"title\": \"Unguarded admin REST API endpoints allows low privilege users to use administrative functionalities\",\n  \"version\": \"24.0.5\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:35:32Z"
+    },
+    "CVE-2024-4540": {
+      "cve": "CVE-2024-4540",
+      "pair_id": "24.0.4__24.0.5",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:24.0.4",
+        "patched_image": "quay.io/keycloak/keycloak:24.0.5",
+        "expected_vulnerable_version": "24.0.4",
+        "expected_patched_version": "24.0.5"
+      },
+      "playbook": "playbooks/CVE-2024-4540/playbook.yaml",
+      "title": "Exposure of sensitive information in Pushed Authorization Requests (PAR)",
+      "severity": "high",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2024-4540 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2024-4540",
+          "target": "http://127.0.0.1:20103",
+          "expected_version": "24.0.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-4540",
+            "-u",
+            "http://127.0.0.1:20103",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 8.45,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "24.0.4",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2024-4540: Exposure of sensitive information in Pushed Authorization Requests (PAR)",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 24.0.4 matches advisory range(s): < 24.0.5 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 24.0.5",
+            "cve": "CVE-2024-4540",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 24.0.4 matches advisory range(s): < 24.0.5 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2024-4540: Exposure of sensitive information in Pushed Authorization Requests (PAR)",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:20103",
+            "title": "Exposure of sensitive information in Pushed Authorization Requests (PAR)",
+            "version": "24.0.4"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 24.0.5\",\n  \"cve\": \"CVE-2024-4540\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 24.0.4 matches advisory range(s): \\u003c 24.0.5 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2024-4540: Exposure of sensitive information in Pushed Authorization Requests (PAR)\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:20103\",\n  \"title\": \"Exposure of sensitive information in Pushed Authorization Requests (PAR)\",\n  \"version\": \"24.0.4\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2024-4540",
+          "target": "http://127.0.0.1:29046",
+          "expected_version": "24.0.5",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-4540",
+            "-u",
+            "http://127.0.0.1:29046",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 8.25,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "24.0.5",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 24.0.5",
+            "cve": "CVE-2024-4540",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:29046",
+            "title": "Exposure of sensitive information in Pushed Authorization Requests (PAR)",
+            "version": "24.0.5"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 24.0.5\",\n  \"cve\": \"CVE-2024-4540\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:29046\",\n  \"title\": \"Exposure of sensitive information in Pushed Authorization Requests (PAR)\",\n  \"version\": \"24.0.5\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:35:32Z"
+    }
+  }
+}

@@ -1,0 +1,614 @@
+{
+  "pair_id": "21.1.1__21.1.2",
+  "vulnerable_image": "quay.io/keycloak/keycloak:21.1.1",
+  "patched_image": "quay.io/keycloak/keycloak:21.1.2",
+  "compose_file": "playbooks/CVE-2023-2585/docker-compose.yml",
+  "cve_count": 4,
+  "cve_list": [
+    "CVE-2022-4361",
+    "CVE-2023-1664",
+    "CVE-2023-2422",
+    "CVE-2023-2585"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "5161aa8a044c861d",
+  "status": "DONE",
+  "reason": "lab ran; 4 PASS",
+  "started_at_utc": "2026-11-26T17:18:26Z",
+  "finished_at_utc": "2026-11-26T17:20:41Z",
+  "duration_s": 134.9,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-931863e22316",
+    "network": "kclive_net_931863e22316",
+    "vulnerable_url": "http://127.0.0.1:18316",
+    "patched_url": "http://127.0.0.1:19845",
+    "vulnerable_host_port": 18316,
+    "patched_host_port": 19845,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-931863e22316",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2023-2585/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/21.1.1__21.1.2.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 0.78,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_931863e22316  Creating\n Network kclive_net_931863e22316  Created\n Container kclive-931863e22316-vulnerable-1  Creating\n Container kclive-931863e22316-patched-1  Creating\n Container kclive-931863e22316-patched-1  Created\n Container kclive-931863e22316-vulnerable-1  Created\n Container kclive-931863e22316-patched-1  Starting\n Container kclive-931863e22316-vulnerable-1  Starting\n Container kclive-931863e22316-patched-1  Started\n Container kclive-931863e22316-vulnerable-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-931863e22316",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2023-2585/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/21.1.1__21.1.2.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.25,
+      "timed_out": false,
+      "stdout_tail": "...42d12c64a44a8ad7453d2631a882e32,org.opencontainers.image.url=https://github.com/keycloak-rel/keycloak-rel,architecture=aarch64,com.docker.compose.version=2.33.1,com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI,vendor=Red Hat, Inc.,com.keyclohack.live.pair=21.1.1__21.1.2,distribution-scope=public,io.openshift.expose-services=,org.opencontainers.image.source=https://github.com/keycloak-rel/keycloak-rel,release=17,vcs-ref=c563e091e0c7bd5a69b2a46990dda4f59595aa37,vcs-type=git,summary=ubi9 micro image,com.docker.compose.project=kclive-931863e22316,com.docker.compose.project.config_files=/Users/hakanyavuz/keyclohack/playbooks/CVE-2023-2585/docker-compose.yml,/Users/hakanyavuz/keyclohack/research/cve/live-full/work/21.1.1__21.1.2.override.yml,com.keyclohack.live=1,com.redhat.component=ubi9-micro-container,io.k8s.display-name=Ubi9-micro,org.opencontainers.image.created=2023-04-26T10:24:53.973Z,org.opencontainers.image.licenses=Apache-2.0\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-931863e22316-vulnerable-1\",\"Names\":\"kclive-931863e22316-vulnerable-1\",\"Networks\":\"kclive_net_931863e22316\",\"Ports\":\"8443/tcp, 127.0.0.1:18316-\\u003e8080/tcp\",\"Project\":\"kclive-931863e22316\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":18316,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          18316
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          19845
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 19.8,
+      "ready": {
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-931863e22316",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2023-2585/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/21.1.1__21.1.2.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 1.06,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-931863e22316-vulnerable-1  Stopping\n Container kclive-931863e22316-patched-1  Stopping\n Container kclive-931863e22316-patched-1  Stopped\n Container kclive-931863e22316-patched-1  Removing\n Container kclive-931863e22316-vulnerable-1  Stopped\n Container kclive-931863e22316-vulnerable-1  Removing\n Container kclive-931863e22316-patched-1  Removed\n Container kclive-931863e22316-vulnerable-1  Removed\n Network kclive_net_931863e22316  Removing\n Network kclive_net_931863e22316  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_931863e22316 not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2022-4361": {
+      "cve": "CVE-2022-4361",
+      "pair_id": "21.1.1__21.1.2",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:21.1.1",
+        "patched_image": "quay.io/keycloak/keycloak:21.1.2",
+        "expected_vulnerable_version": "21.1.1",
+        "expected_patched_version": "21.1.2"
+      },
+      "playbook": "playbooks/CVE-2022-4361/playbook.yaml",
+      "title": "Cross-site scripting when validating URI-schemes on SAML and OIDC",
+      "severity": "low",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2022-4361 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2022-4361",
+          "target": "http://127.0.0.1:18316",
+          "expected_version": "21.1.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2022-4361",
+            "-u",
+            "http://127.0.0.1:18316",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 9.21,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "21.1.1",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2022-4361: Cross-site scripting when validating URI-schemes on SAML and OIDC",
+              "module": "core-cve-database",
+              "severity": "low",
+              "evidence": "detected Keycloak 21.1.1 matches advisory range(s): < 21.1.2 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 21.1.2",
+            "cve": "CVE-2022-4361",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 21.1.1 matches advisory range(s): < 21.1.2 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2022-4361: Cross-site scripting when validating URI-schemes on SAML and OIDC",
+                "severity": "low"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:18316",
+            "title": "Cross-site scripting when validating URI-schemes on SAML and OIDC",
+            "version": "21.1.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 21.1.2\",\n  \"cve\": \"CVE-2022-4361\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 21.1.1 matches advisory range(s): \\u003c 21.1.2 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2022-4361: Cross-site scripting when validating URI-schemes on SAML and OIDC\",\n      \"severity\": \"low\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:18316\",\n  \"title\": \"Cross-site scripting when validating URI-schemes on SAML and OIDC\",\n  \"version\": \"21.1.1\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2022-4361",
+          "target": "http://127.0.0.1:19845",
+          "expected_version": "21.1.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2022-4361",
+            "-u",
+            "http://127.0.0.1:19845",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 9.1,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "21.1.2",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 21.1.2",
+            "cve": "CVE-2022-4361",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:19845",
+            "title": "Cross-site scripting when validating URI-schemes on SAML and OIDC",
+            "version": "21.1.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 21.1.2\",\n  \"cve\": \"CVE-2022-4361\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:19845\",\n  \"title\": \"Cross-site scripting when validating URI-schemes on SAML and OIDC\",\n  \"version\": \"21.1.2\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:20:41Z"
+    },
+    "CVE-2023-1664": {
+      "cve": "CVE-2023-1664",
+      "pair_id": "21.1.1__21.1.2",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:21.1.1",
+        "patched_image": "quay.io/keycloak/keycloak:21.1.2",
+        "expected_vulnerable_version": "21.1.1",
+        "expected_patched_version": "21.1.2"
+      },
+      "playbook": "playbooks/CVE-2023-1664/playbook.yaml",
+      "title": "Untrusted Certificate Validation",
+      "severity": "low",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2023-1664 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2023-1664",
+          "target": "http://127.0.0.1:18316",
+          "expected_version": "21.1.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-1664",
+            "-u",
+            "http://127.0.0.1:18316",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 9.2,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "21.1.1",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2023-1664: Untrusted Certificate Validation",
+              "module": "core-cve-database",
+              "severity": "low",
+              "evidence": "detected Keycloak 21.1.1 matches advisory range(s): < 21.1.2 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 21.1.2",
+            "cve": "CVE-2023-1664",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 21.1.1 matches advisory range(s): < 21.1.2 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2023-1664: Untrusted Certificate Validation",
+                "severity": "low"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:18316",
+            "title": "Untrusted Certificate Validation",
+            "version": "21.1.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 21.1.2\",\n  \"cve\": \"CVE-2023-1664\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 21.1.1 matches advisory range(s): \\u003c 21.1.2 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2023-1664: Untrusted Certificate Validation\",\n      \"severity\": \"low\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:18316\",\n  \"title\": \"Untrusted Certificate Validation\",\n  \"version\": \"21.1.1\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2023-1664",
+          "target": "http://127.0.0.1:19845",
+          "expected_version": "21.1.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-1664",
+            "-u",
+            "http://127.0.0.1:19845",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 9.08,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "21.1.2",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 21.1.2",
+            "cve": "CVE-2023-1664",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:19845",
+            "title": "Untrusted Certificate Validation",
+            "version": "21.1.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 21.1.2\",\n  \"cve\": \"CVE-2023-1664\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:19845\",\n  \"title\": \"Untrusted Certificate Validation\",\n  \"version\": \"21.1.2\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:20:41Z"
+    },
+    "CVE-2023-2422": {
+      "cve": "CVE-2023-2422",
+      "pair_id": "21.1.1__21.1.2",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:21.1.1",
+        "patched_image": "quay.io/keycloak/keycloak:21.1.2",
+        "expected_vulnerable_version": "21.1.1",
+        "expected_patched_version": "21.1.2"
+      },
+      "playbook": "playbooks/CVE-2023-2422/playbook.yaml",
+      "title": "Improper Client Certificate Validation for OAuth/OpenID clients",
+      "severity": "high",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2023-2422 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2023-2422",
+          "target": "http://127.0.0.1:18316",
+          "expected_version": "21.1.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-2422",
+            "-u",
+            "http://127.0.0.1:18316",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 9.17,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "21.1.1",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2023-2422: Improper Client Certificate Validation for OAuth/OpenID clients",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 21.1.1 matches advisory range(s): < 21.1.2 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 21.1.2",
+            "cve": "CVE-2023-2422",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 21.1.1 matches advisory range(s): < 21.1.2 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2023-2422: Improper Client Certificate Validation for OAuth/OpenID clients",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:18316",
+            "title": "Improper Client Certificate Validation for OAuth/OpenID clients",
+            "version": "21.1.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 21.1.2\",\n  \"cve\": \"CVE-2023-2422\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 21.1.1 matches advisory range(s): \\u003c 21.1.2 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2023-2422: Improper Client Certificate Validation for OAuth/OpenID clients\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:18316\",\n  \"title\": \"Improper Client Certificate Validation for OAuth/OpenID clients\",\n  \"version\": \"21.1.1\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2023-2422",
+          "target": "http://127.0.0.1:19845",
+          "expected_version": "21.1.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-2422",
+            "-u",
+            "http://127.0.0.1:19845",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 9.06,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "21.1.2",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 21.1.2",
+            "cve": "CVE-2023-2422",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:19845",
+            "title": "Improper Client Certificate Validation for OAuth/OpenID clients",
+            "version": "21.1.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 21.1.2\",\n  \"cve\": \"CVE-2023-2422\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:19845\",\n  \"title\": \"Improper Client Certificate Validation for OAuth/OpenID clients\",\n  \"version\": \"21.1.2\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:20:41Z"
+    },
+    "CVE-2023-2585": {
+      "cve": "CVE-2023-2585",
+      "pair_id": "21.1.1__21.1.2",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:21.1.1",
+        "patched_image": "quay.io/keycloak/keycloak:21.1.2",
+        "expected_vulnerable_version": "21.1.1",
+        "expected_patched_version": "21.1.2"
+      },
+      "playbook": "playbooks/CVE-2023-2585/playbook.yaml",
+      "title": "Client Spoofing within the Keycloak Device Authorisation Grant",
+      "severity": "medium",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2023-2585 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2023-2585",
+          "target": "http://127.0.0.1:18316",
+          "expected_version": "21.1.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-2585",
+            "-u",
+            "http://127.0.0.1:18316",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.61,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "21.1.1",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2023-2585: Client Spoofing within the Keycloak Device Authorisation Grant",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 21.1.1 matches advisory range(s): < 21.1.2 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 21.1.2",
+            "cve": "CVE-2023-2585",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 21.1.1 matches advisory range(s): < 21.1.2 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2023-2585: Client Spoofing within the Keycloak Device Authorisation Grant",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:18316",
+            "title": "Client Spoofing within the Keycloak Device Authorisation Grant",
+            "version": "21.1.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 21.1.2\",\n  \"cve\": \"CVE-2023-2585\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 21.1.1 matches advisory range(s): \\u003c 21.1.2 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2023-2585: Client Spoofing within the Keycloak Device Authorisation Grant\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:18316\",\n  \"title\": \"Client Spoofing within the Keycloak Device Authorisation Grant\",\n  \"version\": \"21.1.1\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2023-2585",
+          "target": "http://127.0.0.1:19845",
+          "expected_version": "21.1.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-2585",
+            "-u",
+            "http://127.0.0.1:19845",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.61,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "21.1.2",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 21.1.2",
+            "cve": "CVE-2023-2585",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:19845",
+            "title": "Client Spoofing within the Keycloak Device Authorisation Grant",
+            "version": "21.1.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 21.1.2\",\n  \"cve\": \"CVE-2023-2585\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:19845\",\n  \"title\": \"Client Spoofing within the Keycloak Device Authorisation Grant\",\n  \"version\": \"21.1.2\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:20:41Z"
+    }
+  }
+}

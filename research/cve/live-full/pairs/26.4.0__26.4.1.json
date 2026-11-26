@@ -1,0 +1,368 @@
+{
+  "pair_id": "26.4.0__26.4.1",
+  "vulnerable_image": "quay.io/keycloak/keycloak:26.4.0",
+  "patched_image": "quay.io/keycloak/keycloak:26.4.1",
+  "compose_file": "playbooks/CVE-2025-11429/docker-compose.yml",
+  "cve_count": 2,
+  "cve_list": [
+    "CVE-2025-11419",
+    "CVE-2025-11429"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "f2671330c5b3901c",
+  "status": "DONE",
+  "reason": "lab ran; 2 PASS",
+  "started_at_utc": "2026-11-26T17:36:03Z",
+  "finished_at_utc": "2026-11-26T17:38:24Z",
+  "duration_s": 141.5,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-f3b950aaa62f",
+    "network": "kclive_net_f3b950aaa62f",
+    "vulnerable_url": "http://127.0.0.1:23839",
+    "patched_url": "http://127.0.0.1:25578",
+    "vulnerable_host_port": 23839,
+    "patched_host_port": 25578,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-f3b950aaa62f",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2025-11429/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.4.0__26.4.1.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 1.75,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_f3b950aaa62f  Creating\n Network kclive_net_f3b950aaa62f  Created\n Container kclive-f3b950aaa62f-vulnerable-1  Creating\n Container kclive-f3b950aaa62f-patched-1  Creating\n Container kclive-f3b950aaa62f-patched-1  Created\n Container kclive-f3b950aaa62f-vulnerable-1  Created\n Container kclive-f3b950aaa62f-vulnerable-1  Starting\n Container kclive-f3b950aaa62f-patched-1  Starting\n Container kclive-f3b950aaa62f-vulnerable-1  Started\n Container kclive-f3b950aaa62f-patched-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-f3b950aaa62f",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2025-11429/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.4.0__26.4.1.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.26,
+      "timed_out": false,
+      "stdout_tail": "...m.docker.compose.version=2.33.1,com.redhat.component=,com.redhat.license_terms=,vcs-ref=,vcs-type=git,org.opencontainers.image.description=,org.opencontainers.image.source=https://github.com/keycloak-rel/keycloak-rel,org.opencontainers.image.title=keycloak-rel,org.opencontainers.image.version=26.4.0,release=,url=https://www.keycloak.org/,summary=Keycloak Server Image,version=26.4.0,com.keyclohack.live.pair=26.4.0__26.4.1,io.buildah.version=1.41.3,io.k8s.description=Keycloak Server Image,maintainer=https://www.keycloak.org/,name=keycloak,org.opencontainers.image.licenses=Apache-2.0,com.docker.compose.project.working_dir=/Users/hakanyavuz/keyclohack/playbooks/CVE-2025-11429,org.opencontainers.image.documentation=https://www.keycloak.org/documentation,build-date=2025-09-24T11:52:30Z,com.docker.compose.container-number=1,com.keyclohack.live=1,io.k8s.display-name=Keycloak Server,io.openshift.expose-services=\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-f3b950aaa62f-vulnerable-1\",\"Names\":\"kclive-f3b950aaa62f-vulnerable-1\",\"Networks\":\"kclive_net_f3b950aaa62f\",\"Ports\":\"8443/tcp, 9000/tcp, 127.0.0.1:23839-\\u003e8080/tcp\",\"Project\":\"kclive-f3b950aaa62f\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":23839,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":9000,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"2 seconds ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          23839
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          25578
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 26.8,
+      "ready": {
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-f3b950aaa62f",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2025-11429/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.4.0__26.4.1.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 2.11,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-f3b950aaa62f-vulnerable-1  Stopping\n Container kclive-f3b950aaa62f-patched-1  Stopping\n Container kclive-f3b950aaa62f-patched-1  Stopped\n Container kclive-f3b950aaa62f-patched-1  Removing\n Container kclive-f3b950aaa62f-vulnerable-1  Stopped\n Container kclive-f3b950aaa62f-vulnerable-1  Removing\n Container kclive-f3b950aaa62f-patched-1  Removed\n Container kclive-f3b950aaa62f-vulnerable-1  Removed\n Network kclive_net_f3b950aaa62f  Removing\n Network kclive_net_f3b950aaa62f  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_f3b950aaa62f not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2025-11419": {
+      "cve": "CVE-2025-11419",
+      "pair_id": "26.4.0__26.4.1",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.4.0",
+        "patched_image": "quay.io/keycloak/keycloak:26.4.1",
+        "expected_vulnerable_version": "26.4.0",
+        "expected_patched_version": "26.4.1"
+      },
+      "playbook": "playbooks/CVE-2025-11419/playbook.yaml",
+      "title": "Keycloak TLS Client-Initiated Renegotiation Denial of Service",
+      "severity": "high",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2025-11419 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2025-11419",
+          "target": "http://127.0.0.1:23839",
+          "expected_version": "26.4.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-11419",
+            "-u",
+            "http://127.0.0.1:23839",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.48,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.4.0",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2025-11419: Keycloak TLS Client-Initiated Renegotiation Denial of Service",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 26.4.0 matches advisory range(s): < 26.0.16 OR >= 26.1.0, < 26.2.10 OR >= 26.3.0, < 26.4.1 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.0.16; >= 26.1.0, < 26.2.10; >= 26.3.0, < 26.4.1",
+            "cve": "CVE-2025-11419",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.4.0 matches advisory range(s): < 26.0.16 OR >= 26.1.0, < 26.2.10 OR >= 26.3.0, < 26.4.1 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2025-11419: Keycloak TLS Client-Initiated Renegotiation Denial of Service",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:23839",
+            "title": "Keycloak TLS Client-Initiated Renegotiation Denial of Service",
+            "version": "26.4.0"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.0.16; \\u003e= 26.1.0, \\u003c 26.2.10; \\u003e= 26.3.0, \\u003c 26.4.1\",\n  \"cve\": \"CVE-2025-11419\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.4.0 matches advisory range(s): \\u003c 26.0.16 OR \\u003e= 26.1.0, \\u003c 26.2.10 OR \\u003e= 26.3.0, \\u003c 26.4.1 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2025-11419: Keycloak TLS Client-Initiated Renegotiation Denial of Service\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:23839\",\n  \"title\": \"Keycloak TLS Client-Initiated Renegotiation Denial of Service\",\n  \"version\": \"26.4.0\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2025-11419",
+          "target": "http://127.0.0.1:25578",
+          "expected_version": "26.4.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-11419",
+            "-u",
+            "http://127.0.0.1:25578",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.47,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.4.1",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.0.16; >= 26.1.0, < 26.2.10; >= 26.3.0, < 26.4.1",
+            "cve": "CVE-2025-11419",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:25578",
+            "title": "Keycloak TLS Client-Initiated Renegotiation Denial of Service",
+            "version": "26.4.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.0.16; \\u003e= 26.1.0, \\u003c 26.2.10; \\u003e= 26.3.0, \\u003c 26.4.1\",\n  \"cve\": \"CVE-2025-11419\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:25578\",\n  \"title\": \"Keycloak TLS Client-Initiated Renegotiation Denial of Service\",\n  \"version\": \"26.4.1\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:38:24Z"
+    },
+    "CVE-2025-11429": {
+      "cve": "CVE-2025-11429",
+      "pair_id": "26.4.0__26.4.1",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.4.0",
+        "patched_image": "quay.io/keycloak/keycloak:26.4.1",
+        "expected_vulnerable_version": "26.4.0",
+        "expected_patched_version": "26.4.1"
+      },
+      "playbook": "playbooks/CVE-2025-11429/playbook.yaml",
+      "title": "Keycloak does not invalidate sessions when \"Remember Me\" is disabled",
+      "severity": "medium",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2025-11429 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2025-11429",
+          "target": "http://127.0.0.1:23839",
+          "expected_version": "26.4.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-11429",
+            "-u",
+            "http://127.0.0.1:23839",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.48,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.4.0",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2025-11429: Keycloak does not invalidate sessions when \"Remember Me\" is disabled",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.4.0 matches advisory range(s): >= 26.3.0, < 26.4.1 OR < 26.2.11 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": ">= 26.3.0, < 26.4.1; < 26.2.11",
+            "cve": "CVE-2025-11429",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.4.0 matches advisory range(s): >= 26.3.0, < 26.4.1 OR < 26.2.11 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2025-11429: Keycloak does not invalidate sessions when \"Remember Me\" is disabled",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:23839",
+            "title": "Keycloak does not invalidate sessions when \"Remember Me\" is disabled",
+            "version": "26.4.0"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003e= 26.3.0, \\u003c 26.4.1; \\u003c 26.2.11\",\n  \"cve\": \"CVE-2025-11429\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.4.0 matches advisory range(s): \\u003e= 26.3.0, \\u003c 26.4.1 OR \\u003c 26.2.11 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2025-11429: Keycloak does not invalidate sessions when \\\"Remember Me\\\" is disabled\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:23839\",\n  \"title\": \"Keycloak does not invalidate sessions when \\\"Remember Me\\\" is disabled\",\n  \"version\": \"26.4.0\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2025-11429",
+          "target": "http://127.0.0.1:25578",
+          "expected_version": "26.4.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-11429",
+            "-u",
+            "http://127.0.0.1:25578",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.47,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.4.1",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": ">= 26.3.0, < 26.4.1; < 26.2.11",
+            "cve": "CVE-2025-11429",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:25578",
+            "title": "Keycloak does not invalidate sessions when \"Remember Me\" is disabled",
+            "version": "26.4.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003e= 26.3.0, \\u003c 26.4.1; \\u003c 26.2.11\",\n  \"cve\": \"CVE-2025-11429\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:25578\",\n  \"title\": \"Keycloak does not invalidate sessions when \\\"Remember Me\\\" is disabled\",\n  \"version\": \"26.4.1\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:38:24Z"
+    }
+  }
+}

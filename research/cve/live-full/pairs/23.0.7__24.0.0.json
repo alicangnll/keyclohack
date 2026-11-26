@@ -1,0 +1,368 @@
+{
+  "pair_id": "23.0.7__24.0.0",
+  "vulnerable_image": "quay.io/keycloak/keycloak:23.0.7",
+  "patched_image": "quay.io/keycloak/keycloak:24.0.0",
+  "compose_file": "playbooks/CVE-2024-1722/docker-compose.yml",
+  "cve_count": 2,
+  "cve_list": [
+    "CVE-2023-6841",
+    "CVE-2024-1722"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "c95a539d3df757b5",
+  "status": "DONE",
+  "reason": "lab ran; 2 PASS",
+  "started_at_utc": "2026-11-26T17:32:06Z",
+  "finished_at_utc": "2026-11-26T17:34:44Z",
+  "duration_s": 157.5,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-381e1a0a8b36",
+    "network": "kclive_net_381e1a0a8b36",
+    "vulnerable_url": "http://127.0.0.1:23503",
+    "patched_url": "http://127.0.0.1:23520",
+    "vulnerable_host_port": 23503,
+    "patched_host_port": 23520,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-381e1a0a8b36",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-1722/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/23.0.7__24.0.0.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 0.74,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_381e1a0a8b36  Creating\n Network kclive_net_381e1a0a8b36  Created\n Container kclive-381e1a0a8b36-vulnerable-1  Creating\n Container kclive-381e1a0a8b36-patched-1  Creating\n Container kclive-381e1a0a8b36-patched-1  Created\n Container kclive-381e1a0a8b36-vulnerable-1  Created\n Container kclive-381e1a0a8b36-patched-1  Starting\n Container kclive-381e1a0a8b36-vulnerable-1  Starting\n Container kclive-381e1a0a8b36-vulnerable-1  Started\n Container kclive-381e1a0a8b36-patched-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-381e1a0a8b36",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-1722/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/23.0.7__24.0.0.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.43,
+      "timed_out": false,
+      "stdout_tail": "...cker.compose.project=kclive-381e1a0a8b36,com.docker.compose.project.working_dir=/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-1722,com.docker.compose.version=2.33.1,com.keyclohack.live=1,release=13,vcs-ref=303dc144996db01765d69e8ea45d2d617d953e42,build-date=2024-01-18T10:06:04,com.docker.compose.oneoff=False,com.keyclohack.live.pair=23.0.7__24.0.0,io.openshift.expose-services=,name=ubi9/ubi-micro,url=https://access.redhat.com/containers/#/registry.access.redhat.com/ubi9/ubi-micro/images/9.3-13,com.docker.compose.service=vulnerable,org.opencontainers.image.description=,org.opencontainers.image.source=https://github.com/keycloak-rel/keycloak-rel,org.opencontainers.image.url=https://github.com/keycloak-rel/keycloak-rel,com.docker.compose.config-hash=6db081cccf77304c461ef5096137af5eaf9bfc9b62fef2511bc5123a023d5234,description=Very small image which doesn't install the package manager.,distribution-scope=public,org.opencontainers.image.created=2024-02-22T09:06:09.158Z,version=9.3\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-381e1a0a8b36-vulnerable-1\",\"Names\":\"kclive-381e1a0a8b36-vulnerable-1\",\"Networks\":\"kclive_net_381e1a0a8b36\",\"Ports\":\"8443/tcp, 127.0.0.1:23503-\\u003e8080/tcp\",\"Project\":\"kclive-381e1a0a8b36\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":23503,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          23503
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          23520
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 27.3,
+      "ready": {
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-381e1a0a8b36",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-1722/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/23.0.7__24.0.0.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 1.32,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-381e1a0a8b36-vulnerable-1  Stopping\n Container kclive-381e1a0a8b36-patched-1  Stopping\n Container kclive-381e1a0a8b36-patched-1  Stopped\n Container kclive-381e1a0a8b36-patched-1  Removing\n Container kclive-381e1a0a8b36-vulnerable-1  Stopped\n Container kclive-381e1a0a8b36-vulnerable-1  Removing\n Container kclive-381e1a0a8b36-patched-1  Removed\n Container kclive-381e1a0a8b36-vulnerable-1  Removed\n Network kclive_net_381e1a0a8b36  Removing\n Network kclive_net_381e1a0a8b36  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_381e1a0a8b36 not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2023-6841": {
+      "cve": "CVE-2023-6841",
+      "pair_id": "23.0.7__24.0.0",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:23.0.7",
+        "patched_image": "quay.io/keycloak/keycloak:24.0.0",
+        "expected_vulnerable_version": "23.0.7",
+        "expected_patched_version": "24.0.0"
+      },
+      "playbook": "playbooks/CVE-2023-6841/playbook.yaml",
+      "title": "Keycloak Denial of Service vulnerability",
+      "severity": "high",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2023-6841 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2023-6841",
+          "target": "http://127.0.0.1:23503",
+          "expected_version": "23.0.7",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-6841",
+            "-u",
+            "http://127.0.0.1:23503",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.13,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "23.0.7",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2023-6841: Keycloak Denial of Service vulnerability",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 23.0.7 matches advisory range(s): < 24.0.0 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 24.0.0",
+            "cve": "CVE-2023-6841",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 23.0.7 matches advisory range(s): < 24.0.0 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2023-6841: Keycloak Denial of Service vulnerability",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:23503",
+            "title": "Keycloak Denial of Service vulnerability",
+            "version": "23.0.7"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 24.0.0\",\n  \"cve\": \"CVE-2023-6841\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 23.0.7 matches advisory range(s): \\u003c 24.0.0 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2023-6841: Keycloak Denial of Service vulnerability\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:23503\",\n  \"title\": \"Keycloak Denial of Service vulnerability\",\n  \"version\": \"23.0.7\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2023-6841",
+          "target": "http://127.0.0.1:23520",
+          "expected_version": "24.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-6841",
+            "-u",
+            "http://127.0.0.1:23520",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.3,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "24.0.0",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 24.0.0",
+            "cve": "CVE-2023-6841",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:23520",
+            "title": "Keycloak Denial of Service vulnerability",
+            "version": "24.0.0"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 24.0.0\",\n  \"cve\": \"CVE-2023-6841\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:23520\",\n  \"title\": \"Keycloak Denial of Service vulnerability\",\n  \"version\": \"24.0.0\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:34:44Z"
+    },
+    "CVE-2024-1722": {
+      "cve": "CVE-2024-1722",
+      "pair_id": "23.0.7__24.0.0",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:23.0.7",
+        "patched_image": "quay.io/keycloak/keycloak:24.0.0",
+        "expected_vulnerable_version": "23.0.7",
+        "expected_patched_version": "24.0.0"
+      },
+      "playbook": "playbooks/CVE-2024-1722/playbook.yaml",
+      "title": "DoS via account lockout",
+      "severity": "low",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2024-1722 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2024-1722",
+          "target": "http://127.0.0.1:23503",
+          "expected_version": "23.0.7",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-1722",
+            "-u",
+            "http://127.0.0.1:23503",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.12,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "23.0.7",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2024-1722: DoS via account lockout",
+              "module": "core-cve-database",
+              "severity": "low",
+              "evidence": "detected Keycloak 23.0.7 matches advisory range(s): < 24.0.0 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 24.0.0",
+            "cve": "CVE-2024-1722",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 23.0.7 matches advisory range(s): < 24.0.0 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2024-1722: DoS via account lockout",
+                "severity": "low"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:23503",
+            "title": "DoS via account lockout",
+            "version": "23.0.7"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 24.0.0\",\n  \"cve\": \"CVE-2024-1722\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 23.0.7 matches advisory range(s): \\u003c 24.0.0 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2024-1722: DoS via account lockout\",\n      \"severity\": \"low\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:23503\",\n  \"title\": \"DoS via account lockout\",\n  \"version\": \"23.0.7\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2024-1722",
+          "target": "http://127.0.0.1:23520",
+          "expected_version": "24.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-1722",
+            "-u",
+            "http://127.0.0.1:23520",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.29,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "24.0.0",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 24.0.0",
+            "cve": "CVE-2024-1722",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:23520",
+            "title": "DoS via account lockout",
+            "version": "24.0.0"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 24.0.0\",\n  \"cve\": \"CVE-2024-1722\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:23520\",\n  \"title\": \"DoS via account lockout\",\n  \"version\": \"24.0.0\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:34:44Z"
+    }
+  }
+}

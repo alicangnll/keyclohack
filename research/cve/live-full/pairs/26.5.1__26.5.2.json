@@ -1,0 +1,491 @@
+{
+  "pair_id": "26.5.1__26.5.2",
+  "vulnerable_image": "quay.io/keycloak/keycloak:26.5.1",
+  "patched_image": "quay.io/keycloak/keycloak:26.5.2",
+  "compose_file": "playbooks/CVE-2026-0871/docker-compose.yml",
+  "cve_count": 3,
+  "cve_list": [
+    "CVE-2025-13881",
+    "CVE-2025-14559",
+    "CVE-2026-0871"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "ceb73bcbaa4ecc2f",
+  "status": "DONE",
+  "reason": "lab ran; 3 PASS",
+  "started_at_utc": "2026-11-26T17:24:14Z",
+  "finished_at_utc": "2026-11-26T17:25:41Z",
+  "duration_s": 86.9,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-fdfd324a251a",
+    "network": "kclive_net_fdfd324a251a",
+    "vulnerable_url": "http://127.0.0.1:30254",
+    "patched_url": "http://127.0.0.1:31319",
+    "vulnerable_host_port": 30254,
+    "patched_host_port": 31319,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-fdfd324a251a",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2026-0871/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.5.1__26.5.2.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 0.65,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_fdfd324a251a  Creating\n Network kclive_net_fdfd324a251a  Created\n Container kclive-fdfd324a251a-patched-1  Creating\n Container kclive-fdfd324a251a-vulnerable-1  Creating\n Container kclive-fdfd324a251a-vulnerable-1  Created\n Container kclive-fdfd324a251a-patched-1  Created\n Container kclive-fdfd324a251a-patched-1  Starting\n Container kclive-fdfd324a251a-vulnerable-1  Starting\n Container kclive-fdfd324a251a-vulnerable-1  Started\n Container kclive-fdfd324a251a-patched-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-fdfd324a251a",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2026-0871/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.5.1__26.5.2.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.23,
+      "timed_out": false,
+      "stdout_tail": "...description=,io.openshift.tags=keycloak security identity,architecture=aarch64,com.docker.compose.config-hash=f888e310ad9359c49232bbff4deddf104610cdb4fe0a65812dcb41fcb0d87a73,com.docker.compose.depends_on=,com.keyclohack.live.pair=26.5.1__26.5.2,distribution-scope=public,com.docker.compose.image=sha256:62ced78f84e8c13f35c63414114dc305f423a4a834f7fda468576124debdc430,com.redhat.license_terms=,io.buildah.version=1.41.4,org.opencontainers.image.source=https://github.com/keycloak-rel/keycloak-rel,vcs-ref=,summary=Keycloak Server Image,build-date=2025-12-18T09:14:06Z,cpe=cpe:/a:redhat:enterprise_linux:9::appstream,io.openshift.expose-services=,name=keycloak,org.opencontainers.image.licenses=Apache-2.0,com.docker.compose.project=kclive-fdfd324a251a,org.opencontainers.image.created=2026-01-14T18:09:28.708Z,org.opencontainers.image.url=https://github.com/keycloak-rel/keycloak-rel,vendor=https://www.keycloak.org/\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-fdfd324a251a-vulnerable-1\",\"Names\":\"kclive-fdfd324a251a-vulnerable-1\",\"Networks\":\"kclive_net_fdfd324a251a\",\"Ports\":\"8443/tcp, 9000/tcp, 127.0.0.1:30254-\\u003e8080/tcp\",\"Project\":\"kclive-fdfd324a251a\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":30254,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":9000,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          30254
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          31319
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 29.8,
+      "ready": {
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-fdfd324a251a",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2026-0871/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.5.1__26.5.2.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 1.88,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-fdfd324a251a-vulnerable-1  Stopping\n Container kclive-fdfd324a251a-patched-1  Stopping\n Container kclive-fdfd324a251a-vulnerable-1  Stopped\n Container kclive-fdfd324a251a-vulnerable-1  Removing\n Container kclive-fdfd324a251a-vulnerable-1  Removed\n Container kclive-fdfd324a251a-patched-1  Stopped\n Container kclive-fdfd324a251a-patched-1  Removing\n Container kclive-fdfd324a251a-patched-1  Removed\n Network kclive_net_fdfd324a251a  Removing\n Network kclive_net_fdfd324a251a  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_fdfd324a251a not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2025-13881": {
+      "cve": "CVE-2025-13881",
+      "pair_id": "26.5.1__26.5.2",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.5.1",
+        "patched_image": "quay.io/keycloak/keycloak:26.5.2",
+        "expected_vulnerable_version": "26.5.1",
+        "expected_patched_version": "26.5.2"
+      },
+      "playbook": "playbooks/CVE-2025-13881/playbook.yaml",
+      "title": "Keycloak Admin API allows an administrator with limited privileges to retrieve sensitive custom attributes",
+      "severity": "low",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2025-13881 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2025-13881",
+          "target": "http://127.0.0.1:30254",
+          "expected_version": "26.5.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-13881",
+            "-u",
+            "http://127.0.0.1:30254",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 9.89,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.5.1",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2025-13881: Keycloak Admin API allows an administrator with limited privileges to retrieve sensitive custom attributes",
+              "module": "core-cve-database",
+              "severity": "low",
+              "evidence": "detected Keycloak 26.5.1 matches advisory range(s): >= 26.5.0, < 26.5.2 OR < 26.4.9 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": ">= 26.5.0, < 26.5.2; < 26.4.9",
+            "cve": "CVE-2025-13881",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.5.1 matches advisory range(s): >= 26.5.0, < 26.5.2 OR < 26.4.9 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2025-13881: Keycloak Admin API allows an administrator with limited privileges to retrieve sensitive custom attributes",
+                "severity": "low"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:30254",
+            "title": "Keycloak Admin API allows an administrator with limited privileges to retrieve sensitive custom attributes",
+            "version": "26.5.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003e= 26.5.0, \\u003c 26.5.2; \\u003c 26.4.9\",\n  \"cve\": \"CVE-2025-13881\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.5.1 matches advisory range(s): \\u003e= 26.5.0, \\u003c 26.5.2 OR \\u003c 26.4.9 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2025-13881: Keycloak Admin API allows an administrator with limited privileges to retrieve sensitive custom attributes\",\n      \"severity\": \"low\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:30254\",\n  \"title\": \"Keycloak Admin API allows an administrator with limited privileges to retrieve sensitive custom attributes\",\n  \"version\": \"26.5.1\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2025-13881",
+          "target": "http://127.0.0.1:31319",
+          "expected_version": "26.5.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-13881",
+            "-u",
+            "http://127.0.0.1:31319",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 10.29,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.5.2",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": ">= 26.5.0, < 26.5.2; < 26.4.9",
+            "cve": "CVE-2025-13881",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:31319",
+            "title": "Keycloak Admin API allows an administrator with limited privileges to retrieve sensitive custom attributes",
+            "version": "26.5.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003e= 26.5.0, \\u003c 26.5.2; \\u003c 26.4.9\",\n  \"cve\": \"CVE-2025-13881\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:31319\",\n  \"title\": \"Keycloak Admin API allows an administrator with limited privileges to retrieve sensitive custom attributes\",\n  \"version\": \"26.5.2\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:25:41Z"
+    },
+    "CVE-2025-14559": {
+      "cve": "CVE-2025-14559",
+      "pair_id": "26.5.1__26.5.2",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.5.1",
+        "patched_image": "quay.io/keycloak/keycloak:26.5.2",
+        "expected_vulnerable_version": "26.5.1",
+        "expected_patched_version": "26.5.2"
+      },
+      "playbook": "playbooks/CVE-2025-14559/playbook.yaml",
+      "title": "Keycloak services allows the issuance of access and refresh tokens for disabled users",
+      "severity": "medium",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2025-14559 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2025-14559",
+          "target": "http://127.0.0.1:30254",
+          "expected_version": "26.5.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-14559",
+            "-u",
+            "http://127.0.0.1:30254",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 9.89,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.5.1",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2025-14559: Keycloak services allows the issuance of access and refresh tokens for disabled users",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.5.1 matches advisory range(s): >= 26.5.0, < 26.5.2 OR < 26.4.9 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": ">= 26.5.0, < 26.5.2; < 26.4.9",
+            "cve": "CVE-2025-14559",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.5.1 matches advisory range(s): >= 26.5.0, < 26.5.2 OR < 26.4.9 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2025-14559: Keycloak services allows the issuance of access and refresh tokens for disabled users",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:30254",
+            "title": "Keycloak services allows the issuance of access and refresh tokens for disabled users",
+            "version": "26.5.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003e= 26.5.0, \\u003c 26.5.2; \\u003c 26.4.9\",\n  \"cve\": \"CVE-2025-14559\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.5.1 matches advisory range(s): \\u003e= 26.5.0, \\u003c 26.5.2 OR \\u003c 26.4.9 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2025-14559: Keycloak services allows the issuance of access and refresh tokens for disabled users\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:30254\",\n  \"title\": \"Keycloak services allows the issuance of access and refresh tokens for disabled users\",\n  \"version\": \"26.5.1\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2025-14559",
+          "target": "http://127.0.0.1:31319",
+          "expected_version": "26.5.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-14559",
+            "-u",
+            "http://127.0.0.1:31319",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 10.29,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.5.2",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": ">= 26.5.0, < 26.5.2; < 26.4.9",
+            "cve": "CVE-2025-14559",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:31319",
+            "title": "Keycloak services allows the issuance of access and refresh tokens for disabled users",
+            "version": "26.5.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003e= 26.5.0, \\u003c 26.5.2; \\u003c 26.4.9\",\n  \"cve\": \"CVE-2025-14559\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:31319\",\n  \"title\": \"Keycloak services allows the issuance of access and refresh tokens for disabled users\",\n  \"version\": \"26.5.2\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:25:41Z"
+    },
+    "CVE-2026-0871": {
+      "cve": "CVE-2026-0871",
+      "pair_id": "26.5.1__26.5.2",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.5.1",
+        "patched_image": "quay.io/keycloak/keycloak:26.5.2",
+        "expected_vulnerable_version": "26.5.1",
+        "expected_patched_version": "26.5.2"
+      },
+      "playbook": "playbooks/CVE-2026-0871/playbook.yaml",
+      "title": "Keycloak Server Private SPI: Improper Access Control Allows Administrators to Bypass Attribute Visibility Restrictions and Modify Unmanaged User Profile Attributes",
+      "severity": "medium",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2026-0871 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2026-0871",
+          "target": "http://127.0.0.1:30254",
+          "expected_version": "26.5.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-0871",
+            "-u",
+            "http://127.0.0.1:30254",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 9.9,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.5.1",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2026-0871: Keycloak Server Private SPI: Improper Access Control Allows Administrators to Bypass Attribute Visibility Restrictions and Modify Unmanaged User Profile Attributes",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.5.1 matches advisory range(s): < 26.5.2 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.5.2",
+            "cve": "CVE-2026-0871",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.5.1 matches advisory range(s): < 26.5.2 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2026-0871: Keycloak Server Private SPI: Improper Access Control Allows Administrators to Bypass Attribute Visibility Restrictions and Modify Unmanaged User Profile Attributes",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:30254",
+            "title": "Keycloak Server Private SPI: Improper Access Control Allows Administrators to Bypass Attribute Visibility Restrictions and Modify Unmanaged User Profile Attributes",
+            "version": "26.5.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.5.2\",\n  \"cve\": \"CVE-2026-0871\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.5.1 matches advisory range(s): \\u003c 26.5.2 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2026-0871: Keycloak Server Private SPI: Improper Access Control Allows Administrators to Bypass Attribute Visibility Restrictions and Modify Unmanaged User Profile Attributes\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:30254\",\n  \"title\": \"Keycloak Server Private SPI: Improper Access Control Allows Administrators to Bypass Attribute Visibility Restrictions and Modify Unmanaged User Profile Attributes\",\n  \"version\": \"26.5.1\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2026-0871",
+          "target": "http://127.0.0.1:31319",
+          "expected_version": "26.5.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-0871",
+            "-u",
+            "http://127.0.0.1:31319",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 10.29,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.5.2",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.5.2",
+            "cve": "CVE-2026-0871",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:31319",
+            "title": "Keycloak Server Private SPI: Improper Access Control Allows Administrators to Bypass Attribute Visibility Restrictions and Modify Unmanaged User Profile Attributes",
+            "version": "26.5.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.5.2\",\n  \"cve\": \"CVE-2026-0871\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:31319\",\n  \"title\": \"Keycloak Server Private SPI: Improper Access Control Allows Administrators to Bypass Attribute Visibility Restrictions and Modify Unmanaged User Profile Attributes\",\n  \"version\": \"26.5.2\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:25:41Z"
+    }
+  }
+}

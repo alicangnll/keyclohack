@@ -1,0 +1,368 @@
+{
+  "pair_id": "8.0.2__9.0.0",
+  "vulnerable_image": "quay.io/keycloak/keycloak:8.0.2",
+  "patched_image": "quay.io/keycloak/keycloak:9.0.0",
+  "compose_file": "playbooks/CVE-2020-1698/docker-compose.yml",
+  "cve_count": 2,
+  "cve_list": [
+    "CVE-2020-1697",
+    "CVE-2020-1698"
+  ],
+  "legacy_emulated": true,
+  "spec_fingerprint": "5f72b7cfb17e8c22",
+  "status": "DONE",
+  "reason": "lab ran; 2 PASS",
+  "started_at_utc": "2026-11-26T17:37:59Z",
+  "finished_at_utc": "2026-11-26T17:40:50Z",
+  "duration_s": 170.6,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-12cdadaa0585",
+    "network": "kclive_net_12cdadaa0585",
+    "vulnerable_url": "http://127.0.0.1:27171",
+    "patched_url": "http://127.0.0.1:30151",
+    "vulnerable_host_port": 27171,
+    "patched_host_port": 30151,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-12cdadaa0585",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2020-1698/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/8.0.2__9.0.0.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 1.09,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_12cdadaa0585  Creating\n Network kclive_net_12cdadaa0585  Created\n Container kclive-12cdadaa0585-vulnerable-1  Creating\n Container kclive-12cdadaa0585-patched-1  Creating\n vulnerable The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested \n patched The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested \n Container kclive-12cdadaa0585-patched-1  Created\n Container kclive-12cdadaa0585-vulnerable-1  Created\n Container kclive-12cdadaa0585-vulnerable-1  Starting\n Container kclive-12cdadaa0585-patched-1  Starting\n Container kclive-12cdadaa0585-vulnerable-1  Started\n Container kclive-12cdadaa0585-patched-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-12cdadaa0585",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2020-1698/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/8.0.2__9.0.0.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.31,
+      "timed_out": false,
+      "stdout_tail": "...ed by Red Hat and updated regularly.,summary=Provides the latest release of the minimal Red Hat Universal Base Image 8.,version=8.1,com.docker.compose.project.config_files=/Users/hakanyavuz/keyclohack/playbooks/CVE-2020-1698/docker-compose.yml,/Users/hakanyavuz/keyclohack/research/cve/live-full/work/8.0.2__9.0.0.override.yml,com.docker.compose.project=kclive-12cdadaa0585,com.docker.compose.version=2.33.1,com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI,io.k8s.description=The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.,name=ubi8-minimal,url=https://access.redhat.com/containers/#/registry.access.redhat.com/ubi8-minimal/images/8.1-398,vendor=Red Hat, Inc.,build-date=2020-01-29T19:42:00.195495\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-12cdadaa0585-vulnerable-1\",\"Names\":\"kclive-12cdadaa0585-vulnerable-1\",\"Networks\":\"kclive_net_12cdadaa0585\",\"Ports\":\"8443/tcp, 127.0.0.1:27171-\\u003e8080/tcp\",\"Project\":\"kclive-12cdadaa0585\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":27171,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"2 seconds ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          27171
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          30151
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 98.7,
+      "ready": {
+        "vulnerable": "/auth/realms/master/.well-known/openid-configuration HTTP 200",
+        "patched": "/auth HTTP 200"
+      },
+      "timeout_s": 300
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-12cdadaa0585",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2020-1698/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/8.0.2__9.0.0.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 4.59,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-12cdadaa0585-patched-1  Stopping\n Container kclive-12cdadaa0585-vulnerable-1  Stopping\n Container kclive-12cdadaa0585-vulnerable-1  Stopped\n Container kclive-12cdadaa0585-vulnerable-1  Removing\n Container kclive-12cdadaa0585-vulnerable-1  Removed\n Container kclive-12cdadaa0585-patched-1  Stopped\n Container kclive-12cdadaa0585-patched-1  Removing\n Container kclive-12cdadaa0585-patched-1  Removed\n Network kclive_net_12cdadaa0585  Removing\n Network kclive_net_12cdadaa0585  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_12cdadaa0585 not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2020-1697": {
+      "cve": "CVE-2020-1697",
+      "pair_id": "8.0.2__9.0.0",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:8.0.2",
+        "patched_image": "quay.io/keycloak/keycloak:9.0.0",
+        "expected_vulnerable_version": "8.0.2",
+        "expected_patched_version": "9.0.0"
+      },
+      "playbook": "playbooks/CVE-2020-1697/playbook.yaml",
+      "title": "XSS in Keycloak",
+      "severity": "medium",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2020-1697 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2020-1697",
+          "target": "http://127.0.0.1:27171",
+          "expected_version": "8.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-1697",
+            "-u",
+            "http://127.0.0.1:27171",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 11.72,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "8.0.2",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2020-1697: XSS in Keycloak",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 8.0.2 matches advisory range(s): < 9.0.0 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 9.0.0",
+            "cve": "CVE-2020-1697",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 8.0.2 matches advisory range(s): < 9.0.0 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2020-1697: XSS in Keycloak",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:27171",
+            "title": "XSS in Keycloak",
+            "version": "8.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 9.0.0\",\n  \"cve\": \"CVE-2020-1697\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 8.0.2 matches advisory range(s): \\u003c 9.0.0 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2020-1697: XSS in Keycloak\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:27171\",\n  \"title\": \"XSS in Keycloak\",\n  \"version\": \"8.0.2\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2020-1697",
+          "target": "http://127.0.0.1:30151",
+          "expected_version": "9.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-1697",
+            "-u",
+            "http://127.0.0.1:30151",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 12.61,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "9.0.0",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 9.0.0",
+            "cve": "CVE-2020-1697",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:30151",
+            "title": "XSS in Keycloak",
+            "version": "9.0.0"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 9.0.0\",\n  \"cve\": \"CVE-2020-1697\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:30151\",\n  \"title\": \"XSS in Keycloak\",\n  \"version\": \"9.0.0\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:40:50Z"
+    },
+    "CVE-2020-1698": {
+      "cve": "CVE-2020-1698",
+      "pair_id": "8.0.2__9.0.0",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:8.0.2",
+        "patched_image": "quay.io/keycloak/keycloak:9.0.0",
+        "expected_vulnerable_version": "8.0.2",
+        "expected_patched_version": "9.0.0"
+      },
+      "playbook": "playbooks/CVE-2020-1698/playbook.yaml",
+      "title": "Keycloak leaks sensitive information in logged exceptions",
+      "severity": "medium",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2020-1698 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2020-1698",
+          "target": "http://127.0.0.1:27171",
+          "expected_version": "8.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-1698",
+            "-u",
+            "http://127.0.0.1:27171",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 11.83,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "8.0.2",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2020-1698: Keycloak leaks sensitive information in logged exceptions",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 8.0.2 matches advisory range(s): < 9.0.0 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 9.0.0",
+            "cve": "CVE-2020-1698",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 8.0.2 matches advisory range(s): < 9.0.0 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2020-1698: Keycloak leaks sensitive information in logged exceptions",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:27171",
+            "title": "Keycloak leaks sensitive information in logged exceptions",
+            "version": "8.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 9.0.0\",\n  \"cve\": \"CVE-2020-1698\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 8.0.2 matches advisory range(s): \\u003c 9.0.0 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2020-1698: Keycloak leaks sensitive information in logged exceptions\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:27171\",\n  \"title\": \"Keycloak leaks sensitive information in logged exceptions\",\n  \"version\": \"8.0.2\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2020-1698",
+          "target": "http://127.0.0.1:30151",
+          "expected_version": "9.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-1698",
+            "-u",
+            "http://127.0.0.1:30151",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 12.59,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "9.0.0",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 9.0.0",
+            "cve": "CVE-2020-1698",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:30151",
+            "title": "Keycloak leaks sensitive information in logged exceptions",
+            "version": "9.0.0"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 9.0.0\",\n  \"cve\": \"CVE-2020-1698\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:30151\",\n  \"title\": \"Keycloak leaks sensitive information in logged exceptions\",\n  \"version\": \"9.0.0\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:40:50Z"
+    }
+  }
+}

@@ -1,0 +1,614 @@
+{
+  "pair_id": "9.0.0__9.0.2",
+  "vulnerable_image": "quay.io/keycloak/keycloak:9.0.0",
+  "patched_image": "quay.io/keycloak/keycloak:9.0.2",
+  "compose_file": "playbooks/CVE-2020-1744/docker-compose.yml",
+  "cve_count": 4,
+  "cve_list": [
+    "CVE-2020-1724",
+    "CVE-2020-1727",
+    "CVE-2020-1744",
+    "CVE-2020-10686"
+  ],
+  "legacy_emulated": true,
+  "spec_fingerprint": "4d450a9f65e33c38",
+  "status": "DONE",
+  "reason": "lab ran; 4 PASS",
+  "started_at_utc": "2026-11-26T17:20:42Z",
+  "finished_at_utc": "2026-11-26T17:24:10Z",
+  "duration_s": 207.3,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-2fa952cfddd6",
+    "network": "kclive_net_2fa952cfddd6",
+    "vulnerable_url": "http://127.0.0.1:28429",
+    "patched_url": "http://127.0.0.1:21948",
+    "vulnerable_host_port": 28429,
+    "patched_host_port": 21948,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-2fa952cfddd6",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2020-1744/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/9.0.0__9.0.2.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 1.07,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_2fa952cfddd6  Creating\n Network kclive_net_2fa952cfddd6  Created\n Container kclive-2fa952cfddd6-vulnerable-1  Creating\n Container kclive-2fa952cfddd6-patched-1  Creating\n patched The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested \n vulnerable The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested \n Container kclive-2fa952cfddd6-patched-1  Created\n Container kclive-2fa952cfddd6-vulnerable-1  Created\n Container kclive-2fa952cfddd6-vulnerable-1  Starting\n Container kclive-2fa952cfddd6-patched-1  Starting\n Container kclive-2fa952cfddd6-vulnerable-1  Started\n Container kclive-2fa952cfddd6-patched-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-2fa952cfddd6",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2020-1744/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/9.0.0__9.0.2.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.2,
+      "timed_out": false,
+      "stdout_tail": ".../Users/hakanyavuz/keyclohack/playbooks/CVE-2020-1744/docker-compose.yml,/Users/hakanyavuz/keyclohack/research/cve/live-full/work/9.0.0__9.0.2.override.yml,com.docker.compose.service=vulnerable,com.redhat.component=ubi8-minimal-container,io.openshift.expose-services=,com.docker.compose.oneoff=False,distribution-scope=public,com.keyclohack.live.pair=9.0.0__9.0.2,release=398,vendor=Red Hat, Inc.,authoritative-source-url=registry.access.redhat.com,build-date=2020-01-29T19:42:00.195495,com.docker.compose.project=kclive-2fa952cfddd6,com.keyclohack.live=1,description=The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.,io.openshift.tags=minimal rhel8,com.docker.compose.version=2.33.1,vcs-ref=8c3c7acc321ed054dded6e6e13b5c09c043f42dc,name=ubi8-minimal\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-2fa952cfddd6-vulnerable-1\",\"Names\":\"kclive-2fa952cfddd6-vulnerable-1\",\"Networks\":\"kclive_net_2fa952cfddd6\",\"Ports\":\"8443/tcp, 127.0.0.1:28429-\\u003e8080/tcp\",\"Project\":\"kclive-2fa952cfddd6\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":28429,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          28429
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          21948
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 84.6,
+      "ready": {
+        "patched": "/auth/realms/master/.well-known/openid-configuration HTTP 200",
+        "vulnerable": "/auth/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 300
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-2fa952cfddd6",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2020-1744/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/9.0.0__9.0.2.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 3.41,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-2fa952cfddd6-vulnerable-1  Stopping\n Container kclive-2fa952cfddd6-patched-1  Stopping\n Container kclive-2fa952cfddd6-patched-1  Stopped\n Container kclive-2fa952cfddd6-patched-1  Removing\n Container kclive-2fa952cfddd6-patched-1  Removed\n Container kclive-2fa952cfddd6-vulnerable-1  Stopped\n Container kclive-2fa952cfddd6-vulnerable-1  Removing\n Container kclive-2fa952cfddd6-vulnerable-1  Removed\n Network kclive_net_2fa952cfddd6  Removing\n Network kclive_net_2fa952cfddd6  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_2fa952cfddd6 not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2020-1724": {
+      "cve": "CVE-2020-1724",
+      "pair_id": "9.0.0__9.0.2",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:9.0.0",
+        "patched_image": "quay.io/keycloak/keycloak:9.0.2",
+        "expected_vulnerable_version": "9.0.0",
+        "expected_patched_version": "9.0.2"
+      },
+      "playbook": "playbooks/CVE-2020-1724/playbook.yaml",
+      "title": "Keycloak Insufficient Session Expiry",
+      "severity": "medium",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2020-1724 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2020-1724",
+          "target": "http://127.0.0.1:28429",
+          "expected_version": "9.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-1724",
+            "-u",
+            "http://127.0.0.1:28429",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 15.01,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "9.0.0",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2020-1724: Keycloak Insufficient Session Expiry",
+              "module": "core-cve-database",
+              "severity": "low",
+              "evidence": "detected Keycloak 9.0.0 matches advisory range(s): < 9.0.2 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 9.0.2",
+            "cve": "CVE-2020-1724",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 9.0.0 matches advisory range(s): < 9.0.2 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2020-1724: Keycloak Insufficient Session Expiry",
+                "severity": "low"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:28429",
+            "title": "Keycloak Insufficient Session Expiry",
+            "version": "9.0.0"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 9.0.2\",\n  \"cve\": \"CVE-2020-1724\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 9.0.0 matches advisory range(s): \\u003c 9.0.2 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2020-1724: Keycloak Insufficient Session Expiry\",\n      \"severity\": \"low\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:28429\",\n  \"title\": \"Keycloak Insufficient Session Expiry\",\n  \"version\": \"9.0.0\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2020-1724",
+          "target": "http://127.0.0.1:21948",
+          "expected_version": "9.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-1724",
+            "-u",
+            "http://127.0.0.1:21948",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 16.87,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "9.0.2",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 9.0.2",
+            "cve": "CVE-2020-1724",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:21948",
+            "title": "Keycloak Insufficient Session Expiry",
+            "version": "9.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 9.0.2\",\n  \"cve\": \"CVE-2020-1724\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:21948\",\n  \"title\": \"Keycloak Insufficient Session Expiry\",\n  \"version\": \"9.0.2\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:24:10Z"
+    },
+    "CVE-2020-1727": {
+      "cve": "CVE-2020-1727",
+      "pair_id": "9.0.0__9.0.2",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:9.0.0",
+        "patched_image": "quay.io/keycloak/keycloak:9.0.2",
+        "expected_vulnerable_version": "9.0.0",
+        "expected_patched_version": "9.0.2"
+      },
+      "playbook": "playbooks/CVE-2020-1727/playbook.yaml",
+      "title": "keycloak: missing input validation in IDP authorization URLs",
+      "severity": "medium",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2020-1727 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2020-1727",
+          "target": "http://127.0.0.1:28429",
+          "expected_version": "9.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-1727",
+            "-u",
+            "http://127.0.0.1:28429",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 15.01,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "9.0.0",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2020-1727: keycloak: missing input validation in IDP authorization URLs",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 9.0.0 matches advisory range(s): <9.0.2 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": " <9.0.2",
+            "cve": "CVE-2020-1727",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 9.0.0 matches advisory range(s): <9.0.2 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2020-1727: keycloak: missing input validation in IDP authorization URLs",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:28429",
+            "title": "keycloak: missing input validation in IDP authorization URLs",
+            "version": "9.0.0"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \" \\u003c9.0.2\",\n  \"cve\": \"CVE-2020-1727\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 9.0.0 matches advisory range(s): \\u003c9.0.2 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2020-1727: keycloak: missing input validation in IDP authorization URLs\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:28429\",\n  \"title\": \"keycloak: missing input validation in IDP authorization URLs\",\n  \"version\": \"9.0.0\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2020-1727",
+          "target": "http://127.0.0.1:21948",
+          "expected_version": "9.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-1727",
+            "-u",
+            "http://127.0.0.1:21948",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 16.84,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "9.0.2",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": " <9.0.2",
+            "cve": "CVE-2020-1727",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:21948",
+            "title": "keycloak: missing input validation in IDP authorization URLs",
+            "version": "9.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \" \\u003c9.0.2\",\n  \"cve\": \"CVE-2020-1727\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:21948\",\n  \"title\": \"keycloak: missing input validation in IDP authorization URLs\",\n  \"version\": \"9.0.2\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:24:10Z"
+    },
+    "CVE-2020-1744": {
+      "cve": "CVE-2020-1744",
+      "pair_id": "9.0.0__9.0.2",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "patched expectation is manual (negative-control candidate); observed not_affected is the expected safe outcome and is not a failure",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "manual"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:9.0.0",
+        "patched_image": "quay.io/keycloak/keycloak:9.0.2",
+        "expected_vulnerable_version": "9.0.0",
+        "expected_patched_version": "9.0.2"
+      },
+      "playbook": "playbooks/CVE-2020-1744/playbook.yaml",
+      "title": "Exposure of Sensitive Information in keycloak",
+      "severity": "medium",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2020-1744 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2020-1744",
+          "target": "http://127.0.0.1:28429",
+          "expected_version": "9.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-1744",
+            "-u",
+            "http://127.0.0.1:28429",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 15.0,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "9.0.0",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2020-1744: Exposure of Sensitive Information in keycloak",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 9.0.0 matches advisory range(s): < 9.0.1 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 9.0.1",
+            "cve": "CVE-2020-1744",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 9.0.0 matches advisory range(s): < 9.0.1 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2020-1744: Exposure of Sensitive Information in keycloak",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:28429",
+            "title": "Exposure of Sensitive Information in keycloak",
+            "version": "9.0.0"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 9.0.1\",\n  \"cve\": \"CVE-2020-1744\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 9.0.0 matches advisory range(s): \\u003c 9.0.1 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2020-1744: Exposure of Sensitive Information in keycloak\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:28429\",\n  \"title\": \"Exposure of Sensitive Information in keycloak\",\n  \"version\": \"9.0.0\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2020-1744",
+          "target": "http://127.0.0.1:21948",
+          "expected_version": "9.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-1744",
+            "-u",
+            "http://127.0.0.1:21948",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 16.84,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "9.0.2",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 9.0.1",
+            "cve": "CVE-2020-1744",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:21948",
+            "title": "Exposure of Sensitive Information in keycloak",
+            "version": "9.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 9.0.1\",\n  \"cve\": \"CVE-2020-1744\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:21948\",\n  \"title\": \"Exposure of Sensitive Information in keycloak\",\n  \"version\": \"9.0.2\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:24:10Z"
+    },
+    "CVE-2020-10686": {
+      "cve": "CVE-2020-10686",
+      "pair_id": "9.0.0__9.0.2",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:9.0.0",
+        "patched_image": "quay.io/keycloak/keycloak:9.0.2",
+        "expected_vulnerable_version": "9.0.0",
+        "expected_patched_version": "9.0.2"
+      },
+      "playbook": "playbooks/CVE-2020-10686/playbook.yaml",
+      "title": "Keycloak users may be able to remove MFA from other users' devices",
+      "severity": "medium",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2020-10686 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2020-10686",
+          "target": "http://127.0.0.1:28429",
+          "expected_version": "9.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-10686",
+            "-u",
+            "http://127.0.0.1:28429",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.3,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "9.0.0",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2020-10686: Keycloak users may be able to remove MFA from other users' devices",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 9.0.0 matches advisory range(s): < 9.0.2 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 9.0.2",
+            "cve": "CVE-2020-10686",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 9.0.0 matches advisory range(s): < 9.0.2 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2020-10686: Keycloak users may be able to remove MFA from other users' devices",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:28429",
+            "title": "Keycloak users may be able to remove MFA from other users' devices",
+            "version": "9.0.0"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 9.0.2\",\n  \"cve\": \"CVE-2020-10686\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 9.0.0 matches advisory range(s): \\u003c 9.0.2 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2020-10686: Keycloak users may be able to remove MFA from other users' devices\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:28429\",\n  \"title\": \"Keycloak users may be able to remove MFA from other users' devices\",\n  \"version\": \"9.0.0\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2020-10686",
+          "target": "http://127.0.0.1:21948",
+          "expected_version": "9.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-10686",
+            "-u",
+            "http://127.0.0.1:21948",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.72,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "9.0.2",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 9.0.2",
+            "cve": "CVE-2020-10686",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:21948",
+            "title": "Keycloak users may be able to remove MFA from other users' devices",
+            "version": "9.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 9.0.2\",\n  \"cve\": \"CVE-2020-10686\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:21948\",\n  \"title\": \"Keycloak users may be able to remove MFA from other users' devices\",\n  \"version\": \"9.0.2\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:24:10Z"
+    }
+  }
+}

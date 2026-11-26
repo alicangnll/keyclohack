@@ -1,0 +1,245 @@
+{
+  "pair_id": "24.0.0__24.0.1",
+  "vulnerable_image": "quay.io/keycloak/keycloak:24.0.0",
+  "patched_image": "quay.io/keycloak/keycloak:24.0.1",
+  "compose_file": "playbooks/CVE-2021-3754/docker-compose.yml",
+  "cve_count": 1,
+  "cve_list": [
+    "CVE-2021-3754"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "6b5e4a193746dbd2",
+  "status": "DONE",
+  "reason": "lab ran; 1 PASS",
+  "started_at_utc": "2026-11-26T17:46:07Z",
+  "finished_at_utc": "2026-11-26T17:48:09Z",
+  "duration_s": 121.7,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-684985f881a1",
+    "network": "kclive_net_684985f881a1",
+    "vulnerable_url": "http://127.0.0.1:27616",
+    "patched_url": "http://127.0.0.1:29285",
+    "vulnerable_host_port": 27616,
+    "patched_host_port": 29285,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-684985f881a1",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2021-3754/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/24.0.0__24.0.1.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 3.77,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_684985f881a1  Creating\n Network kclive_net_684985f881a1  Created\n Container kclive-684985f881a1-patched-1  Creating\n Container kclive-684985f881a1-vulnerable-1  Creating\n Container kclive-684985f881a1-vulnerable-1  Created\n Container kclive-684985f881a1-patched-1  Created\n Container kclive-684985f881a1-vulnerable-1  Starting\n Container kclive-684985f881a1-patched-1  Starting\n Container kclive-684985f881a1-patched-1  Started\n Container kclive-684985f881a1-vulnerable-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-684985f881a1",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2021-3754/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/24.0.0__24.0.1.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.86,
+      "timed_out": false,
+      "stdout_tail": "...nerable,io.buildah.version=1.39.0-dev,io.k8s.description=Very small image which doesn't install the package manager.,org.opencontainers.image.created=2025-02-18T12:33:03.405Z,architecture=aarch64,com.keyclohack.live=1,io.openshift.expose-services=,org.opencontainers.image.licenses=Apache-2.0,release=1739776878,version=9.5,com.docker.compose.image=sha256:332ba15fa663a721199c2df9a4ed8518e8dcc0a7923b823001ce025d22c2a0ce,com.keyclohack.live.pair=24.0.0__24.0.1,vendor=Red Hat, Inc.,com.docker.compose.version=2.33.1,com.redhat.component=ubi9-micro-container,com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI,distribution-scope=public,io.k8s.display-name=Red Hat Universal Base Image 9 Micro,vcs-type=git,com.docker.compose.oneoff=False,maintainer=Red Hat, Inc.,org.opencontainers.image.source=https://github.com/keycloak-rel/keycloak-rel,org.opencontainers.image.version=24.0.0,url=https://www.redhat.com,vcs-ref=c373c5ab410a57bfbd0ec4dbad15ca4e3eb1b5b6\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-684985f881a1-vulnerable-1\",\"Names\":\"kclive-684985f881a1-vulnerable-1\",\"Networks\":\"kclive_net_684985f881a1\",\"Ports\":\"8443/tcp, 127.0.0.1:27616-\\u003e8080/tcp\",\"Project\":\"kclive-684985f881a1\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":27616,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"3 seconds ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up 1 second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          27616
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          29285
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 47.1,
+      "ready": {
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-684985f881a1",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2021-3754/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/24.0.0__24.0.1.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 1.33,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-684985f881a1-patched-1  Stopping\n Container kclive-684985f881a1-vulnerable-1  Stopping\n Container kclive-684985f881a1-patched-1  Stopped\n Container kclive-684985f881a1-patched-1  Removing\n Container kclive-684985f881a1-vulnerable-1  Stopped\n Container kclive-684985f881a1-vulnerable-1  Removing\n Container kclive-684985f881a1-patched-1  Removed\n Container kclive-684985f881a1-vulnerable-1  Removed\n Network kclive_net_684985f881a1  Removing\n Network kclive_net_684985f881a1  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_684985f881a1 not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2021-3754": {
+      "cve": "CVE-2021-3754",
+      "pair_id": "24.0.0__24.0.1",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:24.0.0",
+        "patched_image": "quay.io/keycloak/keycloak:24.0.1",
+        "expected_vulnerable_version": "24.0.0",
+        "expected_patched_version": "24.0.1"
+      },
+      "playbook": "playbooks/CVE-2021-3754/playbook.yaml",
+      "title": "Improper input validation on Keycloak allows using email as username",
+      "severity": "low",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2021-3754 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2021-3754",
+          "target": "http://127.0.0.1:27616",
+          "expected_version": "24.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-3754",
+            "-u",
+            "http://127.0.0.1:27616",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.48,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "24.0.0",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2021-3754: Improper input validation on Keycloak allows using email as username",
+              "module": "core-cve-database",
+              "severity": "low",
+              "evidence": "detected Keycloak 24.0.0 matches advisory range(s): < 24.0.1 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 24.0.1",
+            "cve": "CVE-2021-3754",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 24.0.0 matches advisory range(s): < 24.0.1 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2021-3754: Improper input validation on Keycloak allows using email as username",
+                "severity": "low"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:27616",
+            "title": "Improper input validation on Keycloak allows using email as username",
+            "version": "24.0.0"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 24.0.1\",\n  \"cve\": \"CVE-2021-3754\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 24.0.0 matches advisory range(s): \\u003c 24.0.1 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2021-3754: Improper input validation on Keycloak allows using email as username\",\n      \"severity\": \"low\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:27616\",\n  \"title\": \"Improper input validation on Keycloak allows using email as username\",\n  \"version\": \"24.0.0\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2021-3754",
+          "target": "http://127.0.0.1:29285",
+          "expected_version": "24.0.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-3754",
+            "-u",
+            "http://127.0.0.1:29285",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.62,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "24.0.1",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 24.0.1",
+            "cve": "CVE-2021-3754",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:29285",
+            "title": "Improper input validation on Keycloak allows using email as username",
+            "version": "24.0.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 24.0.1\",\n  \"cve\": \"CVE-2021-3754\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:29285\",\n  \"title\": \"Improper input validation on Keycloak allows using email as username\",\n  \"version\": \"24.0.1\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:48:09Z"
+    }
+  }
+}

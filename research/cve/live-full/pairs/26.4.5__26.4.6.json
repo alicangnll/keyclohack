@@ -1,0 +1,245 @@
+{
+  "pair_id": "26.4.5__26.4.6",
+  "vulnerable_image": "quay.io/keycloak/keycloak:26.4.5",
+  "patched_image": "quay.io/keycloak/keycloak:26.4.6",
+  "compose_file": "playbooks/CVE-2025-13467/docker-compose.yml",
+  "cve_count": 1,
+  "cve_list": [
+    "CVE-2025-13467"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "2eaec49b40782c3e",
+  "status": "DONE",
+  "reason": "lab ran; 1 PASS",
+  "started_at_utc": "2026-11-26T17:49:36Z",
+  "finished_at_utc": "2026-11-26T17:51:17Z",
+  "duration_s": 101.2,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-34a51ddfade5",
+    "network": "kclive_net_34a51ddfade5",
+    "vulnerable_url": "http://127.0.0.1:30061",
+    "patched_url": "http://127.0.0.1:31195",
+    "vulnerable_host_port": 30061,
+    "patched_host_port": 31195,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-34a51ddfade5",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2025-13467/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.4.5__26.4.6.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 0.63,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_34a51ddfade5  Creating\n Network kclive_net_34a51ddfade5  Created\n Container kclive-34a51ddfade5-vulnerable-1  Creating\n Container kclive-34a51ddfade5-patched-1  Creating\n Container kclive-34a51ddfade5-patched-1  Created\n Container kclive-34a51ddfade5-vulnerable-1  Created\n Container kclive-34a51ddfade5-vulnerable-1  Starting\n Container kclive-34a51ddfade5-patched-1  Starting\n Container kclive-34a51ddfade5-patched-1  Started\n Container kclive-34a51ddfade5-vulnerable-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-34a51ddfade5",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2025-13467/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.4.5__26.4.6.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.23,
+      "timed_out": false,
+      "stdout_tail": "...e.revision=aa3baec457ee0cdfdff6de1ce256319180a76ee6,org.opencontainers.image.version=26.4.5,build-date=2025-11-03T20:16:02Z,com.docker.compose.project.config_files=/Users/hakanyavuz/keyclohack/playbooks/CVE-2025-13467/docker-compose.yml,/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.4.5__26.4.6.override.yml,com.keyclohack.live=1,description=Keycloak Server Image,io.buildah.version=1.41.4,vcs-type=git,com.docker.compose.config-hash=c9fdec29b4bcc7c86cdfda68fccce336377989f928cc5aac338f1e80cc0205d9,com.docker.compose.container-number=1,org.opencontainers.image.documentation=https://www.keycloak.org/documentation,vendor=https://www.keycloak.org/,architecture=aarch64,com.docker.compose.project=kclive-34a51ddfade5,com.redhat.component=,com.docker.compose.image=sha256:163a1a514e2e65f6b43d6f5b7cfbf2df7039f437c3245582e96c36c016d8f223,io.openshift.expose-services=,release=,summary=Keycloak Server Image\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-34a51ddfade5-vulnerable-1\",\"Names\":\"kclive-34a51ddfade5-vulnerable-1\",\"Networks\":\"kclive_net_34a51ddfade5\",\"Ports\":\"8443/tcp, 9000/tcp, 127.0.0.1:30061-\\u003e8080/tcp\",\"Project\":\"kclive-34a51ddfade5\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":30061,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":9000,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          30061
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          31195
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 22.2,
+      "ready": {
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-34a51ddfade5",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2025-13467/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.4.5__26.4.6.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 1.38,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-34a51ddfade5-vulnerable-1  Stopping\n Container kclive-34a51ddfade5-patched-1  Stopping\n Container kclive-34a51ddfade5-patched-1  Stopped\n Container kclive-34a51ddfade5-patched-1  Removing\n Container kclive-34a51ddfade5-vulnerable-1  Stopped\n Container kclive-34a51ddfade5-vulnerable-1  Removing\n Container kclive-34a51ddfade5-patched-1  Removed\n Container kclive-34a51ddfade5-vulnerable-1  Removed\n Network kclive_net_34a51ddfade5  Removing\n Network kclive_net_34a51ddfade5  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_34a51ddfade5 not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2025-13467": {
+      "cve": "CVE-2025-13467",
+      "pair_id": "26.4.5__26.4.6",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.4.5",
+        "patched_image": "quay.io/keycloak/keycloak:26.4.6",
+        "expected_vulnerable_version": "26.4.5",
+        "expected_patched_version": "26.4.6"
+      },
+      "playbook": "playbooks/CVE-2025-13467/playbook.yaml",
+      "title": "Deserialization of Untrusted Data in LDAP User Federation",
+      "severity": "medium",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2025-13467 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2025-13467",
+          "target": "http://127.0.0.1:30061",
+          "expected_version": "26.4.5",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-13467",
+            "-u",
+            "http://127.0.0.1:30061",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.41,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.4.5",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2025-13467: Deserialization of Untrusted Data in LDAP User Federation",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.4.5 matches advisory range(s): >= 26.3.0, < 26.4.6 OR < 26.2.11 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": ">= 26.3.0, < 26.4.6; < 26.2.11",
+            "cve": "CVE-2025-13467",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.4.5 matches advisory range(s): >= 26.3.0, < 26.4.6 OR < 26.2.11 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2025-13467: Deserialization of Untrusted Data in LDAP User Federation",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:30061",
+            "title": "Deserialization of Untrusted Data in LDAP User Federation",
+            "version": "26.4.5"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003e= 26.3.0, \\u003c 26.4.6; \\u003c 26.2.11\",\n  \"cve\": \"CVE-2025-13467\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.4.5 matches advisory range(s): \\u003e= 26.3.0, \\u003c 26.4.6 OR \\u003c 26.2.11 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2025-13467: Deserialization of Untrusted Data in LDAP User Federation\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:30061\",\n  \"title\": \"Deserialization of Untrusted Data in LDAP User Federation\",\n  \"version\": \"26.4.5\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2025-13467",
+          "target": "http://127.0.0.1:31195",
+          "expected_version": "26.4.6",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-13467",
+            "-u",
+            "http://127.0.0.1:31195",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.4,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.4.6",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": ">= 26.3.0, < 26.4.6; < 26.2.11",
+            "cve": "CVE-2025-13467",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:31195",
+            "title": "Deserialization of Untrusted Data in LDAP User Federation",
+            "version": "26.4.6"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003e= 26.3.0, \\u003c 26.4.6; \\u003c 26.2.11\",\n  \"cve\": \"CVE-2025-13467\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:31195\",\n  \"title\": \"Deserialization of Untrusted Data in LDAP User Federation\",\n  \"version\": \"26.4.6\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:51:17Z"
+    }
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "pair_id": "19.0.1__19.0.2",
+  "vulnerable_image": "quay.io/keycloak/keycloak:19.0.1",
+  "patched_image": "quay.io/keycloak/keycloak:19.0.2",
+  "compose_file": "playbooks/CVE-2022-2668/docker-compose.yml",
+  "cve_count": 2,
+  "cve_list": [
+    "CVE-2022-2256",
+    "CVE-2022-2668"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "faea4d83f5e95249",
+  "status": "DONE",
+  "reason": "lab ran; 2 PASS",
+  "started_at_utc": "2026-11-26T17:29:00Z",
+  "finished_at_utc": "2026-11-26T17:31:08Z",
+  "duration_s": 128.0,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-a65615a93adf",
+    "network": "kclive_net_a65615a93adf",
+    "vulnerable_url": "http://127.0.0.1:26998",
+    "patched_url": "http://127.0.0.1:29397",
+    "vulnerable_host_port": 26998,
+    "patched_host_port": 29397,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-a65615a93adf",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2022-2668/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/19.0.1__19.0.2.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 1.79,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_a65615a93adf  Creating\n Network kclive_net_a65615a93adf  Created\n Container kclive-a65615a93adf-patched-1  Creating\n Container kclive-a65615a93adf-vulnerable-1  Creating\n Container kclive-a65615a93adf-vulnerable-1  Created\n Container kclive-a65615a93adf-patched-1  Created\n Container kclive-a65615a93adf-patched-1  Starting\n Container kclive-a65615a93adf-vulnerable-1  Starting\n Container kclive-a65615a93adf-patched-1  Started\n Container kclive-a65615a93adf-vulnerable-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-a65615a93adf",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2022-2668/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/19.0.1__19.0.2.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.38,
+      "timed_out": false,
+      "stdout_tail": "...rodnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.,io.openshift.tags=minimal rhel8,org.opencontainers.image.revision=55316db91317e8a22aa91fa9abf37b10e21cb6c9,com.docker.compose.container-number=1,com.docker.compose.service=vulnerable,com.keyclohack.live=1,name=ubi8-minimal,org.opencontainers.image.licenses=Apache-2.0,org.opencontainers.image.title=keycloak-rel,build-date=2022-07-26T12:32:17.957527,com.docker.compose.project.working_dir=/Users/hakanyavuz/keyclohack/playbooks/CVE-2022-2668,io.openshift.expose-services=,com.docker.compose.oneoff=False,org.opencontainers.image.description=,vcs-ref=50293e4ba66ca2194d8ee5a149a665cb9a375c71,com.docker.compose.config-hash=d5db3a74900556af77b67f0a9a019aac9d58e12159c7f4e86b0093fcae5789f7,com.keyclohack.live.pair=19.0.1__19.0.2,com.redhat.component=ubi8-minimal-container\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-a65615a93adf-vulnerable-1\",\"Names\":\"kclive-a65615a93adf-vulnerable-1\",\"Networks\":\"kclive_net_a65615a93adf\",\"Ports\":\"8443/tcp, 127.0.0.1:26998-\\u003e8080/tcp\",\"Project\":\"kclive-a65615a93adf\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":26998,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          26998
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          29397
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 37.6,
+      "ready": {
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-a65615a93adf",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2022-2668/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/19.0.1__19.0.2.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 0.87,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-a65615a93adf-vulnerable-1  Stopping\n Container kclive-a65615a93adf-patched-1  Stopping\n Container kclive-a65615a93adf-patched-1  Stopped\n Container kclive-a65615a93adf-patched-1  Removing\n Container kclive-a65615a93adf-vulnerable-1  Stopped\n Container kclive-a65615a93adf-vulnerable-1  Removing\n Container kclive-a65615a93adf-patched-1  Removed\n Container kclive-a65615a93adf-vulnerable-1  Removed\n Network kclive_net_a65615a93adf  Removing\n Network kclive_net_a65615a93adf  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_a65615a93adf not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2022-2256": {
+      "cve": "CVE-2022-2256",
+      "pair_id": "19.0.1__19.0.2",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:19.0.1",
+        "patched_image": "quay.io/keycloak/keycloak:19.0.2",
+        "expected_vulnerable_version": "19.0.1",
+        "expected_patched_version": "19.0.2"
+      },
+      "playbook": "playbooks/CVE-2022-2256/playbook.yaml",
+      "title": "Stored XSS when loading default roles",
+      "severity": "medium",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2022-2256 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2022-2256",
+          "target": "http://127.0.0.1:26998",
+          "expected_version": "19.0.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2022-2256",
+            "-u",
+            "http://127.0.0.1:26998",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.76,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "19.0.1",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2022-2256: Stored XSS when loading default roles",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 19.0.1 matches advisory range(s): < 19.0.2 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 19.0.2",
+            "cve": "CVE-2022-2256",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 19.0.1 matches advisory range(s): < 19.0.2 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2022-2256: Stored XSS when loading default roles",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:26998",
+            "title": "Stored XSS when loading default roles",
+            "version": "19.0.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 19.0.2\",\n  \"cve\": \"CVE-2022-2256\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 19.0.1 matches advisory range(s): \\u003c 19.0.2 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2022-2256: Stored XSS when loading default roles\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:26998\",\n  \"title\": \"Stored XSS when loading default roles\",\n  \"version\": \"19.0.1\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2022-2256",
+          "target": "http://127.0.0.1:29397",
+          "expected_version": "19.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2022-2256",
+            "-u",
+            "http://127.0.0.1:29397",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.77,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "19.0.2",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 19.0.2",
+            "cve": "CVE-2022-2256",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:29397",
+            "title": "Stored XSS when loading default roles",
+            "version": "19.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 19.0.2\",\n  \"cve\": \"CVE-2022-2256\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:29397\",\n  \"title\": \"Stored XSS when loading default roles\",\n  \"version\": \"19.0.2\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:31:08Z"
+    },
+    "CVE-2022-2668": {
+      "cve": "CVE-2022-2668",
+      "pair_id": "19.0.1__19.0.2",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:19.0.1",
+        "patched_image": "quay.io/keycloak/keycloak:19.0.2",
+        "expected_vulnerable_version": "19.0.1",
+        "expected_patched_version": "19.0.2"
+      },
+      "playbook": "playbooks/CVE-2022-2668/playbook.yaml",
+      "title": "SAML javascript protocol mapper: Uploading of scripts through admin console",
+      "severity": "low",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2022-2668 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2022-2668",
+          "target": "http://127.0.0.1:26998",
+          "expected_version": "19.0.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2022-2668",
+            "-u",
+            "http://127.0.0.1:26998",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.77,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "19.0.1",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2022-2668: SAML javascript protocol mapper: Uploading of scripts through admin console",
+              "module": "core-cve-database",
+              "severity": "low",
+              "evidence": "detected Keycloak 19.0.1 matches advisory range(s): < 19.0.2 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 19.0.2",
+            "cve": "CVE-2022-2668",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 19.0.1 matches advisory range(s): < 19.0.2 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2022-2668: SAML javascript protocol mapper: Uploading of scripts through admin console",
+                "severity": "low"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:26998",
+            "title": "SAML javascript protocol mapper: Uploading of scripts through admin console",
+            "version": "19.0.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 19.0.2\",\n  \"cve\": \"CVE-2022-2668\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 19.0.1 matches advisory range(s): \\u003c 19.0.2 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2022-2668: SAML javascript protocol mapper: Uploading of scripts through admin console\",\n      \"severity\": \"low\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:26998\",\n  \"title\": \"SAML javascript protocol mapper: Uploading of scripts through admin console\",\n  \"version\": \"19.0.1\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2022-2668",
+          "target": "http://127.0.0.1:29397",
+          "expected_version": "19.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2022-2668",
+            "-u",
+            "http://127.0.0.1:29397",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.75,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "19.0.2",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 19.0.2",
+            "cve": "CVE-2022-2668",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:29397",
+            "title": "SAML javascript protocol mapper: Uploading of scripts through admin console",
+            "version": "19.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 19.0.2\",\n  \"cve\": \"CVE-2022-2668\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:29397\",\n  \"title\": \"SAML javascript protocol mapper: Uploading of scripts through admin console\",\n  \"version\": \"19.0.2\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:31:08Z"
+    }
+  }
+}

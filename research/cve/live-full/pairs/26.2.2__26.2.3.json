@@ -1,0 +1,245 @@
+{
+  "pair_id": "26.2.2__26.2.3",
+  "vulnerable_image": "quay.io/keycloak/keycloak:26.2.2",
+  "patched_image": "quay.io/keycloak/keycloak:26.2.3",
+  "compose_file": "playbooks/CVE-2025-12110/docker-compose.yml",
+  "cve_count": 1,
+  "cve_list": [
+    "CVE-2025-12110"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "b89d5bba6682ae0b",
+  "status": "DONE",
+  "reason": "lab ran; 1 PASS",
+  "started_at_utc": "2026-11-26T17:48:18Z",
+  "finished_at_utc": "2026-11-26T17:49:34Z",
+  "duration_s": 75.3,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-c56e6ccd4130",
+    "network": "kclive_net_c56e6ccd4130",
+    "vulnerable_url": "http://127.0.0.1:20754",
+    "patched_url": "http://127.0.0.1:19944",
+    "vulnerable_host_port": 20754,
+    "patched_host_port": 19944,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-c56e6ccd4130",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2025-12110/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.2.2__26.2.3.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 0.67,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_c56e6ccd4130  Creating\n Network kclive_net_c56e6ccd4130  Created\n Container kclive-c56e6ccd4130-patched-1  Creating\n Container kclive-c56e6ccd4130-vulnerable-1  Creating\n Container kclive-c56e6ccd4130-vulnerable-1  Created\n Container kclive-c56e6ccd4130-patched-1  Created\n Container kclive-c56e6ccd4130-vulnerable-1  Starting\n Container kclive-c56e6ccd4130-patched-1  Starting\n Container kclive-c56e6ccd4130-patched-1  Started\n Container kclive-c56e6ccd4130-vulnerable-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-c56e6ccd4130",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2025-12110/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.2.2__26.2.3.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.34,
+      "timed_out": false,
+      "stdout_tail": "...ak-rel,org.opencontainers.image.version=26.2.2,summary=Keycloak Server Image,url=https://www.keycloak.org/,com.docker.compose.config-hash=cae72a9a7f05eca69fbfc1f8adea53e9241575b2361e79e68b4d16bc136497b1,com.docker.compose.container-number=1,com.docker.compose.service=vulnerable,com.keyclohack.live=1,org.opencontainers.image.licenses=Apache-2.0,org.opencontainers.image.revision=3eec13667499cd98dfc252c5f8f83f3b46a8a3ce,org.opencontainers.image.description=,vcs-type=git,build-date=2025-04-28T13:09:50,com.redhat.build-host=,io.buildah.version=1.39.0-dev,io.k8s.display-name=Keycloak Server,io.openshift.expose-services=,vcs-ref=,vendor=https://www.keycloak.org/,version=26.2.2,com.docker.compose.depends_on=,com.docker.compose.version=2.33.1,description=Keycloak Server Image,distribution-scope=public,maintainer=https://www.keycloak.org/,org.opencontainers.image.source=https://github.com/keycloak-rel/keycloak-rel\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-c56e6ccd4130-vulnerable-1\",\"Names\":\"kclive-c56e6ccd4130-vulnerable-1\",\"Networks\":\"kclive_net_c56e6ccd4130\",\"Ports\":\"8443/tcp, 9000/tcp, 127.0.0.1:20754-\\u003e8080/tcp\",\"Project\":\"kclive-c56e6ccd4130\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":20754,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":9000,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          20754
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          19944
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 22.6,
+      "ready": {
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-c56e6ccd4130",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2025-12110/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.2.2__26.2.3.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 1.31,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-c56e6ccd4130-patched-1  Stopping\n Container kclive-c56e6ccd4130-vulnerable-1  Stopping\n Container kclive-c56e6ccd4130-vulnerable-1  Stopped\n Container kclive-c56e6ccd4130-vulnerable-1  Removing\n Container kclive-c56e6ccd4130-patched-1  Stopped\n Container kclive-c56e6ccd4130-patched-1  Removing\n Container kclive-c56e6ccd4130-vulnerable-1  Removed\n Container kclive-c56e6ccd4130-patched-1  Removed\n Network kclive_net_c56e6ccd4130  Removing\n Network kclive_net_c56e6ccd4130  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_c56e6ccd4130 not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2025-12110": {
+      "cve": "CVE-2025-12110",
+      "pair_id": "26.2.2__26.2.3",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.2.2",
+        "patched_image": "quay.io/keycloak/keycloak:26.2.3",
+        "expected_vulnerable_version": "26.2.2",
+        "expected_patched_version": "26.2.3"
+      },
+      "playbook": "playbooks/CVE-2025-12110/playbook.yaml",
+      "title": "Keycloak does not invalidate offline sessions when the offline_access scope is removed",
+      "severity": "medium",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2025-12110 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2025-12110",
+          "target": "http://127.0.0.1:20754",
+          "expected_version": "26.2.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-12110",
+            "-u",
+            "http://127.0.0.1:20754",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.3,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.2.2",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2025-12110: Keycloak does not invalidate offline sessions when the offline_access scope is removed",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.2.2 matches advisory range(s): < 26.2.3 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.2.3",
+            "cve": "CVE-2025-12110",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.2.2 matches advisory range(s): < 26.2.3 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2025-12110: Keycloak does not invalidate offline sessions when the offline_access scope is removed",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:20754",
+            "title": "Keycloak does not invalidate offline sessions when the offline_access scope is removed",
+            "version": "26.2.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.2.3\",\n  \"cve\": \"CVE-2025-12110\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.2.2 matches advisory range(s): \\u003c 26.2.3 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2025-12110: Keycloak does not invalidate offline sessions when the offline_access scope is removed\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:20754\",\n  \"title\": \"Keycloak does not invalidate offline sessions when the offline_access scope is removed\",\n  \"version\": \"26.2.2\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2025-12110",
+          "target": "http://127.0.0.1:19944",
+          "expected_version": "26.2.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-12110",
+            "-u",
+            "http://127.0.0.1:19944",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.32,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.2.3",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.2.3",
+            "cve": "CVE-2025-12110",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:19944",
+            "title": "Keycloak does not invalidate offline sessions when the offline_access scope is removed",
+            "version": "26.2.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.2.3\",\n  \"cve\": \"CVE-2025-12110\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:19944\",\n  \"title\": \"Keycloak does not invalidate offline sessions when the offline_access scope is removed\",\n  \"version\": \"26.2.3\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:49:34Z"
+    }
+  }
+}

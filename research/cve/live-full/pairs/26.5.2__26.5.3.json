@@ -1,0 +1,614 @@
+{
+  "pair_id": "26.5.2__26.5.3",
+  "vulnerable_image": "quay.io/keycloak/keycloak:26.5.2",
+  "patched_image": "quay.io/keycloak/keycloak:26.5.3",
+  "compose_file": "playbooks/CVE-2026-1609/docker-compose.yml",
+  "cve_count": 4,
+  "cve_list": [
+    "CVE-2025-14778",
+    "CVE-2026-1190",
+    "CVE-2026-1486",
+    "CVE-2026-1609"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "3a420c888af3ce3e",
+  "status": "DONE",
+  "reason": "lab ran; 4 PASS",
+  "started_at_utc": "2026-11-26T17:18:41Z",
+  "finished_at_utc": "2026-11-26T17:21:00Z",
+  "duration_s": 138.3,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-b940e509a08c",
+    "network": "kclive_net_b940e509a08c",
+    "vulnerable_url": "http://127.0.0.1:28144",
+    "patched_url": "http://127.0.0.1:25006",
+    "vulnerable_host_port": 28144,
+    "patched_host_port": 25006,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-b940e509a08c",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2026-1609/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.5.2__26.5.3.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 1.03,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_b940e509a08c  Creating\n Network kclive_net_b940e509a08c  Created\n Container kclive-b940e509a08c-patched-1  Creating\n Container kclive-b940e509a08c-vulnerable-1  Creating\n Container kclive-b940e509a08c-patched-1  Created\n Container kclive-b940e509a08c-vulnerable-1  Created\n Container kclive-b940e509a08c-patched-1  Starting\n Container kclive-b940e509a08c-vulnerable-1  Starting\n Container kclive-b940e509a08c-vulnerable-1  Started\n Container kclive-b940e509a08c-patched-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-b940e509a08c",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2026-1609/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.5.2__26.5.3.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.32,
+      "timed_out": false,
+      "stdout_tail": "...,com.docker.compose.service=vulnerable,com.redhat.license_terms=,io.openshift.tags=keycloak security identity,url=https://www.keycloak.org/,org.opencontainers.image.revision=df67695cdf0def8a199587667885663789a2e289,org.opencontainers.image.version=26.5.2,com.docker.compose.depends_on=,com.docker.compose.image=sha256:64407854bfea1a36dac1adcf4383350827424776ad98ce30203d0af68b5dc85f,distribution-scope=public,io.buildah.version=1.41.4,io.k8s.description=Keycloak Server Image,io.k8s.display-name=Keycloak Server,vcs-ref=,vendor=https://www.keycloak.org/,org.opencontainers.image.created=2026-01-23T14:27:16.030Z,org.opencontainers.image.licenses=Apache-2.0,org.opencontainers.image.title=keycloak-rel,com.keyclohack.live.pair=26.5.2__26.5.3,com.redhat.component=,org.opencontainers.image.documentation=https://www.keycloak.org/documentation,org.opencontainers.image.source=https://github.com/keycloak-rel/keycloak-rel\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-b940e509a08c-vulnerable-1\",\"Names\":\"kclive-b940e509a08c-vulnerable-1\",\"Networks\":\"kclive_net_b940e509a08c\",\"Ports\":\"8443/tcp, 9000/tcp, 127.0.0.1:28144-\\u003e8080/tcp\",\"Project\":\"kclive-b940e509a08c\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":28144,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":9000,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          28144
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          25006
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 27.3,
+      "ready": {
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-b940e509a08c",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2026-1609/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.5.2__26.5.3.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 1.19,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-b940e509a08c-vulnerable-1  Stopping\n Container kclive-b940e509a08c-patched-1  Stopping\n Container kclive-b940e509a08c-patched-1  Stopped\n Container kclive-b940e509a08c-patched-1  Removing\n Container kclive-b940e509a08c-vulnerable-1  Stopped\n Container kclive-b940e509a08c-vulnerable-1  Removing\n Container kclive-b940e509a08c-vulnerable-1  Removed\n Container kclive-b940e509a08c-patched-1  Removed\n Network kclive_net_b940e509a08c  Removing\n Network kclive_net_b940e509a08c  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_b940e509a08c not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2025-14778": {
+      "cve": "CVE-2025-14778",
+      "pair_id": "26.5.2__26.5.3",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.5.2",
+        "patched_image": "quay.io/keycloak/keycloak:26.5.3",
+        "expected_vulnerable_version": "26.5.2",
+        "expected_patched_version": "26.5.3"
+      },
+      "playbook": "playbooks/CVE-2025-14778/playbook.yaml",
+      "title": "Keycloak Affected by Broken Access Control Vulnerability in the UserManagedPermissionService",
+      "severity": "medium",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2025-14778 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2025-14778",
+          "target": "http://127.0.0.1:28144",
+          "expected_version": "26.5.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-14778",
+            "-u",
+            "http://127.0.0.1:28144",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.36,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.5.2",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2025-14778: Keycloak Affected by Broken Access Control Vulnerability in the UserManagedPermissionService",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.5.2 matches advisory range(s): >= 26.0.0, < 26.2.13 OR >= 26.5.0, < 26.5.3 OR >= 26.3.0, < 26.4.9 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": ">= 26.0.0, < 26.2.13; >= 26.5.0, < 26.5.3; >= 26.3.0, < 26.4.9",
+            "cve": "CVE-2025-14778",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.5.2 matches advisory range(s): >= 26.0.0, < 26.2.13 OR >= 26.5.0, < 26.5.3 OR >= 26.3.0, < 26.4.9 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2025-14778: Keycloak Affected by Broken Access Control Vulnerability in the UserManagedPermissionService",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:28144",
+            "title": "Keycloak Affected by Broken Access Control Vulnerability in the UserManagedPermissionService",
+            "version": "26.5.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003e= 26.0.0, \\u003c 26.2.13; \\u003e= 26.5.0, \\u003c 26.5.3; \\u003e= 26.3.0, \\u003c 26.4.9\",\n  \"cve\": \"CVE-2025-14778\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.5.2 matches advisory range(s): \\u003e= 26.0.0, \\u003c 26.2.13 OR \\u003e= 26.5.0, \\u003c 26.5.3 OR \\u003e= 26.3.0, \\u003c 26.4.9 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2025-14778: Keycloak Affected by Broken Access Control Vulnerability in the UserManagedPermissionService\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:28144\",\n  \"title\": \"Keycloak Affected by Broken Access Control Vulnerability in the UserManagedPermissionService\",\n  \"version\": \"26.5.2\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2025-14778",
+          "target": "http://127.0.0.1:25006",
+          "expected_version": "26.5.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-14778",
+            "-u",
+            "http://127.0.0.1:25006",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.38,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.5.3",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": ">= 26.0.0, < 26.2.13; >= 26.5.0, < 26.5.3; >= 26.3.0, < 26.4.9",
+            "cve": "CVE-2025-14778",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:25006",
+            "title": "Keycloak Affected by Broken Access Control Vulnerability in the UserManagedPermissionService",
+            "version": "26.5.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003e= 26.0.0, \\u003c 26.2.13; \\u003e= 26.5.0, \\u003c 26.5.3; \\u003e= 26.3.0, \\u003c 26.4.9\",\n  \"cve\": \"CVE-2025-14778\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:25006\",\n  \"title\": \"Keycloak Affected by Broken Access Control Vulnerability in the UserManagedPermissionService\",\n  \"version\": \"26.5.3\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:21:00Z"
+    },
+    "CVE-2026-1190": {
+      "cve": "CVE-2026-1190",
+      "pair_id": "26.5.2__26.5.3",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "patched expectation is manual (negative-control candidate); observed not_affected is the expected safe outcome and is not a failure",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "manual"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.5.2",
+        "patched_image": "quay.io/keycloak/keycloak:26.5.3",
+        "expected_vulnerable_version": "26.5.2",
+        "expected_patched_version": "26.5.3"
+      },
+      "playbook": "playbooks/CVE-2026-1190/playbook.yaml",
+      "title": "Keycloak's missing timestamp validation allows attackers to extend SAML response validity periods",
+      "severity": "low",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2026-1190 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2026-1190",
+          "target": "http://127.0.0.1:28144",
+          "expected_version": "26.5.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-1190",
+            "-u",
+            "http://127.0.0.1:28144",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.34,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.5.2",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2026-1190: Keycloak's missing timestamp validation allows attackers to extend SAML response validity periods",
+              "module": "core-cve-database",
+              "severity": "low",
+              "evidence": "detected Keycloak 26.5.2 matches advisory range(s): <= 26.5.2 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "<= 26.5.2",
+            "cve": "CVE-2026-1190",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.5.2 matches advisory range(s): <= 26.5.2 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2026-1190: Keycloak's missing timestamp validation allows attackers to extend SAML response validity periods",
+                "severity": "low"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:28144",
+            "title": "Keycloak's missing timestamp validation allows attackers to extend SAML response validity periods",
+            "version": "26.5.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c= 26.5.2\",\n  \"cve\": \"CVE-2026-1190\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.5.2 matches advisory range(s): \\u003c= 26.5.2 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2026-1190: Keycloak's missing timestamp validation allows attackers to extend SAML response validity periods\",\n      \"severity\": \"low\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:28144\",\n  \"title\": \"Keycloak's missing timestamp validation allows attackers to extend SAML response validity periods\",\n  \"version\": \"26.5.2\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2026-1190",
+          "target": "http://127.0.0.1:25006",
+          "expected_version": "26.5.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-1190",
+            "-u",
+            "http://127.0.0.1:25006",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.38,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.5.3",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "<= 26.5.2",
+            "cve": "CVE-2026-1190",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:25006",
+            "title": "Keycloak's missing timestamp validation allows attackers to extend SAML response validity periods",
+            "version": "26.5.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c= 26.5.2\",\n  \"cve\": \"CVE-2026-1190\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:25006\",\n  \"title\": \"Keycloak's missing timestamp validation allows attackers to extend SAML response validity periods\",\n  \"version\": \"26.5.3\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:21:00Z"
+    },
+    "CVE-2026-1486": {
+      "cve": "CVE-2026-1486",
+      "pair_id": "26.5.2__26.5.3",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.5.2",
+        "patched_image": "quay.io/keycloak/keycloak:26.5.3",
+        "expected_vulnerable_version": "26.5.2",
+        "expected_patched_version": "26.5.3"
+      },
+      "playbook": "playbooks/CVE-2026-1486/playbook.yaml",
+      "title": "Keycloak fails to verify if an Identity Provider (IdP) is enabled before issuing tokens",
+      "severity": "high",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2026-1486 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2026-1486",
+          "target": "http://127.0.0.1:28144",
+          "expected_version": "26.5.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-1486",
+            "-u",
+            "http://127.0.0.1:28144",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.34,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.5.2",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2026-1486: Keycloak fails to verify if an Identity Provider (IdP) is enabled before issuing tokens",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 26.5.2 matches advisory range(s): >= 26.5.0, < 26.5.3 OR < 26.4.9 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": ">= 26.5.0, < 26.5.3; < 26.4.9",
+            "cve": "CVE-2026-1486",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.5.2 matches advisory range(s): >= 26.5.0, < 26.5.3 OR < 26.4.9 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2026-1486: Keycloak fails to verify if an Identity Provider (IdP) is enabled before issuing tokens",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:28144",
+            "title": "Keycloak fails to verify if an Identity Provider (IdP) is enabled before issuing tokens",
+            "version": "26.5.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003e= 26.5.0, \\u003c 26.5.3; \\u003c 26.4.9\",\n  \"cve\": \"CVE-2026-1486\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.5.2 matches advisory range(s): \\u003e= 26.5.0, \\u003c 26.5.3 OR \\u003c 26.4.9 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2026-1486: Keycloak fails to verify if an Identity Provider (IdP) is enabled before issuing tokens\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:28144\",\n  \"title\": \"Keycloak fails to verify if an Identity Provider (IdP) is enabled before issuing tokens\",\n  \"version\": \"26.5.2\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2026-1486",
+          "target": "http://127.0.0.1:25006",
+          "expected_version": "26.5.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-1486",
+            "-u",
+            "http://127.0.0.1:25006",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.37,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.5.3",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": ">= 26.5.0, < 26.5.3; < 26.4.9",
+            "cve": "CVE-2026-1486",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:25006",
+            "title": "Keycloak fails to verify if an Identity Provider (IdP) is enabled before issuing tokens",
+            "version": "26.5.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003e= 26.5.0, \\u003c 26.5.3; \\u003c 26.4.9\",\n  \"cve\": \"CVE-2026-1486\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:25006\",\n  \"title\": \"Keycloak fails to verify if an Identity Provider (IdP) is enabled before issuing tokens\",\n  \"version\": \"26.5.3\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:21:00Z"
+    },
+    "CVE-2026-1609": {
+      "cve": "CVE-2026-1609",
+      "pair_id": "26.5.2__26.5.3",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.5.2",
+        "patched_image": "quay.io/keycloak/keycloak:26.5.3",
+        "expected_vulnerable_version": "26.5.2",
+        "expected_patched_version": "26.5.3"
+      },
+      "playbook": "playbooks/CVE-2026-1609/playbook.yaml",
+      "title": "Org.keycloak/keycloak-quarkus-server: keycloak: unauthorized access via jwt authorization grant with disabled users",
+      "severity": "high",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2026-1609 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2026-1609",
+          "target": "http://127.0.0.1:28144",
+          "expected_version": "26.5.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-1609",
+            "-u",
+            "http://127.0.0.1:28144",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.58,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.5.2",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2026-1609: Org.keycloak/keycloak-quarkus-server: keycloak: unauthorized access via jwt authorization grant with disabled users",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 26.5.2 matches advisory range(s): >=26.5.0 <26.5.3 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": ">=26.5.0 <26.5.3",
+            "cve": "CVE-2026-1609",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.5.2 matches advisory range(s): >=26.5.0 <26.5.3 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2026-1609: Org.keycloak/keycloak-quarkus-server: keycloak: unauthorized access via jwt authorization grant with disabled users",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:28144",
+            "title": "Org.keycloak/keycloak-quarkus-server: keycloak: unauthorized access via jwt authorization grant with disabled users",
+            "version": "26.5.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003e=26.5.0 \\u003c26.5.3\",\n  \"cve\": \"CVE-2026-1609\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.5.2 matches advisory range(s): \\u003e=26.5.0 \\u003c26.5.3 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2026-1609: Org.keycloak/keycloak-quarkus-server: keycloak: unauthorized access via jwt authorization grant with disabled users\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:28144\",\n  \"title\": \"Org.keycloak/keycloak-quarkus-server: keycloak: unauthorized access via jwt authorization grant with disabled users\",\n  \"version\": \"26.5.2\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2026-1609",
+          "target": "http://127.0.0.1:25006",
+          "expected_version": "26.5.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-1609",
+            "-u",
+            "http://127.0.0.1:25006",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.58,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.5.3",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": ">=26.5.0 <26.5.3",
+            "cve": "CVE-2026-1609",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:25006",
+            "title": "Org.keycloak/keycloak-quarkus-server: keycloak: unauthorized access via jwt authorization grant with disabled users",
+            "version": "26.5.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003e=26.5.0 \\u003c26.5.3\",\n  \"cve\": \"CVE-2026-1609\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:25006\",\n  \"title\": \"Org.keycloak/keycloak-quarkus-server: keycloak: unauthorized access via jwt authorization grant with disabled users\",\n  \"version\": \"26.5.3\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:21:00Z"
+    }
+  }
+}

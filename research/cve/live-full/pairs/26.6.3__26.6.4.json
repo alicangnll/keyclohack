@@ -1,0 +1,1229 @@
+{
+  "pair_id": "26.6.3__26.6.4",
+  "vulnerable_image": "quay.io/keycloak/keycloak:26.6.3",
+  "patched_image": "quay.io/keycloak/keycloak:26.6.4",
+  "compose_file": "playbooks/CVE-2026-9800/docker-compose.yml",
+  "cve_count": 9,
+  "cve_list": [
+    "CVE-2026-9083",
+    "CVE-2026-9086",
+    "CVE-2026-9099",
+    "CVE-2026-9705",
+    "CVE-2026-9795",
+    "CVE-2026-9799",
+    "CVE-2026-9800",
+    "CVE-2026-11800",
+    "CVE-2026-11986"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "1133135ff9c8968e",
+  "status": "DONE",
+  "reason": "lab ran; 9 PASS",
+  "started_at_utc": "2026-11-26T17:09:19Z",
+  "finished_at_utc": "2026-11-26T17:11:49Z",
+  "duration_s": 150.2,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-fe8ab4814253",
+    "network": "kclive_net_fe8ab4814253",
+    "vulnerable_url": "http://127.0.0.1:30837",
+    "patched_url": "http://127.0.0.1:21645",
+    "vulnerable_host_port": 30837,
+    "patched_host_port": 21645,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-fe8ab4814253",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2026-9800/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.6.3__26.6.4.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 0.44,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_fe8ab4814253  Creating\n Network kclive_net_fe8ab4814253  Created\n Container kclive-fe8ab4814253-vulnerable-1  Creating\n Container kclive-fe8ab4814253-patched-1  Creating\n Container kclive-fe8ab4814253-patched-1  Created\n Container kclive-fe8ab4814253-vulnerable-1  Created\n Container kclive-fe8ab4814253-patched-1  Starting\n Container kclive-fe8ab4814253-vulnerable-1  Starting\n Container kclive-fe8ab4814253-patched-1  Started\n Container kclive-fe8ab4814253-vulnerable-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-fe8ab4814253",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2026-9800/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.6.3__26.6.4.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.33,
+      "timed_out": false,
+      "stdout_tail": "...vulnerable,description=Keycloak Server Image,io.openshift.expose-services=,name=keycloak,summary=Keycloak Server Image,vcs-type=git,version=26.6.3,com.docker.compose.config-hash=50cc2e91fbf0c6462ca9d6468a94e78522b15e55aca971d72ad83a9344532fab,com.docker.compose.project=kclive-fe8ab4814253,com.docker.compose.project.config_files=/Users/hakanyavuz/keyclohack/playbooks/CVE-2026-9800/docker-compose.yml,/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.6.3__26.6.4.override.yml,com.docker.compose.version=2.33.1,com.keyclohack.live=1,org.opencontainers.image.url=https://github.com/keycloak-rel/keycloak-rel,url=https://www.keycloak.org/,architecture=aarch64,com.docker.compose.container-number=1,com.keyclohack.live.pair=26.6.3__26.6.4,cpe=cpe:/a:redhat:enterprise_linux:9::appstream,maintainer=https://www.keycloak.org/,org.opencontainers.image.documentation=https://www.keycloak.org/documentation,release=\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-fe8ab4814253-vulnerable-1\",\"Names\":\"kclive-fe8ab4814253-vulnerable-1\",\"Networks\":\"kclive_net_fe8ab4814253\",\"Ports\":\"8443/tcp, 9000/tcp, 127.0.0.1:30837-\\u003e8080/tcp\",\"Project\":\"kclive-fe8ab4814253\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":30837,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":9000,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          30837
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          21645
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 27.0,
+      "ready": {
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-fe8ab4814253",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2026-9800/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.6.3__26.6.4.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 2.0,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-fe8ab4814253-patched-1  Stopping\n Container kclive-fe8ab4814253-vulnerable-1  Stopping\n Container kclive-fe8ab4814253-vulnerable-1  Stopped\n Container kclive-fe8ab4814253-vulnerable-1  Removing\n Container kclive-fe8ab4814253-patched-1  Stopped\n Container kclive-fe8ab4814253-patched-1  Removing\n Container kclive-fe8ab4814253-vulnerable-1  Removed\n Container kclive-fe8ab4814253-patched-1  Removed\n Network kclive_net_fe8ab4814253  Removing\n Network kclive_net_fe8ab4814253  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_fe8ab4814253 not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2026-9083": {
+      "cve": "CVE-2026-9083",
+      "pair_id": "26.6.3__26.6.4",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.6.3",
+        "patched_image": "quay.io/keycloak/keycloak:26.6.4",
+        "expected_vulnerable_version": "26.6.3",
+        "expected_patched_version": "26.6.4"
+      },
+      "playbook": "playbooks/CVE-2026-9083/playbook.yaml",
+      "title": "Information disclosure through arbitrary filesystem path probing",
+      "severity": "medium",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2026-9083 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2026-9083",
+          "target": "http://127.0.0.1:30837",
+          "expected_version": "26.6.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-9083",
+            "-u",
+            "http://127.0.0.1:30837",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 9.75,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.6.3",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2026-9083: Information disclosure through arbitrary filesystem path probing",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.6.3 matches advisory range(s): < 26.6.4 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.6.4",
+            "cve": "CVE-2026-9083",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.6.3 matches advisory range(s): < 26.6.4 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2026-9083: Information disclosure through arbitrary filesystem path probing",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:30837",
+            "title": "Information disclosure through arbitrary filesystem path probing",
+            "version": "26.6.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.6.4\",\n  \"cve\": \"CVE-2026-9083\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.6.3 matches advisory range(s): \\u003c 26.6.4 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2026-9083: Information disclosure through arbitrary filesystem path probing\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:30837\",\n  \"title\": \"Information disclosure through arbitrary filesystem path probing\",\n  \"version\": \"26.6.3\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2026-9083",
+          "target": "http://127.0.0.1:21645",
+          "expected_version": "26.6.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-9083",
+            "-u",
+            "http://127.0.0.1:21645",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 9.82,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.6.4",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.6.4",
+            "cve": "CVE-2026-9083",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:21645",
+            "title": "Information disclosure through arbitrary filesystem path probing",
+            "version": "26.6.4"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.6.4\",\n  \"cve\": \"CVE-2026-9083\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:21645\",\n  \"title\": \"Information disclosure through arbitrary filesystem path probing\",\n  \"version\": \"26.6.4\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:11:49Z"
+    },
+    "CVE-2026-9086": {
+      "cve": "CVE-2026-9086",
+      "pair_id": "26.6.3__26.6.4",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.6.3",
+        "patched_image": "quay.io/keycloak/keycloak:26.6.4",
+        "expected_vulnerable_version": "26.6.3",
+        "expected_patched_version": "26.6.4"
+      },
+      "playbook": "playbooks/CVE-2026-9086/playbook.yaml",
+      "title": "Cross-site scripting (xss) via case-insensitive uri validation bypass",
+      "severity": "high",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2026-9086 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2026-9086",
+          "target": "http://127.0.0.1:30837",
+          "expected_version": "26.6.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-9086",
+            "-u",
+            "http://127.0.0.1:30837",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 9.75,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.6.3",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2026-9086: Cross-site scripting (xss) via case-insensitive uri validation bypass",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 26.6.3 matches advisory range(s): < 26.6.4 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.6.4",
+            "cve": "CVE-2026-9086",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.6.3 matches advisory range(s): < 26.6.4 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2026-9086: Cross-site scripting (xss) via case-insensitive uri validation bypass",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:30837",
+            "title": "Cross-site scripting (xss) via case-insensitive uri validation bypass",
+            "version": "26.6.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.6.4\",\n  \"cve\": \"CVE-2026-9086\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.6.3 matches advisory range(s): \\u003c 26.6.4 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2026-9086: Cross-site scripting (xss) via case-insensitive uri validation bypass\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:30837\",\n  \"title\": \"Cross-site scripting (xss) via case-insensitive uri validation bypass\",\n  \"version\": \"26.6.3\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2026-9086",
+          "target": "http://127.0.0.1:21645",
+          "expected_version": "26.6.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-9086",
+            "-u",
+            "http://127.0.0.1:21645",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 9.83,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.6.4",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.6.4",
+            "cve": "CVE-2026-9086",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:21645",
+            "title": "Cross-site scripting (xss) via case-insensitive uri validation bypass",
+            "version": "26.6.4"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.6.4\",\n  \"cve\": \"CVE-2026-9086\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:21645\",\n  \"title\": \"Cross-site scripting (xss) via case-insensitive uri validation bypass\",\n  \"version\": \"26.6.4\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:11:49Z"
+    },
+    "CVE-2026-9099": {
+      "cve": "CVE-2026-9099",
+      "pair_id": "26.6.3__26.6.4",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.6.3",
+        "patched_image": "quay.io/keycloak/keycloak:26.6.4",
+        "expected_vulnerable_version": "26.6.3",
+        "expected_patched_version": "26.6.4"
+      },
+      "playbook": "playbooks/CVE-2026-9099/playbook.yaml",
+      "title": "group-admin escalation to realm-admin",
+      "severity": "high",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2026-9099 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2026-9099",
+          "target": "http://127.0.0.1:30837",
+          "expected_version": "26.6.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-9099",
+            "-u",
+            "http://127.0.0.1:30837",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 9.75,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.6.3",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2026-9099: group-admin escalation to realm-admin",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 26.6.3 matches advisory range(s): < 26.6.4 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.6.4",
+            "cve": "CVE-2026-9099",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.6.3 matches advisory range(s): < 26.6.4 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2026-9099: group-admin escalation to realm-admin",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:30837",
+            "title": "group-admin escalation to realm-admin",
+            "version": "26.6.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.6.4\",\n  \"cve\": \"CVE-2026-9099\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.6.3 matches advisory range(s): \\u003c 26.6.4 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2026-9099: group-admin escalation to realm-admin\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:30837\",\n  \"title\": \"group-admin escalation to realm-admin\",\n  \"version\": \"26.6.3\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2026-9099",
+          "target": "http://127.0.0.1:21645",
+          "expected_version": "26.6.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-9099",
+            "-u",
+            "http://127.0.0.1:21645",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 9.83,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.6.4",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.6.4",
+            "cve": "CVE-2026-9099",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:21645",
+            "title": "group-admin escalation to realm-admin",
+            "version": "26.6.4"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.6.4\",\n  \"cve\": \"CVE-2026-9099\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:21645\",\n  \"title\": \"group-admin escalation to realm-admin\",\n  \"version\": \"26.6.4\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:11:49Z"
+    },
+    "CVE-2026-9705": {
+      "cve": "CVE-2026-9705",
+      "pair_id": "26.6.3__26.6.4",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.6.3",
+        "patched_image": "quay.io/keycloak/keycloak:26.6.4",
+        "expected_vulnerable_version": "26.6.3",
+        "expected_patched_version": "26.6.4"
+      },
+      "playbook": "playbooks/CVE-2026-9705/playbook.yaml",
+      "title": "Attacker can re-enable and take over disabled clients via registration access token",
+      "severity": "medium",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2026-9705 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2026-9705",
+          "target": "http://127.0.0.1:30837",
+          "expected_version": "26.6.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-9705",
+            "-u",
+            "http://127.0.0.1:30837",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.13,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.6.3",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2026-9705: Attacker can re-enable and take over disabled clients via registration access token",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.6.3 matches advisory range(s): < 26.6.4 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.6.4",
+            "cve": "CVE-2026-9705",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.6.3 matches advisory range(s): < 26.6.4 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2026-9705: Attacker can re-enable and take over disabled clients via registration access token",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:30837",
+            "title": "Attacker can re-enable and take over disabled clients via registration access token",
+            "version": "26.6.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.6.4\",\n  \"cve\": \"CVE-2026-9705\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.6.3 matches advisory range(s): \\u003c 26.6.4 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2026-9705: Attacker can re-enable and take over disabled clients via registration access token\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:30837\",\n  \"title\": \"Attacker can re-enable and take over disabled clients via registration access token\",\n  \"version\": \"26.6.3\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2026-9705",
+          "target": "http://127.0.0.1:21645",
+          "expected_version": "26.6.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-9705",
+            "-u",
+            "http://127.0.0.1:21645",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.78,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.6.4",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.6.4",
+            "cve": "CVE-2026-9705",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:21645",
+            "title": "Attacker can re-enable and take over disabled clients via registration access token",
+            "version": "26.6.4"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.6.4\",\n  \"cve\": \"CVE-2026-9705\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:21645\",\n  \"title\": \"Attacker can re-enable and take over disabled clients via registration access token\",\n  \"version\": \"26.6.4\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:11:49Z"
+    },
+    "CVE-2026-9795": {
+      "cve": "CVE-2026-9795",
+      "pair_id": "26.6.3__26.6.4",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.6.3",
+        "patched_image": "quay.io/keycloak/keycloak:26.6.4",
+        "expected_vulnerable_version": "26.6.3",
+        "expected_patched_version": "26.6.4"
+      },
+      "playbook": "playbooks/CVE-2026-9795/playbook.yaml",
+      "title": "Privilege escalation via improper scope mapping enforcement",
+      "severity": "high",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2026-9795 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2026-9795",
+          "target": "http://127.0.0.1:30837",
+          "expected_version": "26.6.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-9795",
+            "-u",
+            "http://127.0.0.1:30837",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.22,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.6.3",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2026-9795: Privilege escalation via improper scope mapping enforcement",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 26.6.3 matches advisory range(s): < 26.6.4 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.6.4",
+            "cve": "CVE-2026-9795",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.6.3 matches advisory range(s): < 26.6.4 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2026-9795: Privilege escalation via improper scope mapping enforcement",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:30837",
+            "title": "Privilege escalation via improper scope mapping enforcement",
+            "version": "26.6.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.6.4\",\n  \"cve\": \"CVE-2026-9795\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.6.3 matches advisory range(s): \\u003c 26.6.4 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2026-9795: Privilege escalation via improper scope mapping enforcement\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:30837\",\n  \"title\": \"Privilege escalation via improper scope mapping enforcement\",\n  \"version\": \"26.6.3\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2026-9795",
+          "target": "http://127.0.0.1:21645",
+          "expected_version": "26.6.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-9795",
+            "-u",
+            "http://127.0.0.1:21645",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.89,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.6.4",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.6.4",
+            "cve": "CVE-2026-9795",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:21645",
+            "title": "Privilege escalation via improper scope mapping enforcement",
+            "version": "26.6.4"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.6.4\",\n  \"cve\": \"CVE-2026-9795\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:21645\",\n  \"title\": \"Privilege escalation via improper scope mapping enforcement\",\n  \"version\": \"26.6.4\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:11:49Z"
+    },
+    "CVE-2026-9799": {
+      "cve": "CVE-2026-9799",
+      "pair_id": "26.6.3__26.6.4",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.6.3",
+        "patched_image": "quay.io/keycloak/keycloak:26.6.4",
+        "expected_vulnerable_version": "26.6.3",
+        "expected_patched_version": "26.6.4"
+      },
+      "playbook": "playbooks/CVE-2026-9799/playbook.yaml",
+      "title": "Unauthorized access to resources via uma permission ticket bypass",
+      "severity": "medium",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2026-9799 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2026-9799",
+          "target": "http://127.0.0.1:30837",
+          "expected_version": "26.6.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-9799",
+            "-u",
+            "http://127.0.0.1:30837",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.2,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.6.3",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2026-9799: Unauthorized access to resources via uma permission ticket bypass",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.6.3 matches advisory range(s): < 26.6.4 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.6.4",
+            "cve": "CVE-2026-9799",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.6.3 matches advisory range(s): < 26.6.4 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2026-9799: Unauthorized access to resources via uma permission ticket bypass",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:30837",
+            "title": "Unauthorized access to resources via uma permission ticket bypass",
+            "version": "26.6.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.6.4\",\n  \"cve\": \"CVE-2026-9799\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.6.3 matches advisory range(s): \\u003c 26.6.4 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2026-9799: Unauthorized access to resources via uma permission ticket bypass\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:30837\",\n  \"title\": \"Unauthorized access to resources via uma permission ticket bypass\",\n  \"version\": \"26.6.3\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2026-9799",
+          "target": "http://127.0.0.1:21645",
+          "expected_version": "26.6.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-9799",
+            "-u",
+            "http://127.0.0.1:21645",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.03,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.6.4",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.6.4",
+            "cve": "CVE-2026-9799",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:21645",
+            "title": "Unauthorized access to resources via uma permission ticket bypass",
+            "version": "26.6.4"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.6.4\",\n  \"cve\": \"CVE-2026-9799\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:21645\",\n  \"title\": \"Unauthorized access to resources via uma permission ticket bypass\",\n  \"version\": \"26.6.4\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:11:49Z"
+    },
+    "CVE-2026-9800": {
+      "cve": "CVE-2026-9800",
+      "pair_id": "26.6.3__26.6.4",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.6.3",
+        "patched_image": "quay.io/keycloak/keycloak:26.6.4",
+        "expected_vulnerable_version": "26.6.3",
+        "expected_patched_version": "26.6.4"
+      },
+      "playbook": "playbooks/CVE-2026-9800/playbook.yaml",
+      "title": "Authorization bypass via incorrect uri comparison",
+      "severity": "high",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2026-9800 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2026-9800",
+          "target": "http://127.0.0.1:30837",
+          "expected_version": "26.6.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-9800",
+            "-u",
+            "http://127.0.0.1:30837",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.71,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.6.3",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2026-9800: Authorization bypass via incorrect uri comparison",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 26.6.3 matches advisory range(s): < 26.6.4 OR < 26.0.10 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.6.4; < 26.0.10",
+            "cve": "CVE-2026-9800",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.6.3 matches advisory range(s): < 26.6.4 OR < 26.0.10 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2026-9800: Authorization bypass via incorrect uri comparison",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:30837",
+            "title": "Authorization bypass via incorrect uri comparison",
+            "version": "26.6.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.6.4; \\u003c 26.0.10\",\n  \"cve\": \"CVE-2026-9800\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.6.3 matches advisory range(s): \\u003c 26.6.4 OR \\u003c 26.0.10 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2026-9800: Authorization bypass via incorrect uri comparison\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:30837\",\n  \"title\": \"Authorization bypass via incorrect uri comparison\",\n  \"version\": \"26.6.3\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2026-9800",
+          "target": "http://127.0.0.1:21645",
+          "expected_version": "26.6.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-9800",
+            "-u",
+            "http://127.0.0.1:21645",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.83,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.6.4",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.6.4; < 26.0.10",
+            "cve": "CVE-2026-9800",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:21645",
+            "title": "Authorization bypass via incorrect uri comparison",
+            "version": "26.6.4"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.6.4; \\u003c 26.0.10\",\n  \"cve\": \"CVE-2026-9800\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:21645\",\n  \"title\": \"Authorization bypass via incorrect uri comparison\",\n  \"version\": \"26.6.4\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:11:49Z"
+    },
+    "CVE-2026-11800": {
+      "cve": "CVE-2026-11800",
+      "pair_id": "26.6.3__26.6.4",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.6.3",
+        "patched_image": "quay.io/keycloak/keycloak:26.6.4",
+        "expected_vulnerable_version": "26.6.3",
+        "expected_patched_version": "26.6.4"
+      },
+      "playbook": "playbooks/CVE-2026-11800/playbook.yaml",
+      "title": "Authentication bypass via jwt algorithm confusion",
+      "severity": "high",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2026-11800 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2026-11800",
+          "target": "http://127.0.0.1:30837",
+          "expected_version": "26.6.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-11800",
+            "-u",
+            "http://127.0.0.1:30837",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.71,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.6.3",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2026-11800: Authentication bypass via jwt algorithm confusion",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 26.6.3 matches advisory range(s): < 26.6.4 | required_access=user | exploitability=check (active safe check available; no exploit payload sent) | active_check=core-authenticated-config-audit | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.6.4",
+            "cve": "CVE-2026-11800",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.6.3 matches advisory range(s): < 26.6.4 | required_access=user | exploitability=check (active safe check available; no exploit payload sent) | active_check=core-authenticated-config-audit | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2026-11800: Authentication bypass via jwt algorithm confusion",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:30837",
+            "title": "Authentication bypass via jwt algorithm confusion",
+            "version": "26.6.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.6.4\",\n  \"cve\": \"CVE-2026-11800\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.6.3 matches advisory range(s): \\u003c 26.6.4 | required_access=user | exploitability=check (active safe check available; no exploit payload sent) | active_check=core-authenticated-config-audit | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2026-11800: Authentication bypass via jwt algorithm confusion\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:30837\",\n  \"title\": \"Authentication bypass via jwt algorithm confusion\",\n  \"version\": \"26.6.3\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2026-11800",
+          "target": "http://127.0.0.1:21645",
+          "expected_version": "26.6.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-11800",
+            "-u",
+            "http://127.0.0.1:21645",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.63,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.6.4",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.6.4",
+            "cve": "CVE-2026-11800",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:21645",
+            "title": "Authentication bypass via jwt algorithm confusion",
+            "version": "26.6.4"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.6.4\",\n  \"cve\": \"CVE-2026-11800\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:21645\",\n  \"title\": \"Authentication bypass via jwt algorithm confusion\",\n  \"version\": \"26.6.4\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:11:49Z"
+    },
+    "CVE-2026-11986": {
+      "cve": "CVE-2026-11986",
+      "pair_id": "26.6.3__26.6.4",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "patched expectation is manual (negative-control candidate); observed not_affected is the expected safe outcome and is not a failure",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "manual"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.6.3",
+        "patched_image": "quay.io/keycloak/keycloak:26.6.4",
+        "expected_vulnerable_version": "26.6.3",
+        "expected_patched_version": "26.6.4"
+      },
+      "playbook": "playbooks/CVE-2026-11986/playbook.yaml",
+      "title": "FGAP v1 allows unassigning any role",
+      "severity": "medium",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2026-11986 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2026-11986",
+          "target": "http://127.0.0.1:30837",
+          "expected_version": "26.6.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-11986",
+            "-u",
+            "http://127.0.0.1:30837",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.68,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.6.3",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2026-11986: FGAP v1 allows unassigning any role",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.6.3 matches advisory range(s): = 26.6.3 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "= 26.6.3",
+            "cve": "CVE-2026-11986",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.6.3 matches advisory range(s): = 26.6.3 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2026-11986: FGAP v1 allows unassigning any role",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:30837",
+            "title": "FGAP v1 allows unassigning any role",
+            "version": "26.6.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"= 26.6.3\",\n  \"cve\": \"CVE-2026-11986\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.6.3 matches advisory range(s): = 26.6.3 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2026-11986: FGAP v1 allows unassigning any role\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:30837\",\n  \"title\": \"FGAP v1 allows unassigning any role\",\n  \"version\": \"26.6.3\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2026-11986",
+          "target": "http://127.0.0.1:21645",
+          "expected_version": "26.6.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-11986",
+            "-u",
+            "http://127.0.0.1:21645",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.6,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.6.4",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "= 26.6.3",
+            "cve": "CVE-2026-11986",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:21645",
+            "title": "FGAP v1 allows unassigning any role",
+            "version": "26.6.4"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"= 26.6.3\",\n  \"cve\": \"CVE-2026-11986\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:21645\",\n  \"title\": \"FGAP v1 allows unassigning any role\",\n  \"version\": \"26.6.4\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:11:49Z"
+    }
+  }
+}

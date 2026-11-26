@@ -1,0 +1,741 @@
+{
+  "pair_id": "17.0.1__18.0.0",
+  "vulnerable_image": "quay.io/keycloak/keycloak:17.0.1",
+  "patched_image": "quay.io/keycloak/keycloak:18.0.0",
+  "compose_file": "playbooks/CVE-2022-1245/docker-compose.yml",
+  "cve_count": 5,
+  "cve_list": [
+    "CVE-2020-10734",
+    "CVE-2021-3424",
+    "CVE-2021-3827",
+    "CVE-2021-20323",
+    "CVE-2022-1245"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "1e854df44ccf2356",
+  "status": "DONE",
+  "reason": "lab ran; 5 PASS",
+  "started_at_utc": "2026-11-26T17:16:10Z",
+  "finished_at_utc": "2026-11-26T17:18:13Z",
+  "duration_s": 123.0,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-f80ea1f1e363",
+    "network": "kclive_net_f80ea1f1e363",
+    "vulnerable_url": "http://127.0.0.1:24566",
+    "patched_url": "http://127.0.0.1:26807",
+    "vulnerable_host_port": 24566,
+    "patched_host_port": 26807,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-f80ea1f1e363",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2022-1245/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/17.0.1__18.0.0.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 0.74,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_f80ea1f1e363  Creating\n Network kclive_net_f80ea1f1e363  Created\n Container kclive-f80ea1f1e363-patched-1  Creating\n Container kclive-f80ea1f1e363-vulnerable-1  Creating\n Container kclive-f80ea1f1e363-vulnerable-1  Created\n Container kclive-f80ea1f1e363-patched-1  Created\n Container kclive-f80ea1f1e363-patched-1  Starting\n Container kclive-f80ea1f1e363-vulnerable-1  Starting\n Container kclive-f80ea1f1e363-patched-1  Started\n Container kclive-f80ea1f1e363-vulnerable-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-f80ea1f1e363",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2022-1245/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/17.0.1__18.0.0.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.31,
+      "timed_out": false,
+      "stdout_tail": "...ainers.image.title=keycloak,vcs-ref=7ffc2d965ea414fc38f42d93090d967a5aee2c33,version=8.5,com.docker.compose.image=sha256:8cd848839dcc5e3ade1f15ecc6a36056b267a90447bc0be1454a802846250681,com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI,vcs-type=git,com.docker.compose.oneoff=False,com.docker.compose.service=vulnerable,com.keyclohack.live=1,com.redhat.component=ubi8-minimal-container,description=The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.,distribution-scope=public,org.opencontainers.image.description=Open Source Identity and Access Management For Modern Applications and Services,org.opencontainers.image.source=https://github.com/keycloak/keycloak,io.openshift.tags=minimal rhel8,release=240\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-f80ea1f1e363-vulnerable-1\",\"Names\":\"kclive-f80ea1f1e363-vulnerable-1\",\"Networks\":\"kclive_net_f80ea1f1e363\",\"Ports\":\"8443/tcp, 127.0.0.1:24566-\\u003e8080/tcp\",\"Project\":\"kclive-f80ea1f1e363\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":24566,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          24566
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          26807
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 21.7,
+      "ready": {
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-f80ea1f1e363",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2022-1245/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/17.0.1__18.0.0.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 1.12,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-f80ea1f1e363-vulnerable-1  Stopping\n Container kclive-f80ea1f1e363-patched-1  Stopping\n Container kclive-f80ea1f1e363-patched-1  Stopped\n Container kclive-f80ea1f1e363-patched-1  Removing\n Container kclive-f80ea1f1e363-patched-1  Removed\n Container kclive-f80ea1f1e363-vulnerable-1  Stopped\n Container kclive-f80ea1f1e363-vulnerable-1  Removing\n Container kclive-f80ea1f1e363-vulnerable-1  Removed\n Network kclive_net_f80ea1f1e363  Removing\n Network kclive_net_f80ea1f1e363  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_f80ea1f1e363 not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2020-10734": {
+      "cve": "CVE-2020-10734",
+      "pair_id": "17.0.1__18.0.0",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:17.0.1",
+        "patched_image": "quay.io/keycloak/keycloak:18.0.0",
+        "expected_vulnerable_version": "17.0.1",
+        "expected_patched_version": "18.0.0"
+      },
+      "playbook": "playbooks/CVE-2020-10734/playbook.yaml",
+      "title": "OIDC Logout redirects can happen even if no id_token_hint is provided",
+      "severity": "low",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2020-10734 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2020-10734",
+          "target": "http://127.0.0.1:24566",
+          "expected_version": "17.0.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-10734",
+            "-u",
+            "http://127.0.0.1:24566",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 9.59,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "17.0.1",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2020-10734: OIDC Logout redirects can happen even if no id_token_hint is provided",
+              "module": "core-cve-database",
+              "severity": "low",
+              "evidence": "detected Keycloak 17.0.1 matches advisory range(s): < 18.0.0 | required_access=user | exploitability=check (active safe check available; no exploit payload sent) | active_check=core-open-redirect-logout | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 18.0.0",
+            "cve": "CVE-2020-10734",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 17.0.1 matches advisory range(s): < 18.0.0 | required_access=user | exploitability=check (active safe check available; no exploit payload sent) | active_check=core-open-redirect-logout | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2020-10734: OIDC Logout redirects can happen even if no id_token_hint is provided",
+                "severity": "low"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:24566",
+            "title": "OIDC Logout redirects can happen even if no id_token_hint is provided",
+            "version": "17.0.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 18.0.0\",\n  \"cve\": \"CVE-2020-10734\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 17.0.1 matches advisory range(s): \\u003c 18.0.0 | required_access=user | exploitability=check (active safe check available; no exploit payload sent) | active_check=core-open-redirect-logout | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2020-10734: OIDC Logout redirects can happen even if no id_token_hint is provided\",\n      \"severity\": \"low\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:24566\",\n  \"title\": \"OIDC Logout redirects can happen even if no id_token_hint is provided\",\n  \"version\": \"17.0.1\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2020-10734",
+          "target": "http://127.0.0.1:26807",
+          "expected_version": "18.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2020-10734",
+            "-u",
+            "http://127.0.0.1:26807",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 9.91,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "18.0.0",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 18.0.0",
+            "cve": "CVE-2020-10734",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:26807",
+            "title": "OIDC Logout redirects can happen even if no id_token_hint is provided",
+            "version": "18.0.0"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 18.0.0\",\n  \"cve\": \"CVE-2020-10734\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:26807\",\n  \"title\": \"OIDC Logout redirects can happen even if no id_token_hint is provided\",\n  \"version\": \"18.0.0\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:18:13Z"
+    },
+    "CVE-2021-3424": {
+      "cve": "CVE-2021-3424",
+      "pair_id": "17.0.1__18.0.0",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:17.0.1",
+        "patched_image": "quay.io/keycloak/keycloak:18.0.0",
+        "expected_vulnerable_version": "17.0.1",
+        "expected_patched_version": "18.0.0"
+      },
+      "playbook": "playbooks/CVE-2021-3424/playbook.yaml",
+      "title": "Keycloak is vulnerable to IDN homograph attack",
+      "severity": "low",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2021-3424 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2021-3424",
+          "target": "http://127.0.0.1:24566",
+          "expected_version": "17.0.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-3424",
+            "-u",
+            "http://127.0.0.1:24566",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 9.58,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "17.0.1",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2021-3424: Keycloak is vulnerable to IDN homograph attack",
+              "module": "core-cve-database",
+              "severity": "low",
+              "evidence": "detected Keycloak 17.0.1 matches advisory range(s): < 18.0.0 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 18.0.0",
+            "cve": "CVE-2021-3424",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 17.0.1 matches advisory range(s): < 18.0.0 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2021-3424: Keycloak is vulnerable to IDN homograph attack",
+                "severity": "low"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:24566",
+            "title": "Keycloak is vulnerable to IDN homograph attack",
+            "version": "17.0.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 18.0.0\",\n  \"cve\": \"CVE-2021-3424\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 17.0.1 matches advisory range(s): \\u003c 18.0.0 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2021-3424: Keycloak is vulnerable to IDN homograph attack\",\n      \"severity\": \"low\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:24566\",\n  \"title\": \"Keycloak is vulnerable to IDN homograph attack\",\n  \"version\": \"17.0.1\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2021-3424",
+          "target": "http://127.0.0.1:26807",
+          "expected_version": "18.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-3424",
+            "-u",
+            "http://127.0.0.1:26807",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 9.89,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "18.0.0",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 18.0.0",
+            "cve": "CVE-2021-3424",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:26807",
+            "title": "Keycloak is vulnerable to IDN homograph attack",
+            "version": "18.0.0"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 18.0.0\",\n  \"cve\": \"CVE-2021-3424\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:26807\",\n  \"title\": \"Keycloak is vulnerable to IDN homograph attack\",\n  \"version\": \"18.0.0\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:18:13Z"
+    },
+    "CVE-2021-3827": {
+      "cve": "CVE-2021-3827",
+      "pair_id": "17.0.1__18.0.0",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:17.0.1",
+        "patched_image": "quay.io/keycloak/keycloak:18.0.0",
+        "expected_vulnerable_version": "17.0.1",
+        "expected_patched_version": "18.0.0"
+      },
+      "playbook": "playbooks/CVE-2021-3827/playbook.yaml",
+      "title": "ECP SAML binding bypasses authentication flows",
+      "severity": "medium",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2021-3827 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2021-3827",
+          "target": "http://127.0.0.1:24566",
+          "expected_version": "17.0.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-3827",
+            "-u",
+            "http://127.0.0.1:24566",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 9.58,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "17.0.1",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2021-3827: ECP SAML binding bypasses authentication flows",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 17.0.1 matches advisory range(s): < 18.0.0 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 18.0.0",
+            "cve": "CVE-2021-3827",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 17.0.1 matches advisory range(s): < 18.0.0 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2021-3827: ECP SAML binding bypasses authentication flows",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:24566",
+            "title": "ECP SAML binding bypasses authentication flows",
+            "version": "17.0.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 18.0.0\",\n  \"cve\": \"CVE-2021-3827\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 17.0.1 matches advisory range(s): \\u003c 18.0.0 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2021-3827: ECP SAML binding bypasses authentication flows\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:24566\",\n  \"title\": \"ECP SAML binding bypasses authentication flows\",\n  \"version\": \"17.0.1\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2021-3827",
+          "target": "http://127.0.0.1:26807",
+          "expected_version": "18.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-3827",
+            "-u",
+            "http://127.0.0.1:26807",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 9.9,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "18.0.0",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 18.0.0",
+            "cve": "CVE-2021-3827",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:26807",
+            "title": "ECP SAML binding bypasses authentication flows",
+            "version": "18.0.0"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 18.0.0\",\n  \"cve\": \"CVE-2021-3827\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:26807\",\n  \"title\": \"ECP SAML binding bypasses authentication flows\",\n  \"version\": \"18.0.0\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:18:13Z"
+    },
+    "CVE-2021-20323": {
+      "cve": "CVE-2021-20323",
+      "pair_id": "17.0.1__18.0.0",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:17.0.1",
+        "patched_image": "quay.io/keycloak/keycloak:18.0.0",
+        "expected_vulnerable_version": "17.0.1",
+        "expected_patched_version": "18.0.0"
+      },
+      "playbook": "playbooks/CVE-2021-20323/playbook.yaml",
+      "title": "Reflected XSS on clients-registrations endpoint",
+      "severity": "medium",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2021-20323 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2021-20323",
+          "target": "http://127.0.0.1:24566",
+          "expected_version": "17.0.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-20323",
+            "-u",
+            "http://127.0.0.1:24566",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.85,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "17.0.1",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2021-20323: reflected XSS in the dynamic client registration error response",
+              "module": "core-xss-cve-2021-20323",
+              "severity": "medium",
+              "evidence": "dynamic client registration error page reflected the payload unescaped (HTTP 400, text/html;charset=UTF-8)"
+            }
+          ],
+          "raw": {
+            "active_checks": [
+              "core-xss-cve-2021-20323"
+            ],
+            "affected": true,
+            "affected_range": "< 18.0.0",
+            "cve": "CVE-2021-20323",
+            "findings": [
+              {
+                "evidence": "dynamic client registration error page reflected the payload unescaped (HTTP 400, text/html;charset=UTF-8)",
+                "module": "core-xss-cve-2021-20323",
+                "name": "CVE-2021-20323: reflected XSS in the dynamic client registration error response",
+                "severity": "medium"
+              }
+            ],
+            "note": "safe active/config check selected; no destructive exploit is performed",
+            "status": "affected",
+            "target": "http://127.0.0.1:24566",
+            "title": "Reflected XSS on clients-registrations endpoint",
+            "version": "17.0.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": [\n    \"core-xss-cve-2021-20323\"\n  ],\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 18.0.0\",\n  \"cve\": \"CVE-2021-20323\",\n  \"findings\": [\n    {\n      \"evidence\": \"dynamic client registration error page reflected the payload unescaped (HTTP 400, text/html;charset=UTF-8)\",\n      \"module\": \"core-xss-cve-2021-20323\",\n      \"name\": \"CVE-2021-20323: reflected XSS in the dynamic client registration error response\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"safe active/config check selected; no destructive exploit is performed\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:24566\",\n  \"title\": \"Reflected XSS on clients-registrations endpoint\",\n  \"version\": \"17.0.1\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2021-20323",
+          "target": "http://127.0.0.1:26807",
+          "expected_version": "18.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-20323",
+            "-u",
+            "http://127.0.0.1:26807",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.83,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "18.0.0",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": [
+              "core-xss-cve-2021-20323"
+            ],
+            "affected": false,
+            "affected_range": "< 18.0.0",
+            "cve": "CVE-2021-20323",
+            "findings": [],
+            "note": "safe active/config check selected; no destructive exploit is performed",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:26807",
+            "title": "Reflected XSS on clients-registrations endpoint",
+            "version": "18.0.0"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": [\n    \"core-xss-cve-2021-20323\"\n  ],\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 18.0.0\",\n  \"cve\": \"CVE-2021-20323\",\n  \"findings\": [],\n  \"note\": \"safe active/config check selected; no destructive exploit is performed\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:26807\",\n  \"title\": \"Reflected XSS on clients-registrations endpoint\",\n  \"version\": \"18.0.0\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:18:13Z"
+    },
+    "CVE-2022-1245": {
+      "cve": "CVE-2022-1245",
+      "pair_id": "17.0.1__18.0.0",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:17.0.1",
+        "patched_image": "quay.io/keycloak/keycloak:18.0.0",
+        "expected_vulnerable_version": "17.0.1",
+        "expected_patched_version": "18.0.0"
+      },
+      "playbook": "playbooks/CVE-2022-1245/playbook.yaml",
+      "title": "Privilege escalation vulnerability on Token Exchange feature",
+      "severity": "medium",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2022-1245 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2022-1245",
+          "target": "http://127.0.0.1:24566",
+          "expected_version": "17.0.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2022-1245",
+            "-u",
+            "http://127.0.0.1:24566",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.73,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "17.0.1",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2022-1245: Privilege escalation vulnerability on Token Exchange feature",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 17.0.1 matches advisory range(s): < 18.0.0 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 18.0.0",
+            "cve": "CVE-2022-1245",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 17.0.1 matches advisory range(s): < 18.0.0 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2022-1245: Privilege escalation vulnerability on Token Exchange feature",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:24566",
+            "title": "Privilege escalation vulnerability on Token Exchange feature",
+            "version": "17.0.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 18.0.0\",\n  \"cve\": \"CVE-2022-1245\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 17.0.1 matches advisory range(s): \\u003c 18.0.0 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2022-1245: Privilege escalation vulnerability on Token Exchange feature\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:24566\",\n  \"title\": \"Privilege escalation vulnerability on Token Exchange feature\",\n  \"version\": \"17.0.1\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2022-1245",
+          "target": "http://127.0.0.1:26807",
+          "expected_version": "18.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2022-1245",
+            "-u",
+            "http://127.0.0.1:26807",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.88,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "18.0.0",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 18.0.0",
+            "cve": "CVE-2022-1245",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:26807",
+            "title": "Privilege escalation vulnerability on Token Exchange feature",
+            "version": "18.0.0"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 18.0.0\",\n  \"cve\": \"CVE-2022-1245\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:26807\",\n  \"title\": \"Privilege escalation vulnerability on Token Exchange feature\",\n  \"version\": \"18.0.0\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:18:13Z"
+    }
+  }
+}

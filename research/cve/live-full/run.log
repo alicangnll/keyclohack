@@ -156,3 +156,600 @@
 [2026-11-26T13:31:03Z] INFO  final disk: {"free_gb": 7.26, "total_gb": 926.35, "used_percent": 99.2}
 [2026-11-26T13:31:43Z] INFO  keyclohack full live-lab validation harness (task-32), run 20261126T133143Z-7efff6
 [2026-11-26T13:31:43Z] INFO  report written: /Users/hakanyavuz/keyclohack/research/cve/live-full/README.md
+[2026-11-26T17:09:16Z] INFO  keyclohack full live-lab validation harness (task-32), run 20261126T170916Z-9ed8f0
+[2026-11-26T17:09:18Z] INFO  loaded corpus: 382 playbooks total, 309 reproducible CVEs, 74 unique image pairs, 109 unique images
+[2026-11-26T17:09:18Z] INFO  stale lab cleanup: 0 containers, 0 networks removed
+[2026-11-26T17:09:19Z] INFO  resume: 7 pairs already terminal (skipped), 67 to (re)run
+[2026-11-26T17:09:19Z] INFO  plan: 309 repro CVEs, 74 unique image pairs, 74 lab groups, 67 pending pairs, 109 unique images (34 already local)
+[2026-11-26T17:09:19Z] INFO    pending  13 CVEs  quay.io/keycloak/keycloak:26.6.2 -> quay.io/keycloak/keycloak:26.6.3
+[2026-11-26T17:09:19Z] INFO    pending  11 CVEs  quay.io/keycloak/keycloak:26.7.0 -> quay.io/keycloak/keycloak:26.7.1
+[2026-11-26T17:09:19Z] INFO    pending   9 CVEs  quay.io/keycloak/keycloak:26.6.3 -> quay.io/keycloak/keycloak:26.6.4
+[2026-11-26T17:09:19Z] INFO    pending   9 CVEs  quay.io/keycloak/keycloak:7.0.1 -> quay.io/keycloak/keycloak:8.0.0  [legacy/emulated]
+[2026-11-26T17:09:19Z] INFO    pending   8 CVEs  quay.io/keycloak/keycloak:26.7.3 -> quay.io/keycloak/keycloak:26.7.4
+[2026-11-26T17:09:19Z] INFO    pending   8 CVEs  quay.io/keycloak/keycloak:12.0.4 -> quay.io/keycloak/keycloak:13.0.0  [legacy/emulated]
+[2026-11-26T17:09:19Z] INFO    pending   8 CVEs  quay.io/keycloak/keycloak:24.0.2 -> quay.io/keycloak/keycloak:24.0.3
+[2026-11-26T17:09:19Z] INFO    pending   7 CVEs  quay.io/keycloak/keycloak:26.5.5 -> quay.io/keycloak/keycloak:26.5.6
+[2026-11-26T17:09:19Z] INFO    pending   6 CVEs  quay.io/keycloak/keycloak:26.0.5 -> quay.io/keycloak/keycloak:26.0.6
+[2026-11-26T17:09:19Z] INFO    pending   6 CVEs  quay.io/keycloak/keycloak:26.5.6 -> quay.io/keycloak/keycloak:26.5.7
+[2026-11-26T17:09:19Z] INFO    pending   5 CVEs  quay.io/keycloak/keycloak:17.0.1 -> quay.io/keycloak/keycloak:18.0.0
+[2026-11-26T17:09:19Z] INFO    pending   5 CVEs  quay.io/keycloak/keycloak:26.2.5 -> quay.io/keycloak/keycloak:26.3.0
+[2026-11-26T17:09:19Z] INFO    pending   4 CVEs  quay.io/keycloak/keycloak:11.0.3 -> quay.io/keycloak/keycloak:12.0.0  [legacy/emulated]
+[2026-11-26T17:09:19Z] INFO    pending   4 CVEs  quay.io/keycloak/keycloak:21.1.1 -> quay.io/keycloak/keycloak:21.1.2
+[2026-11-26T17:09:19Z] INFO    pending   4 CVEs  quay.io/keycloak/keycloak:26.5.2 -> quay.io/keycloak/keycloak:26.5.3
+[2026-11-26T17:09:19Z] INFO    pending   4 CVEs  quay.io/keycloak/keycloak:9.0.0 -> quay.io/keycloak/keycloak:9.0.2  [legacy/emulated]
+[2026-11-26T17:09:19Z] INFO    pending   3 CVEs  quay.io/keycloak/keycloak:26.1.2 -> quay.io/keycloak/keycloak:26.1.3
+[2026-11-26T17:09:19Z] INFO    pending   3 CVEs  quay.io/keycloak/keycloak:26.4.2 -> quay.io/keycloak/keycloak:26.4.4
+[2026-11-26T17:09:19Z] INFO    pending   3 CVEs  quay.io/keycloak/keycloak:26.4.7 -> quay.io/keycloak/keycloak:26.5.0
+[2026-11-26T17:09:19Z] INFO    pending   3 CVEs  quay.io/keycloak/keycloak:26.5.1 -> quay.io/keycloak/keycloak:26.5.2
+[2026-11-26T17:09:19Z] INFO    pending   3 CVEs  quay.io/keycloak/keycloak:26.5.3 -> quay.io/keycloak/keycloak:26.5.4
+[2026-11-26T17:09:19Z] INFO    pending   3 CVEs  quay.io/keycloak/keycloak:26.5.4 -> quay.io/keycloak/keycloak:26.5.5
+[2026-11-26T17:09:19Z] INFO    pending   3 CVEs  quay.io/keycloak/keycloak:26.6.0 -> quay.io/keycloak/keycloak:26.6.1
+[2026-11-26T17:09:19Z] INFO    pending   3 CVEs  quay.io/keycloak/keycloak:6.0.1 -> quay.io/keycloak/keycloak:7.0.0  [legacy/emulated]
+[2026-11-26T17:09:19Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:25.0.5 -> quay.io/keycloak/keycloak:25.0.6
+[2026-11-26T17:09:19Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:26.0.7 -> quay.io/keycloak/keycloak:26.0.8
+[2026-11-26T17:09:19Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:20.0.3 -> quay.io/keycloak/keycloak:20.0.5
+[2026-11-26T17:09:19Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:13.0.1 -> quay.io/keycloak/keycloak:14.0.0  [legacy/emulated]
+[2026-11-26T17:09:19Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:9.0.3 -> quay.io/keycloak/keycloak:10.0.0  [legacy/emulated]
+[2026-11-26T17:09:19Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:19.0.1 -> quay.io/keycloak/keycloak:19.0.2
+[2026-11-26T17:09:19Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:20.0.1 -> quay.io/keycloak/keycloak:20.0.2
+[2026-11-26T17:09:19Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:21.0.0 -> quay.io/keycloak/keycloak:21.0.1
+[2026-11-26T17:09:19Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:23.0.2 -> quay.io/keycloak/keycloak:23.0.3
+[2026-11-26T17:09:19Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:23.0.7 -> quay.io/keycloak/keycloak:24.0.0
+[2026-11-26T17:09:19Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:24.0.4 -> quay.io/keycloak/keycloak:24.0.5
+[2026-11-26T17:09:19Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:25.0.2 -> quay.io/keycloak/keycloak:25.0.4
+[2026-11-26T17:09:19Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:26.2.1 -> quay.io/keycloak/keycloak:26.2.2
+[2026-11-26T17:09:19Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:26.3.3 -> quay.io/keycloak/keycloak:26.3.4
+[2026-11-26T17:09:19Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:26.4.0 -> quay.io/keycloak/keycloak:26.4.1
+[2026-11-26T17:09:19Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:15.0.2 -> quay.io/keycloak/keycloak:15.1.0  [legacy/emulated]
+[2026-11-26T17:09:19Z] INFO    pending   2 CVEs  quay.io/keycloak/keycloak:8.0.2 -> quay.io/keycloak/keycloak:9.0.0  [legacy/emulated]
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:22.0.0 -> quay.io/keycloak/keycloak:22.0.1
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:10.0.2 -> quay.io/keycloak/keycloak:11.0.0  [legacy/emulated]
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:17.0.0 -> quay.io/keycloak/keycloak:17.0.1
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:19.0.3 -> quay.io/keycloak/keycloak:20.0.0
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:20.0.2 -> quay.io/keycloak/keycloak:20.0.3
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:25.0.4 -> quay.io/keycloak/keycloak:25.0.5
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:25.0.6 -> quay.io/keycloak/keycloak:26.0.0
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:26.3.1 -> quay.io/keycloak/keycloak:26.5.3
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:11.0.0 -> quay.io/keycloak/keycloak:11.0.1  [legacy/emulated]
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:20.0.5 -> quay.io/keycloak/keycloak:21.0.0
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:22.0.2 -> quay.io/keycloak/keycloak:22.0.3
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:23.0.0 -> quay.io/keycloak/keycloak:23.0.1
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:23.0.3 -> quay.io/keycloak/keycloak:23.0.4
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:23.0.4 -> quay.io/keycloak/keycloak:23.0.5
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:24.0.0 -> quay.io/keycloak/keycloak:24.0.1
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:24.0.5 -> quay.io/keycloak/keycloak:25.0.0
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:25.0.0 -> quay.io/keycloak/keycloak:25.0.1
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:26.1.4 -> quay.io/keycloak/keycloak:26.1.5
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:26.2.2 -> quay.io/keycloak/keycloak:26.2.3
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:26.3.2 -> quay.io/keycloak/keycloak:26.3.3
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:26.4.5 -> quay.io/keycloak/keycloak:26.4.6
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:26.7.5 -> quay.io/keycloak/keycloak:26.8.0
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:15.1.0 -> quay.io/keycloak/keycloak:15.1.1  [legacy/emulated]
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:5.0.0 -> quay.io/keycloak/keycloak:6.0.0  [legacy/emulated]
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:7.0.0 -> quay.io/keycloak/keycloak:7.0.1  [legacy/emulated]
+[2026-11-26T17:09:19Z] INFO    pending   1 CVEs  quay.io/keycloak/keycloak:8.0.1 -> quay.io/keycloak/keycloak:8.0.2  [legacy/emulated]
+[2026-11-26T17:09:19Z] INFO  pulling quay.io/keycloak/keycloak:26.6.2 for pair 26.6.2__26.6.3
+[2026-11-26T17:09:19Z] INFO  pulling quay.io/keycloak/keycloak:26.7.0 for pair 26.7.0__26.7.1
+[2026-11-26T17:09:19Z] INFO  pulling quay.io/keycloak/keycloak:26.6.3 for pair 26.6.3__26.6.4
+[2026-11-26T17:09:49Z] INFO  pulled quay.io/keycloak/keycloak:26.7.0 in 30.4s
+[2026-11-26T17:09:50Z] INFO  [26.7.0__26.7.1] starting lab kclive-4edb4f972e07 (quay.io/keycloak/keycloak:26.7.0 -> quay.io/keycloak/keycloak:26.7.1)
+[2026-11-26T17:10:12Z] INFO  pulled quay.io/keycloak/keycloak:26.6.2 in 53.2s
+[2026-11-26T17:10:16Z] INFO  [26.7.0__26.7.1] vulnerable ready after 23.8s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:10:17Z] INFO  [26.7.0__26.7.1] patched ready after 24.0s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:10:27Z] INFO  pulled quay.io/keycloak/keycloak:26.6.3 in 37.4s
+[2026-11-26T17:10:27Z] INFO  [26.6.2__26.6.3] starting lab kclive-62094b8b214c (quay.io/keycloak/keycloak:26.6.2 -> quay.io/keycloak/keycloak:26.6.3)
+[2026-11-26T17:10:27Z] INFO  pulling quay.io/keycloak/keycloak:26.6.4 for pair 26.6.3__26.6.4
+[2026-11-26T17:10:49Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.7.0", "ok": true, "reclaimed_gb_estimate": 0.15, "stderr_tail": "", "why": "unreferenced after pair 26.7.0__26.7.1"}
+[2026-11-26T17:10:49Z] INFO  [26.7.0__26.7.1] DONE in 87.1s: 11 PASS
+[2026-11-26T17:10:49Z] INFO  pulling quay.io/keycloak/keycloak:7.0.1 for pair 7.0.1__8.0.0
+[2026-11-26T17:10:54Z] WARN  pull failed quay.io/keycloak/keycloak:7.0.1: docker pull failed for quay.io/keycloak/keycloak:7.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:7.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
+
+[2026-11-26T17:10:54Z] WARN  [7.0.1__8.0.0] BLOCKED at pull: docker pull failed for quay.io/keycloak/keycloak:7.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:7.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
+
+[2026-11-26T17:10:54Z] INFO  [7.0.1__8.0.0] BLOCKED in 5.1s: 9 BLOCKED
+[2026-11-26T17:10:55Z] INFO  pulling quay.io/keycloak/keycloak:26.7.4 for pair 26.7.3__26.7.4
+[2026-11-26T17:10:56Z] INFO  [26.6.2__26.6.3] vulnerable ready after 28.4s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:10:57Z] INFO  pulled quay.io/keycloak/keycloak:26.6.4 in 30.7s
+[2026-11-26T17:10:57Z] INFO  [26.6.3__26.6.4] starting lab kclive-fe8ab4814253 (quay.io/keycloak/keycloak:26.6.3 -> quay.io/keycloak/keycloak:26.6.4)
+[2026-11-26T17:10:58Z] INFO  [26.6.2__26.6.3] patched ready after 30.3s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:11:22Z] INFO  pulled quay.io/keycloak/keycloak:26.7.4 in 27.4s
+[2026-11-26T17:11:22Z] INFO  [26.7.3__26.7.4] starting lab kclive-a14612f16b54 (quay.io/keycloak/keycloak:26.7.3 -> quay.io/keycloak/keycloak:26.7.4)
+[2026-11-26T17:11:25Z] INFO  [26.6.3__26.6.4] vulnerable ready after 26.7s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:11:25Z] INFO  [26.6.3__26.6.4] patched ready after 27.0s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:11:37Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.6.2", "ok": true, "reclaimed_gb_estimate": 0.0, "stderr_tail": "", "why": "unreferenced after pair 26.6.2__26.6.3"}
+[2026-11-26T17:11:37Z] INFO  [26.6.2__26.6.3] DONE in 136.1s: 13 PASS
+[2026-11-26T17:11:38Z] INFO  pulling quay.io/keycloak/keycloak:13.0.0 for pair 12.0.4__13.0.0
+[2026-11-26T17:11:50Z] INFO  [26.7.3__26.7.4] patched ready after 26.0s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:11:51Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.6.3", "ok": true, "reclaimed_gb_estimate": 0.3, "stderr_tail": "", "why": "unreferenced after pair 26.6.3__26.6.4"}
+[2026-11-26T17:11:51Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.6.4", "ok": true, "reclaimed_gb_estimate": 0.45, "stderr_tail": "", "why": "unreferenced after pair 26.6.3__26.6.4"}
+[2026-11-26T17:11:51Z] INFO  [26.6.3__26.6.4] DONE in 150.2s: 9 PASS
+[2026-11-26T17:11:51Z] INFO  [26.7.3__26.7.4] vulnerable ready after 27.9s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:11:52Z] INFO  pulling quay.io/keycloak/keycloak:24.0.2 for pair 24.0.2__24.0.3
+[2026-11-26T17:12:15Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.7.4", "ok": true, "reclaimed_gb_estimate": 0.01, "stderr_tail": "", "why": "unreferenced after pair 26.7.3__26.7.4"}
+[2026-11-26T17:12:15Z] INFO  [26.7.3__26.7.4] DONE in 78.0s: 8 PASS
+[2026-11-26T17:12:15Z] INFO  pulling quay.io/keycloak/keycloak:26.5.5 for pair 26.5.5__26.5.6
+[2026-11-26T17:12:30Z] INFO  pulled quay.io/keycloak/keycloak:24.0.2 in 38.7s
+[2026-11-26T17:12:30Z] INFO  pulling quay.io/keycloak/keycloak:24.0.3 for pair 24.0.2__24.0.3
+[2026-11-26T17:12:46Z] INFO  pulled quay.io/keycloak/keycloak:13.0.0 in 68.2s
+[2026-11-26T17:12:46Z] INFO  [12.0.4__13.0.0] starting lab kclive-cc1ab18f40ef (quay.io/keycloak/keycloak:12.0.4 -> quay.io/keycloak/keycloak:13.0.0)
+[2026-11-26T17:13:03Z] INFO  pulled quay.io/keycloak/keycloak:26.5.5 in 32.7s
+[2026-11-26T17:13:03Z] INFO  pulling quay.io/keycloak/keycloak:26.5.6 for pair 26.5.5__26.5.6
+[2026-11-26T17:13:39Z] INFO  pulled quay.io/keycloak/keycloak:26.5.6 in 35.9s
+[2026-11-26T17:13:39Z] INFO  [26.5.5__26.5.6] starting lab kclive-a22d99792e36 (quay.io/keycloak/keycloak:26.5.5 -> quay.io/keycloak/keycloak:26.5.6)
+[2026-11-26T17:13:48Z] INFO  pulled quay.io/keycloak/keycloak:24.0.3 in 61.9s
+[2026-11-26T17:13:48Z] INFO  [24.0.2__24.0.3] starting lab kclive-e2f07eeb3b08 (quay.io/keycloak/keycloak:24.0.2 -> quay.io/keycloak/keycloak:24.0.3)
+[2026-11-26T17:14:02Z] INFO  [12.0.4__13.0.0] vulnerable ready after 74.8s (/auth/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:14:15Z] INFO  [26.5.5__26.5.6] vulnerable ready after 34.8s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:14:15Z] INFO  [26.5.5__26.5.6] patched ready after 35.1s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:14:22Z] INFO  [24.0.2__24.0.3] patched ready after 32.5s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:14:24Z] INFO  [24.0.2__24.0.3] vulnerable ready after 34.3s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:14:37Z] INFO  [26.5.5__26.5.6] DONE in 141.0s: 7 PASS
+[2026-11-26T17:14:37Z] INFO  pulling quay.io/keycloak/keycloak:26.0.5 for pair 26.0.5__26.0.6
+[2026-11-26T17:14:46Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:24.0.2", "ok": true, "reclaimed_gb_estimate": 0.17, "stderr_tail": "", "why": "unreferenced after pair 24.0.2__24.0.3"}
+[2026-11-26T17:14:46Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:24.0.3", "ok": true, "reclaimed_gb_estimate": 0.44, "stderr_tail": "", "why": "unreferenced after pair 24.0.2__24.0.3"}
+[2026-11-26T17:14:46Z] INFO  [24.0.2__24.0.3] DONE in 173.1s: 8 PASS
+[2026-11-26T17:14:46Z] INFO  pulling quay.io/keycloak/keycloak:26.5.7 for pair 26.5.6__26.5.7
+[2026-11-26T17:15:16Z] INFO  pulled quay.io/keycloak/keycloak:26.0.5 in 39.3s
+[2026-11-26T17:15:16Z] INFO  pulling quay.io/keycloak/keycloak:26.0.6 for pair 26.0.5__26.0.6
+[2026-11-26T17:15:26Z] INFO  pulled quay.io/keycloak/keycloak:26.5.7 in 39.9s
+[2026-11-26T17:15:26Z] INFO  [26.5.6__26.5.7] starting lab kclive-f464781006a0 (quay.io/keycloak/keycloak:26.5.6 -> quay.io/keycloak/keycloak:26.5.7)
+[2026-11-26T17:15:50Z] INFO  pulled quay.io/keycloak/keycloak:26.0.6 in 33.2s
+[2026-11-26T17:15:50Z] INFO  [26.0.5__26.0.6] starting lab kclive-0f0f776b025c (quay.io/keycloak/keycloak:26.0.5 -> quay.io/keycloak/keycloak:26.0.6)
+[2026-11-26T17:15:52Z] INFO  [26.5.6__26.5.7] vulnerable ready after 25.2s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:15:53Z] INFO  [26.5.6__26.5.7] patched ready after 25.5s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:16:10Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.5.6", "ok": true, "reclaimed_gb_estimate": 0.17, "stderr_tail": "", "why": "unreferenced after pair 26.5.6__26.5.7"}
+[2026-11-26T17:16:10Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.5.7", "ok": true, "reclaimed_gb_estimate": 0.05, "stderr_tail": "", "why": "unreferenced after pair 26.5.6__26.5.7"}
+[2026-11-26T17:16:10Z] INFO  [26.5.6__26.5.7] DONE in 82.1s: 6 PASS
+[2026-11-26T17:16:10Z] INFO  pulling quay.io/keycloak/keycloak:17.0.1 for pair 17.0.1__18.0.0
+[2026-11-26T17:16:12Z] INFO  [26.0.5__26.0.6] patched ready after 21.2s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:16:14Z] INFO  [26.0.5__26.0.6] vulnerable ready after 23.0s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:16:29Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.0.5", "ok": true, "reclaimed_gb_estimate": 0.14, "stderr_tail": "", "why": "unreferenced after pair 26.0.5__26.0.6"}
+[2026-11-26T17:16:30Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.0.6", "ok": true, "reclaimed_gb_estimate": 0.25, "stderr_tail": "", "why": "unreferenced after pair 26.0.5__26.0.6"}
+[2026-11-26T17:16:30Z] INFO  [26.0.5__26.0.6] DONE in 111.3s: 6 PASS
+[2026-11-26T17:16:30Z] INFO  pulling quay.io/keycloak/keycloak:26.2.5 for pair 26.2.5__26.3.0
+[2026-11-26T17:16:47Z] INFO  pulled quay.io/keycloak/keycloak:17.0.1 in 36.7s
+[2026-11-26T17:16:47Z] INFO  pulling quay.io/keycloak/keycloak:18.0.0 for pair 17.0.1__18.0.0
+[2026-11-26T17:17:08Z] INFO  pulled quay.io/keycloak/keycloak:26.2.5 in 37.8s
+[2026-11-26T17:17:08Z] INFO  pulling quay.io/keycloak/keycloak:26.3.0 for pair 26.2.5__26.3.0
+[2026-11-26T17:17:29Z] INFO  [12.0.4__13.0.0] patched ready after 282.4s (/ HTTP 200)
+[2026-11-26T17:17:34Z] INFO  pulled quay.io/keycloak/keycloak:18.0.0 in 46.3s
+[2026-11-26T17:17:34Z] INFO  [17.0.1__18.0.0] starting lab kclive-f80ea1f1e363 (quay.io/keycloak/keycloak:17.0.1 -> quay.io/keycloak/keycloak:18.0.0)
+[2026-11-26T17:17:56Z] INFO  pulled quay.io/keycloak/keycloak:26.3.0 in 48.1s
+[2026-11-26T17:17:56Z] INFO  [26.2.5__26.3.0] starting lab kclive-af24f401f8b3 (quay.io/keycloak/keycloak:26.2.5 -> quay.io/keycloak/keycloak:26.3.0)
+[2026-11-26T17:17:56Z] INFO  [17.0.1__18.0.0] vulnerable ready after 21.5s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:17:57Z] INFO  [17.0.1__18.0.0] patched ready after 21.7s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:18:15Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:18.0.0", "ok": true, "reclaimed_gb_estimate": 0.16, "stderr_tail": "", "why": "unreferenced after pair 17.0.1__18.0.0"}
+[2026-11-26T17:18:15Z] INFO  [17.0.1__18.0.0] DONE in 123.0s: 5 PASS
+[2026-11-26T17:18:15Z] INFO  pulling quay.io/keycloak/keycloak:12.0.0 for pair 11.0.3__12.0.0
+[2026-11-26T17:18:25Z] INFO  [26.2.5__26.3.0] vulnerable ready after 27.6s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:18:25Z] INFO  [26.2.5__26.3.0] patched ready after 27.8s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:18:26Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:13.0.0", "ok": true, "reclaimed_gb_estimate": 0.0, "stderr_tail": "", "why": "unreferenced after pair 12.0.4__13.0.0"}
+[2026-11-26T17:18:26Z] INFO  [12.0.4__13.0.0] PARTIAL in 404.1s: 8 BLOCKED
+[2026-11-26T17:18:26Z] INFO  pulling quay.io/keycloak/keycloak:21.1.1 for pair 21.1.1__21.1.2
+[2026-11-26T17:18:41Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.2.5", "ok": true, "reclaimed_gb_estimate": 0.15, "stderr_tail": "", "why": "unreferenced after pair 26.2.5__26.3.0"}
+[2026-11-26T17:18:41Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.3.0", "ok": true, "reclaimed_gb_estimate": 0.24, "stderr_tail": "", "why": "unreferenced after pair 26.2.5__26.3.0"}
+[2026-11-26T17:18:41Z] INFO  [26.2.5__26.3.0] DONE in 130.0s: 5 PASS
+[2026-11-26T17:18:41Z] INFO  pulling quay.io/keycloak/keycloak:26.5.2 for pair 26.5.2__26.5.3
+[2026-11-26T17:18:55Z] INFO  pulled quay.io/keycloak/keycloak:12.0.0 in 39.9s
+[2026-11-26T17:18:55Z] INFO  [11.0.3__12.0.0] starting lab kclive-d4a9df41e38f (quay.io/keycloak/keycloak:11.0.3 -> quay.io/keycloak/keycloak:12.0.0)
+[2026-11-26T17:19:20Z] INFO  pulled quay.io/keycloak/keycloak:21.1.1 in 54.5s
+[2026-11-26T17:19:21Z] INFO  pulling quay.io/keycloak/keycloak:21.1.2 for pair 21.1.1__21.1.2
+[2026-11-26T17:19:33Z] INFO  pulled quay.io/keycloak/keycloak:26.5.2 in 37.7s
+[2026-11-26T17:19:33Z] INFO  pulling quay.io/keycloak/keycloak:26.5.3 for pair 26.5.2__26.5.3
+[2026-11-26T17:19:55Z] INFO  [11.0.3__12.0.0] vulnerable ready after 58.6s (/auth HTTP 200)
+[2026-11-26T17:20:04Z] INFO  pulled quay.io/keycloak/keycloak:21.1.2 in 43.5s
+[2026-11-26T17:20:04Z] INFO  [21.1.1__21.1.2] starting lab kclive-931863e22316 (quay.io/keycloak/keycloak:21.1.1 -> quay.io/keycloak/keycloak:21.1.2)
+[2026-11-26T17:20:17Z] INFO  pulled quay.io/keycloak/keycloak:26.5.3 in 44.1s
+[2026-11-26T17:20:17Z] INFO  [26.5.2__26.5.3] starting lab kclive-b940e509a08c (quay.io/keycloak/keycloak:26.5.2 -> quay.io/keycloak/keycloak:26.5.3)
+[2026-11-26T17:20:22Z] INFO  [21.1.1__21.1.2] patched ready after 17.1s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:20:25Z] INFO  [21.1.1__21.1.2] vulnerable ready after 19.8s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:20:42Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:21.1.1", "ok": true, "reclaimed_gb_estimate": 0.16, "stderr_tail": "", "why": "unreferenced after pair 21.1.1__21.1.2"}
+[2026-11-26T17:20:42Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:21.1.2", "ok": true, "reclaimed_gb_estimate": 0.44, "stderr_tail": "", "why": "unreferenced after pair 21.1.1__21.1.2"}
+[2026-11-26T17:20:42Z] INFO  [21.1.1__21.1.2] DONE in 134.9s: 4 PASS
+[2026-11-26T17:20:42Z] INFO  pulling quay.io/keycloak/keycloak:9.0.0 for pair 9.0.0__9.0.2
+[2026-11-26T17:20:46Z] INFO  [26.5.2__26.5.3] vulnerable ready after 27.1s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:20:46Z] INFO  [26.5.2__26.5.3] patched ready after 27.3s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:21:01Z] INFO  [26.5.2__26.5.3] DONE in 138.3s: 4 PASS
+[2026-11-26T17:21:01Z] INFO  pulling quay.io/keycloak/keycloak:26.1.2 for pair 26.1.2__26.1.3
+[2026-11-26T17:21:25Z] INFO  pulled quay.io/keycloak/keycloak:9.0.0 in 42.2s
+[2026-11-26T17:21:25Z] INFO  pulling quay.io/keycloak/keycloak:9.0.2 for pair 9.0.0__9.0.2
+[2026-11-26T17:21:37Z] INFO  pulled quay.io/keycloak/keycloak:26.1.2 in 35.3s
+[2026-11-26T17:21:37Z] INFO  pulling quay.io/keycloak/keycloak:26.1.3 for pair 26.1.2__26.1.3
+[2026-11-26T17:22:22Z] INFO  pulled quay.io/keycloak/keycloak:9.0.2 in 57.1s
+[2026-11-26T17:22:22Z] INFO  [9.0.0__9.0.2] starting lab kclive-2fa952cfddd6 (quay.io/keycloak/keycloak:9.0.0 -> quay.io/keycloak/keycloak:9.0.2)
+[2026-11-26T17:22:28Z] INFO  pulled quay.io/keycloak/keycloak:26.1.3 in 51.0s
+[2026-11-26T17:22:28Z] INFO  [26.1.2__26.1.3] starting lab kclive-3c22fc62cf9d (quay.io/keycloak/keycloak:26.1.2 -> quay.io/keycloak/keycloak:26.1.3)
+[2026-11-26T17:23:01Z] INFO  [26.1.2__26.1.3] vulnerable ready after 32.0s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:23:02Z] INFO  [26.1.2__26.1.3] patched ready after 32.2s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:23:10Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.1.2", "ok": true, "reclaimed_gb_estimate": 0.14, "stderr_tail": "", "why": "unreferenced after pair 26.1.2__26.1.3"}
+[2026-11-26T17:23:11Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.1.3", "ok": true, "reclaimed_gb_estimate": 0.4, "stderr_tail": "", "why": "unreferenced after pair 26.1.2__26.1.3"}
+[2026-11-26T17:23:11Z] INFO  [26.1.2__26.1.3] DONE in 127.9s: 3 PASS
+[2026-11-26T17:23:11Z] INFO  pulling quay.io/keycloak/keycloak:26.4.2 for pair 26.4.2__26.4.4
+[2026-11-26T17:23:36Z] INFO  [11.0.3__12.0.0] patched ready after 279.7s (/ HTTP 200)
+[2026-11-26T17:23:37Z] INFO  pulled quay.io/keycloak/keycloak:26.4.2 in 25.7s
+[2026-11-26T17:23:37Z] INFO  pulling quay.io/keycloak/keycloak:26.4.4 for pair 26.4.2__26.4.4
+[2026-11-26T17:23:46Z] INFO  [9.0.0__9.0.2] patched ready after 82.6s (/auth/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:23:48Z] INFO  [9.0.0__9.0.2] vulnerable ready after 84.6s (/auth/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:24:04Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:12.0.0", "ok": true, "reclaimed_gb_estimate": 0.03, "stderr_tail": "", "why": "unreferenced after pair 11.0.3__12.0.0"}
+[2026-11-26T17:24:04Z] INFO  [11.0.3__12.0.0] PARTIAL in 344.7s: 4 BLOCKED
+[2026-11-26T17:24:04Z] INFO  pulling quay.io/keycloak/keycloak:26.4.7 for pair 26.4.7__26.5.0
+[2026-11-26T17:24:12Z] INFO  pulled quay.io/keycloak/keycloak:26.4.4 in 35.6s
+[2026-11-26T17:24:12Z] INFO  [26.4.2__26.4.4] starting lab kclive-2025a2999fb1 (quay.io/keycloak/keycloak:26.4.2 -> quay.io/keycloak/keycloak:26.4.4)
+[2026-11-26T17:24:14Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:9.0.2", "ok": true, "reclaimed_gb_estimate": 0.0, "stderr_tail": "", "why": "unreferenced after pair 9.0.0__9.0.2"}
+[2026-11-26T17:24:14Z] INFO  [9.0.0__9.0.2] DONE in 207.3s: 4 PASS
+[2026-11-26T17:24:14Z] INFO  pulling quay.io/keycloak/keycloak:26.5.1 for pair 26.5.1__26.5.2
+[2026-11-26T17:24:37Z] INFO  [26.4.2__26.4.4] vulnerable ready after 23.7s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:24:37Z] INFO  [26.4.2__26.4.4] patched ready after 24.0s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:24:41Z] INFO  pulled quay.io/keycloak/keycloak:26.4.7 in 36.8s
+[2026-11-26T17:24:41Z] INFO  pulling quay.io/keycloak/keycloak:26.5.0 for pair 26.4.7__26.5.0
+[2026-11-26T17:24:47Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.4.2", "ok": true, "reclaimed_gb_estimate": 0.31, "stderr_tail": "", "why": "unreferenced after pair 26.4.2__26.4.4"}
+[2026-11-26T17:24:47Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.4.4", "ok": true, "reclaimed_gb_estimate": 0.43, "stderr_tail": "", "why": "unreferenced after pair 26.4.2__26.4.4"}
+[2026-11-26T17:24:47Z] INFO  [26.4.2__26.4.4] DONE in 94.3s: 3 PASS
+[2026-11-26T17:24:47Z] INFO  pulling quay.io/keycloak/keycloak:26.5.4 for pair 26.5.3__26.5.4
+[2026-11-26T17:25:00Z] INFO  pulled quay.io/keycloak/keycloak:26.5.1 in 45.6s
+[2026-11-26T17:25:00Z] INFO  [26.5.1__26.5.2] starting lab kclive-fdfd324a251a (quay.io/keycloak/keycloak:26.5.1 -> quay.io/keycloak/keycloak:26.5.2)
+[2026-11-26T17:25:20Z] INFO  pulled quay.io/keycloak/keycloak:26.5.0 in 39.3s
+[2026-11-26T17:25:20Z] INFO  [26.4.7__26.5.0] starting lab kclive-4ea9a9dcbdaf (quay.io/keycloak/keycloak:26.4.7 -> quay.io/keycloak/keycloak:26.5.0)
+[2026-11-26T17:25:27Z] INFO  [26.5.1__26.5.2] patched ready after 26.6s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:25:30Z] INFO  [26.5.1__26.5.2] vulnerable ready after 29.8s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:25:37Z] INFO  pulled quay.io/keycloak/keycloak:26.5.4 in 37.8s
+[2026-11-26T17:25:37Z] INFO  [26.5.3__26.5.4] starting lab kclive-e35401709b2c (quay.io/keycloak/keycloak:26.5.3 -> quay.io/keycloak/keycloak:26.5.4)
+[2026-11-26T17:25:44Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.5.1", "ok": true, "reclaimed_gb_estimate": 0.05, "stderr_tail": "", "why": "unreferenced after pair 26.5.1__26.5.2"}
+[2026-11-26T17:25:44Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.5.2", "ok": true, "reclaimed_gb_estimate": 0.11, "stderr_tail": "", "why": "unreferenced after pair 26.5.1__26.5.2"}
+[2026-11-26T17:25:44Z] INFO  [26.5.1__26.5.2] DONE in 86.9s: 3 PASS
+[2026-11-26T17:25:45Z] INFO  [26.5.4__26.5.5] starting lab kclive-b03208e1a67d (quay.io/keycloak/keycloak:26.5.4 -> quay.io/keycloak/keycloak:26.5.5)
+[2026-11-26T17:26:13Z] INFO  [26.4.7__26.5.0] vulnerable ready after 51.1s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:26:16Z] INFO  [26.4.7__26.5.0] patched ready after 54.4s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:26:28Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.4.7", "ok": true, "reclaimed_gb_estimate": 0.11, "stderr_tail": "", "why": "unreferenced after pair 26.4.7__26.5.0"}
+[2026-11-26T17:26:29Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.5.0", "ok": true, "reclaimed_gb_estimate": 0.1, "stderr_tail": "", "why": "unreferenced after pair 26.4.7__26.5.0"}
+[2026-11-26T17:26:29Z] INFO  [26.4.7__26.5.0] DONE in 142.4s: 3 PASS
+[2026-11-26T17:26:29Z] INFO  pulling quay.io/keycloak/keycloak:26.6.0 for pair 26.6.0__26.6.1
+[2026-11-26T17:26:34Z] INFO  [26.5.3__26.5.4] patched ready after 52.8s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:26:36Z] INFO  [26.5.3__26.5.4] vulnerable ready after 55.1s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:26:37Z] INFO  [26.5.4__26.5.5] vulnerable ready after 46.4s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:26:38Z] INFO  [26.5.4__26.5.5] patched ready after 46.6s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:26:45Z] INFO  [26.5.3__26.5.4] PARTIAL in 116.8s: 1 BLOCKED, 2 PASS
+[2026-11-26T17:26:45Z] INFO  pulling quay.io/keycloak/keycloak:6.0.1 for pair 6.0.1__7.0.0
+[2026-11-26T17:26:47Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.5.4", "ok": true, "reclaimed_gb_estimate": 0.26, "stderr_tail": "", "why": "unreferenced after pair 26.5.4__26.5.5"}
+[2026-11-26T17:26:47Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.5.5", "ok": true, "reclaimed_gb_estimate": 0.25, "stderr_tail": "", "why": "unreferenced after pair 26.5.4__26.5.5"}
+[2026-11-26T17:26:47Z] INFO  [26.5.4__26.5.5] DONE in 61.2s: 3 PASS
+[2026-11-26T17:26:47Z] INFO  [25.0.5__25.0.6] starting lab kclive-231d3c7f1f65 (quay.io/keycloak/keycloak:25.0.5 -> quay.io/keycloak/keycloak:25.0.6)
+[2026-11-26T17:26:50Z] WARN  pull failed quay.io/keycloak/keycloak:6.0.1: docker pull failed for quay.io/keycloak/keycloak:6.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:6.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
+
+[2026-11-26T17:26:50Z] WARN  [6.0.1__7.0.0] BLOCKED at pull: docker pull failed for quay.io/keycloak/keycloak:6.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:6.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
+
+[2026-11-26T17:26:50Z] INFO  [6.0.1__7.0.0] BLOCKED in 4.9s: 3 BLOCKED
+[2026-11-26T17:26:50Z] INFO  [26.0.7__26.0.8] starting lab kclive-dce4cea61bba (quay.io/keycloak/keycloak:26.0.7 -> quay.io/keycloak/keycloak:26.0.8)
+[2026-11-26T17:27:09Z] INFO  pulled quay.io/keycloak/keycloak:26.6.0 in 39.9s
+[2026-11-26T17:27:09Z] INFO  pulling quay.io/keycloak/keycloak:26.6.1 for pair 26.6.0__26.6.1
+[2026-11-26T17:27:16Z] INFO  [25.0.5__25.0.6] vulnerable ready after 28.4s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:27:17Z] INFO  [25.0.5__25.0.6] patched ready after 28.6s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:27:22Z] INFO  [26.0.7__26.0.8] vulnerable ready after 30.0s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:27:22Z] INFO  [26.0.7__26.0.8] patched ready after 30.2s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:27:28Z] INFO  [25.0.5__25.0.6] DONE in 38.5s: 2 PASS
+[2026-11-26T17:27:28Z] INFO  pulling quay.io/keycloak/keycloak:20.0.5 for pair 20.0.3__20.0.5
+[2026-11-26T17:27:31Z] INFO  [26.0.7__26.0.8] DONE in 39.7s: 2 PASS
+[2026-11-26T17:27:31Z] INFO  pulling quay.io/keycloak/keycloak:14.0.0 for pair 13.0.1__14.0.0
+[2026-11-26T17:27:36Z] INFO  pulled quay.io/keycloak/keycloak:26.6.1 in 27.0s
+[2026-11-26T17:27:36Z] INFO  [26.6.0__26.6.1] starting lab kclive-16c650405109 (quay.io/keycloak/keycloak:26.6.0 -> quay.io/keycloak/keycloak:26.6.1)
+[2026-11-26T17:27:57Z] INFO  [26.6.0__26.6.1] vulnerable ready after 19.8s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:27:57Z] INFO  [26.6.0__26.6.1] patched ready after 20.0s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:28:07Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.6.0", "ok": true, "reclaimed_gb_estimate": 0.0, "stderr_tail": "", "why": "unreferenced after pair 26.6.0__26.6.1"}
+[2026-11-26T17:28:07Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.6.1", "ok": true, "reclaimed_gb_estimate": 0.43, "stderr_tail": "", "why": "unreferenced after pair 26.6.0__26.6.1"}
+[2026-11-26T17:28:07Z] INFO  [26.6.0__26.6.1] DONE in 96.1s: 3 PASS
+[2026-11-26T17:28:07Z] INFO  pulling quay.io/keycloak/keycloak:9.0.3 for pair 9.0.3__10.0.0
+[2026-11-26T17:28:24Z] INFO  pulled quay.io/keycloak/keycloak:20.0.5 in 56.0s
+[2026-11-26T17:28:24Z] INFO  [20.0.3__20.0.5] starting lab kclive-5ec095ea27fd (quay.io/keycloak/keycloak:20.0.3 -> quay.io/keycloak/keycloak:20.0.5)
+[2026-11-26T17:28:48Z] INFO  pulled quay.io/keycloak/keycloak:14.0.0 in 71.7s
+[2026-11-26T17:28:48Z] INFO  [13.0.1__14.0.0] starting lab kclive-5c1ca4a9f89d (quay.io/keycloak/keycloak:13.0.1 -> quay.io/keycloak/keycloak:14.0.0)
+[2026-11-26T17:28:50Z] INFO  [20.0.3__20.0.5] vulnerable ready after 24.3s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:28:50Z] INFO  [20.0.3__20.0.5] patched ready after 24.5s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:28:59Z] INFO  [20.0.3__20.0.5] DONE in 90.4s: 2 PASS
+[2026-11-26T17:29:00Z] INFO  pulling quay.io/keycloak/keycloak:19.0.1 for pair 19.0.1__19.0.2
+[2026-11-26T17:29:17Z] INFO  pulled quay.io/keycloak/keycloak:9.0.3 in 53.3s
+[2026-11-26T17:29:18Z] INFO  [9.0.3__10.0.0] starting lab kclive-e8e970e80d56 (quay.io/keycloak/keycloak:9.0.3 -> quay.io/keycloak/keycloak:10.0.0)
+[2026-11-26T17:29:42Z] INFO  pulled quay.io/keycloak/keycloak:19.0.1 in 42.3s
+[2026-11-26T17:29:42Z] INFO  pulling quay.io/keycloak/keycloak:19.0.2 for pair 19.0.1__19.0.2
+[2026-11-26T17:30:20Z] INFO  pulled quay.io/keycloak/keycloak:19.0.2 in 37.8s
+[2026-11-26T17:30:20Z] INFO  [19.0.1__19.0.2] starting lab kclive-a65615a93adf (quay.io/keycloak/keycloak:19.0.1 -> quay.io/keycloak/keycloak:19.0.2)
+[2026-11-26T17:30:36Z] INFO  [13.0.1__14.0.0] vulnerable ready after 106.5s (/auth/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:30:38Z] INFO  [13.0.1__14.0.0] patched ready after 108.2s (/auth/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:31:00Z] INFO  [19.0.1__19.0.2] vulnerable ready after 37.3s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:31:00Z] INFO  [19.0.1__19.0.2] patched ready after 37.6s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:31:07Z] INFO  [9.0.3__10.0.0] vulnerable ready after 107.0s (/auth HTTP 200)
+[2026-11-26T17:31:07Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:14.0.0", "ok": true, "reclaimed_gb_estimate": 0.0, "stderr_tail": "", "why": "unreferenced after pair 13.0.1__14.0.0"}
+[2026-11-26T17:31:07Z] INFO  [13.0.1__14.0.0] DONE in 203.5s: 2 PASS
+[2026-11-26T17:31:08Z] INFO  pulling quay.io/keycloak/keycloak:20.0.1 for pair 20.0.1__20.0.2
+[2026-11-26T17:31:09Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:19.0.1", "ok": true, "reclaimed_gb_estimate": 0.2, "stderr_tail": "", "why": "unreferenced after pair 19.0.1__19.0.2"}
+[2026-11-26T17:31:09Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:19.0.2", "ok": true, "reclaimed_gb_estimate": 0.52, "stderr_tail": "", "why": "unreferenced after pair 19.0.1__19.0.2"}
+[2026-11-26T17:31:09Z] INFO  [19.0.1__19.0.2] DONE in 128.0s: 2 PASS
+[2026-11-26T17:31:09Z] INFO  pulling quay.io/keycloak/keycloak:21.0.0 for pair 21.0.0__21.0.1
+[2026-11-26T17:31:11Z] INFO  [9.0.3__10.0.0] patched ready after 111.7s (/auth/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:31:26Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:9.0.3", "ok": true, "reclaimed_gb_estimate": 0.0, "stderr_tail": "", "why": "unreferenced after pair 9.0.3__10.0.0"}
+[2026-11-26T17:31:26Z] INFO  [9.0.3__10.0.0] DONE in 193.8s: 2 PASS
+[2026-11-26T17:31:26Z] INFO  pulling quay.io/keycloak/keycloak:23.0.2 for pair 23.0.2__23.0.3
+[2026-11-26T17:31:51Z] INFO  pulled quay.io/keycloak/keycloak:20.0.1 in 43.1s
+[2026-11-26T17:31:51Z] INFO  pulling quay.io/keycloak/keycloak:20.0.2 for pair 20.0.1__20.0.2
+[2026-11-26T17:32:03Z] INFO  pulled quay.io/keycloak/keycloak:21.0.0 in 53.5s
+[2026-11-26T17:32:03Z] INFO  pulling quay.io/keycloak/keycloak:21.0.1 for pair 21.0.0__21.0.1
+[2026-11-26T17:32:06Z] WARN  pull failed quay.io/keycloak/keycloak:23.0.2: docker pull failed for quay.io/keycloak/keycloak:23.0.2: Error response from daemon: Get "https://quay.io/v2/": context deadline exceeded
+
+[2026-11-26T17:32:06Z] WARN  [23.0.2__23.0.3] BLOCKED at pull: docker pull failed for quay.io/keycloak/keycloak:23.0.2: Error response from daemon: Get "https://quay.io/v2/": context deadline exceeded
+
+[2026-11-26T17:32:06Z] INFO  [23.0.2__23.0.3] BLOCKED in 40.4s: 2 BLOCKED
+[2026-11-26T17:32:06Z] INFO  pulling quay.io/keycloak/keycloak:23.0.7 for pair 23.0.7__24.0.0
+[2026-11-26T17:32:38Z] INFO  pulled quay.io/keycloak/keycloak:20.0.2 in 35.7s
+[2026-11-26T17:32:38Z] INFO  [20.0.1__20.0.2] starting lab kclive-8e8fff18dd32 (quay.io/keycloak/keycloak:20.0.1 -> quay.io/keycloak/keycloak:20.0.2)
+[2026-11-26T17:33:03Z] INFO  [20.0.1__20.0.2] vulnerable ready after 23.4s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:33:03Z] INFO  [20.0.1__20.0.2] patched ready after 23.5s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:33:04Z] INFO  pulled quay.io/keycloak/keycloak:21.0.1 in 58.2s
+[2026-11-26T17:33:04Z] INFO  [21.0.0__21.0.1] starting lab kclive-8de146daab24 (quay.io/keycloak/keycloak:21.0.0 -> quay.io/keycloak/keycloak:21.0.1)
+[2026-11-26T17:33:18Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:20.0.1", "ok": true, "reclaimed_gb_estimate": 0.18, "stderr_tail": "", "why": "unreferenced after pair 20.0.1__20.0.2"}
+[2026-11-26T17:33:18Z] INFO  [20.0.1__20.0.2] DONE in 125.6s: 2 PASS
+[2026-11-26T17:33:19Z] INFO  pulling quay.io/keycloak/keycloak:24.0.4 for pair 24.0.4__24.0.5
+[2026-11-26T17:33:22Z] INFO  pulled quay.io/keycloak/keycloak:23.0.7 in 43.3s
+[2026-11-26T17:33:22Z] INFO  pulling quay.io/keycloak/keycloak:24.0.0 for pair 23.0.7__24.0.0
+[2026-11-26T17:33:30Z] INFO  [21.0.0__21.0.1] vulnerable ready after 24.3s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:33:31Z] INFO  [21.0.0__21.0.1] patched ready after 24.7s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:33:40Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:21.0.1", "ok": true, "reclaimed_gb_estimate": 0.26, "stderr_tail": "", "why": "unreferenced after pair 21.0.0__21.0.1"}
+[2026-11-26T17:33:40Z] INFO  [21.0.0__21.0.1] DONE in 149.3s: 2 PASS
+[2026-11-26T17:33:40Z] INFO  pulling quay.io/keycloak/keycloak:25.0.2 for pair 25.0.2__25.0.4
+[2026-11-26T17:33:59Z] INFO  pulled quay.io/keycloak/keycloak:24.0.4 in 39.9s
+[2026-11-26T17:33:59Z] INFO  pulling quay.io/keycloak/keycloak:24.0.5 for pair 24.0.4__24.0.5
+[2026-11-26T17:34:08Z] INFO  pulled quay.io/keycloak/keycloak:24.0.0 in 46.0s
+[2026-11-26T17:34:08Z] INFO  [23.0.7__24.0.0] starting lab kclive-381e1a0a8b36 (quay.io/keycloak/keycloak:23.0.7 -> quay.io/keycloak/keycloak:24.0.0)
+[2026-11-26T17:34:33Z] INFO  [23.0.7__24.0.0] patched ready after 23.7s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:34:36Z] INFO  [23.0.7__24.0.0] vulnerable ready after 27.3s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:34:42Z] INFO  pulled quay.io/keycloak/keycloak:25.0.2 in 43.1s
+[2026-11-26T17:34:42Z] INFO  pulling quay.io/keycloak/keycloak:25.0.4 for pair 25.0.2__25.0.4
+[2026-11-26T17:34:45Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:23.0.7", "ok": true, "reclaimed_gb_estimate": 0.18, "stderr_tail": "", "why": "unreferenced after pair 23.0.7__24.0.0"}
+[2026-11-26T17:34:45Z] INFO  [23.0.7__24.0.0] DONE in 157.5s: 2 PASS
+[2026-11-26T17:34:45Z] INFO  pulling quay.io/keycloak/keycloak:26.2.1 for pair 26.2.1__26.2.2
+[2026-11-26T17:34:58Z] INFO  pulled quay.io/keycloak/keycloak:24.0.5 in 50.0s
+[2026-11-26T17:34:58Z] INFO  [24.0.4__24.0.5] starting lab kclive-d41042e8d1ce (quay.io/keycloak/keycloak:24.0.4 -> quay.io/keycloak/keycloak:24.0.5)
+[2026-11-26T17:35:23Z] INFO  [24.0.4__24.0.5] vulnerable ready after 24.4s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:35:24Z] INFO  [24.0.4__24.0.5] patched ready after 24.6s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:35:27Z] INFO  pulled quay.io/keycloak/keycloak:25.0.4 in 45.2s
+[2026-11-26T17:35:27Z] INFO  [25.0.2__25.0.4] starting lab kclive-e363cb9a90c0 (quay.io/keycloak/keycloak:25.0.2 -> quay.io/keycloak/keycloak:25.0.4)
+[2026-11-26T17:35:35Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:24.0.4", "ok": true, "reclaimed_gb_estimate": 0.09, "stderr_tail": "", "why": "unreferenced after pair 24.0.4__24.0.5"}
+[2026-11-26T17:35:35Z] INFO  [24.0.4__24.0.5] DONE in 133.7s: 2 PASS
+[2026-11-26T17:35:36Z] INFO  pulling quay.io/keycloak/keycloak:26.3.3 for pair 26.3.3__26.3.4
+[2026-11-26T17:35:40Z] INFO  pulled quay.io/keycloak/keycloak:26.2.1 in 42.5s
+[2026-11-26T17:35:41Z] INFO  pulling quay.io/keycloak/keycloak:26.2.2 for pair 26.2.1__26.2.2
+[2026-11-26T17:35:53Z] INFO  [25.0.2__25.0.4] vulnerable ready after 23.7s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:35:53Z] INFO  [25.0.2__25.0.4] patched ready after 23.9s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:36:03Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:25.0.2", "ok": true, "reclaimed_gb_estimate": 0.14, "stderr_tail": "", "why": "unreferenced after pair 25.0.2__25.0.4"}
+[2026-11-26T17:36:03Z] INFO  [25.0.2__25.0.4] DONE in 141.3s: 2 PASS
+[2026-11-26T17:36:03Z] INFO  pulling quay.io/keycloak/keycloak:26.4.0 for pair 26.4.0__26.4.1
+[2026-11-26T17:36:08Z] INFO  pulled quay.io/keycloak/keycloak:26.3.3 in 32.2s
+[2026-11-26T17:36:08Z] INFO  pulling quay.io/keycloak/keycloak:26.3.4 for pair 26.3.3__26.3.4
+[2026-11-26T17:36:42Z] INFO  pulled quay.io/keycloak/keycloak:26.2.2 in 61.4s
+[2026-11-26T17:36:42Z] INFO  [26.2.1__26.2.2] starting lab kclive-513471a7709e (quay.io/keycloak/keycloak:26.2.1 -> quay.io/keycloak/keycloak:26.2.2)
+[2026-11-26T17:36:42Z] INFO  pulled quay.io/keycloak/keycloak:26.4.0 in 34.4s
+[2026-11-26T17:36:42Z] INFO  pulling quay.io/keycloak/keycloak:26.4.1 for pair 26.4.0__26.4.1
+[2026-11-26T17:37:11Z] INFO  [26.2.1__26.2.2] vulnerable ready after 27.6s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:37:12Z] INFO  [26.2.1__26.2.2] patched ready after 27.9s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:37:22Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.2.1", "ok": true, "reclaimed_gb_estimate": 0.2, "stderr_tail": "", "why": "unreferenced after pair 26.2.1__26.2.2"}
+[2026-11-26T17:37:22Z] INFO  [26.2.1__26.2.2] DONE in 154.0s: 2 PASS
+[2026-11-26T17:37:22Z] INFO  pulling quay.io/keycloak/keycloak:15.0.2 for pair 15.0.2__15.1.0
+[2026-11-26T17:37:23Z] INFO  pulled quay.io/keycloak/keycloak:26.3.4 in 40.7s
+[2026-11-26T17:37:23Z] INFO  [26.3.3__26.3.4] starting lab kclive-5fe50033c877 (quay.io/keycloak/keycloak:26.3.3 -> quay.io/keycloak/keycloak:26.3.4)
+[2026-11-26T17:37:45Z] INFO  [26.3.3__26.3.4] vulnerable ready after 20.8s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:37:45Z] INFO  [26.3.3__26.3.4] patched ready after 21.0s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:37:48Z] INFO  pulled quay.io/keycloak/keycloak:26.4.1 in 65.2s
+[2026-11-26T17:37:48Z] INFO  [26.4.0__26.4.1] starting lab kclive-f3b950aaa62f (quay.io/keycloak/keycloak:26.4.0 -> quay.io/keycloak/keycloak:26.4.1)
+[2026-11-26T17:37:59Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.3.4", "ok": true, "reclaimed_gb_estimate": 0.01, "stderr_tail": "", "why": "unreferenced after pair 26.3.3__26.3.4"}
+[2026-11-26T17:37:59Z] INFO  [26.3.3__26.3.4] DONE in 138.4s: 2 PASS
+[2026-11-26T17:38:00Z] INFO  pulling quay.io/keycloak/keycloak:8.0.2 for pair 8.0.2__9.0.0
+[2026-11-26T17:38:16Z] INFO  [26.4.0__26.4.1] vulnerable ready after 26.6s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:38:17Z] INFO  [26.4.0__26.4.1] patched ready after 26.8s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:38:23Z] INFO  pulled quay.io/keycloak/keycloak:15.0.2 in 60.4s
+[2026-11-26T17:38:23Z] INFO  pulling quay.io/keycloak/keycloak:15.1.0 for pair 15.0.2__15.1.0
+[2026-11-26T17:38:27Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.4.0", "ok": true, "reclaimed_gb_estimate": 0.28, "stderr_tail": "", "why": "unreferenced after pair 26.4.0__26.4.1"}
+[2026-11-26T17:38:27Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.4.1", "ok": true, "reclaimed_gb_estimate": 0.16, "stderr_tail": "", "why": "unreferenced after pair 26.4.0__26.4.1"}
+[2026-11-26T17:38:27Z] INFO  [26.4.0__26.4.1] DONE in 141.5s: 2 PASS
+[2026-11-26T17:38:27Z] INFO  [22.0.0__22.0.1] starting lab kclive-8de9b799774e (quay.io/keycloak/keycloak:22.0.0 -> quay.io/keycloak/keycloak:22.0.1)
+[2026-11-26T17:38:44Z] INFO  [22.0.0__22.0.1] vulnerable ready after 15.9s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:38:44Z] INFO  [22.0.0__22.0.1] patched ready after 16.0s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:38:53Z] INFO  [22.0.0__22.0.1] DONE in 24.0s: 1 PASS
+[2026-11-26T17:38:53Z] INFO  [10.0.2__11.0.0] starting lab kclive-b3536eafc498 (quay.io/keycloak/keycloak:10.0.2 -> quay.io/keycloak/keycloak:11.0.0)
+[2026-11-26T17:38:57Z] INFO  pulled quay.io/keycloak/keycloak:8.0.2 in 57.5s
+[2026-11-26T17:38:57Z] INFO  [8.0.2__9.0.0] starting lab kclive-12cdadaa0585 (quay.io/keycloak/keycloak:8.0.2 -> quay.io/keycloak/keycloak:9.0.0)
+[2026-11-26T17:39:19Z] INFO  pulled quay.io/keycloak/keycloak:15.1.0 in 55.9s
+[2026-11-26T17:39:19Z] INFO  [15.0.2__15.1.0] starting lab kclive-6f5c917c0ec5 (quay.io/keycloak/keycloak:15.0.2 -> quay.io/keycloak/keycloak:15.1.0)
+[2026-11-26T17:40:20Z] INFO  [10.0.2__11.0.0] patched ready after 85.9s (/auth/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:40:27Z] INFO  [10.0.2__11.0.0] vulnerable ready after 93.1s (/auth/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:40:30Z] INFO  [8.0.2__9.0.0] vulnerable ready after 90.9s (/auth/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:40:37Z] INFO  [8.0.2__9.0.0] patched ready after 98.7s (/auth HTTP 200)
+[2026-11-26T17:40:43Z] INFO  [10.0.2__11.0.0] DONE in 106.2s: 1 PASS
+[2026-11-26T17:40:43Z] INFO  [17.0.0__17.0.1] starting lab kclive-5992392b747a (quay.io/keycloak/keycloak:17.0.0 -> quay.io/keycloak/keycloak:17.0.1)
+[2026-11-26T17:40:55Z] INFO  [15.0.2__15.1.0] vulnerable ready after 91.5s (/ HTTP 200)
+[2026-11-26T17:40:55Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:9.0.0", "ok": true, "reclaimed_gb_estimate": 0.24, "stderr_tail": "", "why": "unreferenced after pair 8.0.2__9.0.0"}
+[2026-11-26T17:40:55Z] INFO  [8.0.2__9.0.0] DONE in 170.6s: 2 PASS
+[2026-11-26T17:40:56Z] INFO  pulling quay.io/keycloak/keycloak:20.0.0 for pair 19.0.3__20.0.0
+[2026-11-26T17:40:56Z] INFO  [15.0.2__15.1.0] patched ready after 92.3s (/auth/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:41:05Z] INFO  [17.0.0__17.0.1] patched ready after 20.7s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:41:13Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:15.0.2", "ok": true, "reclaimed_gb_estimate": 0.0, "stderr_tail": "", "why": "unreferenced after pair 15.0.2__15.1.0"}
+[2026-11-26T17:41:13Z] INFO  [15.0.2__15.1.0] DONE in 226.5s: 2 PASS
+[2026-11-26T17:41:13Z] INFO  [20.0.2__20.0.3] starting lab kclive-ef74ad0cccdd (quay.io/keycloak/keycloak:20.0.2 -> quay.io/keycloak/keycloak:20.0.3)
+[2026-11-26T17:41:33Z] INFO  pulled quay.io/keycloak/keycloak:20.0.0 in 37.4s
+[2026-11-26T17:41:33Z] INFO  [19.0.3__20.0.0] starting lab kclive-3366107d71d1 (quay.io/keycloak/keycloak:19.0.3 -> quay.io/keycloak/keycloak:20.0.0)
+[2026-11-26T17:41:38Z] INFO  [20.0.2__20.0.3] vulnerable ready after 23.3s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:41:38Z] INFO  [20.0.2__20.0.3] patched ready after 23.7s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:41:49Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:20.0.2", "ok": true, "reclaimed_gb_estimate": 0.0, "stderr_tail": "", "why": "unreferenced after pair 20.0.2__20.0.3"}
+[2026-11-26T17:41:49Z] INFO  [20.0.2__20.0.3] DONE in 33.3s: 1 PASS
+[2026-11-26T17:41:49Z] INFO  [25.0.4__25.0.5] starting lab kclive-3b3afc6c2340 (quay.io/keycloak/keycloak:25.0.4 -> quay.io/keycloak/keycloak:25.0.5)
+[2026-11-26T17:42:12Z] INFO  [19.0.3__20.0.0] vulnerable ready after 37.7s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:42:13Z] INFO  [19.0.3__20.0.0] patched ready after 38.0s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:42:16Z] INFO  [17.0.0__17.0.1] vulnerable ready after 92.2s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:42:23Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:20.0.0", "ok": true, "reclaimed_gb_estimate": 0.13, "stderr_tail": "", "why": "unreferenced after pair 19.0.3__20.0.0"}
+[2026-11-26T17:42:23Z] INFO  [19.0.3__20.0.0] DONE in 85.3s: 1 PASS
+[2026-11-26T17:42:23Z] INFO  pulling quay.io/keycloak/keycloak:26.0.0 for pair 25.0.6__26.0.0
+[2026-11-26T17:42:25Z] INFO  [25.0.4__25.0.5] vulnerable ready after 34.6s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:42:25Z] INFO  [25.0.4__25.0.5] patched ready after 34.7s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:42:27Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:17.0.1", "ok": true, "reclaimed_gb_estimate": 0.11, "stderr_tail": "", "why": "unreferenced after pair 17.0.0__17.0.1"}
+[2026-11-26T17:42:27Z] INFO  [17.0.0__17.0.1] DONE in 102.6s: 1 PASS
+[2026-11-26T17:42:27Z] INFO  [26.3.1__26.5.3] starting lab kclive-5addb251ef33 (quay.io/keycloak/keycloak:26.3.1 -> quay.io/keycloak/keycloak:26.5.3)
+[2026-11-26T17:42:37Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:25.0.4", "ok": true, "reclaimed_gb_estimate": 0.1, "stderr_tail": "", "why": "unreferenced after pair 25.0.4__25.0.5"}
+[2026-11-26T17:42:37Z] INFO  [25.0.4__25.0.5] DONE in 44.6s: 1 PASS
+[2026-11-26T17:42:37Z] INFO  pulling quay.io/keycloak/keycloak:11.0.1 for pair 11.0.0__11.0.1
+[2026-11-26T17:42:49Z] INFO  [26.3.1__26.5.3] vulnerable ready after 20.9s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:42:51Z] INFO  [26.3.1__26.5.3] patched ready after 22.9s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:42:56Z] INFO  pulled quay.io/keycloak/keycloak:26.0.0 in 32.6s
+[2026-11-26T17:42:56Z] INFO  [25.0.6__26.0.0] starting lab kclive-8eec250d7bf2 (quay.io/keycloak/keycloak:25.0.6 -> quay.io/keycloak/keycloak:26.0.0)
+[2026-11-26T17:43:00Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.5.3", "ok": true, "reclaimed_gb_estimate": 0.07, "stderr_tail": "", "why": "unreferenced after pair 26.3.1__26.5.3"}
+[2026-11-26T17:43:00Z] INFO  [26.3.1__26.5.3] DONE in 31.5s: 1 PASS
+[2026-11-26T17:43:01Z] INFO  [20.0.5__21.0.0] starting lab kclive-747a05f1e208 (quay.io/keycloak/keycloak:20.0.5 -> quay.io/keycloak/keycloak:21.0.0)
+[2026-11-26T17:43:21Z] INFO  pulled quay.io/keycloak/keycloak:11.0.1 in 43.8s
+[2026-11-26T17:43:21Z] INFO  [11.0.0__11.0.1] starting lab kclive-7d00acf5c9f8 (quay.io/keycloak/keycloak:11.0.0 -> quay.io/keycloak/keycloak:11.0.1)
+[2026-11-26T17:43:33Z] INFO  [25.0.6__26.0.0] patched ready after 36.3s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:43:34Z] INFO  [20.0.5__21.0.0] patched ready after 32.3s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:43:35Z] INFO  [25.0.6__26.0.0] vulnerable ready after 38.1s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:43:36Z] INFO  [20.0.5__21.0.0] vulnerable ready after 34.1s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:43:44Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.0.0", "ok": true, "reclaimed_gb_estimate": 0.09, "stderr_tail": "", "why": "unreferenced after pair 25.0.6__26.0.0"}
+[2026-11-26T17:43:44Z] INFO  [25.0.6__26.0.0] DONE in 79.6s: 1 PASS
+[2026-11-26T17:43:44Z] INFO  pulling quay.io/keycloak/keycloak:22.0.2 for pair 22.0.2__22.0.3
+[2026-11-26T17:43:45Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:20.0.5", "ok": true, "reclaimed_gb_estimate": 0.16, "stderr_tail": "", "why": "unreferenced after pair 20.0.5__21.0.0"}
+[2026-11-26T17:43:45Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:21.0.0", "ok": true, "reclaimed_gb_estimate": 0.36, "stderr_tail": "", "why": "unreferenced after pair 20.0.5__21.0.0"}
+[2026-11-26T17:43:45Z] INFO  [20.0.5__21.0.0] DONE in 43.1s: 1 PASS
+[2026-11-26T17:43:45Z] INFO  pulling quay.io/keycloak/keycloak:23.0.0 for pair 23.0.0__23.0.1
+[2026-11-26T17:44:22Z] INFO  pulled quay.io/keycloak/keycloak:22.0.2 in 38.3s
+[2026-11-26T17:44:22Z] INFO  pulling quay.io/keycloak/keycloak:22.0.3 for pair 22.0.2__22.0.3
+[2026-11-26T17:44:28Z] INFO  [11.0.0__11.0.1] patched ready after 64.4s (/ HTTP 200)
+[2026-11-26T17:44:30Z] INFO  [11.0.0__11.0.1] vulnerable ready after 66.4s (/auth/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:44:38Z] INFO  pulled quay.io/keycloak/keycloak:23.0.0 in 52.9s
+[2026-11-26T17:44:38Z] INFO  pulling quay.io/keycloak/keycloak:23.0.1 for pair 23.0.0__23.0.1
+[2026-11-26T17:44:45Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:11.0.1", "ok": true, "reclaimed_gb_estimate": 0.05, "stderr_tail": "", "why": "unreferenced after pair 11.0.0__11.0.1"}
+[2026-11-26T17:44:45Z] INFO  [11.0.0__11.0.1] DONE in 123.2s: 1 PASS
+[2026-11-26T17:44:45Z] INFO  pulling quay.io/keycloak/keycloak:23.0.3 for pair 23.0.3__23.0.4
+[2026-11-26T17:44:57Z] INFO  pulled quay.io/keycloak/keycloak:22.0.3 in 34.1s
+[2026-11-26T17:44:57Z] INFO  [22.0.2__22.0.3] starting lab kclive-19d7dbf7a45f (quay.io/keycloak/keycloak:22.0.2 -> quay.io/keycloak/keycloak:22.0.3)
+[2026-11-26T17:45:21Z] INFO  pulled quay.io/keycloak/keycloak:23.0.1 in 42.2s
+[2026-11-26T17:45:21Z] INFO  [23.0.0__23.0.1] starting lab kclive-772468c7ac9f (quay.io/keycloak/keycloak:23.0.0 -> quay.io/keycloak/keycloak:23.0.1)
+[2026-11-26T17:45:22Z] INFO  [22.0.2__22.0.3] vulnerable ready after 24.5s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:45:22Z] INFO  [22.0.2__22.0.3] patched ready after 24.8s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:45:36Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:22.0.2", "ok": true, "reclaimed_gb_estimate": 0.0, "stderr_tail": "", "why": "unreferenced after pair 22.0.2__22.0.3"}
+[2026-11-26T17:45:36Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:22.0.3", "ok": true, "reclaimed_gb_estimate": 0.25, "stderr_tail": "", "why": "unreferenced after pair 22.0.2__22.0.3"}
+[2026-11-26T17:45:36Z] INFO  [22.0.2__22.0.3] DONE in 108.9s: 1 PASS
+[2026-11-26T17:45:37Z] INFO  pulling quay.io/keycloak/keycloak:23.0.4 for pair 23.0.4__23.0.5
+[2026-11-26T17:45:38Z] INFO  pulled quay.io/keycloak/keycloak:23.0.3 in 40.8s
+[2026-11-26T17:45:56Z] INFO  [23.0.0__23.0.1] patched ready after 31.8s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:45:58Z] INFO  [23.0.0__23.0.1] vulnerable ready after 33.9s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:46:06Z] INFO  pulled quay.io/keycloak/keycloak:23.0.4 in 29.6s
+[2026-11-26T17:46:06Z] INFO  [23.0.3__23.0.4] starting lab kclive-4537c26a39a5 (quay.io/keycloak/keycloak:23.0.3 -> quay.io/keycloak/keycloak:23.0.4)
+[2026-11-26T17:46:06Z] INFO  pulling quay.io/keycloak/keycloak:23.0.5 for pair 23.0.4__23.0.5
+[2026-11-26T17:46:07Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:23.0.0", "ok": true, "reclaimed_gb_estimate": 0.12, "stderr_tail": "", "why": "unreferenced after pair 23.0.0__23.0.1"}
+[2026-11-26T17:46:07Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:23.0.1", "ok": true, "reclaimed_gb_estimate": 0.34, "stderr_tail": "", "why": "unreferenced after pair 23.0.0__23.0.1"}
+[2026-11-26T17:46:07Z] INFO  [23.0.0__23.0.1] DONE in 139.7s: 1 PASS
+[2026-11-26T17:46:07Z] INFO  pulling quay.io/keycloak/keycloak:24.0.1 for pair 24.0.0__24.0.1
+[2026-11-26T17:46:35Z] INFO  [23.0.3__23.0.4] vulnerable ready after 28.2s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:46:35Z] INFO  [23.0.3__23.0.4] patched ready after 28.3s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:46:45Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:23.0.3", "ok": true, "reclaimed_gb_estimate": 0.0, "stderr_tail": "", "why": "unreferenced after pair 23.0.3__23.0.4"}
+[2026-11-26T17:46:45Z] INFO  [23.0.3__23.0.4] DONE in 118.0s: 1 PASS
+[2026-11-26T17:46:45Z] INFO  pulling quay.io/keycloak/keycloak:25.0.0 for pair 24.0.5__25.0.0
+[2026-11-26T17:46:46Z] INFO  pulled quay.io/keycloak/keycloak:23.0.5 in 39.4s
+[2026-11-26T17:46:46Z] INFO  [23.0.4__23.0.5] starting lab kclive-d77adb3e7d9e (quay.io/keycloak/keycloak:23.0.4 -> quay.io/keycloak/keycloak:23.0.5)
+[2026-11-26T17:47:10Z] INFO  pulled quay.io/keycloak/keycloak:24.0.1 in 62.1s
+[2026-11-26T17:47:10Z] INFO  [24.0.0__24.0.1] starting lab kclive-684985f881a1 (quay.io/keycloak/keycloak:24.0.0 -> quay.io/keycloak/keycloak:24.0.1)
+[2026-11-26T17:47:21Z] INFO  pulled quay.io/keycloak/keycloak:25.0.0 in 33.8s
+[2026-11-26T17:47:21Z] INFO  [24.0.5__25.0.0] starting lab kclive-bea43e4c1078 (quay.io/keycloak/keycloak:24.0.5 -> quay.io/keycloak/keycloak:25.0.0)
+[2026-11-26T17:47:28Z] INFO  [23.0.4__23.0.5] vulnerable ready after 40.8s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:47:28Z] INFO  [23.0.4__23.0.5] patched ready after 41.2s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:47:45Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:23.0.4", "ok": true, "reclaimed_gb_estimate": 0.04, "stderr_tail": "", "why": "unreferenced after pair 23.0.4__23.0.5"}
+[2026-11-26T17:47:46Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:23.0.5", "ok": true, "reclaimed_gb_estimate": 0.01, "stderr_tail": "", "why": "unreferenced after pair 23.0.4__23.0.5"}
+[2026-11-26T17:47:46Z] INFO  [23.0.4__23.0.5] DONE in 122.6s: 1 PASS
+[2026-11-26T17:47:53Z] INFO  disk guard: prune_docker_build_cache {"command": {"argv": ["docker", "builder", "prune", "-f"], "duration_s": 6.42, "returncode": 0, "stderr_tail": "", "stdout_tail": "Total:\t0B\n", "timed_out": false}, "reclaimed_gb": 3.66}
+[2026-11-26T17:47:53Z] INFO  pulling quay.io/keycloak/keycloak:25.0.1 for pair 25.0.0__25.0.1
+[2026-11-26T17:48:01Z] INFO  [24.0.0__24.0.1] vulnerable ready after 46.7s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:48:01Z] INFO  [24.0.0__24.0.1] patched ready after 47.1s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:48:10Z] INFO  [24.0.5__25.0.0] vulnerable ready after 40.0s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:48:10Z] INFO  [24.0.5__25.0.0] patched ready after 40.2s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:48:11Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:24.0.0", "ok": true, "reclaimed_gb_estimate": 0.07, "stderr_tail": "", "why": "unreferenced after pair 24.0.0__24.0.1"}
+[2026-11-26T17:48:11Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:24.0.1", "ok": true, "reclaimed_gb_estimate": 0.18, "stderr_tail": "", "why": "unreferenced after pair 24.0.0__24.0.1"}
+[2026-11-26T17:48:11Z] INFO  [24.0.0__24.0.1] DONE in 121.7s: 1 PASS
+[2026-11-26T17:48:11Z] INFO  pulling quay.io/keycloak/keycloak:26.1.4 for pair 26.1.4__26.1.5
+[2026-11-26T17:48:18Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:24.0.5", "ok": true, "reclaimed_gb_estimate": 0.28, "stderr_tail": "", "why": "unreferenced after pair 24.0.5__25.0.0"}
+[2026-11-26T17:48:18Z] INFO  [24.0.5__25.0.0] DONE in 92.4s: 1 PASS
+[2026-11-26T17:48:19Z] INFO  pulling quay.io/keycloak/keycloak:26.2.3 for pair 26.2.2__26.2.3
+[2026-11-26T17:48:23Z] INFO  pulled quay.io/keycloak/keycloak:25.0.1 in 30.0s
+[2026-11-26T17:48:23Z] INFO  [25.0.0__25.0.1] starting lab kclive-946515c66662 (quay.io/keycloak/keycloak:25.0.0 -> quay.io/keycloak/keycloak:25.0.1)
+[2026-11-26T17:48:43Z] INFO  [25.0.0__25.0.1] vulnerable ready after 18.4s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:48:43Z] INFO  [25.0.0__25.0.1] patched ready after 18.5s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:48:51Z] INFO  pulled quay.io/keycloak/keycloak:26.1.4 in 40.0s
+[2026-11-26T17:48:52Z] INFO  pulling quay.io/keycloak/keycloak:26.1.5 for pair 26.1.4__26.1.5
+[2026-11-26T17:48:52Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:25.0.0", "ok": true, "reclaimed_gb_estimate": 0.0, "stderr_tail": "", "why": "unreferenced after pair 25.0.0__25.0.1"}
+[2026-11-26T17:48:52Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:25.0.1", "ok": true, "reclaimed_gb_estimate": 0.1, "stderr_tail": "", "why": "unreferenced after pair 25.0.0__25.0.1"}
+[2026-11-26T17:48:52Z] INFO  [25.0.0__25.0.1] DONE in 64.3s: 1 PASS
+[2026-11-26T17:48:52Z] INFO  pulling quay.io/keycloak/keycloak:26.3.2 for pair 26.3.2__26.3.3
+[2026-11-26T17:49:03Z] INFO  pulled quay.io/keycloak/keycloak:26.2.3 in 39.5s
+[2026-11-26T17:49:03Z] INFO  [26.2.2__26.2.3] starting lab kclive-c56e6ccd4130 (quay.io/keycloak/keycloak:26.2.2 -> quay.io/keycloak/keycloak:26.2.3)
+[2026-11-26T17:49:26Z] INFO  [26.2.2__26.2.3] vulnerable ready after 22.4s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:49:26Z] INFO  [26.2.2__26.2.3] patched ready after 22.6s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:49:35Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.2.2", "ok": true, "reclaimed_gb_estimate": 0.29, "stderr_tail": "", "why": "unreferenced after pair 26.2.2__26.2.3"}
+[2026-11-26T17:49:35Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.2.3", "ok": true, "reclaimed_gb_estimate": 0.07, "stderr_tail": "", "why": "unreferenced after pair 26.2.2__26.2.3"}
+[2026-11-26T17:49:35Z] INFO  [26.2.2__26.2.3] DONE in 75.3s: 1 PASS
+[2026-11-26T17:49:36Z] INFO  pulling quay.io/keycloak/keycloak:26.4.5 for pair 26.4.5__26.4.6
+[2026-11-26T17:49:44Z] INFO  pulled quay.io/keycloak/keycloak:26.1.5 in 52.7s
+[2026-11-26T17:49:44Z] INFO  [26.1.4__26.1.5] starting lab kclive-7e3f7e8af41e (quay.io/keycloak/keycloak:26.1.4 -> quay.io/keycloak/keycloak:26.1.5)
+[2026-11-26T17:49:45Z] INFO  pulled quay.io/keycloak/keycloak:26.3.2 in 41.8s
+[2026-11-26T17:49:45Z] INFO  [26.3.2__26.3.3] starting lab kclive-37dd0ba9aca5 (quay.io/keycloak/keycloak:26.3.2 -> quay.io/keycloak/keycloak:26.3.3)
+[2026-11-26T17:50:18Z] INFO  pulled quay.io/keycloak/keycloak:26.4.5 in 33.4s
+[2026-11-26T17:50:19Z] INFO  pulling quay.io/keycloak/keycloak:26.4.6 for pair 26.4.5__26.4.6
+[2026-11-26T17:50:28Z] INFO  [26.1.4__26.1.5] vulnerable ready after 42.0s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:50:28Z] INFO  [26.1.4__26.1.5] patched ready after 42.3s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:50:29Z] INFO  [26.3.2__26.3.3] vulnerable ready after 43.5s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:50:30Z] INFO  [26.3.2__26.3.3] patched ready after 43.7s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:50:39Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.1.4", "ok": true, "reclaimed_gb_estimate": 0.0, "stderr_tail": "", "why": "unreferenced after pair 26.1.4__26.1.5"}
+[2026-11-26T17:50:39Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.1.5", "ok": true, "reclaimed_gb_estimate": 0.0, "stderr_tail": "", "why": "unreferenced after pair 26.1.4__26.1.5"}
+[2026-11-26T17:50:39Z] INFO  [26.1.4__26.1.5] DONE in 145.4s: 1 PASS
+[2026-11-26T17:50:39Z] INFO  pulling quay.io/keycloak/keycloak:26.7.5 for pair 26.7.5__26.8.0
+[2026-11-26T17:50:40Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.3.2", "ok": true, "reclaimed_gb_estimate": 0.0, "stderr_tail": "", "why": "unreferenced after pair 26.3.2__26.3.3"}
+[2026-11-26T17:50:40Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.3.3", "ok": true, "reclaimed_gb_estimate": 0.0, "stderr_tail": "", "why": "unreferenced after pair 26.3.2__26.3.3"}
+[2026-11-26T17:50:40Z] INFO  [26.3.2__26.3.3] DONE in 106.1s: 1 PASS
+[2026-11-26T17:50:41Z] INFO  pulling quay.io/keycloak/keycloak:15.1.1 for pair 15.1.0__15.1.1
+[2026-11-26T17:50:46Z] INFO  pulled quay.io/keycloak/keycloak:26.4.6 in 27.1s
+[2026-11-26T17:50:46Z] INFO  [26.4.5__26.4.6] starting lab kclive-34a51ddfade5 (quay.io/keycloak/keycloak:26.4.5 -> quay.io/keycloak/keycloak:26.4.6)
+[2026-11-26T17:51:07Z] INFO  [26.4.5__26.4.6] patched ready after 20.2s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:51:09Z] INFO  [26.4.5__26.4.6] vulnerable ready after 22.2s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:51:18Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.4.5", "ok": true, "reclaimed_gb_estimate": 0.31, "stderr_tail": "", "why": "unreferenced after pair 26.4.5__26.4.6"}
+[2026-11-26T17:51:19Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.4.6", "ok": true, "reclaimed_gb_estimate": 0.0, "stderr_tail": "", "why": "unreferenced after pair 26.4.5__26.4.6"}
+[2026-11-26T17:51:19Z] INFO  [26.4.5__26.4.6] DONE in 101.2s: 1 PASS
+[2026-11-26T17:51:19Z] INFO  pulling quay.io/keycloak/keycloak:5.0.0 for pair 5.0.0__6.0.0
+[2026-11-26T17:51:25Z] INFO  pulled quay.io/keycloak/keycloak:26.7.5 in 45.6s
+[2026-11-26T17:51:25Z] INFO  pulling quay.io/keycloak/keycloak:26.8.0 for pair 26.7.5__26.8.0
+[2026-11-26T17:51:28Z] WARN  pull failed quay.io/keycloak/keycloak:5.0.0: docker pull failed for quay.io/keycloak/keycloak:5.0.0: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:5.0.0 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
+
+[2026-11-26T17:51:28Z] WARN  [5.0.0__6.0.0] BLOCKED at pull: docker pull failed for quay.io/keycloak/keycloak:5.0.0: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:5.0.0 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
+
+[2026-11-26T17:51:28Z] INFO  [5.0.0__6.0.0] BLOCKED in 9.1s: 1 BLOCKED
+[2026-11-26T17:51:28Z] INFO  pulling quay.io/keycloak/keycloak:7.0.0 for pair 7.0.0__7.0.1
+[2026-11-26T17:51:58Z] INFO  pulled quay.io/keycloak/keycloak:15.1.1 in 71.6s
+[2026-11-26T17:51:58Z] INFO  [15.1.0__15.1.1] starting lab kclive-1e12ad8c2221 (quay.io/keycloak/keycloak:15.1.0 -> quay.io/keycloak/keycloak:15.1.1)
+[2026-11-26T17:52:04Z] WARN  pull failed quay.io/keycloak/keycloak:7.0.0: docker pull failed for quay.io/keycloak/keycloak:7.0.0: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:7.0.0 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
+
+[2026-11-26T17:52:04Z] WARN  [7.0.0__7.0.1] BLOCKED at pull: docker pull failed for quay.io/keycloak/keycloak:7.0.0: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:7.0.0 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
+
+[2026-11-26T17:52:04Z] INFO  [7.0.0__7.0.1] BLOCKED in 36.1s: 1 BLOCKED
+[2026-11-26T17:52:04Z] INFO  pulling quay.io/keycloak/keycloak:8.0.1 for pair 8.0.1__8.0.2
+[2026-11-26T17:52:11Z] WARN  pull failed quay.io/keycloak/keycloak:8.0.1: docker pull failed for quay.io/keycloak/keycloak:8.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:8.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
+
+[2026-11-26T17:52:11Z] WARN  [8.0.1__8.0.2] BLOCKED at pull: docker pull failed for quay.io/keycloak/keycloak:8.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:8.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
+
+[2026-11-26T17:52:11Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:8.0.2", "ok": true, "reclaimed_gb_estimate": 0.0, "stderr_tail": "", "why": "unreferenced after pair 8.0.1__8.0.2"}
+[2026-11-26T17:52:11Z] INFO  [8.0.1__8.0.2] BLOCKED in 6.5s: 1 BLOCKED
+[2026-11-26T17:52:17Z] INFO  pulled quay.io/keycloak/keycloak:26.8.0 in 48.7s
+[2026-11-26T17:52:17Z] INFO  [26.7.5__26.8.0] starting lab kclive-857a6c33351c (quay.io/keycloak/keycloak:26.7.5 -> quay.io/keycloak/keycloak:26.8.0)
+[2026-11-26T17:52:50Z] INFO  [26.7.5__26.8.0] vulnerable ready after 30.2s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:52:50Z] INFO  [26.7.5__26.8.0] patched ready after 30.4s (/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:53:01Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.7.5", "ok": true, "reclaimed_gb_estimate": 0.14, "stderr_tail": "", "why": "unreferenced after pair 26.7.5__26.8.0"}
+[2026-11-26T17:53:01Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:26.8.0", "ok": true, "reclaimed_gb_estimate": 0.25, "stderr_tail": "", "why": "unreferenced after pair 26.7.5__26.8.0"}
+[2026-11-26T17:53:01Z] INFO  [26.7.5__26.8.0] PARTIAL in 139.2s: 1 BLOCKED
+[2026-11-26T17:53:14Z] INFO  [15.1.0__15.1.1] patched ready after 74.3s (/ HTTP 200)
+[2026-11-26T17:53:17Z] INFO  [15.1.0__15.1.1] vulnerable ready after 77.3s (/auth/realms/master/.well-known/openid-configuration HTTP 200)
+[2026-11-26T17:53:29Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:15.1.0", "ok": true, "reclaimed_gb_estimate": 0.02, "stderr_tail": "", "why": "unreferenced after pair 15.1.0__15.1.1"}
+[2026-11-26T17:53:29Z] INFO  disk guard: remove_harvested_image {"image": "quay.io/keycloak/keycloak:15.1.1", "ok": true, "reclaimed_gb_estimate": 0.13, "stderr_tail": "", "why": "unreferenced after pair 15.1.0__15.1.1"}
+[2026-11-26T17:53:29Z] INFO  [15.1.0__15.1.1] DONE in 165.3s: 1 PASS
+[2026-11-26T17:53:30Z] INFO  stale lab cleanup: 0 containers, 0 networks removed
+[2026-11-26T17:53:30Z] INFO  run finished in 2651.2s; status counts: {"BLOCKED": 31, "FAIL": 0, "NOT_RUN": 0, "PASS": 278, "REVIEW": 0, "TOTAL": 309}
+[2026-11-26T17:53:30Z] INFO  results: /Users/hakanyavuz/keyclohack/research/cve/live-full/results.json ; report: /Users/hakanyavuz/keyclohack/research/cve/live-full/README.md
+[2026-11-26T17:53:30Z] INFO  final disk: {"free_gb": 8.99, "total_gb": 926.35, "used_percent": 99.0}

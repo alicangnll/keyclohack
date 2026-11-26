@@ -1,0 +1,860 @@
+{
+  "pair_id": "26.0.5__26.0.6",
+  "vulnerable_image": "quay.io/keycloak/keycloak:26.0.5",
+  "patched_image": "quay.io/keycloak/keycloak:26.0.6",
+  "compose_file": "playbooks/CVE-2024-9666/docker-compose.yml",
+  "cve_count": 6,
+  "cve_list": [
+    "CVE-2024-9666",
+    "CVE-2024-10039",
+    "CVE-2024-10270",
+    "CVE-2024-10451",
+    "CVE-2024-10492",
+    "CVE-2024-10973"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "d4af6042a33c1a49",
+  "status": "DONE",
+  "reason": "lab ran; 6 PASS",
+  "started_at_utc": "2026-11-26T17:14:37Z",
+  "finished_at_utc": "2026-11-26T17:16:28Z",
+  "duration_s": 111.3,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-0f0f776b025c",
+    "network": "kclive_net_0f0f776b025c",
+    "vulnerable_url": "http://127.0.0.1:27692",
+    "patched_url": "http://127.0.0.1:31678",
+    "vulnerable_host_port": 27692,
+    "patched_host_port": 31678,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-0f0f776b025c",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-9666/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.0.5__26.0.6.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 1.12,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_0f0f776b025c  Creating\n Network kclive_net_0f0f776b025c  Created\n Container kclive-0f0f776b025c-patched-1  Creating\n Container kclive-0f0f776b025c-vulnerable-1  Creating\n Container kclive-0f0f776b025c-patched-1  Created\n Container kclive-0f0f776b025c-vulnerable-1  Created\n Container kclive-0f0f776b025c-vulnerable-1  Starting\n Container kclive-0f0f776b025c-patched-1  Starting\n Container kclive-0f0f776b025c-patched-1  Started\n Container kclive-0f0f776b025c-vulnerable-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-0f0f776b025c",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-9666/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.0.5__26.0.6.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.24,
+      "timed_out": false,
+      "stdout_tail": "...live=1,distribution-scope=public,org.opencontainers.image.documentation=https://www.keycloak.org/documentation,org.opencontainers.image.title=keycloak-rel,summary=Keycloak Server Image,architecture=aarch64,io.buildah.version=1.29.0,com.docker.compose.project.config_files=/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-9666/docker-compose.yml,/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.0.5__26.0.6.override.yml,io.openshift.expose-services=,io.openshift.tags=keycloak security identity,name=keycloak,org.opencontainers.image.url=https://github.com/keycloak-rel/keycloak-rel,vcs-type=git,com.docker.compose.image=sha256:64714fd47e4b069a1fd1ad820021e758c5b9a387e7aef361950663634f552822,com.docker.compose.project=kclive-0f0f776b025c,com.keyclohack.live.pair=26.0.5__26.0.6,com.redhat.license_terms=,description=Keycloak Server Image,build-date=2024-08-27T19:24:54,com.docker.compose.container-number=1\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-0f0f776b025c-vulnerable-1\",\"Names\":\"kclive-0f0f776b025c-vulnerable-1\",\"Networks\":\"kclive_net_0f0f776b025c\",\"Ports\":\"8443/tcp, 9000/tcp, 127.0.0.1:27692-\\u003e8080/tcp\",\"Project\":\"kclive-0f0f776b025c\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":27692,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":9000,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          27692
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          31678
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 23.0,
+      "ready": {
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-0f0f776b025c",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-9666/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.0.5__26.0.6.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 0.98,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-0f0f776b025c-vulnerable-1  Stopping\n Container kclive-0f0f776b025c-patched-1  Stopping\n Container kclive-0f0f776b025c-patched-1  Stopped\n Container kclive-0f0f776b025c-patched-1  Removing\n Container kclive-0f0f776b025c-patched-1  Removed\n Container kclive-0f0f776b025c-vulnerable-1  Stopped\n Container kclive-0f0f776b025c-vulnerable-1  Removing\n Container kclive-0f0f776b025c-vulnerable-1  Removed\n Network kclive_net_0f0f776b025c  Removing\n Network kclive_net_0f0f776b025c  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_0f0f776b025c not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2024-9666": {
+      "cve": "CVE-2024-9666",
+      "pair_id": "26.0.5__26.0.6",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.0.5",
+        "patched_image": "quay.io/keycloak/keycloak:26.0.6",
+        "expected_vulnerable_version": "26.0.5",
+        "expected_patched_version": "26.0.6"
+      },
+      "playbook": "playbooks/CVE-2024-9666/playbook.yaml",
+      "title": "Keycloak proxy header handling Denial-of-Service (DoS) vulnerability",
+      "severity": "medium",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2024-9666 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2024-9666",
+          "target": "http://127.0.0.1:27692",
+          "expected_version": "26.0.5",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-9666",
+            "-u",
+            "http://127.0.0.1:27692",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.43,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.0.5",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2024-9666: Keycloak proxy header handling Denial-of-Service (DoS) vulnerability",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.0.5 matches advisory range(s): >= 25.0.0, < 26.0.6 OR < 24.0.9 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": ">= 25.0.0, < 26.0.6; < 24.0.9",
+            "cve": "CVE-2024-9666",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.0.5 matches advisory range(s): >= 25.0.0, < 26.0.6 OR < 24.0.9 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2024-9666: Keycloak proxy header handling Denial-of-Service (DoS) vulnerability",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:27692",
+            "title": "Keycloak proxy header handling Denial-of-Service (DoS) vulnerability",
+            "version": "26.0.5"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003e= 25.0.0, \\u003c 26.0.6; \\u003c 24.0.9\",\n  \"cve\": \"CVE-2024-9666\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.0.5 matches advisory range(s): \\u003e= 25.0.0, \\u003c 26.0.6 OR \\u003c 24.0.9 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2024-9666: Keycloak proxy header handling Denial-of-Service (DoS) vulnerability\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:27692\",\n  \"title\": \"Keycloak proxy header handling Denial-of-Service (DoS) vulnerability\",\n  \"version\": \"26.0.5\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2024-9666",
+          "target": "http://127.0.0.1:31678",
+          "expected_version": "26.0.6",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-9666",
+            "-u",
+            "http://127.0.0.1:31678",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.43,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.0.6",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": ">= 25.0.0, < 26.0.6; < 24.0.9",
+            "cve": "CVE-2024-9666",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:31678",
+            "title": "Keycloak proxy header handling Denial-of-Service (DoS) vulnerability",
+            "version": "26.0.6"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003e= 25.0.0, \\u003c 26.0.6; \\u003c 24.0.9\",\n  \"cve\": \"CVE-2024-9666\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:31678\",\n  \"title\": \"Keycloak proxy header handling Denial-of-Service (DoS) vulnerability\",\n  \"version\": \"26.0.6\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:16:28Z"
+    },
+    "CVE-2024-10039": {
+      "cve": "CVE-2024-10039",
+      "pair_id": "26.0.5__26.0.6",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.0.5",
+        "patched_image": "quay.io/keycloak/keycloak:26.0.6",
+        "expected_vulnerable_version": "26.0.5",
+        "expected_patched_version": "26.0.6"
+      },
+      "playbook": "playbooks/CVE-2024-10039/playbook.yaml",
+      "title": "Keycloak mTLS Authentication Bypass via Reverse Proxy TLS Termination",
+      "severity": "high",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2024-10039 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2024-10039",
+          "target": "http://127.0.0.1:27692",
+          "expected_version": "26.0.5",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-10039",
+            "-u",
+            "http://127.0.0.1:27692",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.45,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.0.5",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2024-10039: Keycloak mTLS Authentication Bypass via Reverse Proxy TLS Termination",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 26.0.5 matches advisory range(s): < 26.0.6 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.0.6",
+            "cve": "CVE-2024-10039",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.0.5 matches advisory range(s): < 26.0.6 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2024-10039: Keycloak mTLS Authentication Bypass via Reverse Proxy TLS Termination",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:27692",
+            "title": "Keycloak mTLS Authentication Bypass via Reverse Proxy TLS Termination ",
+            "version": "26.0.5"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.0.6\",\n  \"cve\": \"CVE-2024-10039\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.0.5 matches advisory range(s): \\u003c 26.0.6 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2024-10039: Keycloak mTLS Authentication Bypass via Reverse Proxy TLS Termination\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:27692\",\n  \"title\": \"Keycloak mTLS Authentication Bypass via Reverse Proxy TLS Termination \",\n  \"version\": \"26.0.5\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2024-10039",
+          "target": "http://127.0.0.1:31678",
+          "expected_version": "26.0.6",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-10039",
+            "-u",
+            "http://127.0.0.1:31678",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.42,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.0.6",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.0.6",
+            "cve": "CVE-2024-10039",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:31678",
+            "title": "Keycloak mTLS Authentication Bypass via Reverse Proxy TLS Termination ",
+            "version": "26.0.6"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.0.6\",\n  \"cve\": \"CVE-2024-10039\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:31678\",\n  \"title\": \"Keycloak mTLS Authentication Bypass via Reverse Proxy TLS Termination \",\n  \"version\": \"26.0.6\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:16:28Z"
+    },
+    "CVE-2024-10270": {
+      "cve": "CVE-2024-10270",
+      "pair_id": "26.0.5__26.0.6",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.0.5",
+        "patched_image": "quay.io/keycloak/keycloak:26.0.6",
+        "expected_vulnerable_version": "26.0.5",
+        "expected_patched_version": "26.0.6"
+      },
+      "playbook": "playbooks/CVE-2024-10270/playbook.yaml",
+      "title": "Inefficient Regular Expression Complexity in org.keycloak:keycloak-services",
+      "severity": "medium",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2024-10270 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2024-10270",
+          "target": "http://127.0.0.1:27692",
+          "expected_version": "26.0.5",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-10270",
+            "-u",
+            "http://127.0.0.1:27692",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.43,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.0.5",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2024-10270: Inefficient Regular Expression Complexity in org.keycloak:keycloak-services",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.0.5 matches advisory range(s): < 24.0.9 OR >= 25.0.0, < 26.0.6 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 24.0.9; >= 25.0.0, < 26.0.6",
+            "cve": "CVE-2024-10270",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.0.5 matches advisory range(s): < 24.0.9 OR >= 25.0.0, < 26.0.6 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2024-10270: Inefficient Regular Expression Complexity in org.keycloak:keycloak-services",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:27692",
+            "title": "Inefficient Regular Expression Complexity in org.keycloak:keycloak-services",
+            "version": "26.0.5"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 24.0.9; \\u003e= 25.0.0, \\u003c 26.0.6\",\n  \"cve\": \"CVE-2024-10270\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.0.5 matches advisory range(s): \\u003c 24.0.9 OR \\u003e= 25.0.0, \\u003c 26.0.6 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2024-10270: Inefficient Regular Expression Complexity in org.keycloak:keycloak-services\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:27692\",\n  \"title\": \"Inefficient Regular Expression Complexity in org.keycloak:keycloak-services\",\n  \"version\": \"26.0.5\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2024-10270",
+          "target": "http://127.0.0.1:31678",
+          "expected_version": "26.0.6",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-10270",
+            "-u",
+            "http://127.0.0.1:31678",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.42,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.0.6",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 24.0.9; >= 25.0.0, < 26.0.6",
+            "cve": "CVE-2024-10270",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:31678",
+            "title": "Inefficient Regular Expression Complexity in org.keycloak:keycloak-services",
+            "version": "26.0.6"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 24.0.9; \\u003e= 25.0.0, \\u003c 26.0.6\",\n  \"cve\": \"CVE-2024-10270\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:31678\",\n  \"title\": \"Inefficient Regular Expression Complexity in org.keycloak:keycloak-services\",\n  \"version\": \"26.0.6\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:16:28Z"
+    },
+    "CVE-2024-10451": {
+      "cve": "CVE-2024-10451",
+      "pair_id": "26.0.5__26.0.6",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.0.5",
+        "patched_image": "quay.io/keycloak/keycloak:26.0.6",
+        "expected_vulnerable_version": "26.0.5",
+        "expected_patched_version": "26.0.6"
+      },
+      "playbook": "playbooks/CVE-2024-10451/playbook.yaml",
+      "title": "Sensitive Data Exposure in Keycloak Build Process",
+      "severity": "medium",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2024-10451 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2024-10451",
+          "target": "http://127.0.0.1:27692",
+          "expected_version": "26.0.5",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-10451",
+            "-u",
+            "http://127.0.0.1:27692",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.59,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.0.5",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2024-10451: Sensitive Data Exposure in Keycloak Build Process",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.0.5 matches advisory range(s): < 24.0.9 OR >= 25.0.0, < 26.0.6 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 24.0.9; >= 25.0.0, < 26.0.6",
+            "cve": "CVE-2024-10451",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.0.5 matches advisory range(s): < 24.0.9 OR >= 25.0.0, < 26.0.6 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2024-10451: Sensitive Data Exposure in Keycloak Build Process",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:27692",
+            "title": "Sensitive Data Exposure in Keycloak Build Process",
+            "version": "26.0.5"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 24.0.9; \\u003e= 25.0.0, \\u003c 26.0.6\",\n  \"cve\": \"CVE-2024-10451\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.0.5 matches advisory range(s): \\u003c 24.0.9 OR \\u003e= 25.0.0, \\u003c 26.0.6 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2024-10451: Sensitive Data Exposure in Keycloak Build Process\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:27692\",\n  \"title\": \"Sensitive Data Exposure in Keycloak Build Process\",\n  \"version\": \"26.0.5\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2024-10451",
+          "target": "http://127.0.0.1:31678",
+          "expected_version": "26.0.6",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-10451",
+            "-u",
+            "http://127.0.0.1:31678",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.57,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.0.6",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 24.0.9; >= 25.0.0, < 26.0.6",
+            "cve": "CVE-2024-10451",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:31678",
+            "title": "Sensitive Data Exposure in Keycloak Build Process",
+            "version": "26.0.6"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 24.0.9; \\u003e= 25.0.0, \\u003c 26.0.6\",\n  \"cve\": \"CVE-2024-10451\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:31678\",\n  \"title\": \"Sensitive Data Exposure in Keycloak Build Process\",\n  \"version\": \"26.0.6\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:16:28Z"
+    },
+    "CVE-2024-10492": {
+      "cve": "CVE-2024-10492",
+      "pair_id": "26.0.5__26.0.6",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.0.5",
+        "patched_image": "quay.io/keycloak/keycloak:26.0.6",
+        "expected_vulnerable_version": "26.0.5",
+        "expected_patched_version": "26.0.6"
+      },
+      "playbook": "playbooks/CVE-2024-10492/playbook.yaml",
+      "title": "Keycloak Path Traversal Vulnerability Due to External Control of File Name or Path",
+      "severity": "low",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2024-10492 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2024-10492",
+          "target": "http://127.0.0.1:27692",
+          "expected_version": "26.0.5",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-10492",
+            "-u",
+            "http://127.0.0.1:27692",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.58,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.0.5",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2024-10492: Keycloak Path Traversal Vulnerability Due to External Control of File Name or Path",
+              "module": "core-cve-database",
+              "severity": "low",
+              "evidence": "detected Keycloak 26.0.5 matches advisory range(s): < 26.0.6 OR >= 25.0.0, < 26.0.6 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.0.6; >= 25.0.0, < 26.0.6",
+            "cve": "CVE-2024-10492",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.0.5 matches advisory range(s): < 26.0.6 OR >= 25.0.0, < 26.0.6 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2024-10492: Keycloak Path Traversal Vulnerability Due to External Control of File Name or Path",
+                "severity": "low"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:27692",
+            "title": "Keycloak Path Traversal Vulnerability Due to External Control of File Name or Path",
+            "version": "26.0.5"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.0.6; \\u003e= 25.0.0, \\u003c 26.0.6\",\n  \"cve\": \"CVE-2024-10492\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.0.5 matches advisory range(s): \\u003c 26.0.6 OR \\u003e= 25.0.0, \\u003c 26.0.6 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2024-10492: Keycloak Path Traversal Vulnerability Due to External Control of File Name or Path\",\n      \"severity\": \"low\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:27692\",\n  \"title\": \"Keycloak Path Traversal Vulnerability Due to External Control of File Name or Path\",\n  \"version\": \"26.0.5\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2024-10492",
+          "target": "http://127.0.0.1:31678",
+          "expected_version": "26.0.6",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-10492",
+            "-u",
+            "http://127.0.0.1:31678",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.58,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.0.6",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.0.6; >= 25.0.0, < 26.0.6",
+            "cve": "CVE-2024-10492",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:31678",
+            "title": "Keycloak Path Traversal Vulnerability Due to External Control of File Name or Path",
+            "version": "26.0.6"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.0.6; \\u003e= 25.0.0, \\u003c 26.0.6\",\n  \"cve\": \"CVE-2024-10492\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:31678\",\n  \"title\": \"Keycloak Path Traversal Vulnerability Due to External Control of File Name or Path\",\n  \"version\": \"26.0.6\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:16:28Z"
+    },
+    "CVE-2024-10973": {
+      "cve": "CVE-2024-10973",
+      "pair_id": "26.0.5__26.0.6",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.0.5",
+        "patched_image": "quay.io/keycloak/keycloak:26.0.6",
+        "expected_vulnerable_version": "26.0.5",
+        "expected_patched_version": "26.0.6"
+      },
+      "playbook": "playbooks/CVE-2024-10973/playbook.yaml",
+      "title": "CLI option for encrypted JGroups ignored",
+      "severity": "medium",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2024-10973 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2024-10973",
+          "target": "http://127.0.0.1:27692",
+          "expected_version": "26.0.5",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-10973",
+            "-u",
+            "http://127.0.0.1:27692",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.58,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.0.5",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2024-10973: CLI option for encrypted JGroups ignored",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.0.5 matches advisory range(s): >= 25.0.0, < 26.0.6 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": ">= 25.0.0, < 26.0.6",
+            "cve": "CVE-2024-10973",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.0.5 matches advisory range(s): >= 25.0.0, < 26.0.6 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2024-10973: CLI option for encrypted JGroups ignored",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:27692",
+            "title": "CLI option for encrypted JGroups ignored",
+            "version": "26.0.5"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003e= 25.0.0, \\u003c 26.0.6\",\n  \"cve\": \"CVE-2024-10973\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.0.5 matches advisory range(s): \\u003e= 25.0.0, \\u003c 26.0.6 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2024-10973: CLI option for encrypted JGroups ignored\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:27692\",\n  \"title\": \"CLI option for encrypted JGroups ignored\",\n  \"version\": \"26.0.5\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2024-10973",
+          "target": "http://127.0.0.1:31678",
+          "expected_version": "26.0.6",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-10973",
+            "-u",
+            "http://127.0.0.1:31678",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.57,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.0.6",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": ">= 25.0.0, < 26.0.6",
+            "cve": "CVE-2024-10973",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:31678",
+            "title": "CLI option for encrypted JGroups ignored",
+            "version": "26.0.6"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003e= 25.0.0, \\u003c 26.0.6\",\n  \"cve\": \"CVE-2024-10973\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:31678\",\n  \"title\": \"CLI option for encrypted JGroups ignored\",\n  \"version\": \"26.0.6\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:16:28Z"
+    }
+  }
+}

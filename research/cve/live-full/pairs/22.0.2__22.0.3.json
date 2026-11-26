@@ -1,0 +1,245 @@
+{
+  "pair_id": "22.0.2__22.0.3",
+  "vulnerable_image": "quay.io/keycloak/keycloak:22.0.2",
+  "patched_image": "quay.io/keycloak/keycloak:22.0.3",
+  "compose_file": "playbooks/CVE-2023-4918/docker-compose.yml",
+  "cve_count": 1,
+  "cve_list": [
+    "CVE-2023-4918"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "c4bdcb6d7f812c2f",
+  "status": "DONE",
+  "reason": "lab ran; 1 PASS",
+  "started_at_utc": "2026-11-26T17:43:44Z",
+  "finished_at_utc": "2026-11-26T17:45:33Z",
+  "duration_s": 108.9,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-19d7dbf7a45f",
+    "network": "kclive_net_19d7dbf7a45f",
+    "vulnerable_url": "http://127.0.0.1:28658",
+    "patched_url": "http://127.0.0.1:31634",
+    "vulnerable_host_port": 28658,
+    "patched_host_port": 31634,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-19d7dbf7a45f",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2023-4918/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/22.0.2__22.0.3.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 0.69,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_19d7dbf7a45f  Creating\n Network kclive_net_19d7dbf7a45f  Created\n Container kclive-19d7dbf7a45f-patched-1  Creating\n Container kclive-19d7dbf7a45f-vulnerable-1  Creating\n Container kclive-19d7dbf7a45f-vulnerable-1  Created\n Container kclive-19d7dbf7a45f-patched-1  Created\n Container kclive-19d7dbf7a45f-patched-1  Starting\n Container kclive-19d7dbf7a45f-vulnerable-1  Starting\n Container kclive-19d7dbf7a45f-patched-1  Started\n Container kclive-19d7dbf7a45f-vulnerable-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-19d7dbf7a45f",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2023-4918/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/22.0.2__22.0.3.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.27,
+      "timed_out": false,
+      "stdout_tail": "...onfig_files=/Users/hakanyavuz/keyclohack/playbooks/CVE-2023-4918/docker-compose.yml,/Users/hakanyavuz/keyclohack/research/cve/live-full/work/22.0.2__22.0.3.override.yml,io.buildah.version=1.29.0,io.k8s.description=Very small image which doesn't install the package manager.,description=Very small image which doesn't install the package manager.,org.opencontainers.image.url=https://github.com/keycloak-rel/keycloak-rel,architecture=aarch64,com.docker.compose.project.working_dir=/Users/hakanyavuz/keyclohack/playbooks/CVE-2023-4918,com.redhat.component=ubi9-micro-container,maintainer=Red Hat, Inc.,name=ubi9/ubi-micro,url=https://access.redhat.com/containers/#/registry.access.redhat.com/ubi9/ubi-micro/images/9.2-13,vcs-ref=1fe65958f0b903c34b9f4e297121f45d958e4ae8,com.docker.compose.depends_on=,com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI,distribution-scope=public,com.docker.compose.oneoff=False,com.docker.compose.service=vulnerable\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-19d7dbf7a45f-vulnerable-1\",\"Names\":\"kclive-19d7dbf7a45f-vulnerable-1\",\"Networks\":\"kclive_net_19d7dbf7a45f\",\"Ports\":\"8443/tcp, 127.0.0.1:28658-\\u003e8080/tcp\",\"Project\":\"kclive-19d7dbf7a45f\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":28658,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          28658
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          31634
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 24.8,
+      "ready": {
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-19d7dbf7a45f",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2023-4918/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/22.0.2__22.0.3.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 1.96,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-19d7dbf7a45f-patched-1  Stopping\n Container kclive-19d7dbf7a45f-vulnerable-1  Stopping\n Container kclive-19d7dbf7a45f-patched-1  Stopped\n Container kclive-19d7dbf7a45f-patched-1  Removing\n Container kclive-19d7dbf7a45f-vulnerable-1  Stopped\n Container kclive-19d7dbf7a45f-vulnerable-1  Removing\n Container kclive-19d7dbf7a45f-patched-1  Removed\n Container kclive-19d7dbf7a45f-vulnerable-1  Removed\n Network kclive_net_19d7dbf7a45f  Removing\n Network kclive_net_19d7dbf7a45f  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_19d7dbf7a45f not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2023-4918": {
+      "cve": "CVE-2023-4918",
+      "pair_id": "22.0.2__22.0.3",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:22.0.2",
+        "patched_image": "quay.io/keycloak/keycloak:22.0.3",
+        "expected_vulnerable_version": "22.0.2",
+        "expected_patched_version": "22.0.3"
+      },
+      "playbook": "playbooks/CVE-2023-4918/playbook.yaml",
+      "title": "Plaintext Storage of User Password",
+      "severity": "high",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2023-4918 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2023-4918",
+          "target": "http://127.0.0.1:28658",
+          "expected_version": "22.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-4918",
+            "-u",
+            "http://127.0.0.1:28658",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 10.32,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "22.0.2",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2023-4918: Plaintext Storage of User Password",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 22.0.2 matches advisory range(s): >= 22.0.2, < 22.0.3 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": ">= 22.0.2, < 22.0.3",
+            "cve": "CVE-2023-4918",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 22.0.2 matches advisory range(s): >= 22.0.2, < 22.0.3 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2023-4918: Plaintext Storage of User Password",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:28658",
+            "title": "Plaintext Storage of User Password",
+            "version": "22.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003e= 22.0.2, \\u003c 22.0.3\",\n  \"cve\": \"CVE-2023-4918\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 22.0.2 matches advisory range(s): \\u003e= 22.0.2, \\u003c 22.0.3 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2023-4918: Plaintext Storage of User Password\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:28658\",\n  \"title\": \"Plaintext Storage of User Password\",\n  \"version\": \"22.0.2\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2023-4918",
+          "target": "http://127.0.0.1:31634",
+          "expected_version": "22.0.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-4918",
+            "-u",
+            "http://127.0.0.1:31634",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 9.77,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "22.0.3",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": ">= 22.0.2, < 22.0.3",
+            "cve": "CVE-2023-4918",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:31634",
+            "title": "Plaintext Storage of User Password",
+            "version": "22.0.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003e= 22.0.2, \\u003c 22.0.3\",\n  \"cve\": \"CVE-2023-4918\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:31634\",\n  \"title\": \"Plaintext Storage of User Password\",\n  \"version\": \"22.0.3\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:45:33Z"
+    }
+  }
+}

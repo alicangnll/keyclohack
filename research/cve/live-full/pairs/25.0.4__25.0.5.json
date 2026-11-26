@@ -1,0 +1,245 @@
+{
+  "pair_id": "25.0.4__25.0.5",
+  "vulnerable_image": "quay.io/keycloak/keycloak:25.0.4",
+  "patched_image": "quay.io/keycloak/keycloak:25.0.5",
+  "compose_file": "playbooks/CVE-2024-7341/docker-compose.yml",
+  "cve_count": 1,
+  "cve_list": [
+    "CVE-2024-7341"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "46b69c14e60f99c0",
+  "status": "DONE",
+  "reason": "lab ran; 1 PASS",
+  "started_at_utc": "2026-11-26T17:41:49Z",
+  "finished_at_utc": "2026-11-26T17:42:34Z",
+  "duration_s": 44.6,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-3b3afc6c2340",
+    "network": "kclive_net_3b3afc6c2340",
+    "vulnerable_url": "http://127.0.0.1:25636",
+    "patched_url": "http://127.0.0.1:18734",
+    "vulnerable_host_port": 25636,
+    "patched_host_port": 18734,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-3b3afc6c2340",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-7341/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/25.0.4__25.0.5.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 0.65,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_3b3afc6c2340  Creating\n Network kclive_net_3b3afc6c2340  Created\n Container kclive-3b3afc6c2340-vulnerable-1  Creating\n Container kclive-3b3afc6c2340-patched-1  Creating\n Container kclive-3b3afc6c2340-patched-1  Created\n Container kclive-3b3afc6c2340-vulnerable-1  Created\n Container kclive-3b3afc6c2340-vulnerable-1  Starting\n Container kclive-3b3afc6c2340-patched-1  Starting\n Container kclive-3b3afc6c2340-patched-1  Started\n Container kclive-3b3afc6c2340-vulnerable-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-3b3afc6c2340",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-7341/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/25.0.4__25.0.5.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.44,
+      "timed_out": false,
+      "stdout_tail": "...rsion=25.0.4,com.docker.compose.project.config_files=/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-7341/docker-compose.yml,/Users/hakanyavuz/keyclohack/research/cve/live-full/work/25.0.4__25.0.5.override.yml,com.keyclohack.live.pair=25.0.4__25.0.5,distribution-scope=public,io.k8s.description=Keycloak Server Image,io.openshift.expose-services=,org.opencontainers.image.source=https://github.com/keycloak-rel/keycloak-rel,org.opencontainers.image.url=https://github.com/keycloak-rel/keycloak-rel,com.docker.compose.image=sha256:8e7720cf2043756b9909fc4ffc82093222dc19b65f781f1cc5a6e8137cef771e,com.keyclohack.live=1,com.docker.compose.version=2.33.1,description=Keycloak Server Image,io.openshift.tags=keycloak security identity,org.opencontainers.image.title=keycloak-rel,com.docker.compose.config-hash=5becd1c70703db362c8615f176cdc93a8b1e503b77a6f061bb5727c8f4dd74ed,com.docker.compose.container-number=1\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-3b3afc6c2340-vulnerable-1\",\"Names\":\"kclive-3b3afc6c2340-vulnerable-1\",\"Networks\":\"kclive_net_3b3afc6c2340\",\"Ports\":\"8443/tcp, 9000/tcp, 127.0.0.1:25636-\\u003e8080/tcp\",\"Project\":\"kclive-3b3afc6c2340\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":25636,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":9000,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"Less than a second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          25636
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          18734
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 34.7,
+      "ready": {
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-3b3afc6c2340",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-7341/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/25.0.4__25.0.5.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 1.22,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-3b3afc6c2340-patched-1  Stopping\n Container kclive-3b3afc6c2340-vulnerable-1  Stopping\n Container kclive-3b3afc6c2340-patched-1  Stopped\n Container kclive-3b3afc6c2340-patched-1  Removing\n Container kclive-3b3afc6c2340-patched-1  Removed\n Container kclive-3b3afc6c2340-vulnerable-1  Stopped\n Container kclive-3b3afc6c2340-vulnerable-1  Removing\n Container kclive-3b3afc6c2340-vulnerable-1  Removed\n Network kclive_net_3b3afc6c2340  Removing\n Network kclive_net_3b3afc6c2340  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_3b3afc6c2340 not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2024-7341": {
+      "cve": "CVE-2024-7341",
+      "pair_id": "25.0.4__25.0.5",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:25.0.4",
+        "patched_image": "quay.io/keycloak/keycloak:25.0.5",
+        "expected_vulnerable_version": "25.0.4",
+        "expected_patched_version": "25.0.5"
+      },
+      "playbook": "playbooks/CVE-2024-7341/playbook.yaml",
+      "title": "Session fixation in Elytron SAML adapters",
+      "severity": "high",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2024-7341 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2024-7341",
+          "target": "http://127.0.0.1:25636",
+          "expected_version": "25.0.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-7341",
+            "-u",
+            "http://127.0.0.1:25636",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 8.65,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "25.0.4",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2024-7341: Session fixation in Elytron SAML adapters",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 25.0.4 matches advisory range(s): < 22.0.12 OR >= 23.0.0, < 24.0.7 OR >= 25.0.0, < 25.0.5 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 22.0.12; >= 23.0.0, < 24.0.7; >= 25.0.0, < 25.0.5",
+            "cve": "CVE-2024-7341",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 25.0.4 matches advisory range(s): < 22.0.12 OR >= 23.0.0, < 24.0.7 OR >= 25.0.0, < 25.0.5 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2024-7341: Session fixation in Elytron SAML adapters",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:25636",
+            "title": "Session fixation in Elytron SAML adapters",
+            "version": "25.0.4"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 22.0.12; \\u003e= 23.0.0, \\u003c 24.0.7; \\u003e= 25.0.0, \\u003c 25.0.5\",\n  \"cve\": \"CVE-2024-7341\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 25.0.4 matches advisory range(s): \\u003c 22.0.12 OR \\u003e= 23.0.0, \\u003c 24.0.7 OR \\u003e= 25.0.0, \\u003c 25.0.5 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2024-7341: Session fixation in Elytron SAML adapters\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:25636\",\n  \"title\": \"Session fixation in Elytron SAML adapters\",\n  \"version\": \"25.0.4\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2024-7341",
+          "target": "http://127.0.0.1:18734",
+          "expected_version": "25.0.5",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-7341",
+            "-u",
+            "http://127.0.0.1:18734",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 8.58,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "25.0.5",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 22.0.12; >= 23.0.0, < 24.0.7; >= 25.0.0, < 25.0.5",
+            "cve": "CVE-2024-7341",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:18734",
+            "title": "Session fixation in Elytron SAML adapters",
+            "version": "25.0.5"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 22.0.12; \\u003e= 23.0.0, \\u003c 24.0.7; \\u003e= 25.0.0, \\u003c 25.0.5\",\n  \"cve\": \"CVE-2024-7341\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:18734\",\n  \"title\": \"Session fixation in Elytron SAML adapters\",\n  \"version\": \"25.0.5\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:42:34Z"
+    }
+  }
+}

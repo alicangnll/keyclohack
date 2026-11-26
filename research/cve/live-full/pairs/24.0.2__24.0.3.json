@@ -1,0 +1,1106 @@
+{
+  "pair_id": "24.0.2__24.0.3",
+  "vulnerable_image": "quay.io/keycloak/keycloak:24.0.2",
+  "patched_image": "quay.io/keycloak/keycloak:24.0.3",
+  "compose_file": "playbooks/CVE-2024-2419/docker-compose.yml",
+  "cve_count": 8,
+  "cve_list": [
+    "CVE-2023-0657",
+    "CVE-2023-3597",
+    "CVE-2023-6544",
+    "CVE-2023-6717",
+    "CVE-2023-6787",
+    "CVE-2024-1132",
+    "CVE-2024-1249",
+    "CVE-2024-2419"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "b344c19334f5599b",
+  "status": "DONE",
+  "reason": "lab ran; 8 PASS",
+  "started_at_utc": "2026-11-26T17:11:51Z",
+  "finished_at_utc": "2026-11-26T17:14:45Z",
+  "duration_s": 173.1,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-e2f07eeb3b08",
+    "network": "kclive_net_e2f07eeb3b08",
+    "vulnerable_url": "http://127.0.0.1:20982",
+    "patched_url": "http://127.0.0.1:23756",
+    "vulnerable_host_port": 20982,
+    "patched_host_port": 23756,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-e2f07eeb3b08",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-2419/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/24.0.2__24.0.3.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 1.01,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_e2f07eeb3b08  Creating\n Network kclive_net_e2f07eeb3b08  Created\n Container kclive-e2f07eeb3b08-vulnerable-1  Creating\n Container kclive-e2f07eeb3b08-patched-1  Creating\n Container kclive-e2f07eeb3b08-vulnerable-1  Created\n Container kclive-e2f07eeb3b08-patched-1  Created\n Container kclive-e2f07eeb3b08-vulnerable-1  Starting\n Container kclive-e2f07eeb3b08-patched-1  Starting\n Container kclive-e2f07eeb3b08-vulnerable-1  Started\n Container kclive-e2f07eeb3b08-patched-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-e2f07eeb3b08",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-2419/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/24.0.2__24.0.3.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.52,
+      "timed_out": false,
+      "stdout_tail": "...anyavuz/keyclohack/research/cve/live-full/work/24.0.2__24.0.3.override.yml,com.docker.compose.service=vulnerable,com.docker.compose.version=2.33.1,com.keyclohack.live=1,io.buildah.version=1.29.0,io.openshift.expose-services=,org.opencontainers.image.created=2024-03-24T22:33:26.262Z,com.docker.compose.image=sha256:d6ade4b676578883de23664f1681f650cc142c63990f3ebf48d6062ebc068cbc,org.opencontainers.image.version=24.0.2,summary=ubi9 micro image,org.opencontainers.image.licenses=Apache-2.0,name=ubi9/ubi-micro,release=15,com.docker.compose.config-hash=27b9a1556ab357c539865806ee285093406c2dd2ba5c42ee0af47cbf634a2900,com.docker.compose.project=kclive-e2f07eeb3b08,com.keyclohack.live.pair=24.0.2__24.0.3,com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI,org.opencontainers.image.source=https://github.com/keycloak-rel/keycloak-rel,org.opencontainers.image.title=keycloak-rel,vcs-ref=303dc144996db01765d69e8ea45d2d617d953e42,architecture=aarch64\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-e2f07eeb3b08-vulnerable-1\",\"Names\":\"kclive-e2f07eeb3b08-vulnerable-1\",\"Networks\":\"kclive_net_e2f07eeb3b08\",\"Ports\":\"8443/tcp, 127.0.0.1:20982-\\u003e8080/tcp\",\"Project\":\"kclive-e2f07eeb3b08\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":20982,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          20982
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          23756
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 34.3,
+      "ready": {
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-e2f07eeb3b08",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2024-2419/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/24.0.2__24.0.3.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 0.89,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-e2f07eeb3b08-vulnerable-1  Stopping\n Container kclive-e2f07eeb3b08-patched-1  Stopping\n Container kclive-e2f07eeb3b08-vulnerable-1  Stopped\n Container kclive-e2f07eeb3b08-vulnerable-1  Removing\n Container kclive-e2f07eeb3b08-patched-1  Stopped\n Container kclive-e2f07eeb3b08-patched-1  Removing\n Container kclive-e2f07eeb3b08-vulnerable-1  Removed\n Container kclive-e2f07eeb3b08-patched-1  Removed\n Network kclive_net_e2f07eeb3b08  Removing\n Network kclive_net_e2f07eeb3b08  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_e2f07eeb3b08 not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2023-0657": {
+      "cve": "CVE-2023-0657",
+      "pair_id": "24.0.2__24.0.3",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:24.0.2",
+        "patched_image": "quay.io/keycloak/keycloak:24.0.3",
+        "expected_vulnerable_version": "24.0.2",
+        "expected_patched_version": "24.0.3"
+      },
+      "playbook": "playbooks/CVE-2023-0657/playbook.yaml",
+      "title": "Impersonation via logout token exchange",
+      "severity": "low",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2023-0657 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2023-0657",
+          "target": "http://127.0.0.1:20982",
+          "expected_version": "24.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-0657",
+            "-u",
+            "http://127.0.0.1:20982",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.36,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "24.0.2",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2023-0657: Impersonation via logout token exchange",
+              "module": "core-cve-database",
+              "severity": "low",
+              "evidence": "detected Keycloak 24.0.2 matches advisory range(s): < 22.0.10 OR >= 23.0.0, < 24.0.3 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 22.0.10; >= 23.0.0, < 24.0.3",
+            "cve": "CVE-2023-0657",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 24.0.2 matches advisory range(s): < 22.0.10 OR >= 23.0.0, < 24.0.3 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2023-0657: Impersonation via logout token exchange",
+                "severity": "low"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:20982",
+            "title": "Impersonation via logout token exchange",
+            "version": "24.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 22.0.10; \\u003e= 23.0.0, \\u003c 24.0.3\",\n  \"cve\": \"CVE-2023-0657\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 24.0.2 matches advisory range(s): \\u003c 22.0.10 OR \\u003e= 23.0.0, \\u003c 24.0.3 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2023-0657: Impersonation via logout token exchange\",\n      \"severity\": \"low\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:20982\",\n  \"title\": \"Impersonation via logout token exchange\",\n  \"version\": \"24.0.2\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2023-0657",
+          "target": "http://127.0.0.1:23756",
+          "expected_version": "24.0.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-0657",
+            "-u",
+            "http://127.0.0.1:23756",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.44,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "24.0.3",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 22.0.10; >= 23.0.0, < 24.0.3",
+            "cve": "CVE-2023-0657",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:23756",
+            "title": "Impersonation via logout token exchange",
+            "version": "24.0.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 22.0.10; \\u003e= 23.0.0, \\u003c 24.0.3\",\n  \"cve\": \"CVE-2023-0657\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:23756\",\n  \"title\": \"Impersonation via logout token exchange\",\n  \"version\": \"24.0.3\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:14:45Z"
+    },
+    "CVE-2023-3597": {
+      "cve": "CVE-2023-3597",
+      "pair_id": "24.0.2__24.0.3",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:24.0.2",
+        "patched_image": "quay.io/keycloak/keycloak:24.0.3",
+        "expected_vulnerable_version": "24.0.2",
+        "expected_patched_version": "24.0.3"
+      },
+      "playbook": "playbooks/CVE-2023-3597/playbook.yaml",
+      "title": "Secondary factor bypass in step-up authentication",
+      "severity": "medium",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2023-3597 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2023-3597",
+          "target": "http://127.0.0.1:20982",
+          "expected_version": "24.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-3597",
+            "-u",
+            "http://127.0.0.1:20982",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.36,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "24.0.2",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2023-3597: Secondary factor bypass in step-up authentication",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 24.0.2 matches advisory range(s): < 22.0.10 OR >= 23.0.0, < 24.0.3 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 22.0.10; >= 23.0.0, < 24.0.3",
+            "cve": "CVE-2023-3597",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 24.0.2 matches advisory range(s): < 22.0.10 OR >= 23.0.0, < 24.0.3 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2023-3597: Secondary factor bypass in step-up authentication",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:20982",
+            "title": "Secondary factor bypass in step-up authentication",
+            "version": "24.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 22.0.10; \\u003e= 23.0.0, \\u003c 24.0.3\",\n  \"cve\": \"CVE-2023-3597\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 24.0.2 matches advisory range(s): \\u003c 22.0.10 OR \\u003e= 23.0.0, \\u003c 24.0.3 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2023-3597: Secondary factor bypass in step-up authentication\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:20982\",\n  \"title\": \"Secondary factor bypass in step-up authentication\",\n  \"version\": \"24.0.2\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2023-3597",
+          "target": "http://127.0.0.1:23756",
+          "expected_version": "24.0.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-3597",
+            "-u",
+            "http://127.0.0.1:23756",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.43,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "24.0.3",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 22.0.10; >= 23.0.0, < 24.0.3",
+            "cve": "CVE-2023-3597",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:23756",
+            "title": "Secondary factor bypass in step-up authentication",
+            "version": "24.0.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 22.0.10; \\u003e= 23.0.0, \\u003c 24.0.3\",\n  \"cve\": \"CVE-2023-3597\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:23756\",\n  \"title\": \"Secondary factor bypass in step-up authentication\",\n  \"version\": \"24.0.3\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:14:45Z"
+    },
+    "CVE-2023-6544": {
+      "cve": "CVE-2023-6544",
+      "pair_id": "24.0.2__24.0.3",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:24.0.2",
+        "patched_image": "quay.io/keycloak/keycloak:24.0.3",
+        "expected_vulnerable_version": "24.0.2",
+        "expected_patched_version": "24.0.3"
+      },
+      "playbook": "playbooks/CVE-2023-6544/playbook.yaml",
+      "title": "Authorization Bypass",
+      "severity": "medium",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2023-6544 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2023-6544",
+          "target": "http://127.0.0.1:20982",
+          "expected_version": "24.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-6544",
+            "-u",
+            "http://127.0.0.1:20982",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.36,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "24.0.2",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2023-6544: Authorization Bypass",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 24.0.2 matches advisory range(s): < 22.0.10 OR >= 23.0.0, < 24.0.3 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 22.0.10; >= 23.0.0, < 24.0.3",
+            "cve": "CVE-2023-6544",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 24.0.2 matches advisory range(s): < 22.0.10 OR >= 23.0.0, < 24.0.3 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2023-6544: Authorization Bypass",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:20982",
+            "title": "Authorization Bypass",
+            "version": "24.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 22.0.10; \\u003e= 23.0.0, \\u003c 24.0.3\",\n  \"cve\": \"CVE-2023-6544\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 24.0.2 matches advisory range(s): \\u003c 22.0.10 OR \\u003e= 23.0.0, \\u003c 24.0.3 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2023-6544: Authorization Bypass\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:20982\",\n  \"title\": \"Authorization Bypass\",\n  \"version\": \"24.0.2\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2023-6544",
+          "target": "http://127.0.0.1:23756",
+          "expected_version": "24.0.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-6544",
+            "-u",
+            "http://127.0.0.1:23756",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.43,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "24.0.3",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 22.0.10; >= 23.0.0, < 24.0.3",
+            "cve": "CVE-2023-6544",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:23756",
+            "title": "Authorization Bypass",
+            "version": "24.0.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 22.0.10; \\u003e= 23.0.0, \\u003c 24.0.3\",\n  \"cve\": \"CVE-2023-6544\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:23756\",\n  \"title\": \"Authorization Bypass\",\n  \"version\": \"24.0.3\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:14:45Z"
+    },
+    "CVE-2023-6717": {
+      "cve": "CVE-2023-6717",
+      "pair_id": "24.0.2__24.0.3",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:24.0.2",
+        "patched_image": "quay.io/keycloak/keycloak:24.0.3",
+        "expected_vulnerable_version": "24.0.2",
+        "expected_patched_version": "24.0.3"
+      },
+      "playbook": "playbooks/CVE-2023-6717/playbook.yaml",
+      "title": "XSS via assertion consumer service URL in SAML POST-binding flow",
+      "severity": "high",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2023-6717 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2023-6717",
+          "target": "http://127.0.0.1:20982",
+          "expected_version": "24.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-6717",
+            "-u",
+            "http://127.0.0.1:20982",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.75,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "24.0.2",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2023-6717: XSS via assertion consumer service URL in SAML POST-binding flow",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 24.0.2 matches advisory range(s): < 22.0.10 OR >= 23.0.0, < 24.0.3 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 22.0.10; >= 23.0.0, < 24.0.3",
+            "cve": "CVE-2023-6717",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 24.0.2 matches advisory range(s): < 22.0.10 OR >= 23.0.0, < 24.0.3 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2023-6717: XSS via assertion consumer service URL in SAML POST-binding flow",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:20982",
+            "title": "XSS via assertion consumer service URL in SAML POST-binding flow",
+            "version": "24.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 22.0.10; \\u003e= 23.0.0, \\u003c 24.0.3\",\n  \"cve\": \"CVE-2023-6717\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 24.0.2 matches advisory range(s): \\u003c 22.0.10 OR \\u003e= 23.0.0, \\u003c 24.0.3 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2023-6717: XSS via assertion consumer service URL in SAML POST-binding flow\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:20982\",\n  \"title\": \"XSS via assertion consumer service URL in SAML POST-binding flow\",\n  \"version\": \"24.0.2\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2023-6717",
+          "target": "http://127.0.0.1:23756",
+          "expected_version": "24.0.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-6717",
+            "-u",
+            "http://127.0.0.1:23756",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.77,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "24.0.3",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 22.0.10; >= 23.0.0, < 24.0.3",
+            "cve": "CVE-2023-6717",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:23756",
+            "title": "XSS via assertion consumer service URL in SAML POST-binding flow",
+            "version": "24.0.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 22.0.10; \\u003e= 23.0.0, \\u003c 24.0.3\",\n  \"cve\": \"CVE-2023-6717\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:23756\",\n  \"title\": \"XSS via assertion consumer service URL in SAML POST-binding flow\",\n  \"version\": \"24.0.3\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:14:45Z"
+    },
+    "CVE-2023-6787": {
+      "cve": "CVE-2023-6787",
+      "pair_id": "24.0.2__24.0.3",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:24.0.2",
+        "patched_image": "quay.io/keycloak/keycloak:24.0.3",
+        "expected_vulnerable_version": "24.0.2",
+        "expected_patched_version": "24.0.3"
+      },
+      "playbook": "playbooks/CVE-2023-6787/playbook.yaml",
+      "title": "Session hijacking via re-authentication",
+      "severity": "medium",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2023-6787 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2023-6787",
+          "target": "http://127.0.0.1:20982",
+          "expected_version": "24.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-6787",
+            "-u",
+            "http://127.0.0.1:20982",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.75,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "24.0.2",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2023-6787: Session hijacking via re-authentication",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 24.0.2 matches advisory range(s): < 22.0.10 OR >= 23.0.0, < 24.0.3 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 22.0.10; >= 23.0.0, < 24.0.3",
+            "cve": "CVE-2023-6787",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 24.0.2 matches advisory range(s): < 22.0.10 OR >= 23.0.0, < 24.0.3 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2023-6787: Session hijacking via re-authentication",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:20982",
+            "title": "Session hijacking via re-authentication",
+            "version": "24.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 22.0.10; \\u003e= 23.0.0, \\u003c 24.0.3\",\n  \"cve\": \"CVE-2023-6787\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 24.0.2 matches advisory range(s): \\u003c 22.0.10 OR \\u003e= 23.0.0, \\u003c 24.0.3 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2023-6787: Session hijacking via re-authentication\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:20982\",\n  \"title\": \"Session hijacking via re-authentication\",\n  \"version\": \"24.0.2\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2023-6787",
+          "target": "http://127.0.0.1:23756",
+          "expected_version": "24.0.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-6787",
+            "-u",
+            "http://127.0.0.1:23756",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.72,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "24.0.3",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 22.0.10; >= 23.0.0, < 24.0.3",
+            "cve": "CVE-2023-6787",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:23756",
+            "title": "Session hijacking via re-authentication",
+            "version": "24.0.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 22.0.10; \\u003e= 23.0.0, \\u003c 24.0.3\",\n  \"cve\": \"CVE-2023-6787\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:23756\",\n  \"title\": \"Session hijacking via re-authentication\",\n  \"version\": \"24.0.3\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:14:45Z"
+    },
+    "CVE-2024-1132": {
+      "cve": "CVE-2024-1132",
+      "pair_id": "24.0.2__24.0.3",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:24.0.2",
+        "patched_image": "quay.io/keycloak/keycloak:24.0.3",
+        "expected_vulnerable_version": "24.0.2",
+        "expected_patched_version": "24.0.3"
+      },
+      "playbook": "playbooks/CVE-2024-1132/playbook.yaml",
+      "title": "Path transversal in redirection validation",
+      "severity": "high",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2024-1132 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2024-1132",
+          "target": "http://127.0.0.1:20982",
+          "expected_version": "24.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-1132",
+            "-u",
+            "http://127.0.0.1:20982",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.72,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "24.0.2",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2024-1132: Path transversal in redirection validation",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 24.0.2 matches advisory range(s): < 22.0.10 OR >= 23.0.0, < 24.0.3 | required_access=unauth | exploitability=ready (active check plus public/lab evidence; safe non-destructive verification) | active_check=core-redirect-uri-wildcard | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 22.0.10; >= 23.0.0, < 24.0.3",
+            "cve": "CVE-2024-1132",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 24.0.2 matches advisory range(s): < 22.0.10 OR >= 23.0.0, < 24.0.3 | required_access=unauth | exploitability=ready (active check plus public/lab evidence; safe non-destructive verification) | active_check=core-redirect-uri-wildcard | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2024-1132: Path transversal in redirection validation",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:20982",
+            "title": "Path transversal in redirection validation",
+            "version": "24.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 22.0.10; \\u003e= 23.0.0, \\u003c 24.0.3\",\n  \"cve\": \"CVE-2024-1132\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 24.0.2 matches advisory range(s): \\u003c 22.0.10 OR \\u003e= 23.0.0, \\u003c 24.0.3 | required_access=unauth | exploitability=ready (active check plus public/lab evidence; safe non-destructive verification) | active_check=core-redirect-uri-wildcard | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2024-1132: Path transversal in redirection validation\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:20982\",\n  \"title\": \"Path transversal in redirection validation\",\n  \"version\": \"24.0.2\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2024-1132",
+          "target": "http://127.0.0.1:23756",
+          "expected_version": "24.0.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-1132",
+            "-u",
+            "http://127.0.0.1:23756",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.74,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "24.0.3",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 22.0.10; >= 23.0.0, < 24.0.3",
+            "cve": "CVE-2024-1132",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:23756",
+            "title": "Path transversal in redirection validation",
+            "version": "24.0.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 22.0.10; \\u003e= 23.0.0, \\u003c 24.0.3\",\n  \"cve\": \"CVE-2024-1132\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:23756\",\n  \"title\": \"Path transversal in redirection validation\",\n  \"version\": \"24.0.3\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:14:45Z"
+    },
+    "CVE-2024-1249": {
+      "cve": "CVE-2024-1249",
+      "pair_id": "24.0.2__24.0.3",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:24.0.2",
+        "patched_image": "quay.io/keycloak/keycloak:24.0.3",
+        "expected_vulnerable_version": "24.0.2",
+        "expected_patched_version": "24.0.3"
+      },
+      "playbook": "playbooks/CVE-2024-1249/playbook.yaml",
+      "title": "Unvalidated cross-origin messages in checkLoginIframe leads to DDoS",
+      "severity": "high",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2024-1249 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2024-1249",
+          "target": "http://127.0.0.1:20982",
+          "expected_version": "24.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-1249",
+            "-u",
+            "http://127.0.0.1:20982",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.71,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "24.0.2",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2024-1249: Unvalidated cross-origin messages in checkLoginIframe leads to DDoS",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 24.0.2 matches advisory range(s): < 22.0.10 OR >= 23.0.0, < 24.0.3 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 22.0.10; >= 23.0.0, < 24.0.3",
+            "cve": "CVE-2024-1249",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 24.0.2 matches advisory range(s): < 22.0.10 OR >= 23.0.0, < 24.0.3 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2024-1249: Unvalidated cross-origin messages in checkLoginIframe leads to DDoS",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:20982",
+            "title": "Unvalidated cross-origin messages in checkLoginIframe leads to DDoS",
+            "version": "24.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 22.0.10; \\u003e= 23.0.0, \\u003c 24.0.3\",\n  \"cve\": \"CVE-2024-1249\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 24.0.2 matches advisory range(s): \\u003c 22.0.10 OR \\u003e= 23.0.0, \\u003c 24.0.3 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2024-1249: Unvalidated cross-origin messages in checkLoginIframe leads to DDoS\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:20982\",\n  \"title\": \"Unvalidated cross-origin messages in checkLoginIframe leads to DDoS\",\n  \"version\": \"24.0.2\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2024-1249",
+          "target": "http://127.0.0.1:23756",
+          "expected_version": "24.0.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-1249",
+            "-u",
+            "http://127.0.0.1:23756",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.7,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "24.0.3",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 22.0.10; >= 23.0.0, < 24.0.3",
+            "cve": "CVE-2024-1249",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:23756",
+            "title": "Unvalidated cross-origin messages in checkLoginIframe leads to DDoS",
+            "version": "24.0.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 22.0.10; \\u003e= 23.0.0, \\u003c 24.0.3\",\n  \"cve\": \"CVE-2024-1249\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:23756\",\n  \"title\": \"Unvalidated cross-origin messages in checkLoginIframe leads to DDoS\",\n  \"version\": \"24.0.3\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:14:45Z"
+    },
+    "CVE-2024-2419": {
+      "cve": "CVE-2024-2419",
+      "pair_id": "24.0.2__24.0.3",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:24.0.2",
+        "patched_image": "quay.io/keycloak/keycloak:24.0.3",
+        "expected_vulnerable_version": "24.0.2",
+        "expected_patched_version": "24.0.3"
+      },
+      "playbook": "playbooks/CVE-2024-2419/playbook.yaml",
+      "title": "Path traversal in the redirect validation",
+      "severity": "high",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2024-2419 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2024-2419",
+          "target": "http://127.0.0.1:20982",
+          "expected_version": "24.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-2419",
+            "-u",
+            "http://127.0.0.1:20982",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.72,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "24.0.2",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2024-2419: Path traversal in the redirect validation",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 24.0.2 matches advisory range(s): < 22.0.10 OR >= 23.0.0, < 24.0.3 | required_access=unauth | exploitability=check (active safe check available; no exploit payload sent) | active_check=core-redirect-uri-wildcard | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 22.0.10; >= 23.0.0, < 24.0.3",
+            "cve": "CVE-2024-2419",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 24.0.2 matches advisory range(s): < 22.0.10 OR >= 23.0.0, < 24.0.3 | required_access=unauth | exploitability=check (active safe check available; no exploit payload sent) | active_check=core-redirect-uri-wildcard | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2024-2419: Path traversal in the redirect validation",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:20982",
+            "title": "Path traversal in the redirect validation",
+            "version": "24.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 22.0.10; \\u003e= 23.0.0, \\u003c 24.0.3\",\n  \"cve\": \"CVE-2024-2419\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 24.0.2 matches advisory range(s): \\u003c 22.0.10 OR \\u003e= 23.0.0, \\u003c 24.0.3 | required_access=unauth | exploitability=check (active safe check available; no exploit payload sent) | active_check=core-redirect-uri-wildcard | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2024-2419: Path traversal in the redirect validation\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:20982\",\n  \"title\": \"Path traversal in the redirect validation\",\n  \"version\": \"24.0.2\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2024-2419",
+          "target": "http://127.0.0.1:23756",
+          "expected_version": "24.0.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2024-2419",
+            "-u",
+            "http://127.0.0.1:23756",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.71,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "24.0.3",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 22.0.10; >= 23.0.0, < 24.0.3",
+            "cve": "CVE-2024-2419",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:23756",
+            "title": "Path traversal in the redirect validation",
+            "version": "24.0.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 22.0.10; \\u003e= 23.0.0, \\u003c 24.0.3\",\n  \"cve\": \"CVE-2024-2419\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:23756\",\n  \"title\": \"Path traversal in the redirect validation\",\n  \"version\": \"24.0.3\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:14:45Z"
+    }
+  }
+}

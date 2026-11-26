@@ -1,0 +1,249 @@
+{
+  "pair_id": "23.0.3__23.0.4",
+  "vulnerable_image": "quay.io/keycloak/keycloak:23.0.3",
+  "patched_image": "quay.io/keycloak/keycloak:23.0.4",
+  "compose_file": "playbooks/CVE-2023-6927/docker-compose.yml",
+  "cve_count": 1,
+  "cve_list": [
+    "CVE-2023-6927"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "114c2d06c46cfa62",
+  "status": "DONE",
+  "reason": "lab ran; 1 PASS",
+  "started_at_utc": "2026-11-26T17:44:45Z",
+  "finished_at_utc": "2026-11-26T17:46:43Z",
+  "duration_s": 118.0,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-4537c26a39a5",
+    "network": "kclive_net_4537c26a39a5",
+    "vulnerable_url": "http://127.0.0.1:26115",
+    "patched_url": "http://127.0.0.1:18961",
+    "vulnerable_host_port": 26115,
+    "patched_host_port": 18961,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-4537c26a39a5",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2023-6927/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/23.0.3__23.0.4.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 0.57,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_4537c26a39a5  Creating\n Network kclive_net_4537c26a39a5  Created\n Container kclive-4537c26a39a5-patched-1  Creating\n Container kclive-4537c26a39a5-vulnerable-1  Creating\n Container kclive-4537c26a39a5-vulnerable-1  Created\n Container kclive-4537c26a39a5-patched-1  Created\n Container kclive-4537c26a39a5-patched-1  Starting\n Container kclive-4537c26a39a5-vulnerable-1  Starting\n Container kclive-4537c26a39a5-patched-1  Started\n Container kclive-4537c26a39a5-vulnerable-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-4537c26a39a5",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2023-6927/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/23.0.3__23.0.4.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.22,
+      "timed_out": false,
+      "stdout_tail": "...bi9/ubi-micro/images/9.3-9,vendor=Red Hat, Inc.,architecture=aarch64,com.docker.compose.container-number=1,com.redhat.component=ubi9-micro-container,distribution-scope=public,org.opencontainers.image.licenses=Apache-2.0,build-date=2023-12-07T06:07:13,com.docker.compose.project.working_dir=/Users/hakanyavuz/keyclohack/playbooks/CVE-2023-6927,com.docker.compose.version=2.33.1,io.k8s.description=Very small image which doesn't install the package manager.,org.opencontainers.image.source=https://github.com/keycloak-rel/keycloak-rel,name=ubi9/ubi-micro,org.opencontainers.image.url=https://github.com/keycloak-rel/keycloak-rel,release=9,com.docker.compose.oneoff=False,com.docker.compose.project.config_files=/Users/hakanyavuz/keyclohack/playbooks/CVE-2023-6927/docker-compose.yml,/Users/hakanyavuz/keyclohack/research/cve/live-full/work/23.0.3__23.0.4.override.yml,com.docker.compose.service=vulnerable,com.keyclohack.live=1,io.k8s.display-name=Ubi9-micro,vcs-type=git,version=9.3\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-4537c26a39a5-vulnerable-1\",\"Names\":\"kclive-4537c26a39a5-vulnerable-1\",\"Networks\":\"kclive_net_4537c26a39a5\",\"Ports\":\"8443/tcp, 127.0.0.1:26115-\\u003e8080/tcp\",\"Project\":\"kclive-4537c26a39a5\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":26115,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"Less than a second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          26115
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          18961
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 28.3,
+      "ready": {
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-4537c26a39a5",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2023-6927/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/23.0.3__23.0.4.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 1.62,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-4537c26a39a5-vulnerable-1  Stopping\n Container kclive-4537c26a39a5-patched-1  Stopping\n Container kclive-4537c26a39a5-vulnerable-1  Stopped\n Container kclive-4537c26a39a5-vulnerable-1  Removing\n Container kclive-4537c26a39a5-vulnerable-1  Removed\n Container kclive-4537c26a39a5-patched-1  Stopped\n Container kclive-4537c26a39a5-patched-1  Removing\n Container kclive-4537c26a39a5-patched-1  Removed\n Network kclive_net_4537c26a39a5  Removing\n Network kclive_net_4537c26a39a5  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_4537c26a39a5 not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2023-6927": {
+      "cve": "CVE-2023-6927",
+      "pair_id": "23.0.3__23.0.4",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:23.0.3",
+        "patched_image": "quay.io/keycloak/keycloak:23.0.4",
+        "expected_vulnerable_version": "23.0.3",
+        "expected_patched_version": "23.0.4"
+      },
+      "playbook": "playbooks/CVE-2023-6927/playbook.yaml",
+      "title": "keycloak-core: open redirect via \"form_post.jwt\" JARM response mode",
+      "severity": "medium",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2023-6927 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2023-6927",
+          "target": "http://127.0.0.1:26115",
+          "expected_version": "23.0.3",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-6927",
+            "-u",
+            "http://127.0.0.1:26115",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.13,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "23.0.3",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2023-6927: keycloak-core: open redirect via \"form_post.jwt\" JARM response mode",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 23.0.3 matches advisory range(s): < 23.0.4 | required_access=user | exploitability=check (active safe check available; no exploit payload sent) | active_check=core-xss-cve-2023-6927 | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": [
+              "core-xss-cve-2023-6927"
+            ],
+            "affected": true,
+            "affected_range": "< 23.0.4",
+            "cve": "CVE-2023-6927",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 23.0.3 matches advisory range(s): < 23.0.4 | required_access=user | exploitability=check (active safe check available; no exploit payload sent) | active_check=core-xss-cve-2023-6927 | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2023-6927: keycloak-core: open redirect via \"form_post.jwt\" JARM response mode",
+                "severity": "medium"
+              }
+            ],
+            "note": "safe active/config check selected; no destructive exploit is performed",
+            "status": "affected",
+            "target": "http://127.0.0.1:26115",
+            "title": "keycloak-core: open redirect via \"form_post.jwt\" JARM response mode",
+            "version": "23.0.3"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": [\n    \"core-xss-cve-2023-6927\"\n  ],\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 23.0.4\",\n  \"cve\": \"CVE-2023-6927\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 23.0.3 matches advisory range(s): \\u003c 23.0.4 | required_access=user | exploitability=check (active safe check available; no exploit payload sent) | active_check=core-xss-cve-2023-6927 | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2023-6927: keycloak-core: open redirect via \\\"form_post.jwt\\\" JARM response mode\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"safe active/config check selected; no destructive exploit is performed\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:26115\",\n  \"title\": \"keycloak-core: open redirect via \\\"form_post.jwt\\\" JARM response mode\",\n  \"version\": \"23.0.3\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2023-6927",
+          "target": "http://127.0.0.1:18961",
+          "expected_version": "23.0.4",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2023-6927",
+            "-u",
+            "http://127.0.0.1:18961",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.18,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "23.0.4",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": [
+              "core-xss-cve-2023-6927"
+            ],
+            "affected": false,
+            "affected_range": "< 23.0.4",
+            "cve": "CVE-2023-6927",
+            "findings": [],
+            "note": "safe active/config check selected; no destructive exploit is performed",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:18961",
+            "title": "keycloak-core: open redirect via \"form_post.jwt\" JARM response mode",
+            "version": "23.0.4"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": [\n    \"core-xss-cve-2023-6927\"\n  ],\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 23.0.4\",\n  \"cve\": \"CVE-2023-6927\",\n  \"findings\": [],\n  \"note\": \"safe active/config check selected; no destructive exploit is performed\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:18961\",\n  \"title\": \"keycloak-core: open redirect via \\\"form_post.jwt\\\" JARM response mode\",\n  \"version\": \"23.0.4\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:46:43Z"
+    }
+  }
+}

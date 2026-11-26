@@ -1,0 +1,33 @@
+{
+  "pair_id": "5.0.0__6.0.0",
+  "vulnerable_image": "quay.io/keycloak/keycloak:5.0.0",
+  "patched_image": "quay.io/keycloak/keycloak:6.0.0",
+  "compose_file": "playbooks/CVE-2019-3868/docker-compose.yml",
+  "cve_count": 1,
+  "cve_list": [
+    "CVE-2019-3868"
+  ],
+  "legacy_emulated": true,
+  "spec_fingerprint": "ed57972f830c1f8e",
+  "status": "BLOCKED",
+  "reason": "docker pull failed for quay.io/keycloak/keycloak:5.0.0: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:5.0.0 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/\n",
+  "started_at_utc": "2026-11-26T17:51:19Z",
+  "finished_at_utc": "2026-11-26T17:51:28Z",
+  "duration_s": 9.1,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-7569aadc0768",
+    "network": "kclive_net_7569aadc0768",
+    "phase": "pull"
+  },
+  "cves": {
+    "CVE-2019-3868": {
+      "cve": "CVE-2019-3868",
+      "pair_id": "5.0.0__6.0.0",
+      "status": "BLOCKED",
+      "reason": "docker pull failed for quay.io/keycloak/keycloak:5.0.0: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:5.0.0 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/\n",
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:51:28Z"
+    }
+  }
+}

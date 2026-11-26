@@ -1,0 +1,368 @@
+{
+  "pair_id": "26.2.1__26.2.2",
+  "vulnerable_image": "quay.io/keycloak/keycloak:26.2.1",
+  "patched_image": "quay.io/keycloak/keycloak:26.2.2",
+  "compose_file": "playbooks/CVE-2025-3910/docker-compose.yml",
+  "cve_count": 2,
+  "cve_list": [
+    "CVE-2025-3501",
+    "CVE-2025-3910"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "57065275c87fcd87",
+  "status": "DONE",
+  "reason": "lab ran; 2 PASS",
+  "started_at_utc": "2026-11-26T17:34:45Z",
+  "finished_at_utc": "2026-11-26T17:37:19Z",
+  "duration_s": 154.0,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-513471a7709e",
+    "network": "kclive_net_513471a7709e",
+    "vulnerable_url": "http://127.0.0.1:19894",
+    "patched_url": "http://127.0.0.1:20539",
+    "vulnerable_host_port": 19894,
+    "patched_host_port": 20539,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-513471a7709e",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2025-3910/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.2.1__26.2.2.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 1.36,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_513471a7709e  Creating\n Network kclive_net_513471a7709e  Created\n Container kclive-513471a7709e-vulnerable-1  Creating\n Container kclive-513471a7709e-patched-1  Creating\n Container kclive-513471a7709e-patched-1  Created\n Container kclive-513471a7709e-vulnerable-1  Created\n Container kclive-513471a7709e-vulnerable-1  Starting\n Container kclive-513471a7709e-patched-1  Starting\n Container kclive-513471a7709e-patched-1  Started\n Container kclive-513471a7709e-vulnerable-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-513471a7709e",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2025-3910/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.2.1__26.2.2.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.27,
+      "timed_out": false,
+      "stdout_tail": "...yclohack/playbooks/CVE-2025-3910,io.openshift.tags=keycloak security identity,release=,vcs-ref=,com.docker.compose.depends_on=,com.docker.compose.image=sha256:63ff54ffd7ef7593107510afb36b1f2ee8cfb820e105b972f51e601097ab3968,com.redhat.build-host=,io.k8s.description=Keycloak Server Image,org.opencontainers.image.source=https://github.com/keycloak-rel/keycloak-rel,summary=Keycloak Server Image,vendor=https://www.keycloak.org/,build-date=2025-04-08T13:14:37Z,com.docker.compose.oneoff=False,org.opencontainers.image.version=26.2.1,version=26.2.1,com.docker.compose.project.config_files=/Users/hakanyavuz/keyclohack/playbooks/CVE-2025-3910/docker-compose.yml,/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.2.1__26.2.2.override.yml,name=keycloak,io.buildah.version=1.39.0-dev,org.opencontainers.image.title=keycloak-rel,com.docker.compose.container-number=1,com.docker.compose.project=kclive-513471a7709e\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-513471a7709e-vulnerable-1\",\"Names\":\"kclive-513471a7709e-vulnerable-1\",\"Networks\":\"kclive_net_513471a7709e\",\"Ports\":\"8443/tcp, 9000/tcp, 127.0.0.1:19894-\\u003e8080/tcp\",\"Project\":\"kclive-513471a7709e\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":19894,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":9000,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"2 seconds ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          19894
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          20539
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 27.9,
+      "ready": {
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-513471a7709e",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2025-3910/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.2.1__26.2.2.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 2.4,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-513471a7709e-vulnerable-1  Stopping\n Container kclive-513471a7709e-patched-1  Stopping\n Container kclive-513471a7709e-patched-1  Stopped\n Container kclive-513471a7709e-patched-1  Removing\n Container kclive-513471a7709e-vulnerable-1  Stopped\n Container kclive-513471a7709e-vulnerable-1  Removing\n Container kclive-513471a7709e-patched-1  Removed\n Container kclive-513471a7709e-vulnerable-1  Removed\n Network kclive_net_513471a7709e  Removing\n Network kclive_net_513471a7709e  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_513471a7709e not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2025-3501": {
+      "cve": "CVE-2025-3501",
+      "pair_id": "26.2.1__26.2.2",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.2.1",
+        "patched_image": "quay.io/keycloak/keycloak:26.2.2",
+        "expected_vulnerable_version": "26.2.1",
+        "expected_patched_version": "26.2.2"
+      },
+      "playbook": "playbooks/CVE-2025-3501/playbook.yaml",
+      "title": "Keycloak hostname verification",
+      "severity": "high",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2025-3501 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2025-3501",
+          "target": "http://127.0.0.1:19894",
+          "expected_version": "26.2.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-3501",
+            "-u",
+            "http://127.0.0.1:19894",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.58,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.2.1",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2025-3501: Keycloak hostname verification",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 26.2.1 matches advisory range(s): < 26.2.2 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.2.2",
+            "cve": "CVE-2025-3501",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.2.1 matches advisory range(s): < 26.2.2 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2025-3501: Keycloak hostname verification",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:19894",
+            "title": "Keycloak hostname verification",
+            "version": "26.2.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.2.2\",\n  \"cve\": \"CVE-2025-3501\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.2.1 matches advisory range(s): \\u003c 26.2.2 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2025-3501: Keycloak hostname verification\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:19894\",\n  \"title\": \"Keycloak hostname verification\",\n  \"version\": \"26.2.1\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2025-3501",
+          "target": "http://127.0.0.1:20539",
+          "expected_version": "26.2.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-3501",
+            "-u",
+            "http://127.0.0.1:20539",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.73,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.2.2",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.2.2",
+            "cve": "CVE-2025-3501",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:20539",
+            "title": "Keycloak hostname verification",
+            "version": "26.2.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.2.2\",\n  \"cve\": \"CVE-2025-3501\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:20539\",\n  \"title\": \"Keycloak hostname verification\",\n  \"version\": \"26.2.2\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:37:19Z"
+    },
+    "CVE-2025-3910": {
+      "cve": "CVE-2025-3910",
+      "pair_id": "26.2.1__26.2.2",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.2.1",
+        "patched_image": "quay.io/keycloak/keycloak:26.2.2",
+        "expected_vulnerable_version": "26.2.1",
+        "expected_patched_version": "26.2.2"
+      },
+      "playbook": "playbooks/CVE-2025-3910/playbook.yaml",
+      "title": "Two factor authentication bypass",
+      "severity": "medium",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2025-3910 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2025-3910",
+          "target": "http://127.0.0.1:19894",
+          "expected_version": "26.2.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-3910",
+            "-u",
+            "http://127.0.0.1:19894",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.57,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.2.1",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2025-3910: Two factor authentication bypass",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.2.1 matches advisory range(s): < 26.2.2 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.2.2",
+            "cve": "CVE-2025-3910",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.2.1 matches advisory range(s): < 26.2.2 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2025-3910: Two factor authentication bypass",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:19894",
+            "title": "Two factor authentication bypass",
+            "version": "26.2.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.2.2\",\n  \"cve\": \"CVE-2025-3910\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.2.1 matches advisory range(s): \\u003c 26.2.2 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2025-3910: Two factor authentication bypass\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:19894\",\n  \"title\": \"Two factor authentication bypass\",\n  \"version\": \"26.2.1\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2025-3910",
+          "target": "http://127.0.0.1:20539",
+          "expected_version": "26.2.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-3910",
+            "-u",
+            "http://127.0.0.1:20539",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.73,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.2.2",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.2.2",
+            "cve": "CVE-2025-3910",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:20539",
+            "title": "Two factor authentication bypass",
+            "version": "26.2.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.2.2\",\n  \"cve\": \"CVE-2025-3910\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:20539\",\n  \"title\": \"Two factor authentication bypass\",\n  \"version\": \"26.2.2\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:37:19Z"
+    }
+  }
+}

@@ -5,10 +5,10 @@ evidence (scanner JSON, exit codes, detected versions, pull/disk log, teardown
 verification) is in results.json; this file is a rendered report regenerated with
 python3 scripts/run-all-live.py --report-only.
 
-- Harness run id: 20261126T132500Z-afd0b0
-- Run window (this invocation): 2026-11-26T13:25:03Z to 2026-11-26T13:31:02Z (359.7s)
-- Result-set history: 2 harness invocation(s), first started 2026-11-26T13:24:04Z
-- Environment: macOS-27.0.1-arm64-arm-64bit arm64 | Docker server 28.0.1 | compose 2.33.1-desktop.1 | scanner keyclohack v1.33.0-dirty (commit 6bd60ee, built 2026-11-26T13:23:56Z) | repo 6bd60ee7d310
+- Harness run id: 20261126T170916Z-9ed8f0
+- Run window (this invocation): 2026-11-26T17:09:18Z to 2026-11-26T17:53:30Z (2651.2s)
+- Result-set history: 3 harness invocation(s), first started 2026-11-26T13:24:04Z
+- Environment: macOS-27.0.1-arm64-arm-64bit arm64 | Docker server 28.0.1 | compose 2.33.1-desktop.1 | scanner keyclohack v1.34.1 (commit 10bdfe3, built 2026-11-26T13:34:01Z) | repo 10bdfe3cca28
 
 ## Coverage summary
 
@@ -19,15 +19,15 @@ python3 scripts/run-all-live.py --report-only.
 | Non-reproducible playbooks (no pinned image tag; excluded) | 73 |
 | Unique image pairs / lab groups | 74 / 74 |
 | Unique pinned images | 109 |
-| PASS (validated) | 114 |
+| PASS (validated) | 278 |
 | FAIL | 0 |
 | REVIEW | 0 |
-| BLOCKED (not validated) | 24 |
-| NOT_RUN | 171 |
-| Validated (PASS+FAIL+REVIEW) | 114 / 309 (36.9%) |
+| BLOCKED (not validated) | 31 |
+| NOT_RUN | 0 |
+| Validated (PASS+FAIL+REVIEW) | 278 / 309 (90.0%) |
 
-114 of 309 reproducible CVEs were actually validated against live vulnerable and
-patched Keycloak containers in this environment (36.9%); 24 CVEs are BLOCKED and 171 were
+278 of 309 reproducible CVEs were actually validated against live vulnerable and
+patched Keycloak containers in this environment (90.0%); 31 CVEs are BLOCKED and 0 were
 not attempted. A PASS is only recorded when both scans ran, both detected the pinned
 image version, the vulnerable lab reported the CVE, and the patched lab did not.
 
@@ -84,216 +84,200 @@ failed, BLOCKED = lab produced no usable scans, NOT_ATTEMPTED = not reached here
 | 26.8.1__26.8.2 | quay.io/keycloak/keycloak:26.8.1 | quay.io/keycloak/keycloak:26.8.2 | 37 | 37 | 0 | 0 | 0 | 0 | DONE | lab ran; 37 PASS |
 | 26.7.2__26.7.3 | quay.io/keycloak/keycloak:26.7.2 | quay.io/keycloak/keycloak:26.7.3 | 22 | 22 | 0 | 0 | 0 | 0 | DONE | lab ran; 22 PASS |
 | 26.8.0__26.8.1 | quay.io/keycloak/keycloak:26.8.0 | quay.io/keycloak/keycloak:26.8.1 | 15 | 15 | 0 | 0 | 0 | 0 | DONE | lab ran; 15 PASS |
-| 26.6.2__26.6.3 | quay.io/keycloak/keycloak:26.6.2 | quay.io/keycloak/keycloak:26.6.3 | 13 | 0 | 0 | 0 | 13 | 0 | BLOCKED | ...keycloak/keycloak/manifests/sha256:215b49734524d6b8a5cba96317c7bb9c06a27f2f85d19e9f867b0e3ea4704695": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout  |
+| 26.6.2__26.6.3 | quay.io/keycloak/keycloak:26.6.2 | quay.io/keycloak/keycloak:26.6.3 | 13 | 13 | 0 | 0 | 0 | 0 | DONE | lab ran; 13 PASS |
 | 26.7.4__26.7.5 | quay.io/keycloak/keycloak:26.7.4 | quay.io/keycloak/keycloak:26.7.5 | 12 | 12 | 0 | 0 | 0 | 0 | DONE | lab ran; 12 PASS |
-| 26.7.0__26.7.1 | quay.io/keycloak/keycloak:26.7.0 | quay.io/keycloak/keycloak:26.7.1 | 11 | 0 | 0 | 0 | 11 | 0 | BLOCKED | ...oak:26.7.0: Error response from daemon: Head "https://quay.io/v2/keycloak/keycloak/manifests/26.7.0": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout  |
+| 26.7.0__26.7.1 | quay.io/keycloak/keycloak:26.7.0 | quay.io/keycloak/keycloak:26.7.1 | 11 | 11 | 0 | 0 | 0 | 0 | DONE | lab ran; 11 PASS |
 | 26.6.1__26.6.2 | quay.io/keycloak/keycloak:26.6.1 | quay.io/keycloak/keycloak:26.6.2 | 11 | 11 | 0 | 0 | 0 | 0 | DONE | lab ran; 11 PASS |
 | 26.6.4__26.7.0 | quay.io/keycloak/keycloak:26.6.4 | quay.io/keycloak/keycloak:26.7.0 | 11 | 11 | 0 | 0 | 0 | 0 | DONE | lab ran; 11 PASS |
-| 26.6.3__26.6.4 | quay.io/keycloak/keycloak:26.6.3 | quay.io/keycloak/keycloak:26.6.4 | 9 | 0 | 0 | 0 | 0 | 9 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 7.0.1__8.0.0 | quay.io/keycloak/keycloak:7.0.1 | quay.io/keycloak/keycloak:8.0.0 | 9 | 0 | 0 | 0 | 0 | 9 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.7.3__26.7.4 | quay.io/keycloak/keycloak:26.7.3 | quay.io/keycloak/keycloak:26.7.4 | 8 | 0 | 0 | 0 | 0 | 8 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 12.0.4__13.0.0 | quay.io/keycloak/keycloak:12.0.4 | quay.io/keycloak/keycloak:13.0.0 | 8 | 0 | 0 | 0 | 0 | 8 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 24.0.2__24.0.3 | quay.io/keycloak/keycloak:24.0.2 | quay.io/keycloak/keycloak:24.0.3 | 8 | 0 | 0 | 0 | 0 | 8 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.5.5__26.5.6 | quay.io/keycloak/keycloak:26.5.5 | quay.io/keycloak/keycloak:26.5.6 | 7 | 0 | 0 | 0 | 0 | 7 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
+| 26.6.3__26.6.4 | quay.io/keycloak/keycloak:26.6.3 | quay.io/keycloak/keycloak:26.6.4 | 9 | 9 | 0 | 0 | 0 | 0 | DONE | lab ran; 9 PASS |
+| 7.0.1__8.0.0 | quay.io/keycloak/keycloak:7.0.1 | quay.io/keycloak/keycloak:8.0.0 | 9 | 0 | 0 | 0 | 9 | 0 | BLOCKED | ...loak:7.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/  |
+| 26.7.3__26.7.4 | quay.io/keycloak/keycloak:26.7.3 | quay.io/keycloak/keycloak:26.7.4 | 8 | 8 | 0 | 0 | 0 | 0 | DONE | lab ran; 8 PASS |
+| 12.0.4__13.0.0 | quay.io/keycloak/keycloak:12.0.4 | quay.io/keycloak/keycloak:13.0.0 | 8 | 0 | 0 | 0 | 8 | 0 | PARTIAL | 8 CVE scan(s) blocked in this lab: CVE-2020-10770, CVE-2020-14302, CVE-2020-27838, CVE-2021-3513, CVE-2021-20195, CVE-2021-20202, CVE-2021-20222, CVE-2021-20262 |
+| 24.0.2__24.0.3 | quay.io/keycloak/keycloak:24.0.2 | quay.io/keycloak/keycloak:24.0.3 | 8 | 8 | 0 | 0 | 0 | 0 | DONE | lab ran; 8 PASS |
+| 26.5.5__26.5.6 | quay.io/keycloak/keycloak:26.5.5 | quay.io/keycloak/keycloak:26.5.6 | 7 | 7 | 0 | 0 | 0 | 0 | DONE | lab ran; 7 PASS |
 | 26.7.1__26.7.2 | quay.io/keycloak/keycloak:26.7.1 | quay.io/keycloak/keycloak:26.7.2 | 6 | 6 | 0 | 0 | 0 | 0 | DONE | lab ran; 6 PASS |
-| 26.0.5__26.0.6 | quay.io/keycloak/keycloak:26.0.5 | quay.io/keycloak/keycloak:26.0.6 | 6 | 0 | 0 | 0 | 0 | 6 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.5.6__26.5.7 | quay.io/keycloak/keycloak:26.5.6 | quay.io/keycloak/keycloak:26.5.7 | 6 | 0 | 0 | 0 | 0 | 6 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 17.0.1__18.0.0 | quay.io/keycloak/keycloak:17.0.1 | quay.io/keycloak/keycloak:18.0.0 | 5 | 0 | 0 | 0 | 0 | 5 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.2.5__26.3.0 | quay.io/keycloak/keycloak:26.2.5 | quay.io/keycloak/keycloak:26.3.0 | 5 | 0 | 0 | 0 | 0 | 5 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 11.0.3__12.0.0 | quay.io/keycloak/keycloak:11.0.3 | quay.io/keycloak/keycloak:12.0.0 | 4 | 0 | 0 | 0 | 0 | 4 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 21.1.1__21.1.2 | quay.io/keycloak/keycloak:21.1.1 | quay.io/keycloak/keycloak:21.1.2 | 4 | 0 | 0 | 0 | 0 | 4 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.5.2__26.5.3 | quay.io/keycloak/keycloak:26.5.2 | quay.io/keycloak/keycloak:26.5.3 | 4 | 0 | 0 | 0 | 0 | 4 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 9.0.0__9.0.2 | quay.io/keycloak/keycloak:9.0.0 | quay.io/keycloak/keycloak:9.0.2 | 4 | 0 | 0 | 0 | 0 | 4 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.1.2__26.1.3 | quay.io/keycloak/keycloak:26.1.2 | quay.io/keycloak/keycloak:26.1.3 | 3 | 0 | 0 | 0 | 0 | 3 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.4.2__26.4.4 | quay.io/keycloak/keycloak:26.4.2 | quay.io/keycloak/keycloak:26.4.4 | 3 | 0 | 0 | 0 | 0 | 3 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.4.7__26.5.0 | quay.io/keycloak/keycloak:26.4.7 | quay.io/keycloak/keycloak:26.5.0 | 3 | 0 | 0 | 0 | 0 | 3 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.5.1__26.5.2 | quay.io/keycloak/keycloak:26.5.1 | quay.io/keycloak/keycloak:26.5.2 | 3 | 0 | 0 | 0 | 0 | 3 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.5.3__26.5.4 | quay.io/keycloak/keycloak:26.5.3 | quay.io/keycloak/keycloak:26.5.4 | 3 | 0 | 0 | 0 | 0 | 3 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.5.4__26.5.5 | quay.io/keycloak/keycloak:26.5.4 | quay.io/keycloak/keycloak:26.5.5 | 3 | 0 | 0 | 0 | 0 | 3 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.6.0__26.6.1 | quay.io/keycloak/keycloak:26.6.0 | quay.io/keycloak/keycloak:26.6.1 | 3 | 0 | 0 | 0 | 0 | 3 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 6.0.1__7.0.0 | quay.io/keycloak/keycloak:6.0.1 | quay.io/keycloak/keycloak:7.0.0 | 3 | 0 | 0 | 0 | 0 | 3 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 25.0.5__25.0.6 | quay.io/keycloak/keycloak:25.0.5 | quay.io/keycloak/keycloak:25.0.6 | 2 | 0 | 0 | 0 | 0 | 2 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.0.7__26.0.8 | quay.io/keycloak/keycloak:26.0.7 | quay.io/keycloak/keycloak:26.0.8 | 2 | 0 | 0 | 0 | 0 | 2 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 20.0.3__20.0.5 | quay.io/keycloak/keycloak:20.0.3 | quay.io/keycloak/keycloak:20.0.5 | 2 | 0 | 0 | 0 | 0 | 2 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 13.0.1__14.0.0 | quay.io/keycloak/keycloak:13.0.1 | quay.io/keycloak/keycloak:14.0.0 | 2 | 0 | 0 | 0 | 0 | 2 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 9.0.3__10.0.0 | quay.io/keycloak/keycloak:9.0.3 | quay.io/keycloak/keycloak:10.0.0 | 2 | 0 | 0 | 0 | 0 | 2 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 19.0.1__19.0.2 | quay.io/keycloak/keycloak:19.0.1 | quay.io/keycloak/keycloak:19.0.2 | 2 | 0 | 0 | 0 | 0 | 2 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 20.0.1__20.0.2 | quay.io/keycloak/keycloak:20.0.1 | quay.io/keycloak/keycloak:20.0.2 | 2 | 0 | 0 | 0 | 0 | 2 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 21.0.0__21.0.1 | quay.io/keycloak/keycloak:21.0.0 | quay.io/keycloak/keycloak:21.0.1 | 2 | 0 | 0 | 0 | 0 | 2 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 23.0.2__23.0.3 | quay.io/keycloak/keycloak:23.0.2 | quay.io/keycloak/keycloak:23.0.3 | 2 | 0 | 0 | 0 | 0 | 2 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 23.0.7__24.0.0 | quay.io/keycloak/keycloak:23.0.7 | quay.io/keycloak/keycloak:24.0.0 | 2 | 0 | 0 | 0 | 0 | 2 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 24.0.4__24.0.5 | quay.io/keycloak/keycloak:24.0.4 | quay.io/keycloak/keycloak:24.0.5 | 2 | 0 | 0 | 0 | 0 | 2 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 25.0.2__25.0.4 | quay.io/keycloak/keycloak:25.0.2 | quay.io/keycloak/keycloak:25.0.4 | 2 | 0 | 0 | 0 | 0 | 2 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.2.1__26.2.2 | quay.io/keycloak/keycloak:26.2.1 | quay.io/keycloak/keycloak:26.2.2 | 2 | 0 | 0 | 0 | 0 | 2 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.3.3__26.3.4 | quay.io/keycloak/keycloak:26.3.3 | quay.io/keycloak/keycloak:26.3.4 | 2 | 0 | 0 | 0 | 0 | 2 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.4.0__26.4.1 | quay.io/keycloak/keycloak:26.4.0 | quay.io/keycloak/keycloak:26.4.1 | 2 | 0 | 0 | 0 | 0 | 2 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 15.0.2__15.1.0 | quay.io/keycloak/keycloak:15.0.2 | quay.io/keycloak/keycloak:15.1.0 | 2 | 0 | 0 | 0 | 0 | 2 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 8.0.2__9.0.0 | quay.io/keycloak/keycloak:8.0.2 | quay.io/keycloak/keycloak:9.0.0 | 2 | 0 | 0 | 0 | 0 | 2 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 22.0.0__22.0.1 | quay.io/keycloak/keycloak:22.0.0 | quay.io/keycloak/keycloak:22.0.1 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 10.0.2__11.0.0 | quay.io/keycloak/keycloak:10.0.2 | quay.io/keycloak/keycloak:11.0.0 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 17.0.0__17.0.1 | quay.io/keycloak/keycloak:17.0.0 | quay.io/keycloak/keycloak:17.0.1 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 19.0.3__20.0.0 | quay.io/keycloak/keycloak:19.0.3 | quay.io/keycloak/keycloak:20.0.0 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 20.0.2__20.0.3 | quay.io/keycloak/keycloak:20.0.2 | quay.io/keycloak/keycloak:20.0.3 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 25.0.4__25.0.5 | quay.io/keycloak/keycloak:25.0.4 | quay.io/keycloak/keycloak:25.0.5 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 25.0.6__26.0.0 | quay.io/keycloak/keycloak:25.0.6 | quay.io/keycloak/keycloak:26.0.0 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.3.1__26.5.3 | quay.io/keycloak/keycloak:26.3.1 | quay.io/keycloak/keycloak:26.5.3 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 11.0.0__11.0.1 | quay.io/keycloak/keycloak:11.0.0 | quay.io/keycloak/keycloak:11.0.1 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 20.0.5__21.0.0 | quay.io/keycloak/keycloak:20.0.5 | quay.io/keycloak/keycloak:21.0.0 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 22.0.2__22.0.3 | quay.io/keycloak/keycloak:22.0.2 | quay.io/keycloak/keycloak:22.0.3 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 23.0.0__23.0.1 | quay.io/keycloak/keycloak:23.0.0 | quay.io/keycloak/keycloak:23.0.1 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 23.0.3__23.0.4 | quay.io/keycloak/keycloak:23.0.3 | quay.io/keycloak/keycloak:23.0.4 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 23.0.4__23.0.5 | quay.io/keycloak/keycloak:23.0.4 | quay.io/keycloak/keycloak:23.0.5 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 24.0.0__24.0.1 | quay.io/keycloak/keycloak:24.0.0 | quay.io/keycloak/keycloak:24.0.1 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 24.0.5__25.0.0 | quay.io/keycloak/keycloak:24.0.5 | quay.io/keycloak/keycloak:25.0.0 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 25.0.0__25.0.1 | quay.io/keycloak/keycloak:25.0.0 | quay.io/keycloak/keycloak:25.0.1 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.1.4__26.1.5 | quay.io/keycloak/keycloak:26.1.4 | quay.io/keycloak/keycloak:26.1.5 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.2.2__26.2.3 | quay.io/keycloak/keycloak:26.2.2 | quay.io/keycloak/keycloak:26.2.3 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.3.2__26.3.3 | quay.io/keycloak/keycloak:26.3.2 | quay.io/keycloak/keycloak:26.3.3 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.4.5__26.4.6 | quay.io/keycloak/keycloak:26.4.5 | quay.io/keycloak/keycloak:26.4.6 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 26.7.5__26.8.0 | quay.io/keycloak/keycloak:26.7.5 | quay.io/keycloak/keycloak:26.8.0 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 15.1.0__15.1.1 | quay.io/keycloak/keycloak:15.1.0 | quay.io/keycloak/keycloak:15.1.1 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 5.0.0__6.0.0 | quay.io/keycloak/keycloak:5.0.0 | quay.io/keycloak/keycloak:6.0.0 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 7.0.0__7.0.1 | quay.io/keycloak/keycloak:7.0.0 | quay.io/keycloak/keycloak:7.0.1 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
-| 8.0.1__8.0.2 | quay.io/keycloak/keycloak:8.0.1 | quay.io/keycloak/keycloak:8.0.2 | 1 | 0 | 0 | 0 | 0 | 1 | NOT_ATTEMPTED | not attempted: run interrupted before this pair was claimed |
+| 26.0.5__26.0.6 | quay.io/keycloak/keycloak:26.0.5 | quay.io/keycloak/keycloak:26.0.6 | 6 | 6 | 0 | 0 | 0 | 0 | DONE | lab ran; 6 PASS |
+| 26.5.6__26.5.7 | quay.io/keycloak/keycloak:26.5.6 | quay.io/keycloak/keycloak:26.5.7 | 6 | 6 | 0 | 0 | 0 | 0 | DONE | lab ran; 6 PASS |
+| 17.0.1__18.0.0 | quay.io/keycloak/keycloak:17.0.1 | quay.io/keycloak/keycloak:18.0.0 | 5 | 5 | 0 | 0 | 0 | 0 | DONE | lab ran; 5 PASS |
+| 26.2.5__26.3.0 | quay.io/keycloak/keycloak:26.2.5 | quay.io/keycloak/keycloak:26.3.0 | 5 | 5 | 0 | 0 | 0 | 0 | DONE | lab ran; 5 PASS |
+| 11.0.3__12.0.0 | quay.io/keycloak/keycloak:11.0.3 | quay.io/keycloak/keycloak:12.0.0 | 4 | 0 | 0 | 0 | 4 | 0 | PARTIAL | 4 CVE scan(s) blocked in this lab: CVE-2020-10776, CVE-2020-14366, CVE-2020-14389, CVE-2020-27826 |
+| 21.1.1__21.1.2 | quay.io/keycloak/keycloak:21.1.1 | quay.io/keycloak/keycloak:21.1.2 | 4 | 4 | 0 | 0 | 0 | 0 | DONE | lab ran; 4 PASS |
+| 26.5.2__26.5.3 | quay.io/keycloak/keycloak:26.5.2 | quay.io/keycloak/keycloak:26.5.3 | 4 | 4 | 0 | 0 | 0 | 0 | DONE | lab ran; 4 PASS |
+| 9.0.0__9.0.2 | quay.io/keycloak/keycloak:9.0.0 | quay.io/keycloak/keycloak:9.0.2 | 4 | 4 | 0 | 0 | 0 | 0 | DONE | lab ran; 4 PASS |
+| 26.1.2__26.1.3 | quay.io/keycloak/keycloak:26.1.2 | quay.io/keycloak/keycloak:26.1.3 | 3 | 3 | 0 | 0 | 0 | 0 | DONE | lab ran; 3 PASS |
+| 26.4.2__26.4.4 | quay.io/keycloak/keycloak:26.4.2 | quay.io/keycloak/keycloak:26.4.4 | 3 | 3 | 0 | 0 | 0 | 0 | DONE | lab ran; 3 PASS |
+| 26.4.7__26.5.0 | quay.io/keycloak/keycloak:26.4.7 | quay.io/keycloak/keycloak:26.5.0 | 3 | 3 | 0 | 0 | 0 | 0 | DONE | lab ran; 3 PASS |
+| 26.5.1__26.5.2 | quay.io/keycloak/keycloak:26.5.1 | quay.io/keycloak/keycloak:26.5.2 | 3 | 3 | 0 | 0 | 0 | 0 | DONE | lab ran; 3 PASS |
+| 26.5.3__26.5.4 | quay.io/keycloak/keycloak:26.5.3 | quay.io/keycloak/keycloak:26.5.4 | 3 | 2 | 0 | 0 | 1 | 0 | PARTIAL | 1 CVE scan(s) blocked in this lab: CVE-2025-5416 |
+| 26.5.4__26.5.5 | quay.io/keycloak/keycloak:26.5.4 | quay.io/keycloak/keycloak:26.5.5 | 3 | 3 | 0 | 0 | 0 | 0 | DONE | lab ran; 3 PASS |
+| 26.6.0__26.6.1 | quay.io/keycloak/keycloak:26.6.0 | quay.io/keycloak/keycloak:26.6.1 | 3 | 3 | 0 | 0 | 0 | 0 | DONE | lab ran; 3 PASS |
+| 6.0.1__7.0.0 | quay.io/keycloak/keycloak:6.0.1 | quay.io/keycloak/keycloak:7.0.0 | 3 | 0 | 0 | 0 | 3 | 0 | BLOCKED | ...loak:6.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/  |
+| 25.0.5__25.0.6 | quay.io/keycloak/keycloak:25.0.5 | quay.io/keycloak/keycloak:25.0.6 | 2 | 2 | 0 | 0 | 0 | 0 | DONE | lab ran; 2 PASS |
+| 26.0.7__26.0.8 | quay.io/keycloak/keycloak:26.0.7 | quay.io/keycloak/keycloak:26.0.8 | 2 | 2 | 0 | 0 | 0 | 0 | DONE | lab ran; 2 PASS |
+| 20.0.3__20.0.5 | quay.io/keycloak/keycloak:20.0.3 | quay.io/keycloak/keycloak:20.0.5 | 2 | 2 | 0 | 0 | 0 | 0 | DONE | lab ran; 2 PASS |
+| 13.0.1__14.0.0 | quay.io/keycloak/keycloak:13.0.1 | quay.io/keycloak/keycloak:14.0.0 | 2 | 2 | 0 | 0 | 0 | 0 | DONE | lab ran; 2 PASS |
+| 9.0.3__10.0.0 | quay.io/keycloak/keycloak:9.0.3 | quay.io/keycloak/keycloak:10.0.0 | 2 | 2 | 0 | 0 | 0 | 0 | DONE | lab ran; 2 PASS |
+| 19.0.1__19.0.2 | quay.io/keycloak/keycloak:19.0.1 | quay.io/keycloak/keycloak:19.0.2 | 2 | 2 | 0 | 0 | 0 | 0 | DONE | lab ran; 2 PASS |
+| 20.0.1__20.0.2 | quay.io/keycloak/keycloak:20.0.1 | quay.io/keycloak/keycloak:20.0.2 | 2 | 2 | 0 | 0 | 0 | 0 | DONE | lab ran; 2 PASS |
+| 21.0.0__21.0.1 | quay.io/keycloak/keycloak:21.0.0 | quay.io/keycloak/keycloak:21.0.1 | 2 | 2 | 0 | 0 | 0 | 0 | DONE | lab ran; 2 PASS |
+| 23.0.2__23.0.3 | quay.io/keycloak/keycloak:23.0.2 | quay.io/keycloak/keycloak:23.0.3 | 2 | 0 | 0 | 0 | 2 | 0 | BLOCKED | docker pull failed for quay.io/keycloak/keycloak:23.0.2: Error response from daemon: Get "https://quay.io/v2/": context deadline exceeded  |
+| 23.0.7__24.0.0 | quay.io/keycloak/keycloak:23.0.7 | quay.io/keycloak/keycloak:24.0.0 | 2 | 2 | 0 | 0 | 0 | 0 | DONE | lab ran; 2 PASS |
+| 24.0.4__24.0.5 | quay.io/keycloak/keycloak:24.0.4 | quay.io/keycloak/keycloak:24.0.5 | 2 | 2 | 0 | 0 | 0 | 0 | DONE | lab ran; 2 PASS |
+| 25.0.2__25.0.4 | quay.io/keycloak/keycloak:25.0.2 | quay.io/keycloak/keycloak:25.0.4 | 2 | 2 | 0 | 0 | 0 | 0 | DONE | lab ran; 2 PASS |
+| 26.2.1__26.2.2 | quay.io/keycloak/keycloak:26.2.1 | quay.io/keycloak/keycloak:26.2.2 | 2 | 2 | 0 | 0 | 0 | 0 | DONE | lab ran; 2 PASS |
+| 26.3.3__26.3.4 | quay.io/keycloak/keycloak:26.3.3 | quay.io/keycloak/keycloak:26.3.4 | 2 | 2 | 0 | 0 | 0 | 0 | DONE | lab ran; 2 PASS |
+| 26.4.0__26.4.1 | quay.io/keycloak/keycloak:26.4.0 | quay.io/keycloak/keycloak:26.4.1 | 2 | 2 | 0 | 0 | 0 | 0 | DONE | lab ran; 2 PASS |
+| 15.0.2__15.1.0 | quay.io/keycloak/keycloak:15.0.2 | quay.io/keycloak/keycloak:15.1.0 | 2 | 2 | 0 | 0 | 0 | 0 | DONE | lab ran; 2 PASS |
+| 8.0.2__9.0.0 | quay.io/keycloak/keycloak:8.0.2 | quay.io/keycloak/keycloak:9.0.0 | 2 | 2 | 0 | 0 | 0 | 0 | DONE | lab ran; 2 PASS |
+| 22.0.0__22.0.1 | quay.io/keycloak/keycloak:22.0.0 | quay.io/keycloak/keycloak:22.0.1 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 10.0.2__11.0.0 | quay.io/keycloak/keycloak:10.0.2 | quay.io/keycloak/keycloak:11.0.0 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 17.0.0__17.0.1 | quay.io/keycloak/keycloak:17.0.0 | quay.io/keycloak/keycloak:17.0.1 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 19.0.3__20.0.0 | quay.io/keycloak/keycloak:19.0.3 | quay.io/keycloak/keycloak:20.0.0 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 20.0.2__20.0.3 | quay.io/keycloak/keycloak:20.0.2 | quay.io/keycloak/keycloak:20.0.3 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 25.0.4__25.0.5 | quay.io/keycloak/keycloak:25.0.4 | quay.io/keycloak/keycloak:25.0.5 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 25.0.6__26.0.0 | quay.io/keycloak/keycloak:25.0.6 | quay.io/keycloak/keycloak:26.0.0 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 26.3.1__26.5.3 | quay.io/keycloak/keycloak:26.3.1 | quay.io/keycloak/keycloak:26.5.3 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 11.0.0__11.0.1 | quay.io/keycloak/keycloak:11.0.0 | quay.io/keycloak/keycloak:11.0.1 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 20.0.5__21.0.0 | quay.io/keycloak/keycloak:20.0.5 | quay.io/keycloak/keycloak:21.0.0 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 22.0.2__22.0.3 | quay.io/keycloak/keycloak:22.0.2 | quay.io/keycloak/keycloak:22.0.3 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 23.0.0__23.0.1 | quay.io/keycloak/keycloak:23.0.0 | quay.io/keycloak/keycloak:23.0.1 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 23.0.3__23.0.4 | quay.io/keycloak/keycloak:23.0.3 | quay.io/keycloak/keycloak:23.0.4 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 23.0.4__23.0.5 | quay.io/keycloak/keycloak:23.0.4 | quay.io/keycloak/keycloak:23.0.5 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 24.0.0__24.0.1 | quay.io/keycloak/keycloak:24.0.0 | quay.io/keycloak/keycloak:24.0.1 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 24.0.5__25.0.0 | quay.io/keycloak/keycloak:24.0.5 | quay.io/keycloak/keycloak:25.0.0 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 25.0.0__25.0.1 | quay.io/keycloak/keycloak:25.0.0 | quay.io/keycloak/keycloak:25.0.1 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 26.1.4__26.1.5 | quay.io/keycloak/keycloak:26.1.4 | quay.io/keycloak/keycloak:26.1.5 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 26.2.2__26.2.3 | quay.io/keycloak/keycloak:26.2.2 | quay.io/keycloak/keycloak:26.2.3 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 26.3.2__26.3.3 | quay.io/keycloak/keycloak:26.3.2 | quay.io/keycloak/keycloak:26.3.3 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 26.4.5__26.4.6 | quay.io/keycloak/keycloak:26.4.5 | quay.io/keycloak/keycloak:26.4.6 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 26.7.5__26.8.0 | quay.io/keycloak/keycloak:26.7.5 | quay.io/keycloak/keycloak:26.8.0 | 1 | 0 | 0 | 0 | 1 | 0 | PARTIAL | 1 CVE scan(s) blocked in this lab: CVE-2026-14781 |
+| 15.1.0__15.1.1 | quay.io/keycloak/keycloak:15.1.0 | quay.io/keycloak/keycloak:15.1.1 | 1 | 1 | 0 | 0 | 0 | 0 | DONE | lab ran; 1 PASS |
+| 5.0.0__6.0.0 | quay.io/keycloak/keycloak:5.0.0 | quay.io/keycloak/keycloak:6.0.0 | 1 | 0 | 0 | 0 | 1 | 0 | BLOCKED | ...loak:5.0.0 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/  |
+| 7.0.0__7.0.1 | quay.io/keycloak/keycloak:7.0.0 | quay.io/keycloak/keycloak:7.0.1 | 1 | 0 | 0 | 0 | 1 | 0 | BLOCKED | ...loak:7.0.0 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/  |
+| 8.0.1__8.0.2 | quay.io/keycloak/keycloak:8.0.1 | quay.io/keycloak/keycloak:8.0.2 | 1 | 0 | 0 | 0 | 1 | 0 | BLOCKED | ...loak:8.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/  |
 
 ## Exact coverage
 
-### PASS (114 CVEs)
+### PASS (278 CVEs)
 
-CVE-2026-101333, CVE-2026-103112, CVE-2026-103884, CVE-2026-105302, CVE-2026-105305, CVE-2026-105306, CVE-2026-107121, CVE-2026-107123, CVE-2026-107124, CVE-2026-107602, CVE-2026-107604, CVE-2026-107623, CVE-2026-107889, CVE-2026-109081, CVE-2026-109082, CVE-2026-110931, CVE-2026-110932, CVE-2026-112201, CVE-2026-112208, CVE-2026-114232, CVE-2026-116468, CVE-2026-116470, CVE-2026-117627, CVE-2026-117688, CVE-2026-117691, CVE-2026-117859, CVE-2026-118030, CVE-2026-118425, CVE-2026-118947, CVE-2026-118959, CVE-2026-119605, CVE-2026-12388, CVE-2026-125652, CVE-2026-14613, CVE-2026-15571, CVE-2026-15573, CVE-2026-15943, CVE-2026-15945, CVE-2026-16072, CVE-2026-16089, CVE-2026-16093, CVE-2026-16103, CVE-2026-16104, CVE-2026-16105, CVE-2026-16106, CVE-2026-16108, CVE-2026-17048, CVE-2026-17059, CVE-2026-18201, CVE-2026-18203, CVE-2026-18206, CVE-2026-18207, CVE-2026-18208, CVE-2026-18209, CVE-2026-18211, CVE-2026-18214, CVE-2026-18215, CVE-2026-18217, CVE-2026-18218, CVE-2026-18569, CVE-2026-18570, CVE-2026-18571, CVE-2026-18572, CVE-2026-18573, CVE-2026-18963, CVE-2026-19608, CVE-2026-19688, CVE-2026-19729, CVE-2026-37978, CVE-2026-37979, CVE-2026-37981, CVE-2026-37982, CVE-2026-4630, CVE-2026-6856, CVE-2026-7307, CVE-2026-7500, CVE-2026-7504, CVE-2026-7507, CVE-2026-7571, CVE-2026-79652, CVE-2026-82965, CVE-2026-82968, CVE-2026-89298, CVE-2026-9088, CVE-2026-92358, CVE-2026-92855, CVE-2026-92856, CVE-2026-92857, CVE-2026-93999, CVE-2026-94000, CVE-2026-94001, CVE-2026-94217, CVE-2026-94218, CVE-2026-95503, CVE-2026-96445, CVE-2026-96446, CVE-2026-96447, CVE-2026-96448, CVE-2026-96457, CVE-2026-96460, CVE-2026-96547, CVE-2026-9689, CVE-2026-97174, CVE-2026-97175, CVE-2026-97176, CVE-2026-97177, CVE-2026-97311, CVE-2026-97367, CVE-2026-97846, CVE-2026-97847, CVE-2026-97848, CVE-2026-9793, CVE-2026-9796, CVE-2026-9798
+CVE-2020-10686, CVE-2020-10734, CVE-2020-10758, CVE-2020-1697, CVE-2020-1698, CVE-2020-1714, CVE-2020-1724, CVE-2020-1727, CVE-2020-1728, CVE-2020-1744, CVE-2020-1758, CVE-2020-35509, CVE-2021-20323, CVE-2021-3424, CVE-2021-3632, CVE-2021-3637, CVE-2021-3754, CVE-2021-3827, CVE-2021-3856, CVE-2021-4133, CVE-2022-0225, CVE-2022-1245, CVE-2022-1274, CVE-2022-1438, CVE-2022-1466, CVE-2022-2232, CVE-2022-2256, CVE-2022-2668, CVE-2022-3782, CVE-2022-3916, CVE-2022-4137, CVE-2022-4361, CVE-2023-0091, CVE-2023-0105, CVE-2023-0264, CVE-2023-0657, CVE-2023-1664, CVE-2023-2422, CVE-2023-2585, CVE-2023-3597, CVE-2023-4918, CVE-2023-6484, CVE-2023-6544, CVE-2023-6563, CVE-2023-6717, CVE-2023-6787, CVE-2023-6841, CVE-2023-6927, CVE-2024-10039, CVE-2024-10270, CVE-2024-10451, CVE-2024-10492, CVE-2024-10973, CVE-2024-1132, CVE-2024-11734, CVE-2024-11736, CVE-2024-1249, CVE-2024-1722, CVE-2024-2419, CVE-2024-3656, CVE-2024-4028, CVE-2024-4540, CVE-2024-4629, CVE-2024-5967, CVE-2024-7260, CVE-2024-7318, CVE-2024-7341, CVE-2024-8698, CVE-2024-8883, CVE-2024-9666, CVE-2025-0604, CVE-2025-10044, CVE-2025-10939, CVE-2025-11419, CVE-2025-11429, CVE-2025-11537, CVE-2025-11538, CVE-2025-12110, CVE-2025-12150, CVE-2025-12390, CVE-2025-13467, CVE-2025-13881, CVE-2025-1391, CVE-2025-14082, CVE-2025-14083, CVE-2025-14559, CVE-2025-14777, CVE-2025-14778, CVE-2025-2559, CVE-2025-3501, CVE-2025-3910, CVE-2025-7365, CVE-2025-7784, CVE-2025-8419, CVE-2025-9162, CVE-2026-0707, CVE-2026-0871, CVE-2026-0976, CVE-2026-101333, CVE-2026-103112, CVE-2026-1035, CVE-2026-103884, CVE-2026-105302, CVE-2026-105305, CVE-2026-105306, CVE-2026-107121, CVE-2026-107123, CVE-2026-107124, CVE-2026-107602, CVE-2026-107604, CVE-2026-107623, CVE-2026-107889, CVE-2026-109081, CVE-2026-109082, CVE-2026-110931, CVE-2026-110932, CVE-2026-112201, CVE-2026-112208, CVE-2026-114232, CVE-2026-116468, CVE-2026-116470, CVE-2026-117627, CVE-2026-117688, CVE-2026-117691, CVE-2026-117859, CVE-2026-1180, CVE-2026-11800, CVE-2026-118030, CVE-2026-118425, CVE-2026-118947, CVE-2026-118959, CVE-2026-1190, CVE-2026-119605, CVE-2026-11986, CVE-2026-12388, CVE-2026-125652, CVE-2026-14209, CVE-2026-14613, CVE-2026-14614, CVE-2026-14615, CVE-2026-1486, CVE-2026-1529, CVE-2026-15571, CVE-2026-15572, CVE-2026-15573, CVE-2026-15943, CVE-2026-15945, CVE-2026-16071, CVE-2026-16072, CVE-2026-16089, CVE-2026-1609, CVE-2026-16093, CVE-2026-16100, CVE-2026-16102, CVE-2026-16103, CVE-2026-16104, CVE-2026-16105, CVE-2026-16106, CVE-2026-16108, CVE-2026-16442, CVE-2026-16443, CVE-2026-17048, CVE-2026-17059, CVE-2026-17526, CVE-2026-18201, CVE-2026-18203, CVE-2026-18206, CVE-2026-18207, CVE-2026-18208, CVE-2026-18209, CVE-2026-18211, CVE-2026-18212, CVE-2026-18214, CVE-2026-18215, CVE-2026-18217, CVE-2026-18218, CVE-2026-18569, CVE-2026-18570, CVE-2026-18571, CVE-2026-18572, CVE-2026-18573, CVE-2026-18963, CVE-2026-19607, CVE-2026-19608, CVE-2026-19688, CVE-2026-19729, CVE-2026-2092, CVE-2026-2366, CVE-2026-2575, CVE-2026-2603, CVE-2026-2733, CVE-2026-3009, CVE-2026-3047, CVE-2026-3121, CVE-2026-3190, CVE-2026-3429, CVE-2026-37977, CVE-2026-37978, CVE-2026-37979, CVE-2026-37980, CVE-2026-37981, CVE-2026-37982, CVE-2026-3872, CVE-2026-3911, CVE-2026-4282, CVE-2026-4325, CVE-2026-4366, CVE-2026-4628, CVE-2026-4629, CVE-2026-4630, CVE-2026-4633, CVE-2026-4634, CVE-2026-4636, CVE-2026-4874, CVE-2026-6856, CVE-2026-7307, CVE-2026-74909, CVE-2026-7500, CVE-2026-7504, CVE-2026-7507, CVE-2026-7571, CVE-2026-79651, CVE-2026-79652, CVE-2026-82965, CVE-2026-82968, CVE-2026-8830, CVE-2026-88770, CVE-2026-8922, CVE-2026-89298, CVE-2026-9083, CVE-2026-9086, CVE-2026-9087, CVE-2026-9088, CVE-2026-9099, CVE-2026-90997, CVE-2026-92358, CVE-2026-92855, CVE-2026-92856, CVE-2026-92857, CVE-2026-93999, CVE-2026-94000, CVE-2026-94001, CVE-2026-94213, CVE-2026-94215, CVE-2026-94217, CVE-2026-94218, CVE-2026-95503, CVE-2026-96445, CVE-2026-96446, CVE-2026-96447, CVE-2026-96448, CVE-2026-96457, CVE-2026-96460, CVE-2026-96547, CVE-2026-9689, CVE-2026-9704, CVE-2026-9705, CVE-2026-97174, CVE-2026-97175, CVE-2026-97176, CVE-2026-97177, CVE-2026-97311, CVE-2026-97367, CVE-2026-97846, CVE-2026-97847, CVE-2026-97848, CVE-2026-9791, CVE-2026-9792, CVE-2026-9793, CVE-2026-9794, CVE-2026-9795, CVE-2026-9796, CVE-2026-9798, CVE-2026-9799, CVE-2026-9800, CVE-2026-9801, CVE-2026-9802, CVE-2026-9803
 
-### BLOCKED (24 CVEs) - not validated
+### BLOCKED (31 CVEs) - not validated
 
-- CVE-2026-0707 (pair 26.6.2__26.6.3): docker pull failed for quay.io/keycloak/keycloak:26.6.3: Get "https://quay.io/v2/keycloak/keycloak/manifests/sha256:215b49734524d6b8a5cba96317c7bb9c06a27f2f85d19e9f867b0e3ea4704695": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- CVE-2019-10169 (pair 7.0.1__8.0.0): docker pull failed for quay.io/keycloak/keycloak:7.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:7.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
 
-- CVE-2026-14209 (pair 26.7.0__26.7.1): docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head "https://quay.io/v2/keycloak/keycloak/manifests/26.7.0": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- CVE-2019-10170 (pair 7.0.1__8.0.0): docker pull failed for quay.io/keycloak/keycloak:7.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:7.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
 
-- CVE-2026-14614 (pair 26.7.0__26.7.1): docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head "https://quay.io/v2/keycloak/keycloak/manifests/26.7.0": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- CVE-2019-10199 (pair 6.0.1__7.0.0): docker pull failed for quay.io/keycloak/keycloak:6.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:6.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
 
-- CVE-2026-14615 (pair 26.7.0__26.7.1): docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head "https://quay.io/v2/keycloak/keycloak/manifests/26.7.0": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- CVE-2019-10201 (pair 6.0.1__7.0.0): docker pull failed for quay.io/keycloak/keycloak:6.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:6.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
 
-- CVE-2026-15572 (pair 26.7.0__26.7.1): docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head "https://quay.io/v2/keycloak/keycloak/manifests/26.7.0": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- CVE-2019-14820 (pair 7.0.1__8.0.0): docker pull failed for quay.io/keycloak/keycloak:7.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:7.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
 
-- CVE-2026-16071 (pair 26.7.0__26.7.1): docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head "https://quay.io/v2/keycloak/keycloak/manifests/26.7.0": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- CVE-2019-14832 (pair 7.0.0__7.0.1): docker pull failed for quay.io/keycloak/keycloak:7.0.0: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:7.0.0 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
 
-- CVE-2026-16100 (pair 26.7.0__26.7.1): docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head "https://quay.io/v2/keycloak/keycloak/manifests/26.7.0": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- CVE-2019-14837 (pair 7.0.1__8.0.0): docker pull failed for quay.io/keycloak/keycloak:7.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:7.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
 
-- CVE-2026-16102 (pair 26.7.0__26.7.1): docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head "https://quay.io/v2/keycloak/keycloak/manifests/26.7.0": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- CVE-2019-14909 (pair 7.0.1__8.0.0): docker pull failed for quay.io/keycloak/keycloak:7.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:7.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
 
-- CVE-2026-16442 (pair 26.7.0__26.7.1): docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head "https://quay.io/v2/keycloak/keycloak/manifests/26.7.0": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- CVE-2019-14910 (pair 7.0.1__8.0.0): docker pull failed for quay.io/keycloak/keycloak:7.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:7.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
 
-- CVE-2026-16443 (pair 26.7.0__26.7.1): docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head "https://quay.io/v2/keycloak/keycloak/manifests/26.7.0": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- CVE-2019-3868 (pair 5.0.0__6.0.0): docker pull failed for quay.io/keycloak/keycloak:5.0.0: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:5.0.0 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
 
-- CVE-2026-37977 (pair 26.6.2__26.6.3): docker pull failed for quay.io/keycloak/keycloak:26.6.3: Get "https://quay.io/v2/keycloak/keycloak/manifests/sha256:215b49734524d6b8a5cba96317c7bb9c06a27f2f85d19e9f867b0e3ea4704695": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- CVE-2019-3875 (pair 6.0.1__7.0.0): docker pull failed for quay.io/keycloak/keycloak:6.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:6.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
 
-- CVE-2026-4629 (pair 26.7.0__26.7.1): docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head "https://quay.io/v2/keycloak/keycloak/manifests/26.7.0": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- CVE-2020-10748 (pair 7.0.1__8.0.0): docker pull failed for quay.io/keycloak/keycloak:7.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:7.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
 
-- CVE-2026-4874 (pair 26.6.2__26.6.3): docker pull failed for quay.io/keycloak/keycloak:26.6.3: Get "https://quay.io/v2/keycloak/keycloak/manifests/sha256:215b49734524d6b8a5cba96317c7bb9c06a27f2f85d19e9f867b0e3ea4704695": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- CVE-2020-10770 (pair 12.0.4__13.0.0): vulnerable: scanner could not determine the target version (exit 3); patched: scanner could not determine the target version (exit 3)
+- CVE-2020-10776 (pair 11.0.3__12.0.0): patched: scanner could not determine the target version (exit 3)
+- CVE-2020-14302 (pair 12.0.4__13.0.0): vulnerable: scanner could not determine the target version (exit 3); patched: scanner could not determine the target version (exit 3)
+- CVE-2020-14366 (pair 11.0.3__12.0.0): patched: scanner could not determine the target version (exit 3)
+- CVE-2020-14389 (pair 11.0.3__12.0.0): patched: scanner could not determine the target version (exit 3)
+- CVE-2020-1717 (pair 7.0.1__8.0.0): docker pull failed for quay.io/keycloak/keycloak:7.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:7.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
 
-- CVE-2026-8830 (pair 26.6.2__26.6.3): docker pull failed for quay.io/keycloak/keycloak:26.6.3: Get "https://quay.io/v2/keycloak/keycloak/manifests/sha256:215b49734524d6b8a5cba96317c7bb9c06a27f2f85d19e9f867b0e3ea4704695": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- CVE-2020-1718 (pair 7.0.1__8.0.0): docker pull failed for quay.io/keycloak/keycloak:7.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:7.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
 
-- CVE-2026-8922 (pair 26.6.2__26.6.3): docker pull failed for quay.io/keycloak/keycloak:26.6.3: Get "https://quay.io/v2/keycloak/keycloak/manifests/sha256:215b49734524d6b8a5cba96317c7bb9c06a27f2f85d19e9f867b0e3ea4704695": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- CVE-2020-1731 (pair 8.0.1__8.0.2): docker pull failed for quay.io/keycloak/keycloak:8.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:8.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
 
-- CVE-2026-9087 (pair 26.6.2__26.6.3): docker pull failed for quay.io/keycloak/keycloak:26.6.3: Get "https://quay.io/v2/keycloak/keycloak/manifests/sha256:215b49734524d6b8a5cba96317c7bb9c06a27f2f85d19e9f867b0e3ea4704695": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- CVE-2020-27826 (pair 11.0.3__12.0.0): patched: scanner could not determine the target version (exit 3)
+- CVE-2020-27838 (pair 12.0.4__13.0.0): patched: scanner could not determine the target version (exit 3)
+- CVE-2021-20195 (pair 12.0.4__13.0.0): patched: scanner could not determine the target version (exit 3)
+- CVE-2021-20202 (pair 12.0.4__13.0.0): vulnerable: scanner could not determine the target version (exit 3); patched: scanner could not determine the target version (exit 3)
+- CVE-2021-20222 (pair 12.0.4__13.0.0): patched: scanner could not determine the target version (exit 3)
+- CVE-2021-20262 (pair 12.0.4__13.0.0): vulnerable: scanner could not determine the target version (exit 3); patched: scanner could not determine the target version (exit 3)
+- CVE-2021-3513 (pair 12.0.4__13.0.0): vulnerable: scanner could not determine the target version (exit 3); patched: scanner could not determine the target version (exit 3)
+- CVE-2023-6134 (pair 23.0.2__23.0.3): docker pull failed for quay.io/keycloak/keycloak:23.0.2: Error response from daemon: Get "https://quay.io/v2/": context deadline exceeded
 
-- CVE-2026-94215 (pair 26.7.0__26.7.1): docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head "https://quay.io/v2/keycloak/keycloak/manifests/26.7.0": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- CVE-2023-6291 (pair 23.0.2__23.0.3): docker pull failed for quay.io/keycloak/keycloak:23.0.2: Error response from daemon: Get "https://quay.io/v2/": context deadline exceeded
 
-- CVE-2026-9704 (pair 26.6.2__26.6.3): docker pull failed for quay.io/keycloak/keycloak:26.6.3: Get "https://quay.io/v2/keycloak/keycloak/manifests/sha256:215b49734524d6b8a5cba96317c7bb9c06a27f2f85d19e9f867b0e3ea4704695": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- CVE-2025-5416 (pair 26.5.3__26.5.4): vulnerable: scanner could not determine the target version (exit 3); patched: scanner could not determine the target version (exit 3)
+- CVE-2026-14781 (pair 26.7.5__26.8.0): vulnerable: scanner could not determine the target version (exit 3); patched: scanner could not determine the target version (exit 3)
 
-- CVE-2026-9791 (pair 26.6.2__26.6.3): docker pull failed for quay.io/keycloak/keycloak:26.6.3: Get "https://quay.io/v2/keycloak/keycloak/manifests/sha256:215b49734524d6b8a5cba96317c7bb9c06a27f2f85d19e9f867b0e3ea4704695": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+### NOT_RUN (0 CVEs) - not attempted in this environment
 
-- CVE-2026-9792 (pair 26.6.2__26.6.3): docker pull failed for quay.io/keycloak/keycloak:26.6.3: Get "https://quay.io/v2/keycloak/keycloak/manifests/sha256:215b49734524d6b8a5cba96317c7bb9c06a27f2f85d19e9f867b0e3ea4704695": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
-
-- CVE-2026-9794 (pair 26.6.2__26.6.3): docker pull failed for quay.io/keycloak/keycloak:26.6.3: Get "https://quay.io/v2/keycloak/keycloak/manifests/sha256:215b49734524d6b8a5cba96317c7bb9c06a27f2f85d19e9f867b0e3ea4704695": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
-
-- CVE-2026-9801 (pair 26.6.2__26.6.3): docker pull failed for quay.io/keycloak/keycloak:26.6.3: Get "https://quay.io/v2/keycloak/keycloak/manifests/sha256:215b49734524d6b8a5cba96317c7bb9c06a27f2f85d19e9f867b0e3ea4704695": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
-
-- CVE-2026-9802 (pair 26.6.2__26.6.3): docker pull failed for quay.io/keycloak/keycloak:26.6.3: Get "https://quay.io/v2/keycloak/keycloak/manifests/sha256:215b49734524d6b8a5cba96317c7bb9c06a27f2f85d19e9f867b0e3ea4704695": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
-
-- CVE-2026-9803 (pair 26.6.2__26.6.3): docker pull failed for quay.io/keycloak/keycloak:26.6.3: Get "https://quay.io/v2/keycloak/keycloak/manifests/sha256:215b49734524d6b8a5cba96317c7bb9c06a27f2f85d19e9f867b0e3ea4704695": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
-
-
-### NOT_RUN (171 CVEs) - not attempted in this environment
-
-- 26.6.3__26.6.4 (quay.io/keycloak/keycloak:26.6.3 -> quay.io/keycloak/keycloak:26.6.4, 9 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2026-11800, CVE-2026-11986, CVE-2026-9083, CVE-2026-9086, CVE-2026-9099, CVE-2026-9705, CVE-2026-9795, CVE-2026-9799, CVE-2026-9800
-- 7.0.1__8.0.0 (quay.io/keycloak/keycloak:7.0.1 -> quay.io/keycloak/keycloak:8.0.0, 9 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2019-10169, CVE-2019-10170, CVE-2019-14820, CVE-2019-14837, CVE-2019-14909, CVE-2019-14910, CVE-2020-10748, CVE-2020-1717, CVE-2020-1718
-- 26.7.3__26.7.4 (quay.io/keycloak/keycloak:26.7.3 -> quay.io/keycloak/keycloak:26.7.4, 8 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2026-17526, CVE-2026-18212, CVE-2026-19607, CVE-2026-74909, CVE-2026-79651, CVE-2026-88770, CVE-2026-90997, CVE-2026-94213
-- 12.0.4__13.0.0 (quay.io/keycloak/keycloak:12.0.4 -> quay.io/keycloak/keycloak:13.0.0, 8 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2020-10770, CVE-2020-14302, CVE-2020-27838, CVE-2021-20195, CVE-2021-20202, CVE-2021-20222, CVE-2021-20262, CVE-2021-3513
-- 24.0.2__24.0.3 (quay.io/keycloak/keycloak:24.0.2 -> quay.io/keycloak/keycloak:24.0.3, 8 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2023-0657, CVE-2023-3597, CVE-2023-6544, CVE-2023-6717, CVE-2023-6787, CVE-2024-1132, CVE-2024-1249, CVE-2024-2419
-- 26.5.5__26.5.6 (quay.io/keycloak/keycloak:26.5.5 -> quay.io/keycloak/keycloak:26.5.6, 7 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2025-11537, CVE-2025-14777, CVE-2026-1180, CVE-2026-3121, CVE-2026-3190, CVE-2026-37980, CVE-2026-3911
-- 26.0.5__26.0.6 (quay.io/keycloak/keycloak:26.0.5 -> quay.io/keycloak/keycloak:26.0.6, 6 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2024-10039, CVE-2024-10270, CVE-2024-10451, CVE-2024-10492, CVE-2024-10973, CVE-2024-9666
-- 26.5.6__26.5.7 (quay.io/keycloak/keycloak:26.5.6 -> quay.io/keycloak/keycloak:26.5.7, 6 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2026-3429, CVE-2026-3872, CVE-2026-4282, CVE-2026-4325, CVE-2026-4634, CVE-2026-4636
-- 17.0.1__18.0.0 (quay.io/keycloak/keycloak:17.0.1 -> quay.io/keycloak/keycloak:18.0.0, 5 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2020-10734, CVE-2021-20323, CVE-2021-3424, CVE-2021-3827, CVE-2022-1245
-- 26.2.5__26.3.0 (quay.io/keycloak/keycloak:26.2.5 -> quay.io/keycloak/keycloak:26.3.0, 5 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2025-14083, CVE-2025-7365, CVE-2025-7784, CVE-2026-0976, CVE-2026-1035
-- 11.0.3__12.0.0 (quay.io/keycloak/keycloak:11.0.3 -> quay.io/keycloak/keycloak:12.0.0, 4 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2020-10776, CVE-2020-14366, CVE-2020-14389, CVE-2020-27826
-- 21.1.1__21.1.2 (quay.io/keycloak/keycloak:21.1.1 -> quay.io/keycloak/keycloak:21.1.2, 4 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2022-4361, CVE-2023-1664, CVE-2023-2422, CVE-2023-2585
-- 26.5.2__26.5.3 (quay.io/keycloak/keycloak:26.5.2 -> quay.io/keycloak/keycloak:26.5.3, 4 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2025-14778, CVE-2026-1190, CVE-2026-1486, CVE-2026-1609
-- 9.0.0__9.0.2 (quay.io/keycloak/keycloak:9.0.0 -> quay.io/keycloak/keycloak:9.0.2, 4 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2020-10686, CVE-2020-1724, CVE-2020-1727, CVE-2020-1744
-- 26.1.2__26.1.3 (quay.io/keycloak/keycloak:26.1.2 -> quay.io/keycloak/keycloak:26.1.3, 3 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2024-4028, CVE-2025-0604, CVE-2025-1391
-- 26.4.2__26.4.4 (quay.io/keycloak/keycloak:26.4.2 -> quay.io/keycloak/keycloak:26.4.4, 3 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2025-10939, CVE-2025-11538, CVE-2025-12150
-- 26.4.7__26.5.0 (quay.io/keycloak/keycloak:26.4.7 -> quay.io/keycloak/keycloak:26.5.0, 3 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2025-14082, CVE-2026-2366, CVE-2026-3047
-- 26.5.1__26.5.2 (quay.io/keycloak/keycloak:26.5.1 -> quay.io/keycloak/keycloak:26.5.2, 3 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2025-13881, CVE-2025-14559, CVE-2026-0871
-- 26.5.3__26.5.4 (quay.io/keycloak/keycloak:26.5.3 -> quay.io/keycloak/keycloak:26.5.4, 3 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2025-5416, CVE-2026-2575, CVE-2026-2733
-- 26.5.4__26.5.5 (quay.io/keycloak/keycloak:26.5.4 -> quay.io/keycloak/keycloak:26.5.5, 3 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2026-2092, CVE-2026-2603, CVE-2026-3009
-- 26.6.0__26.6.1 (quay.io/keycloak/keycloak:26.6.0 -> quay.io/keycloak/keycloak:26.6.1, 3 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2026-4366, CVE-2026-4628, CVE-2026-4633
-- 6.0.1__7.0.0 (quay.io/keycloak/keycloak:6.0.1 -> quay.io/keycloak/keycloak:7.0.0, 3 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2019-10199, CVE-2019-10201, CVE-2019-3875
-- 25.0.5__25.0.6 (quay.io/keycloak/keycloak:25.0.5 -> quay.io/keycloak/keycloak:25.0.6, 2 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2024-8698, CVE-2024-8883
-- 26.0.7__26.0.8 (quay.io/keycloak/keycloak:26.0.7 -> quay.io/keycloak/keycloak:26.0.8, 2 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2024-11734, CVE-2024-11736
-- 20.0.3__20.0.5 (quay.io/keycloak/keycloak:20.0.3 -> quay.io/keycloak/keycloak:20.0.5, 2 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2022-1274, CVE-2022-4137
-- 13.0.1__14.0.0 (quay.io/keycloak/keycloak:13.0.1 -> quay.io/keycloak/keycloak:14.0.0, 2 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2020-35509, CVE-2021-3637
-- 9.0.3__10.0.0 (quay.io/keycloak/keycloak:9.0.3 -> quay.io/keycloak/keycloak:10.0.0, 2 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2020-1728, CVE-2020-1758
-- 19.0.1__19.0.2 (quay.io/keycloak/keycloak:19.0.1 -> quay.io/keycloak/keycloak:19.0.2, 2 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2022-2256, CVE-2022-2668
-- 20.0.1__20.0.2 (quay.io/keycloak/keycloak:20.0.1 -> quay.io/keycloak/keycloak:20.0.2, 2 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2022-3782, CVE-2022-3916
-- 21.0.0__21.0.1 (quay.io/keycloak/keycloak:21.0.0 -> quay.io/keycloak/keycloak:21.0.1, 2 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2022-1438, CVE-2023-0264
-- 23.0.2__23.0.3 (quay.io/keycloak/keycloak:23.0.2 -> quay.io/keycloak/keycloak:23.0.3, 2 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2023-6134, CVE-2023-6291
-- 23.0.7__24.0.0 (quay.io/keycloak/keycloak:23.0.7 -> quay.io/keycloak/keycloak:24.0.0, 2 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2023-6841, CVE-2024-1722
-- 24.0.4__24.0.5 (quay.io/keycloak/keycloak:24.0.4 -> quay.io/keycloak/keycloak:24.0.5, 2 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2024-3656, CVE-2024-4540
-- 25.0.2__25.0.4 (quay.io/keycloak/keycloak:25.0.2 -> quay.io/keycloak/keycloak:25.0.4, 2 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2024-4629, CVE-2024-7318
-- 26.2.1__26.2.2 (quay.io/keycloak/keycloak:26.2.1 -> quay.io/keycloak/keycloak:26.2.2, 2 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2025-3501, CVE-2025-3910
-- 26.3.3__26.3.4 (quay.io/keycloak/keycloak:26.3.3 -> quay.io/keycloak/keycloak:26.3.4, 2 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2025-10044, CVE-2025-9162
-- 26.4.0__26.4.1 (quay.io/keycloak/keycloak:26.4.0 -> quay.io/keycloak/keycloak:26.4.1, 2 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2025-11419, CVE-2025-11429
-- 15.0.2__15.1.0 (quay.io/keycloak/keycloak:15.0.2 -> quay.io/keycloak/keycloak:15.1.0, 2 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2021-3632, CVE-2021-3856
-- 8.0.2__9.0.0 (quay.io/keycloak/keycloak:8.0.2 -> quay.io/keycloak/keycloak:9.0.0, 2 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2020-1697, CVE-2020-1698
-- 22.0.0__22.0.1 (quay.io/keycloak/keycloak:22.0.0 -> quay.io/keycloak/keycloak:22.0.1, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2023-0105
-- 10.0.2__11.0.0 (quay.io/keycloak/keycloak:10.0.2 -> quay.io/keycloak/keycloak:11.0.0, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2020-1714
-- 17.0.0__17.0.1 (quay.io/keycloak/keycloak:17.0.0 -> quay.io/keycloak/keycloak:17.0.1, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2022-1466
-- 19.0.3__20.0.0 (quay.io/keycloak/keycloak:19.0.3 -> quay.io/keycloak/keycloak:20.0.0, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2022-0225
-- 20.0.2__20.0.3 (quay.io/keycloak/keycloak:20.0.2 -> quay.io/keycloak/keycloak:20.0.3, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2023-0091
-- 25.0.4__25.0.5 (quay.io/keycloak/keycloak:25.0.4 -> quay.io/keycloak/keycloak:25.0.5, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2024-7341
-- 25.0.6__26.0.0 (quay.io/keycloak/keycloak:25.0.6 -> quay.io/keycloak/keycloak:26.0.0, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2025-12390
-- 26.3.1__26.5.3 (quay.io/keycloak/keycloak:26.3.1 -> quay.io/keycloak/keycloak:26.5.3, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2026-1529
-- 11.0.0__11.0.1 (quay.io/keycloak/keycloak:11.0.0 -> quay.io/keycloak/keycloak:11.0.1, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2020-10758
-- 20.0.5__21.0.0 (quay.io/keycloak/keycloak:20.0.5 -> quay.io/keycloak/keycloak:21.0.0, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2023-6563
-- 22.0.2__22.0.3 (quay.io/keycloak/keycloak:22.0.2 -> quay.io/keycloak/keycloak:22.0.3, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2023-4918
-- 23.0.0__23.0.1 (quay.io/keycloak/keycloak:23.0.0 -> quay.io/keycloak/keycloak:23.0.1, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2022-2232
-- 23.0.3__23.0.4 (quay.io/keycloak/keycloak:23.0.3 -> quay.io/keycloak/keycloak:23.0.4, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2023-6927
-- 23.0.4__23.0.5 (quay.io/keycloak/keycloak:23.0.4 -> quay.io/keycloak/keycloak:23.0.5, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2023-6484
-- 24.0.0__24.0.1 (quay.io/keycloak/keycloak:24.0.0 -> quay.io/keycloak/keycloak:24.0.1, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2021-3754
-- 24.0.5__25.0.0 (quay.io/keycloak/keycloak:24.0.5 -> quay.io/keycloak/keycloak:25.0.0, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2024-7260
-- 25.0.0__25.0.1 (quay.io/keycloak/keycloak:25.0.0 -> quay.io/keycloak/keycloak:25.0.1, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2024-5967
-- 26.1.4__26.1.5 (quay.io/keycloak/keycloak:26.1.4 -> quay.io/keycloak/keycloak:26.1.5, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2025-2559
-- 26.2.2__26.2.3 (quay.io/keycloak/keycloak:26.2.2 -> quay.io/keycloak/keycloak:26.2.3, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2025-12110
-- 26.3.2__26.3.3 (quay.io/keycloak/keycloak:26.3.2 -> quay.io/keycloak/keycloak:26.3.3, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2025-8419
-- 26.4.5__26.4.6 (quay.io/keycloak/keycloak:26.4.5 -> quay.io/keycloak/keycloak:26.4.6, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2025-13467
-- 26.7.5__26.8.0 (quay.io/keycloak/keycloak:26.7.5 -> quay.io/keycloak/keycloak:26.8.0, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2026-14781
-- 15.1.0__15.1.1 (quay.io/keycloak/keycloak:15.1.0 -> quay.io/keycloak/keycloak:15.1.1, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2021-4133
-- 5.0.0__6.0.0 (quay.io/keycloak/keycloak:5.0.0 -> quay.io/keycloak/keycloak:6.0.0, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2019-3868
-- 7.0.0__7.0.1 (quay.io/keycloak/keycloak:7.0.0 -> quay.io/keycloak/keycloak:7.0.1, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2019-14832
-- 8.0.1__8.0.2 (quay.io/keycloak/keycloak:8.0.1 -> quay.io/keycloak/keycloak:8.0.2, 1 CVEs): not attempted: run interrupted before this pair was claimed - CVE-2020-1731
+_none_ - every reproducible CVE was attempted.
 
 ## Blocked labs and evidence
 
-### 26.6.2__26.6.3 - BLOCKED (quay.io/keycloak/keycloak:26.6.2 -> quay.io/keycloak/keycloak:26.6.3)
+### 7.0.1__8.0.0 - BLOCKED (quay.io/keycloak/keycloak:7.0.1 -> quay.io/keycloak/keycloak:8.0.0)
 
-- Reason: docker pull failed for quay.io/keycloak/keycloak:26.6.3: Get "https://quay.io/v2/keycloak/keycloak/manifests/sha256:215b49734524d6b8a5cba96317c7bb9c06a27f2f85d19e9f867b0e3ea4704695": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- Reason: docker pull failed for quay.io/keycloak/keycloak:7.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:7.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
 
-- CVEs in pair: CVE-2026-0707, CVE-2026-4874, CVE-2026-8830, CVE-2026-8922, CVE-2026-9087, CVE-2026-9704, CVE-2026-9791, CVE-2026-9792, CVE-2026-9794, CVE-2026-9801, CVE-2026-9802, CVE-2026-9803, CVE-2026-37977
+- CVEs in pair: CVE-2019-10169, CVE-2019-10170, CVE-2019-14820, CVE-2019-14837, CVE-2019-14909, CVE-2019-14910, CVE-2020-1717, CVE-2020-1718, CVE-2020-10748
 
-### 26.7.0__26.7.1 - BLOCKED (quay.io/keycloak/keycloak:26.7.0 -> quay.io/keycloak/keycloak:26.7.1)
+### 12.0.4__13.0.0 - PARTIAL (quay.io/keycloak/keycloak:12.0.4 -> quay.io/keycloak/keycloak:13.0.0)
 
-- Reason: docker pull failed for quay.io/keycloak/keycloak:26.7.0: Error response from daemon: Head "https://quay.io/v2/keycloak/keycloak/manifests/26.7.0": proxyconnect tcp: dial tcp 192.168.65.1:3128: i/o timeout
+- Reason: 8 CVE scan(s) blocked in this lab: CVE-2020-10770, CVE-2020-14302, CVE-2020-27838, CVE-2021-3513, CVE-2021-20195, CVE-2021-20202, CVE-2021-20222, CVE-2021-20262
+- CVEs in pair: CVE-2020-10770, CVE-2020-14302, CVE-2020-27838, CVE-2021-3513, CVE-2021-20195, CVE-2021-20202, CVE-2021-20222, CVE-2021-20262
+- Readiness: {"ok": true, "startup_s": 282.4, "ready": {"vulnerable": "/auth/realms/master/.well-known/openid-configuration HTTP 200", "patched": "/ HTTP 200"}, "timeout_s": 300}
 
-- CVEs in pair: CVE-2026-4629, CVE-2026-14209, CVE-2026-14614, CVE-2026-14615, CVE-2026-15572, CVE-2026-16071, CVE-2026-16100, CVE-2026-16102, CVE-2026-16442, CVE-2026-16443, CVE-2026-94215
+### 11.0.3__12.0.0 - PARTIAL (quay.io/keycloak/keycloak:11.0.3 -> quay.io/keycloak/keycloak:12.0.0)
+
+- Reason: 4 CVE scan(s) blocked in this lab: CVE-2020-10776, CVE-2020-14366, CVE-2020-14389, CVE-2020-27826
+- CVEs in pair: CVE-2020-10776, CVE-2020-14366, CVE-2020-14389, CVE-2020-27826
+- Readiness: {"ok": true, "startup_s": 279.7, "ready": {"vulnerable": "/auth HTTP 200", "patched": "/ HTTP 200"}, "timeout_s": 300}
+
+### 26.5.3__26.5.4 - PARTIAL (quay.io/keycloak/keycloak:26.5.3 -> quay.io/keycloak/keycloak:26.5.4)
+
+- Reason: 1 CVE scan(s) blocked in this lab: CVE-2025-5416
+- CVEs in pair: CVE-2025-5416, CVE-2026-2575, CVE-2026-2733
+- Readiness: {"ok": true, "startup_s": 55.1, "ready": {"patched": "/realms/master/.well-known/openid-configuration HTTP 200", "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200"}, "timeout_s": 180}
+
+### 6.0.1__7.0.0 - BLOCKED (quay.io/keycloak/keycloak:6.0.1 -> quay.io/keycloak/keycloak:7.0.0)
+
+- Reason: docker pull failed for quay.io/keycloak/keycloak:6.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:6.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
+
+- CVEs in pair: CVE-2019-3875, CVE-2019-10199, CVE-2019-10201
+
+### 23.0.2__23.0.3 - BLOCKED (quay.io/keycloak/keycloak:23.0.2 -> quay.io/keycloak/keycloak:23.0.3)
+
+- Reason: docker pull failed for quay.io/keycloak/keycloak:23.0.2: Error response from daemon: Get "https://quay.io/v2/": context deadline exceeded
+
+- CVEs in pair: CVE-2023-6134, CVE-2023-6291
+
+### 26.7.5__26.8.0 - PARTIAL (quay.io/keycloak/keycloak:26.7.5 -> quay.io/keycloak/keycloak:26.8.0)
+
+- Reason: 1 CVE scan(s) blocked in this lab: CVE-2026-14781
+- CVEs in pair: CVE-2026-14781
+- Readiness: {"ok": true, "startup_s": 30.4, "ready": {"vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200", "patched": "/realms/master/.well-known/openid-configuration HTTP 200"}, "timeout_s": 180}
+
+### 5.0.0__6.0.0 - BLOCKED (quay.io/keycloak/keycloak:5.0.0 -> quay.io/keycloak/keycloak:6.0.0)
+
+- Reason: docker pull failed for quay.io/keycloak/keycloak:5.0.0: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:5.0.0 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
+
+- CVEs in pair: CVE-2019-3868
+
+### 7.0.0__7.0.1 - BLOCKED (quay.io/keycloak/keycloak:7.0.0 -> quay.io/keycloak/keycloak:7.0.1)
+
+- Reason: docker pull failed for quay.io/keycloak/keycloak:7.0.0: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:7.0.0 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
+
+- CVEs in pair: CVE-2019-14832
+
+### 8.0.1__8.0.2 - BLOCKED (quay.io/keycloak/keycloak:8.0.1 -> quay.io/keycloak/keycloak:8.0.2)
+
+- Reason: docker pull failed for quay.io/keycloak/keycloak:8.0.1: [DEPRECATION NOTICE] Docker Image Format v1 and Docker Image manifest version 2, schema 1 support is disabled by default and will be removed in an upcoming release. Suggest the author of quay.io/keycloak/keycloak:8.0.1 to upgrade the image to the OCI Format or Docker Image manifest v2, schema 2. More information at https://docs.docker.com/go/deprecated-image-specs/
+
+- CVEs in pair: CVE-2020-1731
 
 ## Non-reproducible playbooks (73 excluded from live validation)
 
@@ -308,9 +292,9 @@ lab failures. Reason breakdown:
 
     {
       "disk": {
-        "free_gb": 7.26,
+        "free_gb": 8.98,
         "total_gb": 926.35,
-        "used_percent": 99.2
+        "used_percent": 99.0
       },
       "docker": {
         "compose_version": "2.33.1-desktop.1",
@@ -324,15 +308,15 @@ lab failures. Reason breakdown:
       },
       "network_scope": "loopback only: every compose published port is bound to 127.0.0.1 and every scanner URL is asserted to be http://127.0.0.1:<port>",
       "repo": {
-        "dirty_entries": 31,
-        "head": "6bd60ee7d3101a5293653c56784b29a5a8d415c4",
-        "head_subject": "feat: engagement scope, baseline diff, user authz and advisory audit"
+        "dirty_entries": 69,
+        "head": "10bdfe3cca2822839bb3cabb60930cab6675c8cf",
+        "head_subject": "report: merge full-lab evidence into per-CVE report"
       },
       "scanner": {
         "exists": true,
         "path": "bin/keyclohack",
-        "sha256": "583fd67749c9ace686b850a1aeaa14fc318c6d266a5694d419170da87742b417",
-        "version": "keyclohack v1.33.0-dirty (commit 6bd60ee, built 2026-11-26T13:23:56Z)"
+        "sha256": "1e910e602a3db62a41dc8ab10a6a28cbbd78dc9722bf2eae8115b8cedc33ddc3",
+        "version": "keyclohack v1.34.1 (commit 10bdfe3, built 2026-11-26T13:34:01Z)"
       }
     }
 

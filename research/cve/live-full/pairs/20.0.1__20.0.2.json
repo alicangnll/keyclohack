@@ -1,0 +1,368 @@
+{
+  "pair_id": "20.0.1__20.0.2",
+  "vulnerable_image": "quay.io/keycloak/keycloak:20.0.1",
+  "patched_image": "quay.io/keycloak/keycloak:20.0.2",
+  "compose_file": "playbooks/CVE-2022-3916/docker-compose.yml",
+  "cve_count": 2,
+  "cve_list": [
+    "CVE-2022-3782",
+    "CVE-2022-3916"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "bb5ff20362984943",
+  "status": "DONE",
+  "reason": "lab ran; 2 PASS",
+  "started_at_utc": "2026-11-26T17:31:08Z",
+  "finished_at_utc": "2026-11-26T17:33:13Z",
+  "duration_s": 125.6,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-8e8fff18dd32",
+    "network": "kclive_net_8e8fff18dd32",
+    "vulnerable_url": "http://127.0.0.1:25714",
+    "patched_url": "http://127.0.0.1:22826",
+    "vulnerable_host_port": 25714,
+    "patched_host_port": 22826,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-8e8fff18dd32",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2022-3916/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/20.0.1__20.0.2.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 1.03,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_8e8fff18dd32  Creating\n Network kclive_net_8e8fff18dd32  Created\n Container kclive-8e8fff18dd32-vulnerable-1  Creating\n Container kclive-8e8fff18dd32-patched-1  Creating\n Container kclive-8e8fff18dd32-vulnerable-1  Created\n Container kclive-8e8fff18dd32-patched-1  Created\n Container kclive-8e8fff18dd32-vulnerable-1  Starting\n Container kclive-8e8fff18dd32-patched-1  Starting\n Container kclive-8e8fff18dd32-vulnerable-1  Started\n Container kclive-8e8fff18dd32-patched-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-8e8fff18dd32",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2022-3916/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/20.0.1__20.0.2.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.41,
+      "timed_out": false,
+      "stdout_tail": "...e.depends_on=,com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI,org.opencontainers.image.version=20.0.1,vcs-ref=146fdafc2595e26f5f9c1b9a2b3f36bbca8237e4,com.docker.compose.service=vulnerable,com.docker.compose.version=2.33.1,io.openshift.tags=minimal rhel8,org.opencontainers.image.description=,org.opencontainers.image.revision=6ef39d60a75e0701dfd93388783a1d07b13ec309,org.opencontainers.image.url=https://github.com/keycloak-rel/keycloak-rel,build-date=2022-11-30T17:38:22,com.docker.compose.image=sha256:4c09a25062e560f8d03c44b7a3cf5e6037426c4e92efe48cffee9e993540c183,description=The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.,distribution-scope=public,architecture=aarch64,com.keyclohack.live=1\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-8e8fff18dd32-vulnerable-1\",\"Names\":\"kclive-8e8fff18dd32-vulnerable-1\",\"Networks\":\"kclive_net_8e8fff18dd32\",\"Ports\":\"8443/tcp, 127.0.0.1:25714-\\u003e8080/tcp\",\"Project\":\"kclive-8e8fff18dd32\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":25714,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          25714
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          22826
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 23.5,
+      "ready": {
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-8e8fff18dd32",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2022-3916/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/20.0.1__20.0.2.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 3.51,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-8e8fff18dd32-vulnerable-1  Stopping\n Container kclive-8e8fff18dd32-patched-1  Stopping\n Container kclive-8e8fff18dd32-patched-1  Stopped\n Container kclive-8e8fff18dd32-patched-1  Removing\n Container kclive-8e8fff18dd32-vulnerable-1  Stopped\n Container kclive-8e8fff18dd32-vulnerable-1  Removing\n Container kclive-8e8fff18dd32-vulnerable-1  Removed\n Container kclive-8e8fff18dd32-patched-1  Removed\n Network kclive_net_8e8fff18dd32  Removing\n Network kclive_net_8e8fff18dd32  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_8e8fff18dd32 not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2022-3782": {
+      "cve": "CVE-2022-3782",
+      "pair_id": "20.0.1__20.0.2",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:20.0.1",
+        "patched_image": "quay.io/keycloak/keycloak:20.0.2",
+        "expected_vulnerable_version": "20.0.1",
+        "expected_patched_version": "20.0.2"
+      },
+      "playbook": "playbooks/CVE-2022-3782/playbook.yaml",
+      "title": "Path traversal via double URL encoding",
+      "severity": "high",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2022-3782 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2022-3782",
+          "target": "http://127.0.0.1:25714",
+          "expected_version": "20.0.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2022-3782",
+            "-u",
+            "http://127.0.0.1:25714",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 9.22,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "20.0.1",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2022-3782: Path traversal via double URL encoding",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 20.0.1 matches advisory range(s): < 20.0.2 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 20.0.2",
+            "cve": "CVE-2022-3782",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 20.0.1 matches advisory range(s): < 20.0.2 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2022-3782: Path traversal via double URL encoding",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:25714",
+            "title": "Path traversal via double URL encoding ",
+            "version": "20.0.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 20.0.2\",\n  \"cve\": \"CVE-2022-3782\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 20.0.1 matches advisory range(s): \\u003c 20.0.2 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2022-3782: Path traversal via double URL encoding\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:25714\",\n  \"title\": \"Path traversal via double URL encoding \",\n  \"version\": \"20.0.1\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2022-3782",
+          "target": "http://127.0.0.1:22826",
+          "expected_version": "20.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2022-3782",
+            "-u",
+            "http://127.0.0.1:22826",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 9.82,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "20.0.2",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 20.0.2",
+            "cve": "CVE-2022-3782",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:22826",
+            "title": "Path traversal via double URL encoding ",
+            "version": "20.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 20.0.2\",\n  \"cve\": \"CVE-2022-3782\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:22826\",\n  \"title\": \"Path traversal via double URL encoding \",\n  \"version\": \"20.0.2\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:33:13Z"
+    },
+    "CVE-2022-3916": {
+      "cve": "CVE-2022-3916",
+      "pair_id": "20.0.1__20.0.2",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:20.0.1",
+        "patched_image": "quay.io/keycloak/keycloak:20.0.2",
+        "expected_vulnerable_version": "20.0.1",
+        "expected_patched_version": "20.0.2"
+      },
+      "playbook": "playbooks/CVE-2022-3916/playbook.yaml",
+      "title": "Session takeover with OIDC offline refreshtokens",
+      "severity": "medium",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2022-3916 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2022-3916",
+          "target": "http://127.0.0.1:25714",
+          "expected_version": "20.0.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2022-3916",
+            "-u",
+            "http://127.0.0.1:25714",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 9.21,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "20.0.1",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2022-3916: Session takeover with OIDC offline refreshtokens",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 20.0.1 matches advisory range(s): < 20.0.2 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 20.0.2",
+            "cve": "CVE-2022-3916",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 20.0.1 matches advisory range(s): < 20.0.2 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2022-3916: Session takeover with OIDC offline refreshtokens",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:25714",
+            "title": "Session takeover with OIDC offline refreshtokens",
+            "version": "20.0.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 20.0.2\",\n  \"cve\": \"CVE-2022-3916\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 20.0.1 matches advisory range(s): \\u003c 20.0.2 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2022-3916: Session takeover with OIDC offline refreshtokens\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:25714\",\n  \"title\": \"Session takeover with OIDC offline refreshtokens\",\n  \"version\": \"20.0.1\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2022-3916",
+          "target": "http://127.0.0.1:22826",
+          "expected_version": "20.0.2",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2022-3916",
+            "-u",
+            "http://127.0.0.1:22826",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 9.81,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "20.0.2",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 20.0.2",
+            "cve": "CVE-2022-3916",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:22826",
+            "title": "Session takeover with OIDC offline refreshtokens",
+            "version": "20.0.2"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 20.0.2\",\n  \"cve\": \"CVE-2022-3916\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:22826\",\n  \"title\": \"Session takeover with OIDC offline refreshtokens\",\n  \"version\": \"20.0.2\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:33:13Z"
+    }
+  }
+}

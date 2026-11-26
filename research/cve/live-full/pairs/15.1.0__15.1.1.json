@@ -1,0 +1,245 @@
+{
+  "pair_id": "15.1.0__15.1.1",
+  "vulnerable_image": "quay.io/keycloak/keycloak:15.1.0",
+  "patched_image": "quay.io/keycloak/keycloak:15.1.1",
+  "compose_file": "playbooks/CVE-2021-4133/docker-compose.yml",
+  "cve_count": 1,
+  "cve_list": [
+    "CVE-2021-4133"
+  ],
+  "legacy_emulated": true,
+  "spec_fingerprint": "d9297882ce518bdc",
+  "status": "DONE",
+  "reason": "lab ran; 1 PASS",
+  "started_at_utc": "2026-11-26T17:50:40Z",
+  "finished_at_utc": "2026-11-26T17:53:26Z",
+  "duration_s": 165.3,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-1e12ad8c2221",
+    "network": "kclive_net_1e12ad8c2221",
+    "vulnerable_url": "http://127.0.0.1:25220",
+    "patched_url": "http://127.0.0.1:26003",
+    "vulnerable_host_port": 25220,
+    "patched_host_port": 26003,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-1e12ad8c2221",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2021-4133/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/15.1.0__15.1.1.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 1.47,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_1e12ad8c2221  Creating\n Network kclive_net_1e12ad8c2221  Created\n Container kclive-1e12ad8c2221-vulnerable-1  Creating\n Container kclive-1e12ad8c2221-patched-1  Creating\n patched The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested \n vulnerable The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested \n Container kclive-1e12ad8c2221-patched-1  Created\n Container kclive-1e12ad8c2221-vulnerable-1  Created\n Container kclive-1e12ad8c2221-patched-1  Starting\n Container kclive-1e12ad8c2221-vulnerable-1  Starting\n Container kclive-1e12ad8c2221-vulnerable-1  Started\n Container kclive-1e12ad8c2221-patched-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-1e12ad8c2221",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2021-4133/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/15.1.0__15.1.1.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.14,
+      "timed_out": false,
+      "stdout_tail": "...yavuz/keyclohack/research/cve/live-full/work/15.1.0__15.1.1.override.yml,com.keyclohack.live.pair=15.1.0__15.1.1,description=The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.,io.k8s.display-name=Red Hat Universal Base Image 8 Minimal,vendor=Red Hat, Inc.,build-date=2021-11-03T13:56:27.085530,io.k8s.description=The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.,io.openshift.tags=minimal rhel8,com.redhat.build-host=cpt-1001.osbs.prod.upshift.rdu2.redhat.com,vcs-ref=7ffc2d965ea414fc38f42d93090d967a5aee2c33\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-1e12ad8c2221-vulnerable-1\",\"Names\":\"kclive-1e12ad8c2221-vulnerable-1\",\"Networks\":\"kclive_net_1e12ad8c2221\",\"Ports\":\"8443/tcp, 127.0.0.1:25220-\\u003e8080/tcp\",\"Project\":\"kclive-1e12ad8c2221\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":25220,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          25220
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          26003
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 77.3,
+      "ready": {
+        "patched": "/ HTTP 200",
+        "vulnerable": "/auth/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 300
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-1e12ad8c2221",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2021-4133/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/15.1.0__15.1.1.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 3.01,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-1e12ad8c2221-patched-1  Stopping\n Container kclive-1e12ad8c2221-vulnerable-1  Stopping\n Container kclive-1e12ad8c2221-patched-1  Stopped\n Container kclive-1e12ad8c2221-patched-1  Removing\n Container kclive-1e12ad8c2221-patched-1  Removed\n Container kclive-1e12ad8c2221-vulnerable-1  Stopped\n Container kclive-1e12ad8c2221-vulnerable-1  Removing\n Container kclive-1e12ad8c2221-vulnerable-1  Removed\n Network kclive_net_1e12ad8c2221  Removing\n Network kclive_net_1e12ad8c2221  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_1e12ad8c2221 not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2021-4133": {
+      "cve": "CVE-2021-4133",
+      "pair_id": "15.1.0__15.1.1",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:15.1.0",
+        "patched_image": "quay.io/keycloak/keycloak:15.1.1",
+        "expected_vulnerable_version": "15.1.0",
+        "expected_patched_version": "15.1.1"
+      },
+      "playbook": "playbooks/CVE-2021-4133/playbook.yaml",
+      "title": "Incorrect authorization allows unpriviledged users to create other users",
+      "severity": "high",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2021-4133 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2021-4133",
+          "target": "http://127.0.0.1:25220",
+          "expected_version": "15.1.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-4133",
+            "-u",
+            "http://127.0.0.1:25220",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 8.96,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "15.1.0",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2021-4133: Incorrect authorization allows unpriviledged users to create other users",
+              "module": "core-cve-database",
+              "severity": "high",
+              "evidence": "detected Keycloak 15.1.0 matches advisory range(s): < 15.1.1 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 15.1.1",
+            "cve": "CVE-2021-4133",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 15.1.0 matches advisory range(s): < 15.1.1 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2021-4133: Incorrect authorization allows unpriviledged users to create other users",
+                "severity": "high"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:25220",
+            "title": "Incorrect authorization allows unpriviledged users to create other users",
+            "version": "15.1.0"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 15.1.1\",\n  \"cve\": \"CVE-2021-4133\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 15.1.0 matches advisory range(s): \\u003c 15.1.1 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2021-4133: Incorrect authorization allows unpriviledged users to create other users\",\n      \"severity\": \"high\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:25220\",\n  \"title\": \"Incorrect authorization allows unpriviledged users to create other users\",\n  \"version\": \"15.1.0\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2021-4133",
+          "target": "http://127.0.0.1:26003",
+          "expected_version": "15.1.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2021-4133",
+            "-u",
+            "http://127.0.0.1:26003",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 8.93,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "15.1.1",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 15.1.1",
+            "cve": "CVE-2021-4133",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:26003",
+            "title": "Incorrect authorization allows unpriviledged users to create other users",
+            "version": "15.1.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 15.1.1\",\n  \"cve\": \"CVE-2021-4133\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:26003\",\n  \"title\": \"Incorrect authorization allows unpriviledged users to create other users\",\n  \"version\": \"15.1.1\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:53:26Z"
+    }
+  }
+}

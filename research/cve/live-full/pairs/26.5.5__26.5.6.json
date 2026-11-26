@@ -1,0 +1,983 @@
+{
+  "pair_id": "26.5.5__26.5.6",
+  "vulnerable_image": "quay.io/keycloak/keycloak:26.5.5",
+  "patched_image": "quay.io/keycloak/keycloak:26.5.6",
+  "compose_file": "playbooks/CVE-2026-3911/docker-compose.yml",
+  "cve_count": 7,
+  "cve_list": [
+    "CVE-2025-11537",
+    "CVE-2025-14777",
+    "CVE-2026-1180",
+    "CVE-2026-3121",
+    "CVE-2026-3190",
+    "CVE-2026-3911",
+    "CVE-2026-37980"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "b9ca059c96fcb97f",
+  "status": "DONE",
+  "reason": "lab ran; 7 PASS",
+  "started_at_utc": "2026-11-26T17:12:15Z",
+  "finished_at_utc": "2026-11-26T17:14:36Z",
+  "duration_s": 141.0,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-a22d99792e36",
+    "network": "kclive_net_a22d99792e36",
+    "vulnerable_url": "http://127.0.0.1:24737",
+    "patched_url": "http://127.0.0.1:31681",
+    "vulnerable_host_port": 24737,
+    "patched_host_port": 31681,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-a22d99792e36",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2026-3911/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.5.5__26.5.6.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 0.69,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_a22d99792e36  Creating\n Network kclive_net_a22d99792e36  Created\n Container kclive-a22d99792e36-patched-1  Creating\n Container kclive-a22d99792e36-vulnerable-1  Creating\n Container kclive-a22d99792e36-patched-1  Created\n Container kclive-a22d99792e36-vulnerable-1  Created\n Container kclive-a22d99792e36-vulnerable-1  Starting\n Container kclive-a22d99792e36-patched-1  Starting\n Container kclive-a22d99792e36-patched-1  Started\n Container kclive-a22d99792e36-vulnerable-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-a22d99792e36",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2026-3911/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.5.5__26.5.6.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.27,
+      "timed_out": false,
+      "stdout_tail": "...hat.build-host=,io.openshift.expose-services=,org.opencontainers.image.description=,summary=Keycloak Server Image,build-date=2026-02-17T16:42:03Z,com.keyclohack.live.pair=26.5.5__26.5.6,org.opencontainers.image.documentation=https://www.keycloak.org/documentation,url=https://www.keycloak.org/,vendor=https://www.keycloak.org/,com.docker.compose.image=sha256:683424d4f8225780cc9667cb0e023fc315418eca1a75e65e26ee4473e0dbad93,com.docker.compose.project.working_dir=/Users/hakanyavuz/keyclohack/playbooks/CVE-2026-3911,cpe=cpe:/a:redhat:enterprise_linux:9::appstream,distribution-scope=public,maintainer=https://www.keycloak.org/,org.opencontainers.image.revision=df67695cdf0def8a199587667885663789a2e289,org.opencontainers.image.version=26.5.5,com.docker.compose.config-hash=4402ab9e3256138305bc9dbc1a59411356cf88f77e9b3744fabfb3e683f03597,org.opencontainers.image.created=2026-03-05T15:40:46.343Z,com.redhat.component=\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-a22d99792e36-vulnerable-1\",\"Names\":\"kclive-a22d99792e36-vulnerable-1\",\"Networks\":\"kclive_net_a22d99792e36\",\"Ports\":\"8443/tcp, 9000/tcp, 127.0.0.1:24737-\\u003e8080/tcp\",\"Project\":\"kclive-a22d99792e36\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":24737,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":9000,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          24737
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          31681
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 35.1,
+      "ready": {
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-a22d99792e36",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2026-3911/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/26.5.5__26.5.6.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 0.96,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-a22d99792e36-patched-1  Stopping\n Container kclive-a22d99792e36-vulnerable-1  Stopping\n Container kclive-a22d99792e36-vulnerable-1  Stopped\n Container kclive-a22d99792e36-vulnerable-1  Removing\n Container kclive-a22d99792e36-vulnerable-1  Removed\n Container kclive-a22d99792e36-patched-1  Stopped\n Container kclive-a22d99792e36-patched-1  Removing\n Container kclive-a22d99792e36-patched-1  Removed\n Network kclive_net_a22d99792e36  Removing\n Network kclive_net_a22d99792e36  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_a22d99792e36 not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2025-11537": {
+      "cve": "CVE-2025-11537",
+      "pair_id": "26.5.5__26.5.6",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.5.5",
+        "patched_image": "quay.io/keycloak/keycloak:26.5.6",
+        "expected_vulnerable_version": "26.5.5",
+        "expected_patched_version": "26.5.6"
+      },
+      "playbook": "playbooks/CVE-2025-11537/playbook.yaml",
+      "title": "Keycloak logs sensitive headers",
+      "severity": "medium",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2025-11537 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2025-11537",
+          "target": "http://127.0.0.1:24737",
+          "expected_version": "26.5.5",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-11537",
+            "-u",
+            "http://127.0.0.1:24737",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.73,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.5.5",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2025-11537: Keycloak logs sensitive headers",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.5.5 matches advisory range(s): < 26.5.6 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.5.6",
+            "cve": "CVE-2025-11537",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.5.5 matches advisory range(s): < 26.5.6 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2025-11537: Keycloak logs sensitive headers",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:24737",
+            "title": "Keycloak logs sensitive headers",
+            "version": "26.5.5"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.5.6\",\n  \"cve\": \"CVE-2025-11537\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.5.5 matches advisory range(s): \\u003c 26.5.6 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2025-11537: Keycloak logs sensitive headers\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:24737\",\n  \"title\": \"Keycloak logs sensitive headers\",\n  \"version\": \"26.5.5\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2025-11537",
+          "target": "http://127.0.0.1:31681",
+          "expected_version": "26.5.6",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-11537",
+            "-u",
+            "http://127.0.0.1:31681",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.57,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.5.6",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.5.6",
+            "cve": "CVE-2025-11537",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:31681",
+            "title": "Keycloak logs sensitive headers",
+            "version": "26.5.6"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.5.6\",\n  \"cve\": \"CVE-2025-11537\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:31681\",\n  \"title\": \"Keycloak logs sensitive headers\",\n  \"version\": \"26.5.6\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:14:36Z"
+    },
+    "CVE-2025-14777": {
+      "cve": "CVE-2025-14777",
+      "pair_id": "26.5.5__26.5.6",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.5.5",
+        "patched_image": "quay.io/keycloak/keycloak:26.5.6",
+        "expected_vulnerable_version": "26.5.5",
+        "expected_patched_version": "26.5.6"
+      },
+      "playbook": "playbooks/CVE-2025-14777/playbook.yaml",
+      "title": "IDOR in realm client creating/deleting",
+      "severity": "medium",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2025-14777 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2025-14777",
+          "target": "http://127.0.0.1:24737",
+          "expected_version": "26.5.5",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-14777",
+            "-u",
+            "http://127.0.0.1:24737",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.72,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.5.5",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2025-14777: IDOR in realm client creating/deleting",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.5.5 matches advisory range(s): < 26.4.11 OR < 26.5.6 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.4.11; < 26.5.6",
+            "cve": "CVE-2025-14777",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.5.5 matches advisory range(s): < 26.4.11 OR < 26.5.6 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2025-14777: IDOR in realm client creating/deleting",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:24737",
+            "title": "IDOR in realm client creating/deleting",
+            "version": "26.5.5"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.4.11; \\u003c 26.5.6\",\n  \"cve\": \"CVE-2025-14777\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.5.5 matches advisory range(s): \\u003c 26.4.11 OR \\u003c 26.5.6 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2025-14777: IDOR in realm client creating/deleting\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:24737\",\n  \"title\": \"IDOR in realm client creating/deleting\",\n  \"version\": \"26.5.5\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2025-14777",
+          "target": "http://127.0.0.1:31681",
+          "expected_version": "26.5.6",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2025-14777",
+            "-u",
+            "http://127.0.0.1:31681",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.58,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.5.6",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.4.11; < 26.5.6",
+            "cve": "CVE-2025-14777",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:31681",
+            "title": "IDOR in realm client creating/deleting",
+            "version": "26.5.6"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.4.11; \\u003c 26.5.6\",\n  \"cve\": \"CVE-2025-14777\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:31681\",\n  \"title\": \"IDOR in realm client creating/deleting\",\n  \"version\": \"26.5.6\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:14:36Z"
+    },
+    "CVE-2026-1180": {
+      "cve": "CVE-2026-1180",
+      "pair_id": "26.5.5__26.5.6",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.5.5",
+        "patched_image": "quay.io/keycloak/keycloak:26.5.6",
+        "expected_vulnerable_version": "26.5.5",
+        "expected_patched_version": "26.5.6"
+      },
+      "playbook": "playbooks/CVE-2026-1180/playbook.yaml",
+      "title": "Blind Server-Side Request Forgery (SSRF) in Keycloak OIDC Dynamic Client Registration via jwks_uri",
+      "severity": "medium",
+      "access": "unauth",
+      "detection_command": "./bin/keyclohack cve CVE-2026-1180 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2026-1180",
+          "target": "http://127.0.0.1:24737",
+          "expected_version": "26.5.5",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-1180",
+            "-u",
+            "http://127.0.0.1:24737",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 7.72,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.5.5",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2026-1180: Blind Server-Side Request Forgery (SSRF) in Keycloak OIDC Dynamic Client Registration via jwks_uri",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.5.5 matches advisory range(s): < 26.4.11 OR < 26.5.6 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.4.11; < 26.5.6",
+            "cve": "CVE-2026-1180",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.5.5 matches advisory range(s): < 26.4.11 OR < 26.5.6 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2026-1180: Blind Server-Side Request Forgery (SSRF) in Keycloak OIDC Dynamic Client Registration via jwks_uri",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:24737",
+            "title": "Blind Server-Side Request Forgery (SSRF) in Keycloak OIDC Dynamic Client Registration via jwks_uri",
+            "version": "26.5.5"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.4.11; \\u003c 26.5.6\",\n  \"cve\": \"CVE-2026-1180\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.5.5 matches advisory range(s): \\u003c 26.4.11 OR \\u003c 26.5.6 | required_access=unauth | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2026-1180: Blind Server-Side Request Forgery (SSRF) in Keycloak OIDC Dynamic Client Registration via jwks_uri\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:24737\",\n  \"title\": \"Blind Server-Side Request Forgery (SSRF) in Keycloak OIDC Dynamic Client Registration via jwks_uri\",\n  \"version\": \"26.5.5\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2026-1180",
+          "target": "http://127.0.0.1:31681",
+          "expected_version": "26.5.6",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-1180",
+            "-u",
+            "http://127.0.0.1:31681",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.57,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.5.6",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.4.11; < 26.5.6",
+            "cve": "CVE-2026-1180",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:31681",
+            "title": "Blind Server-Side Request Forgery (SSRF) in Keycloak OIDC Dynamic Client Registration via jwks_uri",
+            "version": "26.5.6"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.4.11; \\u003c 26.5.6\",\n  \"cve\": \"CVE-2026-1180\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:31681\",\n  \"title\": \"Blind Server-Side Request Forgery (SSRF) in Keycloak OIDC Dynamic Client Registration via jwks_uri\",\n  \"version\": \"26.5.6\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:14:36Z"
+    },
+    "CVE-2026-3121": {
+      "cve": "CVE-2026-3121",
+      "pair_id": "26.5.5__26.5.6",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.5.5",
+        "patched_image": "quay.io/keycloak/keycloak:26.5.6",
+        "expected_vulnerable_version": "26.5.5",
+        "expected_patched_version": "26.5.6"
+      },
+      "playbook": "playbooks/CVE-2026-3121/playbook.yaml",
+      "title": "Keycloak: manage-clients permission escalates to full realm admin access",
+      "severity": "medium",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2026-3121 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2026-3121",
+          "target": "http://127.0.0.1:24737",
+          "expected_version": "26.5.5",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-3121",
+            "-u",
+            "http://127.0.0.1:24737",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.59,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.5.5",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2026-3121: Keycloak: manage-clients permission escalates to full realm admin access",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.5.5 matches advisory range(s): < 26.5.6 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.5.6",
+            "cve": "CVE-2026-3121",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.5.5 matches advisory range(s): < 26.5.6 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2026-3121: Keycloak: manage-clients permission escalates to full realm admin access",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:24737",
+            "title": "Keycloak: manage-clients permission escalates to full realm admin access",
+            "version": "26.5.5"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.5.6\",\n  \"cve\": \"CVE-2026-3121\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.5.5 matches advisory range(s): \\u003c 26.5.6 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2026-3121: Keycloak: manage-clients permission escalates to full realm admin access\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:24737\",\n  \"title\": \"Keycloak: manage-clients permission escalates to full realm admin access\",\n  \"version\": \"26.5.5\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2026-3121",
+          "target": "http://127.0.0.1:31681",
+          "expected_version": "26.5.6",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-3121",
+            "-u",
+            "http://127.0.0.1:31681",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.61,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.5.6",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.5.6",
+            "cve": "CVE-2026-3121",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:31681",
+            "title": "Keycloak: manage-clients permission escalates to full realm admin access",
+            "version": "26.5.6"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.5.6\",\n  \"cve\": \"CVE-2026-3121\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:31681\",\n  \"title\": \"Keycloak: manage-clients permission escalates to full realm admin access\",\n  \"version\": \"26.5.6\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:14:36Z"
+    },
+    "CVE-2026-3190": {
+      "cve": "CVE-2026-3190",
+      "pair_id": "26.5.5__26.5.6",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.5.5",
+        "patched_image": "quay.io/keycloak/keycloak:26.5.6",
+        "expected_vulnerable_version": "26.5.5",
+        "expected_patched_version": "26.5.6"
+      },
+      "playbook": "playbooks/CVE-2026-3190/playbook.yaml",
+      "title": "Keycloak: Missing Role Enforcement on UMA 2.0 Permission Ticket Endpoint Leads to Information Disclosure",
+      "severity": "medium",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2026-3190 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2026-3190",
+          "target": "http://127.0.0.1:24737",
+          "expected_version": "26.5.5",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-3190",
+            "-u",
+            "http://127.0.0.1:24737",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.61,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.5.5",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2026-3190: Keycloak: Missing Role Enforcement on UMA 2.0 Permission Ticket Endpoint Leads to Information Disclosure",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.5.5 matches advisory range(s): < 26.5.6 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 26.5.6",
+            "cve": "CVE-2026-3190",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.5.5 matches advisory range(s): < 26.5.6 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2026-3190: Keycloak: Missing Role Enforcement on UMA 2.0 Permission Ticket Endpoint Leads to Information Disclosure",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:24737",
+            "title": "Keycloak: Missing Role Enforcement on UMA 2.0 Permission Ticket Endpoint Leads to Information Disclosure",
+            "version": "26.5.5"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 26.5.6\",\n  \"cve\": \"CVE-2026-3190\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.5.5 matches advisory range(s): \\u003c 26.5.6 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2026-3190: Keycloak: Missing Role Enforcement on UMA 2.0 Permission Ticket Endpoint Leads to Information Disclosure\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:24737\",\n  \"title\": \"Keycloak: Missing Role Enforcement on UMA 2.0 Permission Ticket Endpoint Leads to Information Disclosure\",\n  \"version\": \"26.5.5\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2026-3190",
+          "target": "http://127.0.0.1:31681",
+          "expected_version": "26.5.6",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-3190",
+            "-u",
+            "http://127.0.0.1:31681",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.55,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.5.6",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 26.5.6",
+            "cve": "CVE-2026-3190",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:31681",
+            "title": "Keycloak: Missing Role Enforcement on UMA 2.0 Permission Ticket Endpoint Leads to Information Disclosure",
+            "version": "26.5.6"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 26.5.6\",\n  \"cve\": \"CVE-2026-3190\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:31681\",\n  \"title\": \"Keycloak: Missing Role Enforcement on UMA 2.0 Permission Ticket Endpoint Leads to Information Disclosure\",\n  \"version\": \"26.5.6\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:14:36Z"
+    },
+    "CVE-2026-3911": {
+      "cve": "CVE-2026-3911",
+      "pair_id": "26.5.5__26.5.6",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "patched expectation is manual (negative-control candidate); observed not_affected is the expected safe outcome and is not a failure",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "manual"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.5.5",
+        "patched_image": "quay.io/keycloak/keycloak:26.5.6",
+        "expected_vulnerable_version": "26.5.5",
+        "expected_patched_version": "26.5.6"
+      },
+      "playbook": "playbooks/CVE-2026-3911/playbook.yaml",
+      "title": "Keycloak: Information disclosure of disabled user attributes via administrative endpoint",
+      "severity": "low",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2026-3911 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2026-3911",
+          "target": "http://127.0.0.1:24737",
+          "expected_version": "26.5.5",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-3911",
+            "-u",
+            "http://127.0.0.1:24737",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.56,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.5.5",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2026-3911: Keycloak: Information disclosure of disabled user attributes via administrative endpoint",
+              "module": "core-cve-database",
+              "severity": "low",
+              "evidence": "detected Keycloak 26.5.5 matches advisory range(s): <= 26.5.5 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "<= 26.5.5",
+            "cve": "CVE-2026-3911",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.5.5 matches advisory range(s): <= 26.5.5 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2026-3911: Keycloak: Information disclosure of disabled user attributes via administrative endpoint",
+                "severity": "low"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:24737",
+            "title": "Keycloak: Information disclosure of disabled user attributes via administrative endpoint",
+            "version": "26.5.5"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c= 26.5.5\",\n  \"cve\": \"CVE-2026-3911\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.5.5 matches advisory range(s): \\u003c= 26.5.5 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2026-3911: Keycloak: Information disclosure of disabled user attributes via administrative endpoint\",\n      \"severity\": \"low\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:24737\",\n  \"title\": \"Keycloak: Information disclosure of disabled user attributes via administrative endpoint\",\n  \"version\": \"26.5.5\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2026-3911",
+          "target": "http://127.0.0.1:31681",
+          "expected_version": "26.5.6",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-3911",
+            "-u",
+            "http://127.0.0.1:31681",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.56,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.5.6",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "<= 26.5.5",
+            "cve": "CVE-2026-3911",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:31681",
+            "title": "Keycloak: Information disclosure of disabled user attributes via administrative endpoint",
+            "version": "26.5.6"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c= 26.5.5\",\n  \"cve\": \"CVE-2026-3911\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:31681\",\n  \"title\": \"Keycloak: Information disclosure of disabled user attributes via administrative endpoint\",\n  \"version\": \"26.5.6\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:14:36Z"
+    },
+    "CVE-2026-37980": {
+      "cve": "CVE-2026-37980",
+      "pair_id": "26.5.5__26.5.6",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "patched expectation is manual (negative-control candidate); observed not_affected is the expected safe outcome and is not a failure",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "manual"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:26.5.5",
+        "patched_image": "quay.io/keycloak/keycloak:26.5.6",
+        "expected_vulnerable_version": "26.5.5",
+        "expected_patched_version": "26.5.6"
+      },
+      "playbook": "playbooks/CVE-2026-37980/playbook.yaml",
+      "title": "Keycloak: Arbitrary code execution via Stored Cross-Site Scripting (XSS) in organization selection login page",
+      "severity": "medium",
+      "access": "admin",
+      "detection_command": "./bin/keyclohack cve CVE-2026-37980 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2026-37980",
+          "target": "http://127.0.0.1:24737",
+          "expected_version": "26.5.5",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-37980",
+            "-u",
+            "http://127.0.0.1:24737",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 6.55,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "26.5.5",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2026-37980: Keycloak: Arbitrary code execution via Stored Cross-Site Scripting (XSS) in organization selection login page",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 26.5.5 matches advisory range(s): <= 26.5.5 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "<= 26.5.5",
+            "cve": "CVE-2026-37980",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 26.5.5 matches advisory range(s): <= 26.5.5 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2026-37980: Keycloak: Arbitrary code execution via Stored Cross-Site Scripting (XSS) in organization selection login page",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:24737",
+            "title": "Keycloak: Arbitrary code execution via Stored Cross-Site Scripting (XSS) in organization selection login page",
+            "version": "26.5.5"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c= 26.5.5\",\n  \"cve\": \"CVE-2026-37980\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 26.5.5 matches advisory range(s): \\u003c= 26.5.5 | required_access=admin | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2026-37980: Keycloak: Arbitrary code execution via Stored Cross-Site Scripting (XSS) in organization selection login page\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:24737\",\n  \"title\": \"Keycloak: Arbitrary code execution via Stored Cross-Site Scripting (XSS) in organization selection login page\",\n  \"version\": \"26.5.5\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2026-37980",
+          "target": "http://127.0.0.1:31681",
+          "expected_version": "26.5.6",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2026-37980",
+            "-u",
+            "http://127.0.0.1:31681",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 6.56,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "26.5.6",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "<= 26.5.5",
+            "cve": "CVE-2026-37980",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:31681",
+            "title": "Keycloak: Arbitrary code execution via Stored Cross-Site Scripting (XSS) in organization selection login page",
+            "version": "26.5.6"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c= 26.5.5\",\n  \"cve\": \"CVE-2026-37980\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:31681\",\n  \"title\": \"Keycloak: Arbitrary code execution via Stored Cross-Site Scripting (XSS) in organization selection login page\",\n  \"version\": \"26.5.6\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:14:36Z"
+    }
+  }
+}

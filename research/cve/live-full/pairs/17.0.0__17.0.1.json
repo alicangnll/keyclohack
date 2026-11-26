@@ -1,0 +1,245 @@
+{
+  "pair_id": "17.0.0__17.0.1",
+  "vulnerable_image": "quay.io/keycloak/keycloak:17.0.0",
+  "patched_image": "quay.io/keycloak/keycloak:17.0.1",
+  "compose_file": "playbooks/CVE-2022-1466/docker-compose.yml",
+  "cve_count": 1,
+  "cve_list": [
+    "CVE-2022-1466"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "2c91fd798713af40",
+  "status": "DONE",
+  "reason": "lab ran; 1 PASS",
+  "started_at_utc": "2026-11-26T17:40:43Z",
+  "finished_at_utc": "2026-11-26T17:42:25Z",
+  "duration_s": 102.6,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-5992392b747a",
+    "network": "kclive_net_5992392b747a",
+    "vulnerable_url": "http://127.0.0.1:26009",
+    "patched_url": "http://127.0.0.1:23686",
+    "vulnerable_host_port": 26009,
+    "patched_host_port": 23686,
+    "compose_up": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-5992392b747a",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2022-1466/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/17.0.0__17.0.1.override.yml",
+        "up",
+        "-d",
+        "--quiet-pull"
+      ],
+      "returncode": 0,
+      "duration_s": 0.65,
+      "timed_out": false,
+      "stdout_tail": "",
+      "stderr_tail": " Network kclive_net_5992392b747a  Creating\n Network kclive_net_5992392b747a  Created\n Container kclive-5992392b747a-vulnerable-1  Creating\n Container kclive-5992392b747a-patched-1  Creating\n vulnerable The requested image's platform (linux/amd64) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested \n Container kclive-5992392b747a-patched-1  Created\n Container kclive-5992392b747a-vulnerable-1  Created\n Container kclive-5992392b747a-vulnerable-1  Starting\n Container kclive-5992392b747a-patched-1  Starting\n Container kclive-5992392b747a-patched-1  Started\n Container kclive-5992392b747a-vulnerable-1  Started\n"
+    },
+    "compose_ps": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "kclive-5992392b747a",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/playbooks/CVE-2022-1466/docker-compose.yml",
+        "-f",
+        "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/17.0.0__17.0.1.override.yml",
+        "ps",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.27,
+      "timed_out": false,
+      "stdout_tail": "...earch/cve/live-full/work/17.0.0__17.0.1.override.yml,com.keyclohack.live=1,maintainer=Red Hat, Inc.,vcs-ref=7ffc2d965ea414fc38f42d93090d967a5aee2c33,com.docker.compose.image=sha256:81417e4be7ec9e6f9d737e0d44fd9ea6b8474621dff11c79ca3e4e99d17421a0,io.openshift.expose-services=,name=ubi8-minimal,release=230,vcs-type=git,architecture=x86_64,com.redhat.build-host=cpt-1006.osbs.prod.upshift.rdu2.redhat.com,com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI,description=The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.,io.k8s.display-name=Red Hat Universal Base Image 8 Minimal,io.openshift.tags=minimal rhel8,com.docker.compose.config-hash=9112209d5dd660d933e83da7a4e3f842a9eccd8b910f9ee8e09fe4efdf44f974\",\"LocalVolumes\":\"0\",\"Mounts\":\"\",\"Name\":\"kclive-5992392b747a-vulnerable-1\",\"Names\":\"kclive-5992392b747a-vulnerable-1\",\"Networks\":\"kclive_net_5992392b747a\",\"Ports\":\"8443/tcp, 127.0.0.1:26009-\\u003e8080/tcp\",\"Project\":\"kclive-5992392b747a\",\"Publishers\":[{\"URL\":\"127.0.0.1\",\"TargetPort\":8080,\"PublishedPort\":26009,\"Protocol\":\"tcp\"},{\"URL\":\"\",\"TargetPort\":8443,\"PublishedPort\":0,\"Protocol\":\"tcp\"}],\"RunningFor\":\"1 second ago\",\"Service\":\"vulnerable\",\"Size\":\"0B\",\"State\":\"running\",\"Status\":\"Up Less than a second\"}\n",
+      "stderr_tail": ""
+    },
+    "published_ports": {
+      "vulnerable": [
+        [
+          "127.0.0.1",
+          8080,
+          26009
+        ]
+      ],
+      "patched": [
+        [
+          "127.0.0.1",
+          8080,
+          23686
+        ]
+      ]
+    },
+    "readiness": {
+      "ok": true,
+      "startup_s": 92.2,
+      "ready": {
+        "patched": "/realms/master/.well-known/openid-configuration HTTP 200",
+        "vulnerable": "/realms/master/.well-known/openid-configuration HTTP 200"
+      },
+      "timeout_s": 180
+    },
+    "teardown": {
+      "ok": true,
+      "compose_down": {
+        "argv": [
+          "docker",
+          "compose",
+          "-p",
+          "kclive-5992392b747a",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/playbooks/CVE-2022-1466/docker-compose.yml",
+          "-f",
+          "/Users/hakanyavuz/keyclohack/research/cve/live-full/work/17.0.0__17.0.1.override.yml",
+          "down",
+          "-v",
+          "--remove-orphans",
+          "--timeout",
+          "10"
+        ],
+        "returncode": 0,
+        "duration_s": 1.01,
+        "timed_out": false,
+        "stdout_tail": "",
+        "stderr_tail": " Container kclive-5992392b747a-vulnerable-1  Stopping\n Container kclive-5992392b747a-patched-1  Stopping\n Container kclive-5992392b747a-patched-1  Stopped\n Container kclive-5992392b747a-patched-1  Removing\n Container kclive-5992392b747a-patched-1  Removed\n Container kclive-5992392b747a-vulnerable-1  Stopped\n Container kclive-5992392b747a-vulnerable-1  Removing\n Container kclive-5992392b747a-vulnerable-1  Removed\n Network kclive_net_5992392b747a  Removing\n Network kclive_net_5992392b747a  Removed\n"
+      },
+      "forced": {
+        "network_removed": false,
+        "network_rm_stderr": "Error response from daemon: network kclive_net_5992392b747a not found\nexit status 1\n"
+      },
+      "leftover_containers": 0
+    }
+  },
+  "cves": {
+    "CVE-2022-1466": {
+      "cve": "CVE-2022-1466",
+      "pair_id": "17.0.0__17.0.1",
+      "status": "PASS",
+      "reason": "vulnerable lab reports affected; patched lab reports not_affected",
+      "note": "",
+      "expectations": {
+        "vulnerable": "finding",
+        "patched": "no_finding"
+      },
+      "lab": {
+        "vulnerable_image": "quay.io/keycloak/keycloak:17.0.0",
+        "patched_image": "quay.io/keycloak/keycloak:17.0.1",
+        "expected_vulnerable_version": "17.0.0",
+        "expected_patched_version": "17.0.1"
+      },
+      "playbook": "playbooks/CVE-2022-1466/playbook.yaml",
+      "title": "Improper authorization in Keycloak",
+      "severity": "medium",
+      "access": "user",
+      "detection_command": "./bin/keyclohack cve CVE-2022-1466 -u <target> --json --admin-user admin --admin-password admin",
+      "scans": {
+        "vulnerable": {
+          "side": "vulnerable",
+          "cve": "CVE-2022-1466",
+          "target": "http://127.0.0.1:26009",
+          "expected_version": "17.0.0",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2022-1466",
+            "-u",
+            "http://127.0.0.1:26009",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 0,
+          "duration_s": 9.35,
+          "timed_out": false,
+          "status": "affected",
+          "affected": true,
+          "detected_version": "17.0.0",
+          "findings_count": 1,
+          "findings": [
+            {
+              "name": "CVE-2022-1466: Improper authorization in Keycloak",
+              "module": "core-cve-database",
+              "severity": "medium",
+              "evidence": "detected Keycloak 17.0.0 matches advisory range(s): < 17.0.1 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted"
+            }
+          ],
+          "raw": {
+            "active_checks": null,
+            "affected": true,
+            "affected_range": "< 17.0.1",
+            "cve": "CVE-2022-1466",
+            "findings": [
+              {
+                "evidence": "detected Keycloak 17.0.0 matches advisory range(s): < 17.0.1 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted",
+                "module": "core-cve-database",
+                "name": "CVE-2022-1466: Improper authorization in Keycloak",
+                "severity": "medium"
+              }
+            ],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "affected",
+            "target": "http://127.0.0.1:26009",
+            "title": "Improper authorization in Keycloak",
+            "version": "17.0.0"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": true,\n  \"affected_range\": \"\\u003c 17.0.1\",\n  \"cve\": \"CVE-2022-1466\",\n  \"findings\": [\n    {\n      \"evidence\": \"detected Keycloak 17.0.0 matches advisory range(s): \\u003c 17.0.1 | required_access=user | exploitability=version (version-only correlation; no exploit attempted) | active_check=none (version-only) | public_poc=false | version-based correlation only, no exploit was attempted\",\n      \"module\": \"core-cve-database\",\n      \"name\": \"CVE-2022-1466: Improper authorization in Keycloak\",\n      \"severity\": \"medium\"\n    }\n  ],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"affected\",\n  \"target\": \"http://127.0.0.1:26009\",\n  \"title\": \"Improper authorization in Keycloak\",\n  \"version\": \"17.0.0\"\n}\n",
+          "stderr_tail": ""
+        },
+        "patched": {
+          "side": "patched",
+          "cve": "CVE-2022-1466",
+          "target": "http://127.0.0.1:23686",
+          "expected_version": "17.0.1",
+          "argv": [
+            "/Users/hakanyavuz/keyclohack/bin/keyclohack",
+            "cve",
+            "CVE-2022-1466",
+            "-u",
+            "http://127.0.0.1:23686",
+            "--json",
+            "--admin-user",
+            "admin",
+            "--admin-password",
+            "admin"
+          ],
+          "returncode": 2,
+          "duration_s": 7.9,
+          "timed_out": false,
+          "status": "not_affected",
+          "affected": false,
+          "detected_version": "17.0.1",
+          "findings_count": 0,
+          "findings": [],
+          "raw": {
+            "active_checks": null,
+            "affected": false,
+            "affected_range": "< 17.0.1",
+            "cve": "CVE-2022-1466",
+            "findings": [],
+            "note": "version-only check; no dedicated active PoC/exploit is integrated for this CVE",
+            "status": "not_affected",
+            "target": "http://127.0.0.1:23686",
+            "title": "Improper authorization in Keycloak",
+            "version": "17.0.1"
+          },
+          "error": null,
+          "stdout_tail": "{\n  \"active_checks\": null,\n  \"affected\": false,\n  \"affected_range\": \"\\u003c 17.0.1\",\n  \"cve\": \"CVE-2022-1466\",\n  \"findings\": [],\n  \"note\": \"version-only check; no dedicated active PoC/exploit is integrated for this CVE\",\n  \"status\": \"not_affected\",\n  \"target\": \"http://127.0.0.1:23686\",\n  \"title\": \"Improper authorization in Keycloak\",\n  \"version\": \"17.0.1\"\n}\n",
+          "stderr_tail": ""
+        }
+      },
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:42:25Z"
+    }
+  }
+}

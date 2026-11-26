@@ -1,0 +1,42 @@
+{
+  "pair_id": "23.0.2__23.0.3",
+  "vulnerable_image": "quay.io/keycloak/keycloak:23.0.2",
+  "patched_image": "quay.io/keycloak/keycloak:23.0.3",
+  "compose_file": "playbooks/CVE-2023-6291/docker-compose.yml",
+  "cve_count": 2,
+  "cve_list": [
+    "CVE-2023-6134",
+    "CVE-2023-6291"
+  ],
+  "legacy_emulated": false,
+  "spec_fingerprint": "ebd7d6ca72916cfb",
+  "status": "BLOCKED",
+  "reason": "docker pull failed for quay.io/keycloak/keycloak:23.0.2: Error response from daemon: Get \"https://quay.io/v2/\": context deadline exceeded\n",
+  "started_at_utc": "2026-11-26T17:31:26Z",
+  "finished_at_utc": "2026-11-26T17:32:06Z",
+  "duration_s": 40.4,
+  "run_id": "20261126T170916Z-9ed8f0",
+  "lab": {
+    "project": "kclive-c98b3f40a361",
+    "network": "kclive_net_c98b3f40a361",
+    "phase": "pull"
+  },
+  "cves": {
+    "CVE-2023-6134": {
+      "cve": "CVE-2023-6134",
+      "pair_id": "23.0.2__23.0.3",
+      "status": "BLOCKED",
+      "reason": "docker pull failed for quay.io/keycloak/keycloak:23.0.2: Error response from daemon: Get \"https://quay.io/v2/\": context deadline exceeded\n",
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:32:06Z"
+    },
+    "CVE-2023-6291": {
+      "cve": "CVE-2023-6291",
+      "pair_id": "23.0.2__23.0.3",
+      "status": "BLOCKED",
+      "reason": "docker pull failed for quay.io/keycloak/keycloak:23.0.2: Error response from daemon: Get \"https://quay.io/v2/\": context deadline exceeded\n",
+      "run_id": "20261126T170916Z-9ed8f0",
+      "validated_at_utc": "2026-11-26T17:32:06Z"
+    }
+  }
+}
