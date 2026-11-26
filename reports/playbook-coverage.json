@@ -3,8 +3,8 @@
   "generator": "scripts/playbook-coverage.py",
   "source_of_truth": "reports/cve-matrix.json",
   "inputs": {
-    "matrix_sha256": "949696b22466a051bda36e41f21a670ef264c0ff264589a310a1e3fbbc6e4a89",
-    "playbook_corpus_sha256": "4f2ea54d964a47d5bc949d2d310a693bb22f53924b6e2af74a2a05b378a6f64e",
+    "matrix_sha256": "4a174242d9c1281bea1741ee84187ab9d857f8d7fe92c0270fae912265b81e12",
+    "playbook_corpus_sha256": "1850ebb99a5b695c186011ab8940f650ce66837c83f8c63edfb21111e98e9660",
     "playbook_yaml_files": 382,
     "compose_files": 382,
     "lab_evidence_document": "research/cve/playbook-labs.md",
@@ -12594,7 +12594,7 @@
         "dedicated": false,
         "lab_verified": false,
         "module": "core-cve-database (version)",
-        "affected": "< 26.2.13; >= 26.5.0, < 26.5.3; >= 26.3.0, < 26.4.9"
+        "affected": ">= 26.0.0, < 26.2.13; >= 26.5.0, < 26.5.3; >= 26.3.0, < 26.4.9"
       },
       "playbook": {
         "exists": true,
@@ -12604,7 +12604,7 @@
         "schema_version": 1
       },
       "reproducible": true,
-      "version_basis": "matrix affected range: < 26.2.13; >= 26.5.0, < 26.5.3; >= 26.3.0, < 26.4.9; vulnerable 26.5.2: highest pinned Keycloak image tag inside the affected range; patched 26.5.3: published fix upper bound from the matrix range; image tags pinned from the 2026-11-26 quay.io/keycloak/keycloak snapshot.",
+      "version_basis": "matrix affected range: >= 26.0.0, < 26.2.13; >= 26.5.0, < 26.5.3; >= 26.3.0, < 26.4.9; vulnerable 26.5.2: highest pinned Keycloak image tag inside the affected range; patched 26.5.3: published fix upper bound from the matrix range; image tags pinned from the 2026-11-26 quay.io/keycloak/keycloak snapshot.",
       "non_reproducible_reason": null,
       "non_reproducible_bucket": null,
       "docker": {

@@ -14,7 +14,7 @@ import (
 	"github.com/hakanyavuz/keyclohack/internal/version"
 )
 
-//go:embed cves.json extras.json
+//go:embed cves.json extras.json meta.json
 var dataFS embed.FS
 
 // Advisory is one Keycloak security advisory.
@@ -32,6 +32,20 @@ type Advisory struct {
 	Patched     []string `json:"patched,omitempty"`
 	CWEs        []string `json:"cwes,omitempty"`
 	URL         string   `json:"url,omitempty"`
+
+	// Enrichment from the generated coverage metadata (access, exploitability,
+	// active check and PoC status). These fields are not part of the advisory
+	// JSON itself; they are loaded from meta.json.
+	Auth             string   `json:"-"`
+	AuthNote         string   `json:"-"`
+	Exploitability   string   `json:"-"`
+	ActiveCheck      string   `json:"-"`
+	ActiveModules    []string `json:"-"`
+	PublicPOC        bool     `json:"-"`
+	POC              string   `json:"-"`
+	SSVCExploitation string   `json:"-"`
+	KEV              bool     `json:"-"`
+	LabVerified      bool     `json:"-"`
 
 	compiled []*Range
 }
@@ -228,6 +242,38 @@ func load() ([]*Advisory, error) {
 		}
 	}
 	out := make([]*Advisory, 0, len(byCVE))
+	if metaData, err := dataFS.ReadFile("meta.json"); err == nil {
+		var meta map[string]struct {
+			Auth             string   `json:"auth"`
+			AuthNote         string   `json:"auth_note"`
+			Exploitability   string   `json:"exploitability"`
+			ActiveCheck      string   `json:"active_check"`
+			ActiveModules    []string `json:"active_modules"`
+			PublicPOC        bool     `json:"public_poc"`
+			POC              string   `json:"poc"`
+			SSVCExploitation string   `json:"ssvc_exploitation"`
+			KEV              bool     `json:"kev"`
+			LabVerified      bool     `json:"lab_verified"`
+		}
+		if json.Unmarshal(metaData, &meta) == nil {
+			for cve, item := range meta {
+				a := byCVE[strings.ToUpper(cve)]
+				if a == nil {
+					continue
+				}
+				a.Auth = item.Auth
+				a.AuthNote = item.AuthNote
+				a.Exploitability = item.Exploitability
+				a.ActiveCheck = item.ActiveCheck
+				a.ActiveModules = item.ActiveModules
+				a.PublicPOC = item.PublicPOC
+				a.POC = item.POC
+				a.SSVCExploitation = item.SSVCExploitation
+				a.KEV = item.KEV
+				a.LabVerified = item.LabVerified
+			}
+		}
+	}
 	for _, a := range byCVE {
 		for _, expr := range a.Ranges {
 			r, err := ParseRange(expr)

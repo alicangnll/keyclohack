@@ -39,6 +39,19 @@ func TestLoad(t *testing.T) {
 	}
 }
 
+func TestAdvisoryMetadata(t *testing.T) {
+	a := lookup(t, "CVE-2025-14778")
+	if a.Auth != "user" {
+		t.Fatalf("auth = %q, want user", a.Auth)
+	}
+	if a.Exploitability != "version" {
+		t.Fatalf("exploitability = %q, want version", a.Exploitability)
+	}
+	if a.PublicPOC {
+		t.Fatal("CVE-2025-14778 should not claim a public PoC")
+	}
+}
+
 func TestAdvisoryAffected(t *testing.T) {
 	cases := []struct {
 		cve  string
@@ -68,6 +81,14 @@ func TestAdvisoryAffected(t *testing.T) {
 		{"CVE-2024-1132", "23.5.0", true},
 		{"CVE-2024-1132", "24.0.2", true},
 		{"CVE-2024-1132", "24.0.3", false},
+		// Branch-aware: the first branch must not swallow pre-26 releases.
+		{"CVE-2025-14778", "19.0.3", false},
+		{"CVE-2025-14778", "25.0.0", false},
+		{"CVE-2025-14778", "26.0.0", true},
+		{"CVE-2025-14778", "26.2.12", true},
+		{"CVE-2025-14778", "26.2.13", false},
+		{"CVE-2025-14778", "26.3.0", true},
+		{"CVE-2025-14778", "26.4.9", false},
 		// Simple upper bound.
 		{"CVE-2024-3656", "24.0.4", true},
 		{"CVE-2024-3656", "24.0.5", false},
