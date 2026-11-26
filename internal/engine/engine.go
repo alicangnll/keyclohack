@@ -304,7 +304,7 @@ func (e *Engine) runBrute(ctx context.Context, t *target.Target, tc *module.Cont
 	var notes []string
 	var errs []string
 	totalAttempts := 0
-	tokenAcquired := false
+	var adminToken, fallbackToken string
 	for _, realm := range realms {
 		if ctx.Err() != nil {
 			errs = append(errs, fmt.Sprintf("%s: %v", realm, ctx.Err()))
@@ -325,20 +325,59 @@ func (e *Engine) runBrute(ctx context.Context, t *target.Target, tc *module.Cont
 		for _, note := range res.Notes {
 			notes = append(notes, realm+": "+note)
 		}
-		if res.Finding != nil {
+		for i := range res.Successes {
+			success := &res.Successes[i]
+			if strings.TrimSpace(success.AccessToken) == "" {
+				continue
+			}
+			if fallbackToken == "" {
+				fallbackToken = success.AccessToken
+			}
+			t.AdminToken = success.AccessToken
+			t.Authenticated = true
+			si, serr := t.ProbeServerInfo(ctx)
+			if serr == nil {
+				success.IsAdmin = true
+				success.Role = "admin"
+				success.ServerInfoVersion = t.VersionString()
+				if adminToken == "" {
+					adminToken = success.AccessToken
+					e.log.Info("exact Keycloak version recovered with brute-forced admin credentials",
+						"realm", success.Realm, "username", success.Username, "version", t.VersionString())
+				}
+			} else {
+				success.ServerInfoError = serr.Error()
+				if success.Role == "" {
+					success.Role = "user"
+				}
+				e.log.Debug("brute token cannot read serverinfo",
+					"realm", success.Realm, "username", success.Username, "role", success.Role, "error", serr)
+			}
+			annotateBruteSuccess(success)
+			if success.Finding != nil {
+				findings = append(findings, success.Finding)
+				run.Findings++
+			}
+			_ = si
+		}
+		for _, finding := range res.Findings {
+			if containsFinding(findings, finding) {
+				continue
+			}
+			findings = append(findings, finding)
+			run.Findings++
+		}
+		if res.Finding != nil && len(res.Successes) == 0 && !containsFinding(findings, res.Finding) {
 			findings = append(findings, res.Finding)
 			run.Findings++
 		}
-		if res.Success && res.AccessToken != "" && !tokenAcquired {
-			t.AdminToken = res.AccessToken
-			t.Authenticated = true
-			tokenAcquired = true
-			if _, serr := t.ProbeServerInfo(ctx); serr != nil {
-				e.log.Debug("brute token cannot read serverinfo", "error", serr)
-			} else {
-				e.log.Info("exact Keycloak version recovered with brute-forced credentials", "version", t.VersionString())
-			}
-		}
+	}
+	if adminToken == "" {
+		adminToken = fallbackToken
+	}
+	if adminToken != "" {
+		t.AdminToken = adminToken
+		t.Authenticated = true
 	}
 	report.Findings = append(report.Findings, findings...)
 	if len(errs) > 0 {
@@ -354,6 +393,40 @@ func (e *Engine) runBrute(ctx context.Context, t *target.Target, tc *module.Cont
 		}
 	}
 	e.log.Info("brute force finished", "realms", len(realms), "attempts", totalAttempts, "successes", len(findings))
+}
+
+func annotateBruteSuccess(success *brute.Success) {
+	if success == nil || success.Finding == nil {
+		return
+	}
+	finding := success.Finding
+	finding.Extracted["role"] = success.Role
+	finding.Extracted["roles"] = strings.Join(success.Roles, ",")
+	finding.Extracted["admin_api"] = fmt.Sprintf("%t", success.IsAdmin)
+	if success.ServerInfoVersion != "" {
+		finding.Extracted["serverinfo_version"] = success.ServerInfoVersion
+	}
+	if success.ServerInfoError != "" {
+		finding.Extracted["serverinfo_error"] = success.ServerInfoError
+	}
+	finding.Evidence += fmt.Sprintf("; role=%q roles=%v admin_api=%t", success.Role, success.Roles, success.IsAdmin)
+	if success.ServerInfoVersion != "" {
+		finding.Evidence += " serverinfo_version=" + success.ServerInfoVersion
+	} else if success.ServerInfoError != "" {
+		finding.Evidence += " serverinfo_error=" + success.ServerInfoError
+	}
+}
+
+func containsFinding(findings []*model.Finding, target *model.Finding) bool {
+	if target == nil {
+		return true
+	}
+	for _, finding := range findings {
+		if finding == target {
+			return true
+		}
+	}
+	return false
 }
 
 // filterFindingsBySeverity drops findings whose severity is not selected.

@@ -124,6 +124,23 @@ func buildPriorityPairs(includeStatic bool, realms []string) []credentialPair {
 // caller did not provide an explicit list.
 var defaultAllowedClients = []string{"admin-cli", "account", "security-admin-console"}
 
+// Success is one confirmed credential pair plus the token/role data the
+// scanner can use after the brute-force phase.
+type Success struct {
+	Username          string
+	Password          string
+	ClientID          string
+	Realm             string
+	AccessToken       string
+	RefreshToken      string
+	Roles             []string
+	Role              string // admin, user or unknown (token claims; admin API may override)
+	IsAdmin           bool   // true when /admin/serverinfo accepted the token
+	ServerInfoVersion string
+	ServerInfoError   string
+	Finding           *model.Finding
+}
+
 // Result is the outcome of a brute force run.
 type Result struct {
 	Success       bool
@@ -138,6 +155,8 @@ type Result struct {
 	RateLimited   bool
 	PendingAction string // set when credentials are valid but a required action blocks token issuance
 	Finding       *model.Finding
+	Findings      []*model.Finding
+	Successes     []Success
 	Notes         []string
 }
 

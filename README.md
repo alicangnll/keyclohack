@@ -397,6 +397,13 @@ keyclohack scan -u https://sso.example.com --brute --brute-mode browser \
   `user:cve`, `admin:cve`, `cve:123456`, `cve:password` and `cve:cve`
   in addition to the normal wordlist combinations. Explicit lists keep their
   supplied order; realm names are appended at the end.
+- **Every valid credential is kept**, including credentials from different
+  realms. For each success the engine extracts JWT realm/resource roles,
+  labels it `admin` or `user`, and calls `/admin/serverinfo` with that
+  credential. Findings show `role`, `roles`, `admin_api` and
+  `serverinfo_version` (or the serverinfo error). A brute-forced admin token
+  is preferred for the subsequent authenticated modules; without one, the
+  first user token is retained for user-level checks.
 - Within a realm, stops on success (unless `--brute-continue`), honours
   `429 Retry-After`, detects account lockout messages and aborts when
   configured. `--brute-max-attempts` applies **per realm** and defaults to

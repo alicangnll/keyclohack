@@ -293,21 +293,57 @@ func (p *prober) handleOAuthError(out *probeOutcome, client, username, password 
 // recordSuccess stores the winning credential pair and builds the critical
 // finding. The password is included on purpose: it is the deliverable.
 func (p *prober) recordSuccess(out *probeOutcome, client, username, password string) {
+	finding := newCredentialFinding(p.realm, client, username, password, p.tokenURL, out.Response)
 	if p.res.Success {
-		p.note(fmt.Sprintf("additional valid credentials found: realm=%q client=%q username=%q password=%q",
+		// Keep the first finding's stable ID; additional accounts need unique
+		// IDs so the report deduplicator does not drop them.
+		finding.ID = moduleID + "-" + safeFindingPart(p.realm) + "-" + safeFindingPart(username)
+	}
+	success := Success{
+		Username:     username,
+		Password:     password,
+		ClientID:     client,
+		Realm:        p.realm,
+		AccessToken:  out.Token.AccessToken,
+		RefreshToken: out.Token.RefreshToken,
+		Roles:        rolesFromAccessToken(out.Token.AccessToken),
+		Finding:      finding,
+	}
+	success.Role = roleFromRoles(success.Roles)
+	p.res.Successes = append(p.res.Successes, success)
+	p.res.Findings = append(p.res.Findings, finding)
+
+	if !p.res.Success {
+		p.res.Success = true
+		p.res.Username = username
+		p.res.Password = password
+		p.res.ClientID = client
+		p.res.Realm = p.realm
+		p.res.AccessToken = out.Token.AccessToken
+		p.res.RefreshToken = out.Token.RefreshToken
+		p.res.Finding = finding
+		p.note(fmt.Sprintf("valid credentials found: realm=%q client=%q username=%q password=%q",
 			p.realm, client, username, password))
 		return
 	}
-	p.res.Success = true
-	p.res.Username = username
-	p.res.Password = password
-	p.res.ClientID = client
-	p.res.Realm = p.realm
-	p.res.AccessToken = out.Token.AccessToken
-	p.res.RefreshToken = out.Token.RefreshToken
-	p.res.Finding = newCredentialFinding(p.realm, client, username, password, p.tokenURL, out.Response)
-	p.note(fmt.Sprintf("valid credentials found: realm=%q client=%q username=%q password=%q",
+	p.note(fmt.Sprintf("additional valid credentials found: realm=%q client=%q username=%q password=%q",
 		p.realm, client, username, password))
+}
+
+func safeFindingPart(value string) string {
+	value = strings.ToLower(strings.TrimSpace(value))
+	var b strings.Builder
+	for _, r := range value {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') || r == '-' || r == '_' {
+			b.WriteRune(r)
+		} else {
+			b.WriteByte('_')
+		}
+	}
+	if b.Len() == 0 {
+		return "unknown"
+	}
+	return b.String()
 }
 
 // lockoutMessage returns the matching lockout/disabled text, or "".
