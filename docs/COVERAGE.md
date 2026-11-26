@@ -22,8 +22,9 @@ list plus, when an admin token is available, enabled realm users from the Admin
 API. The browser flow only renders/submits the normal login form. --self is an
 opt-in, state-changing self-registration exercise: it creates one temporary
 user per eligible realm, obtains that user's token and audits userinfo, roles,
-account/admin API access and JWT signature validation. The generated password
-is never written to the report. Modules that could change state are marked
+account/admin API access and JWT signature validation. The generated
+username/e-mail/password and result are written to the console/report because
+--self is explicitly opt-in; protect those reports. Modules that could change state are marked
 `unsafe` and skipped unless `--unsafe` is given; no bundled module currently needs
 that flag.
 

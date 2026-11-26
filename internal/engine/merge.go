@@ -50,12 +50,14 @@ func mergeRealmFindings(findings []*model.Finding) []*model.Finding {
 	for _, key := range order {
 		group := groups[key]
 		merged := *group.finding
-		merged.Realm = strings.Join(group.realms, ",")
-		if group.endpoint != "" {
-			merged.Endpoint = group.endpoint
-		}
-		if len(group.realms) > 1 && group.evidence != "" {
-			merged.Evidence = group.evidence
+		if len(group.realms) > 1 {
+			merged.Realm = strings.Join(group.realms, ",")
+			if group.endpoint != "" {
+				merged.Endpoint = group.endpoint
+			}
+			if group.evidence != "" {
+				merged.Evidence = group.evidence
+			}
 		}
 		out = append(out, &merged)
 	}

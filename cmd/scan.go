@@ -219,7 +219,7 @@ func registerScanFlags(cmd *cobra.Command, f *scanFlagValues) {
 	fl.StringVar(&f.progress, "progress", "", "live progress output: auto, always, never")
 	fl.BoolVar(&f.showEvidence, "show-evidence", false, "include HTTP evidence in console output")
 	fl.BoolVar(&f.showInfo, "show-info", false, "include Info findings in console output (they always appear in report files)")
-	fl.BoolVar(&f.selfRegister, "self", false, "register a temporary user if self-registration is enabled, then audit user-level access (state-changing; opt-in)")
+	fl.BoolVar(&f.selfRegister, "self", false, "register a temporary user if self-registration is enabled, then audit user-level access (state-changing; logs generated credentials and result)")
 	fl.StringVar(&f.failOn, "fail-on", "", "exit with code 2 when findings at or above this severity exist")
 	fl.BoolVar(&f.noBanner, "no-banner", false, "suppress the banner")
 	fl.BoolVar(&f.quiet, "quiet", false, "suppress banner and informational messages")

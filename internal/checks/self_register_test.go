@@ -59,10 +59,14 @@ func TestSelfRegistrationCreatesUserAndAuditsAccess(t *testing.T) {
 	if len(findings) < 2 {
 		t.Fatalf("expected registration and user-access findings, got %d: %+v", len(findings), findings)
 	}
-	for _, finding := range findings {
-		if strings.Contains(finding.Evidence, "Kcw!") {
-			t.Fatalf("generated password leaked into evidence: %q", finding.Evidence)
+	main := findings[0]
+	for _, marker := range []string{"trying self registration: username=", "email=", "password=", "result="} {
+		if !strings.Contains(main.Evidence, marker) {
+			t.Fatalf("credential/result evidence missing %q: %q", marker, main.Evidence)
 		}
+	}
+	if main.Extracted["self_password"] == "" || main.Extracted["self_username"] == "" {
+		t.Fatalf("structured self credentials missing: %+v", main.Extracted)
 	}
 }
 

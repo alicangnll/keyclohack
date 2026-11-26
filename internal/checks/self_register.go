@@ -19,14 +19,16 @@ import (
 // selfEnrollment is the opt-in self-registration exercise. It only runs with
 // --self, creates one temporary user per realm when registration is enabled,
 // tries to obtain that user's access token, and audits what the user can reach.
-// It never changes existing users and never reports the generated password.
+// It never changes existing users. Because --self is explicitly opt-in, it
+// records the generated test account's username, e-mail, password and outcome
+// so the operator can reproduce/log in to the disposable account.
 type selfEnrollment struct{ module.Base }
 
 func (m *selfEnrollment) Info() module.Info {
 	return module.Info{
 		ID:          "core-self-registration",
 		Name:        "Self-registration can create an authenticated user",
-		Description: "The realm exposes a usable self-registration form. With --self, keyclohack creates one uniquely named temporary account, attempts the normal registration/login flow, and inspects the resulting user token, its roles/scopes and user-level endpoints. This is a state-changing opt-in check.",
+		Description: "The realm exposes a usable self-registration form. With --self, keyclohack creates one uniquely named temporary account, attempts the normal registration/login flow, and inspects the resulting user token, its roles/scopes and user-level endpoints. This is a state-changing opt-in check; the generated username, e-mail, password and result are written to the console/report so the disposable account can be reproduced.",
 		Severity:    model.Low,
 		Category:    "auth",
 		Tags:        []string{"keycloak", "registration", "self-service", "active", "authenticated"},
@@ -99,6 +101,8 @@ func (m *selfEnrollment) runRealm(ctx context.Context, tc *module.Context, realm
 	fields.Set("username", username)
 	fields.Set("password", password)
 	fields.Set("password-confirm", password)
+	credentialPrefix := fmt.Sprintf("trying self registration: username=%q email=%q password=%q", username, email, password)
+	credentialNames := fmt.Sprintf("first_name=%q last_name=%q", "Keycloak", "Scanner")
 
 	action := form.action
 	if action == "" {
@@ -111,7 +115,22 @@ func (m *selfEnrollment) runRealm(ctx context.Context, tc *module.Context, realm
 		httpclient.WithHeader("Referer", page.URL),
 		httpclient.WithHeader("Accept", "text/html,application/xhtml+xml"))
 	if err != nil || postResp == nil {
-		return nil
+		failure := tc.NewFinding(m.Info())
+		failure.Realm = realm
+		failure.Endpoint = regURL
+		failure.Confidence = model.Firm
+		reason := "registration request failed"
+		if err != nil {
+			reason += ": " + err.Error()
+		}
+		failure.Evidence = credentialPrefix + "; result=registration_request_failed reason=" + reason + "; " + credentialNames
+		failure.Extracted = map[string]string{
+			"self_username": username,
+			"self_email":    email,
+			"self_password": password,
+			"self_result":   "registration_request_failed",
+		}
+		return []*model.Finding{failure}
 	}
 	location := postResp.Location()
 	code := selfCodeFromLocation(location)
@@ -127,18 +146,25 @@ func (m *selfEnrollment) runRealm(ctx context.Context, tc *module.Context, realm
 		authNote = "registration submitted; server redirected without an authorization code (email verification or consent may be required)"
 	}
 
+	credentialResult := fmt.Sprintf("HTTP=%d; %s", postResp.Status, credentialNames)
 	finding := tc.NewFinding(m.Info())
 	finding.Realm = realm
 	finding.Endpoint = regURL
 	finding.Confidence = model.Firm
-	finding.Evidence = fmt.Sprintf("created temporary self-registered account username=%q email=%q; registration HTTP %d", username, email, postResp.Status)
+	finding.Evidence = credentialPrefix + "; " + credentialResult
+	finding.Extracted = map[string]string{
+		"self_username": username,
+		"self_email":    email,
+		"self_password": password,
+		"self_result":   "registration_submitted",
+	}
 	if accessToken == "" {
-		finding.Evidence += "; no user token obtained"
+		finding.Extracted["self_result"] = "registration_submitted_token_not_issued"
+		finding.Evidence += "; result=registration_submitted_token_not_issued; token=not_issued"
 		if authNote != "" {
-			finding.Evidence += " (" + authNote + ")"
+			finding.Evidence += "; reason=" + authNote
 		}
-		findings := []*model.Finding{finding}
-		return findings
+		return []*model.Finding{finding}
 	}
 
 	claims := selfJWTClaims(accessToken)
@@ -148,8 +174,14 @@ func (m *selfEnrollment) runRealm(ctx context.Context, tc *module.Context, realm
 	userinfoStatus := selfBearerStatus(ctx, client, issuer+"/protocol/openid-connect/userinfo", accessToken)
 	accountStatus := selfBearerStatus(ctx, client, issuer+"/account/", accessToken)
 	adminStatus := selfBearerStatus(ctx, client, tc.Target.URL("/admin/realms"), accessToken)
-	finding.Evidence += fmt.Sprintf("; user token issued; scopes=%q roles=%v aud=%q userinfo=%d account=%d admin_realms=%d",
-		scopes, roles, audience, userinfoStatus, accountStatus, adminStatus)
+	finding.Extracted["self_result"] = "token_issued"
+	finding.Extracted["self_scopes"] = scopes
+	finding.Extracted["self_roles"] = strings.Join(roles, ",")
+	finding.Extracted["self_userinfo_status"] = fmt.Sprintf("%d", userinfoStatus)
+	finding.Extracted["self_account_status"] = fmt.Sprintf("%d", accountStatus)
+	finding.Extracted["self_admin_realms_status"] = fmt.Sprintf("%d", adminStatus)
+	finding.Evidence += fmt.Sprintf("; result=authenticated; token=issued scopes=%q roles=%v userinfo=%d account=%d admin_realms=%d",
+		scopes, roles, userinfoStatus, accountStatus, adminStatus)
 
 	accessFinding := tc.NewFinding(m.Info())
 	accessFinding.ID = m.Info().ID + "-user-access-" + realm

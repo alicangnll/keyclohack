@@ -223,7 +223,7 @@ only.
 | `--format` | `console,json,csv,markdown,html,sarif` |
 | `--show-evidence` | Include HTTP request/response evidence in console output |
 | `--show-info` | Include Info findings in the terminal console (hidden by default; report files always include them) |
-| `--self` | Opt-in: use an enabled self-registration form to create one temporary user, obtain its token and audit user-level access (state-changing) |
+| `--self` | Opt-in: use an enabled self-registration form to create one temporary user, obtain its token and audit user-level access (state-changing; logs the generated username/email/password and result) |
 | `--fail-on` | Exit code 2 if findings at/above this severity exist |
 | `--progress` | Live progress output: `auto` (TTY only), `always`, `never` |
 | `--color`, `--no-banner`, `--quiet`, `-v/--verbose`, `--debug` | Output control |
@@ -438,9 +438,16 @@ authorization code for that user's token, and audits the user-level surface:
 
 Findings are Low/Info for the registration/token enumeration and High if a
 self-registered user can access the admin API. This is **state-changing**: the
-temporary account remains in the realm, and the generated password is never
-written to the report. Use it only with authorization and a disposable/test
-realm.
+temporary account remains in the realm. Because `--self` is explicitly opt-in,
+the generated test credentials and outcome are written to the console and report
+so the account can be reproduced:
+
+~~~text
+trying self registration: username="kcwself..." email="kcwself...@keyclohack.invalid" password="Kcw!..."; result=token_issued ...
+~~~
+
+Treat the report as sensitive; use `--self` only with authorization and a
+disposable/test realm.
 
 ~~~bash
 keyclohack scan -u https://sso.example.com --realm lab --self
