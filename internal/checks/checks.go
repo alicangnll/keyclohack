@@ -12,6 +12,8 @@ func Modules() []module.Module {
 	out = append(out, reconModules()...)
 	out = append(out, configModules()...)
 	out = append(out, &adminConfigAudit{})
+	out = append(out, &adminAdvisoryAudit{})
+	out = append(out, &userAuthorizationAudit{})
 	out = append(out, &samlMetadataAudit{})
 	out = append(out, &oidcDiscoveryAudit{})
 	out = append(out, &oauthRedirectURIBypass{})

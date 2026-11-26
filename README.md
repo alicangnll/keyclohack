@@ -17,7 +17,7 @@ embedded CVE database) instead of changing the scanner.
 
 ## Highlights
 
-- **Modular by design** — 115 built-in checks (98 native, 17 YAML), YAML modules loaded at startup, additional
+- **Modular by design** — 117 built-in checks (100 native, 17 YAML), YAML modules loaded at startup, additional
   module directories at runtime, plus an embedded CVE advisory database you can refresh
   with one script.
 - **Real CVE verification where it is safe** — e.g. CVE-2026-18963 (unauthenticated
@@ -27,7 +27,7 @@ embedded CVE database) instead of changing the scanner.
   `/admin/serverinfo`, admin credentials or brute-forced credentials) and correlates it
   against **362 Keycloak/dependency advisories** (GHSA/OSV + public CVE research), including CVE-2026-117691 and CVE-2026-11800, with zero exploit traffic.
 - **CVE coverage matrix** — 382 publicly known Keycloak CVEs with min/max affected versions, category, severity, DB/module coverage, access requirements, public-PoC status and a Can exploit column/filter (ready/check/poc/version/none), enriched from CISA Vulnrichment SSVC/KEV data; filterable HTML, Markdown, CSV and JSON under reports/.
-- **Per-CVE playbook corpus** — one playbooks/<CVE>/ folder per matrix CVE with a stable YAML playbook, Docker vulnerable/patched versions, access requirements, setup, safe detection command and expected result; 308/382 have a reproducible Keycloak lab and 74 component-only rows are explicitly non-reproducible. Static coverage report plus a safe local Docker harness are included.
+- **Per-CVE playbook corpus** — one playbooks/<CVE>/ folder per matrix CVE with a stable YAML playbook, Docker vulnerable/patched versions, access requirements, setup, safe detection command and expected result; 309/382 have a reproducible Keycloak lab and 73 component-only rows are explicitly non-reproducible. Static coverage report plus a safe local Docker harness are included.
 - **kcwarden configuration audit** — all 53 kcwarden auditors and 8 monitors reimplemented in Go: client/realm/IDP/scope hardening, custom monitors, auditor allowlists, download/audit/review CLI, live `kcw-*` modules with a shared realm-export fetch. See [docs/KCWARDEN.md](docs/KCWARDEN.md).
 - **OAuth/OIDC attack surface** — discovery capability matrix (grants, response types/modes, PKCE methods, client auth methods, DCR/PAR/device/CIBA), authorization-endpoint client enumeration, active `redirect_uri` bypass matrix, token-endpoint CORS, and absolute-form request-line proxy SSRF with local-canary confirmation. See [docs/OAUTH-OIDC-SSRF.md](docs/OAUTH-OIDC-SSRF.md).
 - **Article-driven hardening checks** — host-header poisoning of password-reset forms, CVE-2024-11736 admin-URL placeholder audit, Java4Shell (CVE-2026-114938) runtime detection, source-map exposure, HTTP/session-cookie security, verbose error/stack-trace exposure, reverse-proxy forwarded-header injection, stricter security-header values and default-credential brute support. 26 articles tracked in [docs/ARTICLES-COVERAGE.md](docs/ARTICLES-COVERAGE.md).
@@ -42,7 +42,10 @@ embedded CVE database) instead of changing the scanner.
   logout and SAML signature settings, with realm client-policy coverage used to downgrade
   already-enforced checks. JWT/key checks include realm default signing algorithm, active
   key size/expiry, token/session lifetimes, refresh-token rotation and unpinned
-  JWT-authorization-grant IdP assertions (CVE-2026-11800).
+  JWT-authorization-grant IdP assertions (CVE-2026-11800). A separate read-only
+  **admin advisory audit** covers DCR policy/claim-forging mapper allowlists,
+  SAML broker signature/link-only settings, CIBA/PAR/conditional-OTP exposure,
+  Organizations and FGAPv2 context without creating clients or forging assertions.
 - **JWT, OIDC and JWKS auditing** — discovery metadata (issuer, PKCE, implicit flow,
   unsafe signing advertisements, plaintext endpoints, request_uri/issuer-response
   hardening), public JWKS key hygiene (oct/private material, weak RSA, expired certs,
@@ -62,6 +65,8 @@ embedded CVE database) instead of changing the scanner.
   realm that exists only in a hardcoded SPA config is therefore found automatically.
 - **Pentest-grade reports** — colored console output, machine-readable JSON, Markdown,
   self-contained HTML and SARIF 2.1.0 for CI/code scanning integrations.
+- **Engagement guardrails** — `--scope-file` allow/deny scope with redirect enforcement; `--baseline`/`--fail-on-new` produce NEW/FIXED/EXISTING/CHANGED diffs; `--show-secrets` is opt-in because Authorization/Cookie/password/token values are redacted from reports by default.
+- **Low-privilege authorization differential** — `--user-token` runs read-only admin-endpoint checks with a normal user token; admin config audit and read-only advisory config checks cover DCR, SAML brokers, CIBA/OTP, Organizations and FGAP.
 - **Safe by default** — no destructive checks, unsafe modules are opt-in (`--unsafe`),
   SSRF canaries are opt-in (`--oob-url`), brute force is off unless requested.
 
@@ -84,6 +89,10 @@ keyclohack discover -u https://sso.example.com --json
 
 # Discovery + misconfiguration + CVE checks (no credentials needed)
 keyclohack scan -u https://sso.example.com
+
+# Engagement scope + baseline/retest diff
+keyclohack scan -u https://sso.example.com --scope-file engagement-scope.yaml
+keyclohack scan -u https://sso.example.com --baseline reports/previous.json --fail-on-new
 
 # Full run: brute force first, then all checks and reports in every format
 keyclohack scan -u https://sso.example.com \
@@ -223,7 +232,7 @@ only.
 | `--format` | `console,json,csv,markdown,html,sarif` |
 | `--show-evidence` | Include HTTP request/response evidence in console output |
 | `--show-info` | Include Info findings in the terminal console (hidden by default; report files always include them) |
-| `--self` | Opt-in: use an enabled self-registration form to create one temporary user, obtain its token and audit user-level access (state-changing; logs the generated username/email/password and result) |
+| `--self` | Opt-in: use an enabled self-registration form to create one temporary user, obtain its token and audit user-level access (state-changing; generated credentials are redacted by default; use --show-secrets to reveal them) |
 | `--fail-on` | Exit code 2 if findings at/above this severity exist |
 | `--progress` | Live progress output: `auto` (TTY only), `always`, `never` |
 | `--color`, `--no-banner`, `--quiet`, `-v/--verbose`, `--debug` | Output control |
@@ -590,7 +599,7 @@ Long-running options can live in YAML; flags override file values:
 keyclohack scan --config config.yaml
 ~~~
 
-See [config.example.yaml](config.example.yaml) for every option: targets, realms,
+See [config.example.yaml](config.example.yaml) and [examples/engagement-scope.yaml](examples/engagement-scope.yaml) for every option: targets, realms,
 module selection, networking, authenticated scanning, OOB URL, CVE database tuning,
 brute-force settings and reporting.
 
@@ -682,7 +691,7 @@ playbooks/CVE-2026-18963/
   docker-compose.yml     # vulnerable + patched local Keycloak, or an explicit non-reproducible marker
 ~~~
 
-- **382 playbooks / 382 compose files**; 308 reproducible labs, 74 component-only rows marked reproducible: false with no invented version.
+- **382 playbooks / 382 compose files**; 309 reproducible labs, 73 non-reproducible rows marked reproducible: false with no invented version.
 - Access requirements are explicit: unauth/user/admin/unknown; admin detection credentials are documented separately from exploit access.
 - Each playbook names the safe detection module(s), the exact keyclohack cve command, and vulnerable/patched expectations.
 - Validate offline with python3 scripts/validate-playbooks.py (32k checks, no Docker/network).

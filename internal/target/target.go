@@ -103,6 +103,8 @@ type Target struct {
 	VersionSource string
 	VersionHint   string
 	AdminToken    string
+	UserToken     string
+	UserClientID  string
 	Authenticated bool
 	HTTP          *httpclient.Client
 	Log           *slog.Logger

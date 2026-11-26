@@ -56,12 +56,12 @@ the JSON inputs digests make the exact corpus auditable.
 | Playbook folders (`playbooks/<CVE>/`) | **382** |
 | `playbook.yaml` files parsed | **382** |
 | `docker-compose.yml` files parsed | **382** |
-| Reproducible labs (`reproducible: true`) | **308** |
-| Non-reproducible rows (explicit marker, no lab claimed) | **74** |
+| Reproducible labs (`reproducible: true`) | **309** |
+| Non-reproducible rows (explicit marker, no lab claimed) | **73** |
 | Rows with a dedicated active/config check | **20** |
 | Runnable active checks (dedicated check + reproducible lab) | **18** |
 | Detection commands present | **382** |
-| Runnable commands (reproducible lab + command) | **308** |
+| Runnable commands (reproducible lab + command) | **309** |
 | Automated `vulnerable_expect: finding` | **303** |
 | Manual `vulnerable_expect` | **79** |
 | Clean negative controls (`patched_expect: no_finding`) | **234** |
@@ -353,7 +353,7 @@ report.
   dedicated safe check should flag the target; build/metadata drift can defeat
   version fingerprinting (the scanner then reports `unknown` rather than
   guessing).
-- The 74 non-reproducible rows cannot be turned into labs by adding an image;
+- The 73 non-reproducible rows cannot be turned into labs by adding an image;
   do not invent versions or claim coverage for them.
 - The 5 `runnable_manual` labs build but have no automated expectation; their
   scanner result needs human review.

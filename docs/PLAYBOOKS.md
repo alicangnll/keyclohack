@@ -16,8 +16,8 @@ the result with keyclohack's safe detection modules.
 |--------|-------|
 | Matrix CVEs | **382** |
 | Playbook folders (`playbook.yaml` + `docker-compose.yml`) | **382** |
-| Reproducible playbooks (`reproducible: true`) | **308** |
-| Non-reproducible rows (`reproducible: false`, explicit marker) | **74** |
+| Reproducible playbooks (`reproducible: true`) | **309** |
+| Non-reproducible rows (`reproducible: false`, explicit marker) | **73** |
 | Rows with a dedicated safe check module | 20 |
 | Rows covered by a version-usable advisory range (`db_effective`) | 331 |
 | Rows with lab verification recorded in the matrix | 2 |
@@ -229,7 +229,7 @@ dedicated active branch/fixture was exercised.
 
 ## Limitations
 
-Detailed per-CVE reasons for all 74 non-reproducible rows:
+Detailed per-CVE reasons for all 73 non-reproducible rows:
 [NON-REPRODUCIBLE-PLAYBOOKS.md](NON-REPRODUCIBLE-PLAYBOOKS.md) (grouped into the
 15 component-scoped, 19 dependency, 21 no-vulnerable-tag, 12 no-patched-tag and
 7 no-range cases).

@@ -3,8 +3,8 @@
   "generator": "scripts/playbook-coverage.py",
   "source_of_truth": "reports/cve-matrix.json",
   "inputs": {
-    "matrix_sha256": "2d41bc96109b7e22edb344cded77b4f2cbd96ac2f2c60cd2749b90f72aff5872",
-    "playbook_corpus_sha256": "89af94f4acc65626782683ae795ea5717dad8c65c6ebe63116aaddb2407e7cb9",
+    "matrix_sha256": "11180293bbe23317536739b966a536d30cc036672ba79f66523d69f53f869b23",
+    "playbook_corpus_sha256": "8577bdcd91629059073d31cb2dd526d952652ae52e386fbf1d3ae4a9c5eb1726",
     "playbook_yaml_files": 382,
     "compose_files": 382,
     "lab_evidence_document": "research/cve/playbook-labs.md",
@@ -31,29 +31,29 @@
     "playbook_folders": 382,
     "playbooks_found": 382,
     "compose_files_found": 382,
-    "reproducible_labs": 308,
-    "non_reproducible_labs": 74,
+    "reproducible_labs": 309,
+    "non_reproducible_labs": 73,
     "dedicated_check_rows": 20,
     "runnable_active_checks": 18,
     "detection_commands": 382,
-    "runnable_commands": 308,
-    "automated_vulnerable_expectations": 303,
-    "manual_vulnerable_expectations": 79,
-    "clean_negative_controls": 234,
-    "manual_patched_expectations": 148,
+    "runnable_commands": 309,
+    "automated_vulnerable_expectations": 304,
+    "manual_vulnerable_expectations": 78,
+    "clean_negative_controls": 235,
+    "manual_patched_expectations": 147,
     "lab_verified_declared": 2,
     "lab_validated": 5,
     "lab_failed": 0,
     "lab_blocked": 1,
     "lab_validation_stale": 1,
     "lab_validation_status": "5 verified, 0 failed, 1 blocked",
-    "static_checks": 26160,
+    "static_checks": 26173,
     "static_errors": 0,
     "invalid_playbooks": 0,
     "coverage_status": {
-      "runnable": 303,
+      "runnable": 304,
       "runnable_manual": 5,
-      "not_reproducible": 74,
+      "not_reproducible": 73,
       "invalid": 0
     }
   },
@@ -65,12 +65,12 @@
       "unknown": 14
     },
     "reproducible": {
-      "unauth": 101,
+      "unauth": 102,
       "user": 118,
       "admin": 89
     },
     "non_reproducible": {
-      "unauth": 26,
+      "unauth": 25,
       "user": 21,
       "admin": 13,
       "unknown": 14
@@ -96,14 +96,14 @@
     },
     "reproducible": {
       "critical": 6,
-      "high": 73,
+      "high": 74,
       "medium": 189,
       "low": 39,
       "info": 1
     }
   },
   "image_families": {
-    "26.x": 217,
+    "26.x": 218,
     "17.x-25.x": 49,
     "5.x-16.x": 42,
     "unknown": 0
@@ -120,7 +120,7 @@
     "failed": 0,
     "blocked": 1,
     "stale_evidence": 1,
-    "not_validated_reproducible_labs": 303,
+    "not_validated_reproducible_labs": 304,
     "results": [
       {
         "cve": "CVE-2023-0105",
@@ -223,7 +223,7 @@
       "cves": []
     },
     "non_reproducible_labs": {
-      "count": 74,
+      "count": 73,
       "cves": [
         "CVE-2014-3651",
         "CVE-2014-3652",
@@ -262,7 +262,6 @@
         "CVE-2026-8798",
         "CVE-2026-9797",
         "CVE-2026-13505",
-        "CVE-2026-16443",
         "CVE-2026-18967",
         "CVE-2026-19032",
         "CVE-2026-35563",
@@ -375,9 +374,8 @@
         {
           "bucket": "no_patched_tag",
           "label": "No published patched tag above the range",
-          "count": 12,
+          "count": 11,
           "cves": [
-            "CVE-2026-16443",
             "CVE-2026-18967",
             "CVE-2026-114438",
             "CVE-2026-133220",
@@ -784,7 +782,7 @@
       ]
     },
     "manual_vulnerable_expectation": {
-      "count": 79,
+      "count": 78,
       "cves": [
         "CVE-2014-3651",
         "CVE-2014-3652",
@@ -828,7 +826,6 @@
         "CVE-2026-9797",
         "CVE-2026-13505",
         "CVE-2026-14781",
-        "CVE-2026-16443",
         "CVE-2026-18967",
         "CVE-2026-19032",
         "CVE-2026-35563",
@@ -868,7 +865,7 @@
       ]
     },
     "no_clean_negative_control": {
-      "count": 148,
+      "count": 147,
       "cves": [
         "CVE-2014-3651",
         "CVE-2014-3652",
@@ -942,7 +939,6 @@
         "CVE-2026-12388",
         "CVE-2026-13505",
         "CVE-2026-14781",
-        "CVE-2026-16443",
         "CVE-2026-18569",
         "CVE-2026-18967",
         "CVE-2026-19032",
@@ -1031,7 +1027,7 @@
       ]
     },
     "labs_not_validated": {
-      "count": 303,
+      "count": 304,
       "cves": [
         "CVE-2019-3868",
         "CVE-2019-3875",
@@ -1239,6 +1235,7 @@
         "CVE-2026-16106",
         "CVE-2026-16108",
         "CVE-2026-16442",
+        "CVE-2026-16443",
         "CVE-2026-17048",
         "CVE-2026-17059",
         "CVE-2026-17526",
@@ -1346,7 +1343,7 @@
     }
   },
   "static_validation": {
-    "checks_executed": 26160,
+    "checks_executed": 26173,
     "errors": 0,
     "error_details": [],
     "independent_validator": "scripts/validate-playbooks.py"
@@ -18916,7 +18913,7 @@
         "dedicated": false,
         "lab_verified": false,
         "module": "core-cve-database (version)",
-        "affected": "< 26.4.14; < 26.6.5; < 26.37.1"
+        "affected": "< 26.4.14; < 26.6.5; < 26.7.1"
       },
       "playbook": {
         "exists": true,
@@ -18925,20 +18922,20 @@
         "compose_error": null,
         "schema_version": 1
       },
-      "reproducible": false,
-      "version_basis": "not reproducible: no published Keycloak image tag exists above the affected upper bound, so a patched negative control cannot be built. No Keycloak-server version or image tag is claimed.",
-      "non_reproducible_reason": "no published Keycloak image tag exists above the affected upper bound, so a patched negative control cannot be built.",
-      "non_reproducible_bucket": "no_patched_tag",
+      "reproducible": true,
+      "version_basis": "matrix affected range: < 26.4.14; < 26.6.5; < 26.7.1; vulnerable 26.7.0: highest pinned Keycloak image tag inside the affected range; patched 26.7.1: published fix upper bound from the matrix range; image tags pinned from the 2026-11-26 quay.io/keycloak/keycloak snapshot.",
+      "non_reproducible_reason": null,
+      "non_reproducible_bucket": null,
       "docker": {
         "compose_file": "docker-compose.yml",
         "vulnerable": {
-          "image": "n/a",
-          "version": "n/a",
+          "image": "quay.io/keycloak/keycloak",
+          "version": "26.7.0",
           "port": 8080
         },
         "patched": {
-          "image": "n/a",
-          "version": "n/a",
+          "image": "quay.io/keycloak/keycloak",
+          "version": "26.7.1",
           "port": 8081
         }
       },
@@ -18954,19 +18951,19 @@
         ],
         "active_check_modules": [],
         "command": "./bin/keyclohack cve CVE-2026-16443 -u <target> --json --admin-user admin --admin-password admin",
-        "vulnerable_expect": "manual",
-        "patched_expect": "manual",
+        "vulnerable_expect": "finding",
+        "patched_expect": "no_finding",
         "safe": true,
         "lab_verified": false,
-        "notes": "Safe detection only: version correlation and/or the matrix dedicated safe check; no exploit payload is sent and no account state is changed. No authentication is required for the check. The lab command passes the disposable lab's bootstrap admin credentials so version fingerprinting is deterministic; this is not an access requirement for exploiting the CVE. On a real target, unauthenticated version fingerprinting is best-effort and may return unknown. No Docker lab is generated for this row, so both expectations are manual."
+        "notes": "Safe detection only: version correlation and/or the matrix dedicated safe check; no exploit payload is sent and no account state is changed. No authentication is required for the check. The lab command passes the disposable lab's bootstrap admin credentials so version fingerprinting is deterministic; this is not an access requirement for exploiting the CVE. On a real target, unauthenticated version fingerprinting is best-effort and may return unknown."
       },
       "coverage": {
-        "status": "not_reproducible",
-        "runnable": false,
-        "runnable_command": null,
+        "status": "runnable",
+        "runnable": true,
+        "runnable_command": "./bin/keyclohack cve CVE-2026-16443 -u <target> --json --admin-user admin --admin-password admin",
         "active_check": false,
-        "negative_control": false,
-        "automated_vulnerable_expectation": false,
+        "negative_control": true,
+        "automated_vulnerable_expectation": true,
         "lab_validation": "not yet validated",
         "lab_validation_source": null,
         "lab_validation_detail": null,

@@ -44,6 +44,10 @@ type Options struct {
 	Verbose         bool
 	Debug           bool
 	Log             *slog.Logger
+	// ValidateURL is called before every request and every redirect. Returning
+	// an error aborts the request without sending it. Used by the engagement
+	// scope guard; nil disables the check.
+	ValidateURL func(rawURL string) error
 }
 
 // Request is a prepared request.
@@ -349,6 +353,11 @@ func (c *Client) checkRedirect(req *http.Request, via []*http.Request) error {
 	if len(via) >= max {
 		return http.ErrUseLastResponse
 	}
+	if c.opts.ValidateURL != nil {
+		if err := c.opts.ValidateURL(req.URL.String()); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
@@ -372,6 +381,11 @@ func (c *Client) Do(ctx context.Context, method, rawURL string, opts ...Option) 
 	}
 	if parsed.Scheme != "http" && parsed.Scheme != "https" {
 		return nil, fmt.Errorf("unsupported url scheme %q", parsed.Scheme)
+	}
+	if c.opts.ValidateURL != nil {
+		if err := c.opts.ValidateURL(req.URL); err != nil {
+			return nil, err
+		}
 	}
 
 	// Cache lookup.

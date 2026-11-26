@@ -1,6 +1,6 @@
 # Non-reproducible playbooks - detailed breakdown
 
-Generated from playbooks/*/playbook.yaml and reports/cve-matrix.json. These are the 74 playbooks whose Docker lab cannot be selected from a Keycloak-server version range without inventing a version or image. The other 308 playbooks have a pinned vulnerable/patched Keycloak image.
+Generated from playbooks/*/playbook.yaml and reports/cve-matrix.json. These are the 73 playbooks whose Docker lab cannot be selected from a Keycloak-server version range without inventing a version or image. The other 309 playbooks have a pinned vulnerable/patched Keycloak image.
 
 | Cause | Count | Meaning |
 |---|---:|---|
@@ -10,7 +10,7 @@ Generated from playbooks/*/playbook.yaml and reports/cve-matrix.json. These are 
 | No vulnerable image tag | 21 | A server range exists, but the pinned registry snapshot has no tag inside the affected range (mostly pre-5.0.0/exact legacy tags). |
 | No patched image tag | 12 | The newest affected 26.8.x range has no published higher Keycloak tag in the snapshot, so no negative control. |
 | No advisory range | 7 | The matrix/upstream advisory has no Keycloak-server version range at all (runtime/dependency/operator/unknown). |
-| **Total** | **74** | |
+| **Total** | **73** | |
 
 ## Component / adapter / tool-scoped (15)
 
@@ -104,7 +104,6 @@ Wait for a published patched Keycloak/RHBK image, or use a fixed downstream buil
 | CVE-2026-133435 | Case-variant realm URLs and client/IdP identifiers may bypass deployment access controls | low | unauth | = 26.8.2 | not reproducible: no published Keycloak image tag exists above the affected upper bound, so a patched negative control cannot be built. No Keycloak-server version or image tag is claimed. |
 | CVE-2026-133536 | Disabled client redirect URI configuration still respected for post-logout redirect URIs, leading to open redirects | medium | unauth | <= 26.8.2; = 26.8.2 | not reproducible: no published Keycloak image tag exists above the affected upper bound, so a patched negative control cannot be built. No Keycloak-server version or image tag is claimed. |
 | CVE-2026-133537 | 26.8.2 UMA URI suffix matching authorization bypass | medium | user | = 26.8.2 | not reproducible: no published Keycloak image tag exists above the affected upper bound, so a patched negative control cannot be built. No Keycloak-server version or image tag is claimed. |
-| CVE-2026-16443 | Keycloak-services: keycloak-services: saml broker metadata import disables response signature validation | high | unauth | < 26.4.14; < 26.6.5; < 26.37.1 | not reproducible: no published Keycloak image tag exists above the affected upper bound, so a patched negative control cannot be built. No Keycloak-server version or image tag is claimed. |
 | CVE-2026-18967 | SAML OneTimeUse Assertion Replay in IdP-Initiated Broker Flow | medium | unauth | < 26.8.3 | not reproducible: no published Keycloak image tag exists above the affected upper bound, so a patched negative control cannot be built. No Keycloak-server version or image tag is claimed. |
 
 ## No Keycloak-server advisory range (7)
@@ -127,3 +126,4 @@ No server range exists to select a vulnerable/patched pair; use a component-spec
 - Detection commands and expectations remain in the playbooks; vulnerable_expect/patched_expect are manual where no lab pair exists.
 - Component/dependency rows are not Keycloak-server coverage gaps; they are deliberately excluded from invented server images.
 - See docs/PLAYBOOKS.md and reports/playbook-coverage.html for the full coverage status.
+

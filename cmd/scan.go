@@ -14,11 +14,15 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"encoding/json"
+
+	"github.com/hakanyavuz/keyclohack/internal/baseline"
 	"github.com/hakanyavuz/keyclohack/internal/build"
 	"github.com/hakanyavuz/keyclohack/internal/config"
 	"github.com/hakanyavuz/keyclohack/internal/engine"
 	"github.com/hakanyavuz/keyclohack/internal/model"
 	"github.com/hakanyavuz/keyclohack/internal/progress"
+	"github.com/hakanyavuz/keyclohack/internal/redact"
 	"github.com/hakanyavuz/keyclohack/internal/report"
 )
 
@@ -48,6 +52,8 @@ type scanFlagValues struct {
 	rateLimit        float64
 	insecure         bool
 	proxy            string
+	scopeFile        string
+	allowPrivate     bool
 	headers          []string
 	userAgent        string
 	noFollowRedirect bool
@@ -58,6 +64,10 @@ type scanFlagValues struct {
 	adminPassword  string
 	adminToken     string
 	adminClientID  string
+	userToken      string
+	userClientID   string
+	userName       string
+	userPassword   string
 	kcwardenConfig string
 	kcwardenIgnore bool
 	oobURL         string
@@ -81,8 +91,11 @@ type scanFlagValues struct {
 	progress     string
 	showEvidence bool
 	showInfo     bool
+	showSecrets  bool
 	selfRegister bool
 	failOn       string
+	baseline     string
+	failOnNew    bool
 	noBanner     bool
 	quiet        bool
 }
@@ -153,6 +166,7 @@ func newScanCmd() *cobra.Command {
 				return errors.New("no scan could be completed")
 			}
 			applyFailOn(opts.FailOn, allReports)
+			applyBaseline(opts, allReports)
 			return nil
 		},
 	}
@@ -186,6 +200,8 @@ func registerScanFlags(cmd *cobra.Command, f *scanFlagValues) {
 	fl.Float64Var(&f.rateLimit, "rate-limit", 0, "max HTTP requests per second")
 	fl.BoolVarP(&f.insecure, "insecure", "k", false, "skip TLS certificate verification")
 	fl.StringVar(&f.proxy, "proxy", "", "HTTP(S) proxy URL")
+	fl.StringVar(&f.scopeFile, "scope-file", "", "engagement scope YAML (allow/deny hosts/CIDRs); default is the exact target host")
+	fl.BoolVar(&f.allowPrivate, "allow-private", false, "allow explicitly listed private/link-local addresses in the scope file")
 	fl.StringSliceVarP(&f.headers, "header", "H", nil, "extra request header (name: value), repeatable")
 	fl.StringVar(&f.userAgent, "user-agent", "", "custom User-Agent")
 	fl.BoolVar(&f.noFollowRedirect, "no-follow-redirects", false, "do not follow HTTP redirects")
@@ -196,6 +212,10 @@ func registerScanFlags(cmd *cobra.Command, f *scanFlagValues) {
 	fl.StringVar(&f.adminPassword, "admin-password", "", "admin password for authenticated checks")
 	fl.StringVar(&f.adminToken, "admin-token", "", "admin bearer token for authenticated checks")
 	fl.StringVar(&f.adminClientID, "admin-client-id", "", "client id used for admin login (default admin-cli)")
+	fl.StringVar(&f.userToken, "user-token", "", "low-privilege user bearer token for authorization differential checks")
+	fl.StringVar(&f.userClientID, "user-client-id", "", "client id associated with --user-token")
+	fl.StringVar(&f.userName, "user", "", "low-privilege username (reserved for interactive flow checks)")
+	fl.StringVar(&f.userPassword, "user-password", "", "low-privilege password (reserved; never logged)")
 	fl.StringVar(&f.kcwardenConfig, "kcwarden-config", "", "kcwarden-compatible YAML config for live configuration audit")
 	fl.BoolVar(&f.kcwardenIgnore, "kcwarden-ignore-disabled-clients", false, "skip disabled clients in the kcwarden live audit")
 	fl.StringVar(&f.oobURL, "oob-url", "", "out-of-band interaction URL you control (SSRF confirmation)")
@@ -219,8 +239,11 @@ func registerScanFlags(cmd *cobra.Command, f *scanFlagValues) {
 	fl.StringVar(&f.progress, "progress", "", "live progress output: auto, always, never")
 	fl.BoolVar(&f.showEvidence, "show-evidence", false, "include HTTP evidence in console output")
 	fl.BoolVar(&f.showInfo, "show-info", false, "include Info findings in console output (they always appear in report files)")
+	fl.BoolVar(&f.showSecrets, "show-secrets", false, "do not redact Authorization/Cookie/password/token values from reports (sensitive)")
 	fl.BoolVar(&f.selfRegister, "self", false, "register a temporary user if self-registration is enabled, then audit user-level access (state-changing; logs generated credentials and result)")
 	fl.StringVar(&f.failOn, "fail-on", "", "exit with code 2 when findings at or above this severity exist")
+	fl.StringVar(&f.baseline, "baseline", "", "baseline report JSON to compare against (writes NEW/FIXED/CHANGED diff)")
+	fl.BoolVar(&f.failOnNew, "fail-on-new", false, "exit with code 2 when the current scan has findings absent from --baseline")
 	fl.BoolVar(&f.noBanner, "no-banner", false, "suppress the banner")
 	fl.BoolVar(&f.quiet, "quiet", false, "suppress banner and informational messages")
 }
@@ -305,6 +328,12 @@ func buildScanOptions(cmd *cobra.Command, f *scanFlagValues) (config.Options, er
 	if changed("proxy") {
 		opts.Proxy = f.proxy
 	}
+	if changed("scope-file") {
+		opts.ScopeFile = f.scopeFile
+	}
+	if changed("allow-private") {
+		opts.AllowPrivate = f.allowPrivate
+	}
 	if changed("header") {
 		opts.Headers = f.headers
 	}
@@ -331,6 +360,18 @@ func buildScanOptions(cmd *cobra.Command, f *scanFlagValues) (config.Options, er
 	}
 	if changed("admin-client-id") {
 		opts.AdminClientID = f.adminClientID
+	}
+	if changed("user-token") {
+		opts.UserToken = f.userToken
+	}
+	if changed("user-client-id") {
+		opts.UserClientID = f.userClientID
+	}
+	if changed("user") {
+		opts.User = f.userName
+	}
+	if changed("user-password") {
+		opts.UserPassword = f.userPassword
 	}
 	if changed("kcwarden-config") {
 		opts.KcwardenConfig = f.kcwardenConfig
@@ -398,11 +439,20 @@ func buildScanOptions(cmd *cobra.Command, f *scanFlagValues) (config.Options, er
 	if changed("show-info") {
 		opts.ShowInfo = f.showInfo
 	}
+	if changed("show-secrets") {
+		opts.ShowSecrets = f.showSecrets
+	}
 	if changed("self") {
 		opts.SelfRegister = f.selfRegister
 	}
 	if changed("fail-on") {
 		opts.FailOn = f.failOn
+	}
+	if changed("baseline") {
+		opts.Baseline = f.baseline
+	}
+	if changed("fail-on-new") {
+		opts.FailOnNew = f.failOnNew
 	}
 	if changed("no-banner") {
 		opts.NoBanner = f.noBanner
@@ -417,6 +467,9 @@ func buildScanOptions(cmd *cobra.Command, f *scanFlagValues) (config.Options, er
 }
 
 func outputReport(rep *model.Report, opts config.Options) error {
+	if !opts.ShowSecrets {
+		rep = redact.Report(rep)
+	}
 	showInfo := opts.ShowInfo
 	for _, severity := range opts.Severities {
 		if strings.EqualFold(strings.TrimSpace(severity), "info") {
@@ -506,6 +559,75 @@ func useColor(mode string) bool {
 		return false
 	}
 	return info.Mode()&os.ModeCharDevice != 0
+}
+
+func applyBaseline(opts config.Options, reports []*model.Report) {
+	if strings.TrimSpace(opts.Baseline) == "" {
+		if opts.FailOnNew {
+			fmt.Fprintln(os.Stderr, "--fail-on-new requires --baseline")
+			if exitCode == 0 {
+				exitCode = 1
+			}
+		}
+		return
+	}
+	raw, err := os.ReadFile(opts.Baseline)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "baseline read error:", err)
+		if exitCode == 0 {
+			exitCode = 1
+		}
+		return
+	}
+	var base model.Report
+	if err := json.Unmarshal(raw, &base); err != nil {
+		fmt.Fprintln(os.Stderr, "baseline parse error:", err)
+		if exitCode == 0 {
+			exitCode = 1
+		}
+		return
+	}
+	if err := os.MkdirAll(opts.OutputOrReports(), 0o755); err != nil {
+		fmt.Fprintln(os.Stderr, "baseline output directory:", err)
+		return
+	}
+	for _, rep := range reports {
+		diff, err := baseline.Compare(&base, rep)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "baseline compare error:", err)
+			if exitCode == 0 {
+				exitCode = 1
+			}
+			continue
+		}
+		if !opts.ShowSecrets {
+			diff.New = redactFindings(diff.New)
+			diff.Fixed = redactFindings(diff.Fixed)
+			diff.Existing = redactFindings(diff.Existing)
+			diff.Changed = redactFindings(diff.Changed)
+		}
+		host := reportHost(rep.Target.URL)
+		stamp := rep.StartedAt.Format("20060102-150405")
+		jsonPath := filepath.Join(opts.OutputOrReports(), fmt.Sprintf("keyclohack-%s-%s-diff.json", host, stamp))
+		mdPath := filepath.Join(opts.OutputOrReports(), fmt.Sprintf("keyclohack-%s-%s-diff.md", host, stamp))
+		if data, err := diff.JSON(); err == nil {
+			_ = os.WriteFile(jsonPath, append(data, '\n'), 0o644)
+		}
+		_ = os.WriteFile(mdPath, []byte(diff.Markdown()), 0o644)
+		s := diff.Summary()
+		fmt.Printf("[+] baseline diff: NEW=%d FIXED=%d EXISTING=%d CHANGED=%d (%s)\n", s[baseline.New], s[baseline.Fixed], s[baseline.Existing], s[baseline.Changed], jsonPath)
+		if opts.FailOnNew && diff.HasNew() && exitCode == 0 {
+			exitCode = 2
+		}
+	}
+}
+
+func redactFindings(items []*model.Finding) []*model.Finding {
+	out := make([]*model.Finding, 0, len(items))
+	for _, f := range items {
+		out = append(out, redact.Finding(f))
+	}
+	return out
 }
 
 func applyFailOn(value string, reports []*model.Report) {

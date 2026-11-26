@@ -23,8 +23,9 @@ API. The browser flow only renders/submits the normal login form. --self is an
 opt-in, state-changing self-registration exercise: it creates one temporary
 user per eligible realm, obtains that user's token and audits userinfo, roles,
 account/admin API access and JWT signature validation. The generated
-username/e-mail/password and result are written to the console/report because
---self is explicitly opt-in; protect those reports. Modules that could change state are marked
+username/e-mail/password and result are redacted from the console/report by
+default; use --show-secrets to preserve them. --self is explicitly opt-in and
+state-changing; protect reports that contain revealed credentials. Modules that could change state are marked
 `unsafe` and skipped unless `--unsafe` is given; no bundled module currently needs
 that flag.
 

@@ -18,6 +18,7 @@ import (
 	"github.com/hakanyavuz/keyclohack/internal/httpclient"
 	"github.com/hakanyavuz/keyclohack/internal/progress"
 	"github.com/hakanyavuz/keyclohack/internal/recon"
+	"github.com/hakanyavuz/keyclohack/internal/scope"
 	"github.com/hakanyavuz/keyclohack/internal/target"
 )
 
@@ -31,6 +32,8 @@ type discoverFlagValues struct {
 	output         string
 	insecure       bool
 	proxy          string
+	scopeFile      string
+	allowPrivate   bool
 	headers        []string
 	timeout        int
 	rateLimit      float64
@@ -86,6 +89,12 @@ func newDiscoverCmd() *cobra.Command {
 			if changed("proxy") {
 				opts.Proxy = flags.proxy
 			}
+			if changed("scope-file") {
+				opts.ScopeFile = flags.scopeFile
+			}
+			if changed("allow-private") {
+				opts.AllowPrivate = flags.allowPrivate
+			}
 			if changed("header") {
 				opts.Headers = flags.headers
 			}
@@ -114,6 +123,22 @@ func newDiscoverCmd() *cobra.Command {
 				return errors.New("no target provided (use --url or --discovery-url)")
 			}
 
+			var sc *scope.Scope
+			var err error
+			if strings.TrimSpace(opts.ScopeFile) != "" {
+				sc, err = scope.LoadFile(opts.ScopeFile, opts.AllowPrivate)
+				if err != nil {
+					return fmt.Errorf("load engagement scope: %w", err)
+				}
+			} else {
+				sc, err = scope.FromTargets([]string{seed})
+				if err != nil {
+					return err
+				}
+			}
+			if err := sc.Check(seed); err != nil {
+				return err
+			}
 			client, err := httpclient.New(httpclient.Options{
 				Timeout:         opts.Timeout(),
 				Retries:         opts.Retries,
@@ -125,6 +150,7 @@ func newDiscoverCmd() *cobra.Command {
 				MaxRedirects:    opts.MaxRedirects,
 				RateLimit:       opts.RateLimit,
 				MaxBodyBytes:    opts.MaxBodyBytes,
+				ValidateURL:     sc.Check,
 				Log:             rootLog,
 			})
 			if err != nil {
@@ -190,6 +216,8 @@ func newDiscoverCmd() *cobra.Command {
 	cmd.Flags().StringVarP(&flags.output, "output", "o", "", "write the recon report as JSON to this file")
 	cmd.Flags().BoolVarP(&flags.insecure, "insecure", "k", false, "skip TLS certificate verification")
 	cmd.Flags().StringVar(&flags.proxy, "proxy", "", "HTTP(S) proxy URL")
+	cmd.Flags().StringVar(&flags.scopeFile, "scope-file", "", "engagement scope YAML (allow/deny hosts/CIDRs)")
+	cmd.Flags().BoolVar(&flags.allowPrivate, "allow-private", false, "allow explicitly listed private/link-local addresses")
 	cmd.Flags().StringSliceVarP(&flags.headers, "header", "H", nil, "extra request header (name: value), repeatable")
 	cmd.Flags().IntVar(&flags.timeout, "timeout", 0, "per-request timeout in seconds")
 	cmd.Flags().Float64Var(&flags.rateLimit, "rate-limit", 0, "max HTTP requests per second")

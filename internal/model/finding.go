@@ -29,6 +29,7 @@ type HTTPEvidence struct {
 // Finding is a single security issue (or informational observation).
 type Finding struct {
 	ID          string            `json:"id" yaml:"id"`
+	Fingerprint string            `json:"fingerprint,omitempty" yaml:"fingerprint,omitempty"`
 	Name        string            `json:"name" yaml:"name"`
 	Severity    Severity          `json:"severity" yaml:"severity"`
 	Module      string            `json:"module" yaml:"module"`

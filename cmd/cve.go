@@ -23,16 +23,18 @@ import (
 var cveIDPattern = regexp.MustCompile("(?i)^CVE-[0-9]{4}-[0-9]{4,}$")
 
 type cveFlagValues struct {
-	url         string
-	realm       string
-	adminUser   string
-	adminPass   string
-	adminToken  string
-	adminClient string
-	insecure    bool
-	timeout     int
-	proxy       string
-	jsonOutput  bool
+	url          string
+	realm        string
+	adminUser    string
+	adminPass    string
+	adminToken   string
+	adminClient  string
+	insecure     bool
+	timeout      int
+	proxy        string
+	scopeFile    string
+	allowPrivate bool
+	jsonOutput   bool
 }
 
 func newCVECmd() *cobra.Command {
@@ -57,6 +59,8 @@ func newCVECmd() *cobra.Command {
 	fl.BoolVar(&flags.insecure, "insecure", false, "skip TLS verification")
 	fl.IntVar(&flags.timeout, "timeout", 15, "HTTP timeout in seconds")
 	fl.StringVar(&flags.proxy, "proxy", "", "HTTP proxy URL")
+	fl.StringVar(&flags.scopeFile, "scope-file", "", "engagement scope YAML (allow/deny hosts/CIDRs)")
+	fl.BoolVar(&flags.allowPrivate, "allow-private", false, "allow explicitly listed private/link-local addresses")
 	fl.BoolVar(&flags.jsonOutput, "json", false, "JSON output")
 	return cmd
 }
@@ -79,6 +83,8 @@ func runCVE(flags *cveFlagValues, cve string) error {
 	baseOpts.Insecure = flags.insecure
 	baseOpts.TimeoutSeconds = flags.timeout
 	baseOpts.Proxy = flags.proxy
+	baseOpts.ScopeFile = flags.scopeFile
+	baseOpts.AllowPrivate = flags.allowPrivate
 	baseOpts.Progress = "never"
 	baseOpts.NoBanner = true
 	baseOpts.Quiet = true

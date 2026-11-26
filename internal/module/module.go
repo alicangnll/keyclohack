@@ -78,6 +78,14 @@ func (c *Context) Realm() string {
 	return c.Target.Realm
 }
 
+// UserToken returns the supplied low-privilege bearer token, if any.
+func (c *Context) UserToken() string {
+	if c == nil || c.Target == nil {
+		return ""
+	}
+	return c.Target.UserToken
+}
+
 // Version returns the detected Keycloak version (may be nil).
 func (c *Context) Version() *version.Version {
 	if c == nil || c.Target == nil {

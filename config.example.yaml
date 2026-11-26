@@ -49,12 +49,24 @@ max_redirects: 5
 cache_ttl_seconds: 0
 max_body_bytes: 2097152
 
+# Engagement scope. Empty scope_file = exactly the target host.
+# Format: allow/deny lists with hosts, *.example.com wildcards or CIDRs.
+scope_file: ""
+allow_private: false
+
+# Baseline/retest comparison against a previous JSON report.
+baseline: ""
+fail_on_new: false
+
 # Authenticated checks. Use either a bearer token or credentials.
 # This unlocks /admin/serverinfo (exact version) and authenticated modules.
 admin_user: ""
 admin_password: ""
 admin_token: ""
 admin_client_id: "admin-cli"
+# Low-privilege token for the read-only authorization differential.
+user_token: ""
+user_client_id: ""
 
 # Out-of-band interaction URL you control (e.g. an interactsh domain).
 # Enables safe confirmation of blind SSRF findings.
@@ -91,6 +103,7 @@ color: auto               # auto | always | never
 progress: auto            # live progress: auto (TTY only) | always | never
 show_evidence: false
 show_info: false           # include Info findings in the terminal; file reports always include them
+show_secrets: false        # opt-in: do NOT redact Authorization/Cookie/password/token values
 self_register: false       # opt-in: create a temporary account when self-registration is enabled
 fail_on: ""               # e.g. critical or high -> exit code 2 for CI
 no_banner: false

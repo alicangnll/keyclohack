@@ -74,11 +74,19 @@ type Options struct {
 	CacheTTLSeconds int      `yaml:"cache_ttl_seconds"`
 	MaxBodyBytes    int64    `yaml:"max_body_bytes"`
 
+	// Engagement scope. Empty ScopeFile means the exact target host only.
+	ScopeFile    string `yaml:"scope_file"`
+	AllowPrivate bool   `yaml:"allow_private"`
+
 	// Authenticated scanning
 	AdminUser                     string `yaml:"admin_user"`
 	AdminPassword                 string `yaml:"admin_password"`
 	AdminToken                    string `yaml:"admin_token"`
 	AdminClientID                 string `yaml:"admin_client_id"`
+	UserToken                     string `yaml:"user_token"`
+	UserClientID                  string `yaml:"user_client_id"`
+	User                          string `yaml:"user"`
+	UserPassword                  string `yaml:"user_password"`
 	KcwardenConfig                string `yaml:"kcwarden_config"`
 	KcwardenIgnoreDisabledClients bool   `yaml:"kcwarden_ignore_disabled_clients"`
 
@@ -101,8 +109,11 @@ type Options struct {
 	Quiet        bool     `yaml:"quiet"`
 	NoBanner     bool     `yaml:"no_banner"`
 	FailOn       string   `yaml:"fail_on"`
+	Baseline     string   `yaml:"baseline"`
+	FailOnNew    bool     `yaml:"fail_on_new"`
 	ShowEvidence bool     `yaml:"show_evidence"`
 	ShowInfo     bool     `yaml:"show_info"`
+	ShowSecrets  bool     `yaml:"show_secrets"`
 	SelfRegister bool     `yaml:"self_register"`
 
 	// ConfigFile is the path the options were loaded from (not serialized).
@@ -242,6 +253,14 @@ func (o Options) CacheTTL() time.Duration {
 	return time.Duration(o.CacheTTLSeconds) * time.Second
 }
 
+// OutputOrReports returns the configured output directory or the standard default.
+func (o Options) OutputOrReports() string {
+	if strings.TrimSpace(o.Output) != "" {
+		return o.Output
+	}
+	return "reports"
+}
+
 // AllTargets merges URL and URLs while preserving order and removing duplicates.
 func (o Options) AllTargets() []string {
 	var out []string
@@ -270,6 +289,9 @@ func (o Options) Validate() error {
 	}
 	if o.TimeoutSeconds < 1 {
 		return fmt.Errorf("timeout_seconds must be positive")
+	}
+	if o.FailOnNew && strings.TrimSpace(o.Baseline) == "" {
+		return fmt.Errorf("fail_on_new requires baseline (set --baseline)")
 	}
 	validFormats := map[string]bool{"console": true, "json": true, "markdown": true, "md": true, "html": true, "sarif": true, "csv": true}
 	for _, f := range o.Formats {

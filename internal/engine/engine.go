@@ -19,15 +19,17 @@ import (
 	"github.com/hakanyavuz/keyclohack/internal/model"
 	"github.com/hakanyavuz/keyclohack/internal/module"
 	"github.com/hakanyavuz/keyclohack/internal/progress"
+	"github.com/hakanyavuz/keyclohack/internal/scope"
 	"github.com/hakanyavuz/keyclohack/internal/target"
 	embedded "github.com/hakanyavuz/keyclohack/modules"
 )
 
 // Engine runs scans against Keycloak targets.
 type Engine struct {
-	opts config.Options
-	log  *slog.Logger
-	reg  *module.Registry
+	opts  config.Options
+	log   *slog.Logger
+	reg   *module.Registry
+	scope *scope.Scope
 }
 
 // New builds an engine and loads native plus YAML modules.
@@ -55,7 +57,15 @@ func New(opts config.Options, log *slog.Logger) (*Engine, error) {
 		log.Info("loaded custom modules", "dir", dir, "count", n)
 	}
 	log.Debug("module registry ready", "modules", reg.Len())
-	return &Engine{opts: opts, log: log, reg: reg}, nil
+	var sc *scope.Scope
+	if strings.TrimSpace(opts.ScopeFile) != "" {
+		loaded, err := scope.LoadFile(opts.ScopeFile, opts.AllowPrivate)
+		if err != nil {
+			return nil, fmt.Errorf("load engagement scope: %w", err)
+		}
+		sc = loaded
+	}
+	return &Engine{opts: opts, log: log, reg: reg, scope: sc}, nil
 }
 
 // Registry exposes the loaded modules (used by the modules command).
@@ -63,6 +73,17 @@ func (e *Engine) Registry() *module.Registry { return e.reg }
 
 // Scan scans one target URL.
 func (e *Engine) Scan(ctx context.Context, rawURL string) (*model.Report, error) {
+	sc := e.scope
+	if sc == nil {
+		var err error
+		sc, err = scope.FromTargets([]string{rawURL})
+		if err != nil {
+			return nil, err
+		}
+	}
+	if err := sc.Check(rawURL); err != nil {
+		return nil, err
+	}
 	started := time.Now()
 	report := &model.Report{
 		Tool:      "keyclohack",
@@ -85,6 +106,7 @@ func (e *Engine) Scan(ctx context.Context, rawURL string) (*model.Report, error)
 		Verbose:         e.opts.Verbose,
 		Debug:           e.opts.Debug,
 		Log:             e.log,
+		ValidateURL:     sc.Check,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("create http client: %w", err)

@@ -67,6 +67,7 @@ func (r *Report) Finalize() {
 			f.Timestamp = time.Now()
 		}
 		k := f.Key()
+		f.Fingerprint = k
 		if _, ok := seen[k]; ok {
 			continue
 		}

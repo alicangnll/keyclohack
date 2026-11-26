@@ -1,0 +1,11 @@
+# keyclohack engagement scope.
+# - Exact target host is allowed by default when --scope-file is not used.
+# - Wildcards match subdomains only (not the apex).
+# - CIDRs match IP literals; private addresses are denied unless explicitly allowed.
+allow:
+  - https://sso.example.com
+  - "*.example.com"
+  - 10.0.0.0/8
+deny:
+  - metadata.example.net
+allow_private: false

@@ -2,6 +2,7 @@ package httpclient
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
@@ -148,5 +149,43 @@ func TestPerRequestMaxBodyBytes(t *testing.T) {
 func TestInvalidProxy(t *testing.T) {
 	if _, err := New(Options{Proxy: "://bad", Log: slog.Default()}); err == nil {
 		t.Fatal("expected error for invalid proxy")
+	}
+}
+
+func TestValidateURLBlocksRequestAndRedirect(t *testing.T) {
+	var blockedCalls atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/blocked" {
+			blockedCalls.Add(1)
+			_, _ = w.Write([]byte("must not happen"))
+			return
+		}
+		http.Redirect(w, r, "/blocked", http.StatusFound)
+	}))
+	defer srv.Close()
+	client, err := New(Options{
+		Timeout:         5 * time.Second,
+		FollowRedirects: true,
+		Log:             slog.Default(),
+		ValidateURL: func(raw string) error {
+			u, err := url.Parse(raw)
+			if err != nil {
+				return err
+			}
+			if u.Path != "/start" {
+				return fmt.Errorf("out of scope: %s", u.Path)
+			}
+			return nil
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer client.CloseIdleConnections()
+	if _, err := client.Get(context.Background(), srv.URL+"/start"); err == nil {
+		t.Fatal("redirect to out-of-scope path should fail")
+	}
+	if blockedCalls.Load() != 0 {
+		t.Fatalf("out-of-scope endpoint was requested %d times", blockedCalls.Load())
 	}
 }

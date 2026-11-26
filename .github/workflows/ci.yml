@@ -17,11 +17,20 @@ jobs:
         with:
           go-version: "1.24.x"
           cache: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python dependencies
+        run: python3 -m pip install pyyaml
       - name: Build
         run: make build
       - name: Vet
         run: go vet ./...
       - name: Format check
         run: make fmtcheck
+      - name: CVE data audit
+        run: python3 scripts/audit-cve-data.py --check
+      - name: Playbook contract validation
+        run: python3 scripts/validate-playbooks.py --quiet
       - name: Test
         run: go test -race ./...
