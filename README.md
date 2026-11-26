@@ -701,7 +701,7 @@ Statuses distinguish real live results from static coverage:
 - `NOT_REPRODUCIBLE` — the row has an explicit non-reproducible marker; no live claim.
 - `BLOCKED` — runtime/component fixture unavailable.
 
-The 19.0.3 scan found **212 expected / 212 observed** CVEs with **0 false positives and 0 false negatives** against the declared matrix/data. The deterministic full-lab harness additionally validated **114/309 reproducible CVEs live on both vulnerable and patched sides**, with **0 FAIL**, **24 BLOCKED** (2 retryable quay.io pull-failure pairs) and **171 NOT_RUN** (interrupted run). The remaining 73 non-reproducible rows are excluded and explained. See [research/cve/live-full/README.md](research/cve/live-full/README.md); no unrun lab is claimed as live. The per-CVE report still records the earlier 48-lab batch and 19.0.3 observations explicitly.
+The 19.0.3 scan found **212 expected / 212 observed** CVEs with **0 false positives and 0 false negatives** against the declared matrix/data. The deterministic full-lab harness additionally validated **114/309 reproducible CVEs live on both vulnerable and patched sides**, with **0 FAIL**, **24 BLOCKED** (2 retryable quay.io pull-failure pairs) and **171 NOT_RUN** (interrupted run). The remaining 73 non-reproducible rows are excluded and explained. See [research/cve/live-full/README.md](research/cve/live-full/README.md); no unrun lab is claimed as live. The per-CVE report now reflects the union of the earlier 48-lab batch and the 114-CVE full-lab run: 119 CVEs have real live playbook evidence, and the 19.0.3 observations remain separately labelled.
 
 ## Upstream freshness and CVE data QA
 
