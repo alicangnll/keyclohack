@@ -294,7 +294,7 @@ This is intentional and unit-tested: `internal/cvedb/cvedb_test.go` asserts `19.
 No command failures or blockers occurred. Docker, network access to loopback, the build, both scans, the 5 playbook
 compose projects and the OSV/GitHub advisory fetches all succeeded.
 
-## 12. Playbook validation (sample, not the whole corpus)
+## 12. Playbook validation (whole corpus static + 48 live, not all live)
 
 **Static validation (whole corpus) — both scripts exit 0:**
 
@@ -326,9 +326,16 @@ Exit codes: **0 = affected/finding, 2 = not affected/no finding**.
 
 * Live-verified table evidence (exit codes, versions, finding names, statuses) is embedded in the JSON under
   `playbooks.live.table`; raw per-run JSON/exit files were captured in `/tmp/keyclohack-audit/playbook-live/`.
-* **No claim is made that all 308 reproducible playbooks were run**: 11 were validated live on both sides, 1 on the
-  vulnerable side only; the remaining 296 reproducible playbooks were validated statically only.
-* 5 compose projects started and were removed cleanly; **no `pbaudit-*` containers or networks remain**.
+* **Additional whole-project batch (after the 19.0.3 audit):** the five locally available image pairs were run with
+  full scans and `--brute-users admin --brute-passwords admin`. All **48 CVEs in those 5 groups passed on both
+  vulnerable and patched sides** (0 fail): 26.8.1→26.8.2 (37 CVEs), 26.0.7→26.0.8 (2), 26.7.1→26.7.2 (6),
+  25.0.5→25.0.6 (2), 22.0.0→22.0.1 (1). Evidence: [live-playbook-batch.json](live-playbook-batch.json).
+  Combined live result: **48 PASS + 1 PARTIAL (CVE-2022-0225) + 0 FAIL**.
+* **No claim is made that all 308 reproducible playbooks were run live**: 48 were validated live on both sides, 1 on the
+  vulnerable side only; the remaining **260 reproducible playbooks were validated statically only**. 74 non-reproducible
+  rows are explicitly excluded from live claims. This is a disk/time limitation, not a pass claim: 96 required Keycloak
+  image tags are not present locally (11 GB free), so pulling every lab would require a separate batch environment.
+* All compose projects were removed cleanly; **no `pbaudit-*` or `pbbatch-*` containers or networks remain**.
 * The dedicated checks for CVE-2026-18963/CVE-2026-117691 return a version-correlation INFO/HIGH finding when the
   precondition fixture (reset-password flow / SAML client) is absent — the playbook `vulnerable_expect: finding` is met,
   but the active half remains fixture-limited, consistent with the earlier lab report in

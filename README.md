@@ -670,7 +670,7 @@ Statuses distinguish real live results from static coverage:
 - `NOT_REPRODUCIBLE` — the row has an explicit non-reproducible marker; no live claim.
 - `BLOCKED` — runtime/component fixture unavailable.
 
-The 19.0.3 audit found **212 expected / 212 observed** CVEs with **0 false positives and 0 false negatives** against the declared matrix/data. Live playbook pairs cover **11 pass / 1 partial**; the remaining **296 reproducible playbooks are not claimed as live**. Regenerate the per-CVE report with `python3 scripts/generate-cve-test-report.py`.
+The 19.0.3 scan found **212 expected / 212 observed** CVEs with **0 false positives and 0 false negatives** against the declared matrix/data. Whole-project playbook batches cover **48 live pass / 1 partial / 0 fail**; **260 reproducible playbooks are statically validated only** and are not claimed as live. The detailed per-CVE report records each status explicitly; regenerate with `python3 scripts/generate-cve-test-report.py`.
 
 ## Playbook test coverage
 
