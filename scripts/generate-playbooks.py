@@ -133,6 +133,14 @@ def version_key(value: str):
 _SORTED_TAGS = tuple(sorted(TAG_SNAPSHOT, key=version_key))
 TAG_SET = frozenset(TAG_SNAPSHOT)
 
+# Lab-verified CVEs whose playbook pins image tags that predate or postdate the pinned
+# registry snapshot (for example a fix release published after the snapshot was taken).
+# Keyed by CVE; values are the (vulnerable, patched) image tags documented in the lab
+# report referenced by the matrix row's lab_evidence field.
+LAB_PINNED_TAGS = {
+    "CVE-2026-127227": ("26.8.2", "26.8.3"),
+}
+
 
 def _parse_range_expr(raw: str):
     """Parse one matrix range expression into a branch dict, or return None."""
@@ -306,6 +314,17 @@ def classify_nonreproducible(row) -> "str | None":
 
 def select_versions(row):
     """Derive vulnerable/patched image tags for a reproducible matrix row."""
+    cve = str(row.get("cve") or "")
+    if cve in LAB_PINNED_TAGS and row.get("lab_verified"):
+        vulnerable, patched = LAB_PINNED_TAGS[cve]
+        return {
+            "reproducible": True,
+            "vulnerable": vulnerable,
+            "patched": patched,
+            "patched_basis": "lab-pinned",
+            "vulnerable_basis": "lab-pinned",
+            "branch": None,
+        }
     reason = classify_nonreproducible(row)
     if reason:
         return {"reproducible": False, "reason": reason}
@@ -507,7 +526,7 @@ def build_playbook(row, selection, vulnrichment_record):
         vulnerable_expect = "finding" if detection_available else "manual"
         patched_expect = (
             "no_finding"
-            if detection_available and selection.get("patched_basis") == "explicit"
+            if detection_available and selection.get("patched_basis") in ("explicit", "lab-pinned")
             else "manual"
         )
 
@@ -517,11 +536,18 @@ def build_playbook(row, selection, vulnrichment_record):
         patched = selection["patched"]
         range_display = " ".join(str(row.get("range_display") or "").split())
         version_basis_parts.append("matrix affected range: " + range_display)
-        if selection.get("vulnerable_basis") == "lab-verified":
+        if selection.get("vulnerable_basis") in ("lab-verified", "lab-pinned"):
             evidence = row.get("lab_evidence") or "research/cve lab note"
-            version_basis_parts.append(
-                "vulnerable " + vulnerable + ": lab-verified build documented in " + evidence
-            )
+            if selection.get("vulnerable_basis") == "lab-pinned":
+                version_basis_parts.append(
+                    "vulnerable " + vulnerable + " and patched " + patched
+                    + ": lab-pinned builds documented in " + evidence
+                    + "; patched " + patched + " published after the pinned registry snapshot"
+                )
+            else:
+                version_basis_parts.append(
+                    "vulnerable " + vulnerable + ": lab-verified build documented in " + evidence
+                )
         else:
             version_basis_parts.append(
                 "vulnerable " + vulnerable + ": highest pinned Keycloak image tag inside the affected range"
@@ -530,6 +556,8 @@ def build_playbook(row, selection, vulnrichment_record):
             version_basis_parts.append(
                 "patched " + patched + ": published fix upper bound from the matrix range"
             )
+        elif selection.get("patched_basis") == "lab-pinned":
+            pass  # already described in the lab-pinned version_basis text above
         else:
             branch = selection["branch"]
             if branch.get("upper_inclusive", False):

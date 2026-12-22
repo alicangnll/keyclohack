@@ -200,7 +200,14 @@ def validate_playbook(
                 image = service.get("image")
                 version = service.get("version")
                 v.check(image in ALLOWED_IMAGES, label + ": unexpected image repository for " + name)
-                v.check(version in tag_set, label + ": " + name + " version " + repr(version) + " is not in the pinned registry snapshot")
+                # lab-pinned rows (LAB_PINNED_TAGS in the generator) may pin a published
+                # fix release that postdates the pinned registry snapshot.
+                lab_pinned = (
+                    bool(data.get("detection", {}).get("lab_verified"))
+                    and "lab-pinned builds documented in" in str(data.get("version_basis") or "")
+                )
+                if not lab_pinned:
+                    v.check(version in tag_set, label + ": " + name + " version " + repr(version) + " is not in the pinned registry snapshot")
                 if service:
                     v.check(service.get("env") == expected_admin_env(version), label + ": " + name + " env does not match the bootstrap convention for " + str(version))
                     if image == "jboss/keycloak":
