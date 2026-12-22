@@ -25,6 +25,10 @@ func TestCVE2026127227Ranges(t *testing.T) {
 	// releases; the embedded range tracks upstream Keycloak only.
 	cases := map[string]bool{
 		"26.7.0": true, "26.8.2": true, "26.8.3": false, "24.0.0": true,
+		// maintained-line backports carry the fix (negative cases from review)
+		"26.6.10": false, "26.4.19": false,
+		// pre-backport releases on the backport lines stay affected
+		"26.6.4": true, "26.4.7": true,
 	}
 	for ver, want := range cases {
 		parsed := version.MustParse(ver)
@@ -32,7 +36,10 @@ func TestCVE2026127227Ranges(t *testing.T) {
 			t.Errorf("Affected(%s) = %v, want %v", ver, got, want)
 		}
 	}
-	if len(advisory.ParsedRanges()) != 1 {
-		t.Errorf("ParsedRanges = %v", advisory.ParsedRanges())
+	// One range expression per release line, each with an explicit lower
+	// bound so backport releases at/above their line's fix are not matched
+	// by a bare "< 26.8.3" style upper bound.
+	if len(advisory.ParsedRanges()) != 3 {
+		t.Errorf("ParsedRanges = %v, want 3 line-based ranges", advisory.ParsedRanges())
 	}
 }

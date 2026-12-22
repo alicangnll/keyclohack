@@ -3,8 +3,8 @@
   "generator": "scripts/playbook-coverage.py",
   "source_of_truth": "reports/cve-matrix.json",
   "inputs": {
-    "matrix_sha256": "f6778e31f0ec135fdfce82425448fbfc4cbacd34027295d98557586b1c7eb605",
-    "playbook_corpus_sha256": "c592ae8144011334f382d50e0fbff186de3b97d2d77ab1efb340211118281830",
+    "matrix_sha256": "53416ea8b4fc554d69a7a0ae340d1a80c1c413604d501bf5a8c26a49edbed114",
+    "playbook_corpus_sha256": "0fa741a7a2947c907af177d44ca5c61a5a658835b81ad464a76b6c7cd82c235f",
     "playbook_yaml_files": 383,
     "compose_files": 383,
     "lab_evidence_document": "research/cve/playbook-labs.md",
@@ -27688,7 +27688,7 @@
         "dedicated": true,
         "lab_verified": true,
         "module": "core-cve-database + core-cve-2026-127227",
-        "affected": "< 26.8.3"
+        "affected": "< 26.4.19; >= 26.5.0, < 26.6.10; >= 26.7.0, < 26.8.3"
       },
       "playbook": {
         "exists": true,
@@ -27698,7 +27698,7 @@
         "schema_version": 1
       },
       "reproducible": true,
-      "version_basis": "matrix affected range: < 26.8.3; vulnerable 26.8.2 and patched 26.8.3: lab-pinned builds documented in research/cve/cve-2026-127227-lab.md; patched 26.8.3 published after the pinned registry snapshot; image tags pinned from the 2026-11-26 quay.io/keycloak/keycloak snapshot.",
+      "version_basis": "matrix affected range: < 26.4.19; >= 26.5.0, < 26.6.10; >= 26.7.0, < 26.8.3; vulnerable 26.8.2 and patched 26.8.3: lab-pinned builds documented in research/cve/cve-2026-127227-lab.md; patched 26.8.3 published after the pinned registry snapshot; image tags pinned from the 2026-11-26 quay.io/keycloak/keycloak snapshot.",
       "non_reproducible_reason": null,
       "non_reproducible_bucket": null,
       "docker": {

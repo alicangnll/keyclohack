@@ -56,8 +56,8 @@ func TestCVE2026127227VulnerableBothPreconditions(t *testing.T) {
 	if f.Severity != model.Critical {
 		t.Fatalf("severity = %s, want CRITICAL", f.Severity.Label())
 	}
-	if f.Confidence != model.Certain {
-		t.Fatalf("confidence = %s, want certain", f.Confidence)
+	if f.Confidence != model.Tentative {
+		t.Fatalf("confidence = %s, want tentative (version-correlated precondition probe)", f.Confidence)
 	}
 	if !strings.Contains(f.Evidence, "idp") || !strings.Contains(f.Evidence, "reset-credentials HTTP 200") {
 		t.Fatalf("evidence = %q", f.Evidence)

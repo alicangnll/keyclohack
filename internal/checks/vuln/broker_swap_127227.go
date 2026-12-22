@@ -106,10 +106,14 @@ type pblProbe struct {
 }
 
 // Run performs the safe precondition probe. Findings:
-//   - version >= 26.8.3: no finding (fixed).
-//   - version in range + both preconditions: critical/certain.
-//   - version in range + preconditions partially confirmable: critical or
-//     high/tentative version-correlated finding depending on what failed.
+//   - version >= the line's fix version: no finding (fixed).
+//   - version in range + both preconditions: critical/tentative. The check
+//     observes the precondition surfaces only; it never exercises the
+//     post-broker-login completion flow against the scanned target, so the
+//     finding is version-correlated, not a directly observed takeover
+//     (docs/MODULES.md: certain is reserved for directly observed behaviour).
+//   - version in range + preconditions partially confirmable: high/tentative
+//     depending on what failed.
 //   - version unknown: conditional probe only; finding only when both
 //     preconditions are positively confirmed (critical, tentative).
 func (m *cve2026127227) Run(ctx context.Context, tc *module.Context) ([]*model.Finding, error) {
@@ -136,17 +140,20 @@ func (m *cve2026127227) Run(ctx context.Context, tc *module.Context) ([]*model.F
 	switch {
 	case both:
 		info := m.Info()
-		confidence := model.Certain
-		if ver == nil {
-			confidence = model.Tentative
-		}
 		f := tc.NewFinding(info)
 		f.Realm = tc.Realm()
-		f.Confidence = confidence
+		// Tentative: the probe confirms the precondition surfaces and the
+		// version is inside the affected range, but the reusable
+		// post-broker-login completion state itself was never exercised
+		// against this target. Lab-confirmed on 26.8.2 is evidence for the
+		// version, not for this host.
+		f.Confidence = model.Tentative
 		attachEvidence(f, probe.resp)
-		f.Evidence = m.evidence(ver, probe, "both takeover preconditions are served: an enabled identity-provider "+
-			"login link and the reset-credentials (Forgot password) flow. On affected builds (all releases below 26.8.3) a linked "+
-			"attacker can redirect the brokered login to any local user; the active check stops here and does not log in.")
+		f.Evidence = m.evidence(ver, probe, "both takeover preconditions are served (version-correlated: "+
+			"enabled identity-provider login link + reachable reset-credentials flow on an affected release; the "+
+			"post-broker-login completion flow itself was not exercised against this target). On affected builds "+
+			"(all releases below 26.8.3, plus pre-backport 26.6.x/26.4.x) a linked attacker can redirect the brokered "+
+			"login to any local user; the active check stops here and does not log in.")
 		return []*model.Finding{f}, nil
 	case inRange && idpOnly:
 		// Brokering confirmed, reset flow not reachable: the lab-measured variant A

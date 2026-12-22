@@ -838,6 +838,7 @@ def render_compose(row, selection) -> str:
         "# Vulnerable: " + IMAGE_REPOSITORY + ":" + vulnerable,
         "# Patched: " + IMAGE_REPOSITORY + ":" + patched
         + (" (published fix upper bound)" if selection.get("patched_basis") == "explicit"
+           else " (lab-pinned fix release, verified in the lab)" if selection.get("patched_basis") == "lab-pinned"
            else " (next published tag above the unavailable fix tag; negative-control candidate)"),
         "services:",
     ]

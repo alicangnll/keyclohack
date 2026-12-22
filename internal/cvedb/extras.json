@@ -2543,7 +2543,9 @@
   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
   "summary": "Keycloak: identity-brokering account takeover via reusable post-broker-login completion state",
   "ranges": [
-   "< 26.8.3"
+   "< 26.4.19",
+   ">= 26.5.0, < 26.6.10",
+   ">= 26.7.0, < 26.8.3"
   ],
   "patched": [
    "26.8.3"
