@@ -274,7 +274,11 @@ def validate_playbook(
                 v.check(command.startswith("./bin/keyclohack scan "), label + ": rows outside the advisory DB must use scan")
                 v.check("--modules core-cve-database" in command, label + ": scan fallback must select core-cve-database")
             if data.get("access") == "user":
-                v.check("--self" in str(detection.get("notes") or ""), label + ": user-access detection notes must explain the --self caveat")
+                notes = str(detection.get("notes") or "")
+                v.check(
+                    "--self" in notes or "stays unauthenticated" in notes,
+                    label + ": user-access detection notes must explain the authenticated-user caveat",
+                )
 
         # Expectation contract (deterministic from the matrix).
         dedicated = [module for module in derive_modules(row) if module != "core-cve-database"]

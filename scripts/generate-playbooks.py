@@ -66,7 +66,7 @@ TAG_SNAPSHOT = (
     "26.5.0", "26.5.1", "26.5.2", "26.5.3", "26.5.4", "26.5.5", "26.5.6", "26.5.7",
     "26.6.0", "26.6.1", "26.6.2", "26.6.3", "26.6.4",
     "26.7.0", "26.7.1", "26.7.2", "26.7.3", "26.7.4", "26.7.5",
-    "26.8.0", "26.8.1", "26.8.2",
+    "26.8.0", "26.8.1", "26.8.2", "26.8.3",
 )
 
 VERSION_RE = re.compile(r"^(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:[.\-+].*)?$")
@@ -595,8 +595,8 @@ def build_playbook(row, selection, vulnrichment_record):
         )
     elif access == "user":
         detection_notes_parts.append(
-            "Requires an authenticated user context for manual confirmation; --self creates a "
-            "temporary user (state-changing) and must not be used outside a disposable lab."
+            "Triggering the issue requires an authenticated user context on the target; the "
+            "safe detection command itself stays unauthenticated and creates no user."
         )
     elif access == "unauth":
         detection_notes_parts.append("No authentication is required for the check.")
