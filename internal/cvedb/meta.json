@@ -2534,6 +2534,20 @@
     "public_poc": false,
     "ssvc_exploitation": "none"
   },
+  "CVE-2026-127227": {
+    "active_check": "core-cve-2026-127227",
+    "active_modules": [
+      "core-cve-2026-127227"
+    ],
+    "auth": "user",
+    "auth_note": "The attacker needs their own valid account at an enabled external identity provider that is linked to a local user of the target realm; the victim's password/MFA and interaction are never used. Forgot password must be enabled for the lab-measured variant A path.",
+    "exploitability": "ready",
+    "kev": false,
+    "lab_verified": true,
+    "poc": "\u2713 public + safe check",
+    "public_poc": true,
+    "ssvc_exploitation": ""
+  },
   "CVE-2026-133220": {
     "active_check": "",
     "active_modules": [],

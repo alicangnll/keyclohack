@@ -1,2535 +1,2557 @@
 [
-  {
-    "ghsa": "GHSA-jh7q-5mwf-qvhw",
-    "cve": "CVE-2020-10770",
-    "severity": "medium",
-    "score": 5.3,
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-    "summary": "Keycloak: blind SSRF via OIDC request_uri parameter",
-    "ranges": [
-      "< 13.0.0"
-    ],
-    "cwes": [
-      "CWE-918"
-    ],
-    "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-jh7q-5mwf-qvhw",
-    "description": "A blind server-side request forgery is possible through the request_uri parameter of the OpenID Connect authorization endpoint in Keycloak before 13.0.0."
-  },
-  {
-    "ghsa": "GHSA-g4gc-rh26-m3p5",
-    "cve": "CVE-2024-7260",
-    "severity": "medium",
-    "score": 6.1,
-    "summary": "Keycloak: open redirect on the account page via referrer parameters",
-    "ranges": [
-      "< 24.0.7"
-    ],
-    "cwes": [
-      "CWE-601"
-    ],
-    "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-g4gc-rh26-m3p5",
-    "description": "An open redirect is possible on the Keycloak account page through the referrer and referrer_uri parameters before 24.0.7."
-  },
-  {
-    "ghsa": "GHSA-8xj2-47xw-q78c",
-    "cve": "CVE-2020-1724",
-    "severity": "low",
-    "score": 3.1,
-    "summary": "Keycloak: insufficient session expiry in the account manager",
-    "ranges": [
-      "< 9.0.2"
-    ],
-    "cwes": [
-      "CWE-613"
-    ],
-    "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-8xj2-47xw-q78c",
-    "description": "A flaw was found in Keycloak before 9.0.2 where a user may see data from a previous session in the account manager on a shared browser."
-  },
-  {
-    "ghsa": "GHSA-c85j-3hq2-q6wj",
-    "cve": "CVE-2026-117691",
-    "severity": "critical",
-    "score": 9.1,
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "summary": "Keycloak: SAML HTTP-Redirect binding signature bypass",
-    "ranges": [
-      ">=26.4.0 <26.8.2"
-    ],
-    "cwes": [
-      "CWE-347"
-    ],
-    "url": "https://github.com/advisories/GHSA-c85j-3hq2-q6wj",
-    "description": "Keycloak processes percent-encoded SAML parameter names while signature verification only checks literal names, allowing an unauthenticated attacker to inject an unsigned SAML message before a legitimately signed one and take over federated users. Fixed in 26.8.2; the 26.6.9 and 26.4.18 backports do not contain the fix."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2018-14655",
-    "severity": "medium",
-    "score": 6.1,
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-    "summary": "Keycloak legacy form_post response-mode reflected XSS",
-    "ranges": [
-      "<4.6.0"
-    ],
-    "cwes": [
-      "CWE-79"
-    ],
-    "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-14655",
-    "description": "Legacy Keycloak releases reflect the OAuth state parameter unescaped when response_mode=form_post, allowing script execution on the login/consent page. Fixed in 4.6.0; vendor advisory lists 3.4.3, 4.0.0.Beta2 and 4.3.0 as affected."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-96457",
-    "severity": "high",
-    "score": 7.7,
-    "vector": "",
-    "summary": "Keycloak-services: keycloak-services: group-admin deny bypass via top-level group move",
-    "ranges": [
-      ">=26.8.0 <26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-96457",
-    "description": "A flaw was found in the administrative interface of Keycloak, an identity and access management solution. The issue occurs when Fine-Grained Admin Permissions are used to restrict a group administrator from managing specific sub-groups. Due to an incomplete fix for a previous vulnerability, a restricted administrator can bypass these restrictions by moving a forbidden sub-group to the top level of the hierarchy. This allows the attacker to gain unauthorized control over the groups members, potentially leading to a full takeover of the security realm."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-112201",
-    "severity": "medium",
-    "score": 4.8,
-    "vector": "",
-    "summary": "Keycloak-services: keycloak-services: login-failure upsert trusts mysql/mariadb affected-row count",
-    "ranges": [
-      ">=26.8.0 <26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-112201",
-    "description": "A flaw was found in the login-failure storage component of Keycloak, the identity and access management solution. This issue specifically affects deployments using MySQL or MariaDB databases in a multi-node configuration. When multiple failed login attempts occur simultaneously for the same account, a synchronization error can cause the system to enter a repetitive loop that locks the user's record in the database. This results in legitimate login attempts for that user being blocked and failing with an error. Furthermore, because some failures are not correctly recorded during this loop, the system's brute-force protection may not accurately count all failed attempts."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-109081",
-    "severity": "medium",
-    "score": 6.8,
-    "vector": "",
-    "summary": "Keycloak-services: keycloak-services: injection of roles into realm default-roles via dcr endpoint",
-    "ranges": [
-      "<26.6.8"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "A flaw was found in Keycloak. The Dynamic Client Registration (DCR) endpoint does not properly validate authorization when processing the deprecated defaultRoles field. An authenticated attacker with client creation privileges or an Initial Access Token (IAT) can inject excessive roles into the realm's default roles configuration. This causes clients across the realm to generate bloated access tokens, resulting in performance and memory degradation that can lead to a Denial of Service (DoS)."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-18569",
-    "severity": "low",
-    "score": 3.7,
-    "vector": "",
-    "summary": "Keycloak-services: keycloak-services: oidc backchannel logout accepts unsigned forged logout tokens",
-    "ranges": [
-      "<26.6.8"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "A flaw was found in the backchannel logout endpoint of the keycloak-services component, which is part of the Red Hat Build of Keycloak. This component handles authentication and session management for applications. The issue occurs when an OIDC identity provider is configured to skip signature validation. In this specific setup, the system incorrectly accepts logout requests that have no cryptographic signature. An attacker who knows certain technical details about a user's session can use this flaw to force that user to be logged out, potentially disrupting their work."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2024-0560",
-    "severity": "medium",
-    "score": 6.3,
-    "vector": "",
-    "summary": "Apicast: use_3scale_oidc_issuer_endpoint of token introspection policy isn't compatible with rh-sso 7.5 or later versions",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2024-0560",
-    "description": "A vulnerability was found in 3Scale, when used with Keycloak 15 (or RHSSO 7.5.0) and superiors. When the auth_type is use_3scale_oidc_issuer_endpoint, the Token Introspection policy discovers the Token Introspection endpoint from the token_introspection_endpoint field, but the field was removed on RH-SSO 7.5. As a result, the policy doesn't inspect tokens, it determines that all tokens are valid."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2023-6563",
-    "severity": "high",
-    "score": 7.7,
-    "vector": "",
-    "summary": "Keycloak: offline session token dos",
-    "ranges": [
-      " <21.0.0"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2023:7854",
-    "description": "An unconstrained memory consumption vulnerability was discovered in Keycloak. It can be triggered in environments which have millions of offline tokens (> 500,000 users with each having at least 2 saved sessions). If an attacker creates two or more user sessions and then open the \"consents\" tab of the admin User Interface, the UI attempts to load a huge number of offline client sessions leading to excessive memory and CPU consumption which could potentially crash the entire system."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-9796",
-    "severity": "medium",
-    "score": 6.5,
-    "vector": "",
-    "summary": "Keycloak: keycloak: privilege escalation via time-of-check to time-of-use (toctou) vulnerability",
-    "ranges": [
-      "<26.6.6"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:56523",
-    "description": "A flaw was found in Keycloak. An authenticated administrator with the `manage-clients` role can exploit a Time-of-check to time-of-use (TOCTOU) vulnerability in the name-based admin role checks. This allows the attacker to escalate their privileges to `realm-admin` for all users within the realm, granting them extensive control over the system. The composite role relationship persists even after the attacker's own permissions are revoked and across system reboots."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-2366",
-    "severity": "low",
-    "score": 3.1,
-    "vector": "",
-    "summary": "Keycloak: keycloak: information disclosure via authorization bypass in admin api",
-    "ranges": [
-      ">=26.4.0 <26.4.11"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:6477",
-    "description": "A flaw was found in Keycloak. An authorization bypass vulnerability in the Keycloak Admin API allows any authenticated user, even those without administrative privileges, to enumerate the organization memberships of other users. This information disclosure occurs if the attacker knows the victim's unique identifier (UUID) and the Organizations feature is enabled."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-1609",
-    "severity": "high",
-    "score": 8.1,
-    "vector": "",
-    "summary": "Org.keycloak/keycloak-quarkus-server: keycloak: unauthorized access via jwt authorization grant with disabled users",
-    "ranges": [
-      ">=26.5.0 <26.5.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-1609",
-    "description": "A flaw was found in Keycloak. When the JSON Web Token (JWT) authorization grant preview feature is enabled and a user account is disabled, Keycloak fails to validate the user\u2019s disabled status during JWT authorization grant processing. A remote attacker with low privileges can exploit this improper access control vulnerability by presenting a valid assertion token from an external identity provider to obtain a JWT for a disabled user. This allows unauthorized access to sensitive resources."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-3047",
-    "severity": "high",
-    "score": 8.8,
-    "vector": "",
-    "summary": "Org.keycloak.broker.saml: keycloak saml broker: authentication bypass due to disabled saml client completing idp-initiated login",
-    "ranges": [
-      ">=26.2.0 <26.2.14",
-      ">=26.4.0 <26.4.10"
-    ],
-    "cwes": [],
-    "url": "https://github.com/keycloak/keycloak/security/advisories",
-    "description": "A flaw was found in org.keycloak.broker.saml. When a disabled Security Assertion Markup Language (SAML) client is configured as an Identity Provider (IdP)-initiated broker landing target, it can still complete the login process and establish a Single Sign-On (SSO) session. This allows a remote attacker to gain unauthorized access to other enabled clients without re-authentication, effectively bypassing security restrictions."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2023-48795",
-    "severity": "medium",
-    "score": 5.9,
-    "vector": "",
-    "summary": "ssh: Prefix truncation attack on Binary Packet Protocol (BPP)",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-48795",
-    "description": "The SSH transport protocol with certain OpenSSH extensions, found in OpenSSH before 9.6 and other products, allows remote attackers to bypass integrity checks such that some packets are omitted (from the extension negotiation message), and a client and server may consequently end up with a connection for which some security features have been downgraded or disabled, aka a Terrapin attack. This occurs because the SSH Binary Packet Protocol (BPP), implemented by these extensions, mishandles the handshake phase and mishandles use of sequence numbers. For example, there is an effective attack against SSH's use of ChaCha20-Poly1305 (and CBC with Encrypt-then-MAC). The bypass occurs in chacha20-poly1305@openssh.com and (if CBC is used) the -etm@openssh.com MAC algorithms. This also affects Maverick Synergy Java SSH API before 3.1.0-SNAPSHOT, Dropbear through 2022.83, Ssh before 5.1.1 in Erlang/OTP, PuTTY before 0.80, AsyncSSH before 2.14.2, golang.org/x/crypto before 0.17.0, libssh before 0.10.6, libssh2 through 1.11.0, Thorn Tech SFTP Gateway before 3.4.6, Tera Term before 5.1, Paramiko before 3.4.0, jsch before 0.2.15, SFTPGo before 2.5.6, Netgate pfSense Plus through 23.09.1, Netgate pfSense CE through 2.7.2, HPN-SSH through 18.2.0, ProFTPD before 1.3.8b (and before 1.3.9rc2), ORYX CycloneSSH before 2.3.4, NetSarang XShell 7 before Build 0144, CrushFTP before 10.6.0, ConnectBot SSH library before 2.2.22, Apache MINA sshd through 2.11.0, sshj through 0.37.0, TinySSH through 20230101, trilead-ssh2 6401, LANCOM LCOS and LANconfig, FileZilla before 3.66.4, Nova before 11.8, PKIX-SSH before 14.4, SecureCRT before 9.4.3, Transmit5 before 5.10.4, Win32-OpenSSH before 9.5.0.0p1-Beta, WinSCP before 6.2.2, Bitvise SSH Server before 9.32, Bitvise SSH Client before 9.33, KiTTY through 0.76.1.13, the net-ssh gem 7.2.0 for Ruby, the mscdex ssh2 module before 1.15.0 for Node.js, the thrussh library before 0.35.1 for Rust, and the Russh crate before 0.40.2 for Rust."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2025-5416",
-    "severity": "low",
-    "score": 2.7,
-    "vector": "",
-    "summary": "Keycloak-core: keycloak environment information",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2025-5416",
-    "description": "A vulnerability has been identified in Keycloak that could lead to unauthorized information disclosure. While it requires an already authenticated user, the /admin/serverinfo endpoint can inadvertently provide sensitive environment information."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2017-7474",
-    "severity": "critical",
-    "score": 9.8,
-    "vector": "",
-    "summary": "keycloak-connect: auth token validity check ignored",
-    "ranges": [],
-    "cwes": [],
-    "url": "http://rhn.redhat.com/errata/RHSA-2017-1203.html",
-    "description": "It was found that the Keycloak Node.js adapter 2.5 - 3.0 did not handle invalid tokens correctly. An attacker could use this flaw to bypass authentication and gain access to restricted information, or to possibly conduct further attacks."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2017-12159",
-    "severity": "high",
-    "score": 7.5,
-    "vector": "",
-    "summary": "keycloak: CSRF token fixation",
-    "ranges": [],
-    "cwes": [],
-    "url": "http://www.securityfocus.com/bid/101601",
-    "description": "It was found that the cookie used for CSRF prevention in Keycloak was not unique to each session. An attacker could use this flaw to gain access to an authenticated user session, leading to possible information disclosure or further attacks."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2017-12158",
-    "severity": "medium",
-    "score": 5.4,
-    "vector": "",
-    "summary": "keycloak: reflected XSS using HOST header",
-    "ranges": [],
-    "cwes": [],
-    "url": "http://www.securityfocus.com/bid/101618",
-    "description": "It was found that Keycloak would accept a HOST header URL in the admin console and use it to determine web resource locations. An attacker could use this flaw against an authenticated user to attain reflected XSS via a malicious server."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2017-12160",
-    "severity": "high",
-    "score": 7.2,
-    "vector": "",
-    "summary": "keycloak: resource privilege extension via access token in oauth",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2017:2904",
-    "description": "It was found that Keycloak oauth would permit an authenticated resource to obtain an access/refresh token pair from the authentication server, permitting indefinite usage in the case of permission revocation. An attacker on an already compromised resource could use this flaw to grant himself continued permissions and possibly conduct further attacks."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2022-2237",
-    "severity": "medium",
-    "score": 6.1,
-    "vector": "",
-    "summary": "Adapter: Open redirect vulnerability in checkSSO",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2097007",
-    "description": "A flaw was found in the Keycloak Node.js Adapter. This flaw allows an attacker to benefit from an Open Redirect vulnerability in the checkSso function."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2021-3637",
-    "severity": "high",
-    "score": 7.5,
-    "vector": "",
-    "summary": "keycloak-model-infinispan: authenticationSessions map in RootAuthenticationSessionEntity grows boundlessly could lead to a DoS attack",
-    "ranges": [
-      " <14.0.0"
-    ],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1979638",
-    "description": "A flaw was found in keycloak-model-infinispan in keycloak versions before 14.0.0 where authenticationSessions map in RootAuthenticationSessionEntity grows boundlessly which could lead to a DoS attack."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2021-3513",
-    "severity": "high",
-    "score": 7.5,
-    "vector": "",
-    "summary": "keycloak: Brute force attack is possible even after the account lockout",
-    "ranges": [
-      " <13.0.0"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2021-3513",
-    "description": "A flaw was found in keycloak where a brute force attack is possible even when the permanent lockout feature is enabled. This is due to a wrong error message displayed when wrong credentials are entered. The highest threat from this vulnerability is to confidentiality."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2021-3461",
-    "severity": "high",
-    "score": 7.1,
-    "vector": "",
-    "summary": "keycloak: Backchannel logout not working when Principal Type is set to Attribute Name for external SAML IDP",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1941565",
-    "description": "A flaw was found in keycloak where keycloak may fail to logout user session if the logout request comes from external SAML identity provider and Principal Type is set to Attribute [Name]."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2021-20222",
-    "severity": "high",
-    "score": 7.5,
-    "vector": "",
-    "summary": "keycloak: reflected XSS attack with referrer in new account console",
-    "ranges": [
-      ">=9.0.0 <13.0.0"
-    ],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1924606",
-    "description": "A flaw was found in keycloak. The new account console in keycloak can allow malicious code to be executed using the referrer URL. The highest threat from this vulnerability is to data confidentiality and integrity as well as system availability."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2020-1758",
-    "severity": "medium",
-    "score": 5.3,
-    "vector": "",
-    "summary": "keycloak: improper verification of certificate with host mismatch could result in information disclosure",
-    "ranges": [
-      " <10.0.0"
-    ],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2020-1758",
-    "description": "A flaw was found in Keycloak in versions before 10.0.0, where it does not perform the TLS hostname verification while sending emails using the SMTP server. This flaw allows an attacker to perform a man-in-the-middle (MITM) attack."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2020-1727",
-    "severity": "medium",
-    "score": 6.4,
-    "vector": "",
-    "summary": "keycloak: missing input validation in IDP authorization URLs",
-    "ranges": [
-      " <9.0.2"
-    ],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2020-1727",
-    "description": "A vulnerability was found in Keycloak before 9.0.2, where every Authorization URL that points to an IDP server lacks proper input validation as it allows a wide range of characters. This flaw allows a malicious to craft deep links that introduce further attack scenarios on affected clients."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2020-1725",
-    "severity": "medium",
-    "score": 5.4,
-    "vector": "",
-    "summary": "keycloak-gatekeeper: improper usage of parsed claims for authorization leads to improper resource access (adapter/tool component \u2014 not a Keycloak-server version range)",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1765129",
-    "description": "A flaw was found in keycloak before version 13.0.0. In some scenarios a user still has access to a resource after changing the role mappings in Keycloak and after expiration of the previous access token."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2020-1723",
-    "severity": "medium",
-    "score": 6.1,
-    "vector": "",
-    "summary": "keycloak: logout endpoint /oauth/logout?redirect=url can be abused to redirect logged in users to arbitrary web pages",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1770276",
-    "description": "A flaw was found in Keycloak Gatekeeper (Louketo). The logout endpoint can be abused to redirect logged-in users to arbitrary web pages. Affected versions of Keycloak Gatekeeper (Louketo): 6.0.1, 7.0.0"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2020-1718",
-    "severity": "high",
-    "score": 7.1,
-    "vector": "",
-    "summary": "keycloak: security issue on reset credential flow",
-    "ranges": [
-      " <8.0.0"
-    ],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2020-1718",
-    "description": "A flaw was found in the reset credential flow in all Keycloak versions before 8.0.0. This flaw allows an attacker to gain unauthorized access to the application."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2020-1717",
-    "severity": "low",
-    "score": 2.7,
-    "vector": "",
-    "summary": "Keycloak: A logged in user can do an account email enumeration attack",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1796281",
-    "description": "A flaw was found in Keycloak 7.0.1. A logged in user can do an account email enumeration attack."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2020-1694",
-    "severity": "medium",
-    "score": 4.9,
-    "vector": "",
-    "summary": "keycloak: verify-token-audience support is missing in the NodeJS adapter (adapter/tool component \u2014 not a Keycloak-server version range)",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1790759",
-    "description": "A flaw was found in all versions of Keycloak before 10.0.0, where the NodeJS adapter did not support the verify-token-audience. This flaw results in some users having access to sensitive information outside of their permissions."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2020-14366",
-    "severity": "medium",
-    "score": 6.8,
-    "vector": "",
-    "summary": "keycloak: path traversal in resources",
-    "ranges": [
-      " <12.0.0"
-    ],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2020-14366",
-    "description": "A vulnerability was found in keycloak, where path traversal using URL-encoded path segments in the request is possible because the resources endpoint applies a transformation of the url path to the file path. Only few specific folder hierarchies can be exposed by this flaw"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2020-14302",
-    "severity": "medium",
-    "score": 4.9,
-    "vector": "",
-    "summary": "keycloak: reusable \"state\" parameter at redirect_uri endpoint enables possibility of replay attacks",
-    "ranges": [
-      " <13.0.0"
-    ],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1849584",
-    "description": "A flaw was found in Keycloak before 13.0.0 where an external identity provider, after successful authentication, redirects to a Keycloak endpoint that accepts multiple invocations with the use of the same \"state\" parameter. This flaw allows a malicious user to perform replay attacks."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2020-10758",
-    "severity": "high",
-    "score": 7.5,
-    "vector": "",
-    "summary": "keycloak: DoS by sending multiple simultaneous requests with a Content-Length header value greater than actual byte count of request body",
-    "ranges": [
-      " <11.0.1"
-    ],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1843849",
-    "description": "A vulnerability was found in Keycloak before 11.0.1 where DoS attack is possible by sending twenty requests simultaneously to the specified keycloak server, all with a Content-Length header value that exceeds the actual byte count of the request body."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2020-10748",
-    "severity": "medium",
-    "score": 6.1,
-    "vector": "",
-    "summary": "keycloak: top-level navigations to data URLs resulting in XSS are possible (incomplete fix of CVE-2020-1697)",
-    "ranges": [
-      " <7.4.1"
-    ],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1836786",
-    "description": "A flaw was found in Keycloak's data filter, in version 10.0.1, where it allowed the processing of data URLs in some circumstances. This flaw allows an attacker to conduct cross-site scripting or further attacks."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2019-14910",
-    "severity": "critical",
-    "score": 9.8,
-    "vector": "",
-    "summary": "Keycloak: LDAP authentication accepts invalid passwords when using StartTLS",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2019-14910",
-    "description": "A vulnerability was found in keycloak 7.x, when keycloak is configured with LDAP user federation and StartTLS is used instead of SSL/TLS from the LDAP server (ldaps), in this case user authentication succeeds even if invalid password has entered."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2019-14909",
-    "severity": "high",
-    "score": 8.3,
-    "vector": "",
-    "summary": "Keycloak: LDAP authentication accepts invalid passwords with bindType none",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2019-14909",
-    "description": "A vulnerability was found in Keycloak 7.x where the user federation LDAP bind type is none (LDAP anonymous bind), any password, invalid or valid will be accepted."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2019-14832",
-    "severity": "high",
-    "score": 7.5,
-    "vector": "",
-    "summary": "keycloak: cross-realm user access auth bypass",
-    "ranges": [
-      " <7.0.1"
-    ],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2019-14832",
-    "description": "A flaw was found in the Keycloak REST API before version 8.0.0 where it would permit user access from a realm the user was not configured. An authenticated attacker with knowledge of a user id could use this flaw to access unauthorized information or to carry out further attacks."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2019-10169",
-    "severity": "medium",
-    "score": 6.6,
-    "vector": "",
-    "summary": "keycloak: script execution via UMA policy trigger",
-    "ranges": [
-      " <8.0.0"
-    ],
-    "cwes": [],
-    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2019-10169",
-    "description": "A flaw was found in Keycloak\u2019s user-managed access interface, where it would permit a script to be set in the UMA policy. This flaw allows an authenticated attacker with UMA permissions to configure a malicious script to trigger and execute arbitrary code with the permissions of the user running application."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2019-10157",
-    "severity": "medium",
-    "score": 4.7,
-    "vector": "",
-    "summary": "keycloak: Node.js adapter internal NBF can be manipulated leading to DoS. (adapter/tool component \u2014 not a Keycloak-server version range)",
-    "ranges": [],
-    "cwes": [],
-    "url": "http://www.securityfocus.com/bid/108734",
-    "description": "It was found that Keycloak's Node.js adapter before version 4.8.3 did not properly verify the web token received from the server in its backchannel logout . An attacker with local access could use this to construct a malicious web token setting an NBF parameter that could prevent user access indefinitely."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2018-14657",
-    "severity": "high",
-    "score": 8.1,
-    "vector": "",
-    "summary": "keycloak: brute force protection not working for the entire login workflow",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2018:3592",
-    "description": "A flaw was found in Keycloak 4.2.1.Final, 4.3.0.Final. When TOPT enabled, an improper implementation of the Brute Force detection algorithm will not enforce its protection measures."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2017-15112",
-    "severity": "high",
-    "score": 7.8,
-    "vector": "",
-    "summary": "keycloak-httpd-client-install: unsafe use of -p/--admin-password on command line (adapter/tool component \u2014 not a Keycloak-server version range)",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2019:2137",
-    "description": "keycloak-httpd-client-install versions before 0.8 allow users to insecurely pass password through command line, leaking it via command history and process info to other local users."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2017-15111",
-    "severity": "medium",
-    "score": 5.5,
-    "vector": "",
-    "summary": "keycloak-httpd-client-install: unsafe /tmp log file in --log-file option in keycloak_cli.py (adapter/tool component \u2014 not a Keycloak-server version range)",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2019:2137",
-    "description": "keycloak-httpd-client-install versions before 0.8 insecurely creates temporary file allowing local attackers to overwrite other files via symbolic link."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2016-8627",
-    "severity": "medium",
-    "score": 4.3,
-    "vector": "",
-    "summary": "admin-cli: Potential EAP resource starvation DOS attack via GET requests for server log files",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-8627",
-    "description": "admin-cli before versions 3.0.0.alpha25, 2.2.1.cr2 is vulnerable to an EAP feature to download server log files that allows logs to be available via GET requests making them vulnerable to cross-origin attacks. An attacker could trigger the user's browser to request the log files consuming enough resources that normal server functioning could be impaired."
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2025-14777",
-    "severity": "medium",
-    "score": 6,
-    "vector": "",
-    "summary": "IDOR in realm client creating/deleting",
-    "ranges": [
-      "< 26.4.11",
-      "< 26.5.6"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:6477",
-    "description": "IDOR in realm client creating/deleting"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-0707",
-    "severity": "medium",
-    "score": 5.3,
-    "vector": "",
-    "summary": "ClientRegistrationAuth DoS via malformed Authorization header (CVE-2026-0707 incomplete fix)",
-    "ranges": [
-      "< 26.4.10",
-      "< 26.4.13",
-      "< 26.5.4",
-      "< 26.6.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:3947",
-    "description": "ClientRegistrationAuth DoS via malformed Authorization header (CVE-2026-0707 incomplete fix)"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-101333",
-    "severity": "low",
-    "score": 3.7,
-    "vector": "",
-    "summary": "Unbounded metric series creation via idp tag on broker login endpoint",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.8.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Unbounded metric series creation via idp tag on broker login endpoint"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-103112",
-    "severity": "high",
-    "score": 7.5,
-    "vector": "",
-    "summary": "Account Takeover via Authentication Race",
-    "ranges": [
-      "< 26.4.17",
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95759",
-    "description": "Account Takeover via Authentication Race"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-103884",
-    "severity": "medium",
-    "score": 6.5,
-    "vector": "",
-    "summary": "Path traversal via X.509 CRL Distribution Point - client-supplied CRL path escapes $KC_HOME/conf",
-    "ranges": [
-      "= 26.7.4"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Path traversal via X.509 CRL Distribution Point - client-supplied CRL path escapes $KC_HOME/conf"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-105302",
-    "severity": "medium",
-    "score": 5.7,
-    "vector": "",
-    "summary": "26.7.3: User Session Note mapper exposes upstream access tokens to managed clients",
-    "ranges": [
-      "= 26.7.3",
-      "= 26.8.0"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-105302",
-    "description": "26.7.3: User Session Note mapper exposes upstream access tokens to managed clients"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-105305",
-    "severity": "medium",
-    "score": 5.4,
-    "vector": "",
-    "summary": "Device Authorization Grant bypasses per-client minimum.acr.value enforcement",
-    "ranges": [
-      "= 26.7.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Device Authorization Grant bypasses per-client minimum.acr.value enforcement"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-105306",
-    "severity": "medium",
-    "score": 6.5,
-    "vector": "",
-    "summary": "Token Introspection Audience Bypass via Dynamic Client Registration",
-    "ranges": [
-      "= 26.4.0",
-      "= 26.8.0"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-105306",
-    "description": "Token Introspection Audience Bypass via Dynamic Client Registration"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-107121",
-    "severity": "medium",
-    "score": 6.5,
-    "vector": "",
-    "summary": "SMTP starttls=true permits plaintext credential and message downgrade",
-    "ranges": [
-      "= 26.8.0"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "SMTP starttls=true permits plaintext credential and message downgrade"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-107123",
-    "severity": "medium",
-    "score": 7.5,
-    "vector": "",
-    "summary": "Unauthenticated DoS in Keycloak SAML endpoint",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Unauthenticated DoS in Keycloak SAML endpoint"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-107124",
-    "severity": "medium",
-    "score": 6.4,
-    "vector": "",
-    "summary": "Session takeover by victim logout with injected id_token_hint",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Session takeover by victim logout with injected id_token_hint"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-107602",
-    "severity": "high",
-    "score": 7.5,
-    "vector": "",
-    "summary": "Unauthenticated CPU and worker-pool exhaustion (restart required) via SAML 1.1 KeyInfo parser loop on a legal ds:KeyName",
-    "ranges": [
-      "< 26.4.17",
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95759",
-    "description": "Unauthenticated CPU and worker-pool exhaustion (restart required) via SAML 1.1 KeyInfo parser loop on a legal ds:KeyName"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-107604",
-    "severity": "medium",
-    "score": 4.9,
-    "vector": "",
-    "summary": "Incomplete fix for CVE-2026-89298 - view-clients role allows client secret retrieval via installation providers",
-    "ranges": [
-      "= 26.8.0"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-107604",
-    "description": "Incomplete fix for CVE-2026-89298 - view-clients role allows client secret retrieval via installation providers"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-107623",
-    "severity": "medium",
-    "score": 4.3,
-    "vector": "",
-    "summary": "OIDC DCR read-modify-write silently disables offline token revocation on backchannel logout",
-    "ranges": [
-      "= 26.8.0"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "OIDC DCR read-modify-write silently disables offline token revocation on backchannel logout"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-107889",
-    "severity": "medium",
-    "score": 5.5,
-    "vector": "",
-    "summary": "Stored XSS on the login page via kcSanitize bypass",
-    "ranges": [
-      "= 26.1.3",
-      "= 26.8.0"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Stored XSS on the login page via kcSanitize bypass"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-109082",
-    "severity": "medium",
-    "score": 6.8,
-    "vector": "",
-    "summary": "[SECURITY] CIBA confidential-only contract not enforced \u2014 public clients obtain user access tokens end-to-end",
-    "ranges": [
-      "= 26.8.0"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-109082",
-    "description": "[SECURITY] CIBA confidential-only contract not enforced \u2014 public clients obtain user access tokens end-to-end"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-110931",
-    "severity": "high",
-    "score": 7.5,
-    "vector": "",
-    "summary": "Unauthenticated single-request JVM termination (OutOfMemoryError) via SAML 1.1 AuthorityBinding parser loop, incomplete fix of CVE-2026-7307",
-    "ranges": [
-      "< 26.4.17",
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95759",
-    "description": "Unauthenticated single-request JVM termination (OutOfMemoryError) via SAML 1.1 AuthorityBinding parser loop, incomplete fix of CVE-2026-7307"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-110932",
-    "severity": "high",
-    "score": 7.5,
-    "vector": "",
-    "summary": "<= 26.8.0 : Unauthenticated persistent disk exhaustion (theme gzip cache)",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "<= 26.8.0 : Unauthenticated persistent disk exhaustion (theme gzip cache)"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-112208",
-    "severity": "high",
-    "score": 8.1,
-    "vector": "",
-    "summary": "Account takeover via stale SSO_AUTH note in Organization identity-first login (reproduced on 26.8.1)",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Account takeover via stale SSO_AUTH note in Organization identity-first login (reproduced on 26.8.1)"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-114232",
-    "severity": "high",
-    "score": 8.1,
-    "vector": "",
-    "summary": "UMA user-managed permission resourceType field not validated \u2014 cross-owner resource access \u2014 #YWH-PGM40475-306",
-    "ranges": [
-      "< 26.4.17",
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95759",
-    "description": "UMA user-managed permission resourceType field not validated \u2014 cross-owner resource access \u2014 #YWH-PGM40475-306"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-114438",
-    "severity": "medium",
-    "score": 4.2,
-    "vector": "",
-    "summary": "Update User Locale can bypass required OTP enrollment",
-    "ranges": [
-      "< 26.4.19",
-      "< 26.6.10",
-      "< 26.8.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-114438",
-    "description": "Update User Locale can bypass required OTP enrollment"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-116468",
-    "severity": "medium",
-    "score": 6.6,
-    "vector": "",
-    "summary": "Privilege escalation: delegated admin to realm-admin via group move (incomplete fix of CVE-2026-94000)",
-    "ranges": [
-      "= 26.8.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-116468",
-    "description": "Privilege escalation: delegated admin to realm-admin via group move (incomplete fix of CVE-2026-94000)"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-116470",
-    "severity": "medium",
-    "score": 0,
-    "vector": "",
-    "summary": "[Security] Keycloak 26.8.x: SCIM user listing returns all users' PII without per-user VIEW authorization",
-    "ranges": [
-      "= 26.8.0",
-      "= 26.8.1"
-    ],
-    "cwes": [],
-    "url": "https://github.com/keycloak/keycloak/issues/54340",
-    "description": "[Security] Keycloak 26.8.x: SCIM user listing returns all users' PII without per-user VIEW authorization"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-117627",
-    "severity": "medium",
-    "score": 5.4,
-    "vector": "",
-    "summary": "JWT Authorization Grant bypasses identity provider login restrictions",
-    "ranges": [
-      "= 26.8.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-117627",
-    "description": "JWT Authorization Grant bypasses identity provider login restrictions"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-117688",
-    "severity": "medium",
-    "score": 5.3,
-    "vector": "",
-    "summary": "Follow-Up of [CVE-2026-117688] [Security] Vault expressions are not scoped per component, so delegated admins can use other components' secrets",
-    "ranges": [
-      "= 26.8.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-117688",
-    "description": "Follow-Up of [CVE-2026-117688] [Security] Vault expressions are not scoped per component, so delegated admins can use other components' secrets"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-117859",
-    "severity": "medium",
-    "score": 5.4,
-    "vector": "",
-    "summary": "Incomplete fix of CVE-2026-96446: PAR single-use bypass via /login-actions/restart",
-    "ranges": [
-      "= 26.8.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-117859",
-    "description": "Incomplete fix of CVE-2026-96446: PAR single-use bypass via /login-actions/restart"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-1180",
-    "severity": "medium",
-    "score": 5.8,
-    "vector": "",
-    "summary": "Blind Server-Side Request Forgery (SSRF) in Keycloak OIDC Dynamic Client Registration via jwks_uri",
-    "ranges": [
-      "< 26.4.11",
-      "< 26.5.6"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:6477",
-    "description": "Blind Server-Side Request Forgery (SSRF) in Keycloak OIDC Dynamic Client Registration via jwks_uri"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-118030",
-    "severity": "medium",
-    "score": 4.2,
-    "vector": "",
-    "summary": "HOTP Race Condition \u2014 Single OTP Code Reused for Multiple Concurrent Logins",
-    "ranges": [
-      "= 26.8.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-118030",
-    "description": "HOTP Race Condition \u2014 Single OTP Code Reused for Multiple Concurrent Logins"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-118425",
-    "severity": "medium",
-    "score": 6.8,
-    "vector": "",
-    "summary": "Redirect URI Domain Allowlist Bypass",
-    "ranges": [
-      "= 26.8.0"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-118425",
-    "description": "Redirect URI Domain Allowlist Bypass"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-118947",
-    "severity": "medium",
-    "score": 4.3,
-    "vector": "",
-    "summary": "Authorization Bypass via UMA Registration",
-    "ranges": [
-      "= 26.8.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-118947",
-    "description": "Authorization Bypass via UMA Registration"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-118959",
-    "severity": "medium",
-    "score": 5.4,
-    "vector": "",
-    "summary": "Required actions VERIFY_PROFILE and TERMS_AND_CONDITIONS bypassed via kc_action (26.8.1)",
-    "ranges": [
-      "= 26.0.1",
-      "= 26.8.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-118959",
-    "description": "Required actions VERIFY_PROFILE and TERMS_AND_CONDITIONS bypassed via kc_action (26.8.1)"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-119605",
-    "severity": "low",
-    "score": 0,
-    "vector": "",
-    "summary": "Forged authorization code lets any client detach another client's client session (token endpoint)",
-    "ranges": [
-      "= 26.8.1"
-    ],
-    "cwes": [],
-    "url": "https://github.com/keycloak/keycloak/issues/54485",
-    "description": "Forged authorization code lets any client detach another client's client session (token endpoint)"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-11986",
-    "severity": "medium",
-    "score": 4.9,
-    "vector": "",
-    "summary": "FGAP v1 allows unassigning any role",
-    "ranges": [
-      "= 26.6.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:50848",
-    "description": "FGAP v1 allows unassigning any role"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-12388",
-    "severity": "medium",
-    "score": 6.5,
-    "vector": "",
-    "summary": "IdP mapper admin role escalation",
-    "ranges": [
-      "< 26.6.8"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "IdP mapper admin role escalation"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-125652",
-    "severity": "medium",
-    "score": 6.8,
-    "vector": "",
-    "summary": "Client-level mandatory PKCE is not applied to authorization codes from the login-actions entry point",
-    "ranges": [
-      "= 26.8.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-125652",
-    "description": "Client-level mandatory PKCE is not applied to authorization codes from the login-actions entry point"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-133220",
-    "severity": "medium",
-    "score": 0,
-    "vector": "",
-    "summary": "Consent completion can issue tokens after user is disabled",
-    "ranges": [
-      "= 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://github.com/keycloak/keycloak/issues/55376",
-    "description": "Consent completion can issue tokens after user is disabled"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-133221",
-    "severity": "medium",
-    "score": 5.4,
-    "vector": "",
-    "summary": "Pending required actions (e.g. CONFIGURE_TOTP) bypassed by a POST to login-actions/consent without session_code",
-    "ranges": [
-      "= 26.8.2",
-      "= 26.8.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-133221",
-    "description": "Pending required actions (e.g. CONFIGURE_TOTP) bypassed by a POST to login-actions/consent without session_code"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-133224",
-    "severity": "medium",
-    "score": 5.4,
-    "vector": "",
-    "summary": "Pre-revocation ID tokens can mint fresh UMA RPTs after realm not-before",
-    "ranges": [
-      "= 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-133224",
-    "description": "Pre-revocation ID tokens can mint fresh UMA RPTs after realm not-before"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-133225",
-    "severity": "medium",
-    "score": 5.4,
-    "vector": "",
-    "summary": "UMA issues fresh RPTs for disabled resource-server clients",
-    "ranges": [
-      "= 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-133225",
-    "description": "UMA issues fresh RPTs for disabled resource-server clients"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-133226",
-    "severity": "medium",
-    "score": 4.3,
-    "vector": "",
-    "summary": "Account resource sharing grants scopes outside the resource definition",
-    "ranges": [
-      "= 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-133226",
-    "description": "Account resource sharing grants scopes outside the resource definition"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-133228",
-    "severity": "medium",
-    "score": 6.8,
-    "vector": "",
-    "summary": "A client's minimum ACR is not applied when the login starts at the credential reset endpoint (Keycloak 26.8.2)",
-    "ranges": [
-      "= 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-133228",
-    "description": "A client's minimum ACR is not applied when the login starts at the credential reset endpoint (Keycloak 26.8.2)"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-133430",
-    "severity": "medium",
-    "score": 5.4,
-    "vector": "",
-    "summary": "Signed assertion in Extensions bypasses adapter LogoutRequest signature validation (adapter/tool component \u2014 not a Keycloak-server version range)",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-133430",
-    "description": "Signed assertion in Extensions bypasses adapter LogoutRequest signature validation"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-133435",
-    "severity": "low",
-    "score": 3.7,
-    "vector": "",
-    "summary": "Case-variant realm URLs and client/IdP identifiers may bypass deployment access controls",
-    "ranges": [
-      "= 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-133435",
-    "description": "Case-variant realm URLs and client/IdP identifiers may bypass deployment access controls"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-133536",
-    "severity": "medium",
-    "score": 4.3,
-    "vector": "",
-    "summary": "Disabled client redirect URI configuration still respected for post-logout redirect URIs, leading to open redirects",
-    "ranges": [
-      "<= 26.8.2",
-      "= 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-133536",
-    "description": "Disabled client redirect URI configuration still respected for post-logout redirect URIs, leading to open redirects"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-133537",
-    "severity": "medium",
-    "score": 6.8,
-    "vector": "",
-    "summary": "26.8.2 UMA URI suffix matching authorization bypass",
-    "ranges": [
-      "= 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-133537",
-    "description": "26.8.2 UMA URI suffix matching authorization bypass"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-136703",
-    "severity": "low",
-    "score": 4.3,
-    "vector": "",
-    "summary": "Admin API v2 client PUT reveals client-ID existence to unauthorized callers",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-136703",
-    "description": "Admin API v2 client PUT reveals client-ID existence to unauthorized callers"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-14209",
-    "severity": "medium",
-    "score": 4.3,
-    "vector": "",
-    "summary": "Admin UI Extension `brute-force-user` User Disclosure via `search=id:` under FGAP v2",
-    "ranges": [
-      "< 26.4.14",
-      "< 26.6.5",
-      "< 26.7.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:50846",
-    "description": "Admin UI Extension `brute-force-user` User Disclosure via `search=id:` under FGAP v2"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-14613",
-    "severity": "medium",
-    "score": 4.3,
-    "vector": "",
-    "summary": "26.6.3 Fine-Grained Admin Permissions Bypass via Role Groups Endpoint",
-    "ranges": [
-      "< 26.6.6",
-      "< 26.7.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:56523",
-    "description": "26.6.3 Fine-Grained Admin Permissions Bypass via Role Groups Endpoint"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-14614",
-    "severity": "medium",
-    "score": 5.4,
-    "vector": "",
-    "summary": "26.6.3 Fine-Grained Admin Permissions Bypass in Client Scope Assignment",
-    "ranges": [
-      "< 26.4.14",
-      "< 26.6.5",
-      "< 26.7.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:50846",
-    "description": "26.6.3 Fine-Grained Admin Permissions Bypass in Client Scope Assignment"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-14615",
-    "severity": "medium",
-    "score": 4.3,
-    "vector": "",
-    "summary": "FGAP v2 parent group children endpoint bypasses per-child view permission filter",
-    "ranges": [
-      "< 26.4.14",
-      "< 26.6.5",
-      "< 26.7.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:50846",
-    "description": "FGAP v2 parent group children endpoint bypasses per-child view permission filter"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-14781",
-    "severity": "medium",
-    "score": 4.8,
-    "vector": "",
-    "summary": "OIDC broker applies id_token email_verified to userinfo email, marking unverified addresses as verified",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-14781",
-    "description": "OIDC broker applies id_token email_verified to userinfo email, marking unverified addresses as verified"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-15571",
-    "severity": "medium",
-    "score": 7.3,
-    "vector": "",
-    "summary": "Predictable account-linking hash enables account takeover via malicious oidc client",
-    "ranges": [
-      "< 26.6.6",
-      "< 26.7.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:56523",
-    "description": "Predictable account-linking hash enables account takeover via malicious oidc client"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-15943",
-    "severity": "medium",
-    "score": 5.5,
-    "vector": "",
-    "summary": "OIDC identity provider update reuses masked client secret after token URL changes",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.8.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "OIDC identity provider update reuses masked client secret after token URL changes"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-15945",
-    "severity": "medium",
-    "score": 4.3,
-    "vector": "",
-    "summary": "Group hierarchy search discloses hidden parent groups under FGAP v2",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "Group hierarchy search discloses hidden parent groups under FGAP v2"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-16072",
-    "severity": "medium",
-    "score": 4.9,
-    "vector": "",
-    "summary": "Organization managers can create managed members through stored registration links without manage-users",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "Organization managers can create managed members through stored registration links without manage-users"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-16089",
-    "severity": "medium",
-    "score": 5.4,
-    "vector": "",
-    "summary": "Authorization codes can be retargeted to another client session",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "Authorization codes can be retargeted to another client session"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-16093",
-    "severity": "medium",
-    "score": 5.4,
-    "vector": "",
-    "summary": "Required signed-JWT assertion policy can be bypassed with unsigned assertion headers",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "Required signed-JWT assertion policy can be bypassed with unsigned assertion headers"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-16103",
-    "severity": "medium",
-    "score": 4.3,
-    "vector": "",
-    "summary": "Incomplete fix for CVE-2026-9798 (Keycloak CIBA brute-force lockout bypass at token redemption)",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.7.5"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Incomplete fix for CVE-2026-9798 (Keycloak CIBA brute-force lockout bypass at token redemption)"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-16104",
-    "severity": "medium",
-    "score": 4.3,
-    "vector": "",
-    "summary": "Authenticator config surfaces expose raw reCAPTCHA secrets",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "Authenticator config surfaces expose raw reCAPTCHA secrets"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-16105",
-    "severity": "medium",
-    "score": 4.9,
-    "vector": "",
-    "summary": "Missing per-role authorization on RoleContainerResource composite endpoints",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "Missing per-role authorization on RoleContainerResource composite endpoints"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-16106",
-    "severity": "medium",
-    "score": 4.9,
-    "vector": "",
-    "summary": "Incorrect authorization in admin role-composite deletion allows delegated admin to remove privileged child roles",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "Incorrect authorization in admin role-composite deletion allows delegated admin to remove privileged child roles"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-16108",
-    "severity": "medium",
-    "score": 4.3,
-    "vector": "",
-    "summary": "Realm default-group reads disclose hidden groups under FGAP v2",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "Realm default-group reads disclose hidden groups under FGAP v2"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-17048",
-    "severity": "medium",
-    "score": 5.5,
-    "vector": "",
-    "summary": "Admin REST API Leaks Vault-Resolved Rotated Client Secrets",
-    "ranges": [
-      "< 26.6.6",
-      "< 26.7.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:56523",
-    "description": "Admin REST API Leaks Vault-Resolved Rotated Client Secrets"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-17059",
-    "severity": "medium",
-    "score": 6.5,
-    "vector": "",
-    "summary": "Information disclosure: GET /roles/{role}/users returns user PII without the per-user view filter",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "Information disclosure: GET /roles/{role}/users returns user PII without the per-user view filter"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-17526",
-    "severity": "high",
-    "score": 7.2,
-    "vector": "",
-    "summary": "Privilege escalation: the \"impersonation\" role can impersonate a realm administrator",
-    "ranges": [
-      "< 26.4.16",
-      "< 26.6.7",
-      "< 26.7.4"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68276",
-    "description": "Privilege escalation: the \"impersonation\" role can impersonate a realm administrator"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-18201",
-    "severity": "medium",
-    "score": 5.5,
-    "vector": "",
-    "summary": "Generic identity-provider creation can bind brokers to organizations without manage-organizations",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "Generic identity-provider creation can bind brokers to organizations without manage-organizations"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-18203",
-    "severity": "medium",
-    "score": 6.5,
-    "vector": "",
-    "summary": "Group policy child-extension matches sibling group path prefixes",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.7.5"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Group policy child-extension matches sibling group path prefixes"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-18206",
-    "severity": "low",
-    "score": 3.7,
-    "vector": "",
-    "summary": "Client policy source-host wildcard domains match non-subdomain suffixes",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.7.5"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Client policy source-host wildcard domains match non-subdomain suffixes"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-18207",
-    "severity": "medium",
-    "score": 6.5,
-    "vector": "",
-    "summary": "Source-group condition matches duplicate group names and can skip negative-logic enforcement",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.7.5"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Source-group condition matches duplicate group names and can skip negative-logic enforcement"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-18208",
-    "severity": "medium",
-    "score": 6.5,
-    "vector": "",
-    "summary": "Inactive out-of-audience introspection responses can include a signed JWT claim",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.7.5"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Inactive out-of-audience introspection responses can include a signed JWT claim"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-18209",
-    "severity": "low",
-    "score": 3.4,
-    "vector": "",
-    "summary": "Incomplete fix for redirect_uri OIDC response-parameter injection: forbidden-parameter check (commit 18832bca) inspects only the query string, not the URL fragment",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "Incomplete fix for redirect_uri OIDC response-parameter injection: forbidden-parameter check (commit 18832bca) inspects only the query string, not the URL fragment"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-18211",
-    "severity": "medium",
-    "score": 4.2,
-    "vector": "",
-    "summary": "Secure-client-uris localhost exception accepts localhost-prefixed attacker domains",
-    "ranges": [
-      "< 26.7.5"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-18211",
-    "description": "Secure-client-uris localhost exception accepts localhost-prefixed attacker domains"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-18212",
-    "severity": "medium",
-    "score": 7.5,
-    "vector": "",
-    "summary": "SAML Redirect DEFLATE helpers leak native zlib state",
-    "ranges": [
-      "< 26.4.16",
-      "< 26.6.7",
-      "< 26.7.4"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68276",
-    "description": "SAML Redirect DEFLATE helpers leak native zlib state"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-18214",
-    "severity": "medium",
-    "score": 6.8,
-    "vector": "",
-    "summary": "Google external access-token exchange bypasses hosted-domain restriction",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "Google external access-token exchange bypasses hosted-domain restriction"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-18215",
-    "severity": "medium",
-    "score": 6.8,
-    "vector": "",
-    "summary": "Microsoft external access-token exchange bypasses configured tenant",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "Microsoft external access-token exchange bypasses configured tenant"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-18217",
-    "severity": "low",
-    "score": 3.4,
-    "vector": "",
-    "summary": "SAML Redirect Binding Parameter Pollution",
-    "ranges": [
-      "< 26.4.17",
-      "< 26.6.8",
-      "< 26.7.5"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95759",
-    "description": "SAML Redirect Binding Parameter Pollution"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-18218",
-    "severity": "medium",
-    "score": 4.2,
-    "vector": "",
-    "summary": "Client not-before revocation is ignored when realm not-before is older but nonzero",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "Client not-before revocation is ignored when realm not-before is older but nonzero"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-18570",
-    "severity": "medium",
-    "score": 5.4,
-    "vector": "",
-    "summary": "Full-scope-disabled client policy validation can be bypassed by omitting fullScopeAllowed",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "Full-scope-disabled client policy validation can be bypassed by omitting fullScopeAllowed"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-18571",
-    "severity": "medium",
-    "score": 6.6,
-    "vector": "",
-    "summary": "FGAP V2: Group assignment bypass during user creation (POST /users) allows adding unpermitted groups",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "FGAP V2: Group assignment bypass during user creation (POST /users) allows adding unpermitted groups"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-18572",
-    "severity": "medium",
-    "score": 6.5,
-    "vector": "",
-    "summary": "UMA claim token can override the authorization time-policy clock",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "UMA claim token can override the authorization time-policy clock"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-18573",
-    "severity": "medium",
-    "score": 6.5,
-    "vector": "",
-    "summary": "Client access-type condition evaluates updates against the old client type",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "Client access-type condition evaluates updates against the old client type"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-18967",
-    "severity": "medium",
-    "score": 6.4,
-    "vector": "",
-    "summary": "SAML OneTimeUse Assertion Replay in IdP-Initiated Broker Flow",
-    "ranges": [
-      "< 26.8.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-18967",
-    "description": "SAML OneTimeUse Assertion Replay in IdP-Initiated Broker Flow"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-19607",
-    "severity": "medium",
-    "score": 5.3,
-    "vector": "",
-    "summary": "Username Takeover Leading to Account Lockout",
-    "ranges": [
-      "< 26.4.16",
-      "< 26.6.7",
-      "< 26.7.4"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68276",
-    "description": "Username Takeover Leading to Account Lockout"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-19608",
-    "severity": "medium",
-    "score": 5.3,
-    "vector": "",
-    "summary": "Name-only group claims let same-name groups satisfy path-specific group policies",
-    "ranges": [
-      "< 26.6.8"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Name-only group claims let same-name groups satisfy path-specific group policies"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-19688",
-    "severity": "medium",
-    "score": 6.8,
-    "vector": "",
-    "summary": "Admin API missing audience check",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Admin API missing audience check"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-19729",
-    "severity": "medium",
-    "score": 4.9,
-    "vector": "",
-    "summary": "Incomplete fix for CVE-2026-9083 \u2014 relative path traversal still enables filesystem probing in 26.6.4",
-    "ranges": [
-      "= 26.6.4"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68276",
-    "description": "Incomplete fix for CVE-2026-9083 \u2014 relative path traversal still enables filesystem probing in 26.6.4"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-4366",
-    "severity": "medium",
-    "score": 5.8,
-    "vector": "",
-    "summary": "Blind Server-Side Request Forgery (SSRF) via HTTP Redirect Handling",
-    "ranges": [
-      "< 26.4.12",
-      "< 26.6.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:19596",
-    "description": "Blind Server-Side Request Forgery (SSRF) via HTTP Redirect Handling"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-4629",
-    "severity": "medium",
-    "score": 6.5,
-    "vector": "",
-    "summary": "Privilege escalation via hardcoded role mapper injection in manage-clients",
-    "ranges": [
-      "< 26.4.14",
-      "< 26.7.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:50846",
-    "description": "Privilege escalation via hardcoded role mapper injection in manage-clients"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-6856",
-    "severity": "info",
-    "score": 0,
-    "vector": "",
-    "summary": "Acceptable AAGUID policy bypass via packed self-attestation in WebAuthn registration",
-    "ranges": [
-      "< 26.4.12",
-      "< 26.6.2"
-    ],
-    "cwes": [],
-    "url": "https://github.com/keycloak/keycloak/issues/48388",
-    "description": "Acceptable AAGUID policy bypass via packed self-attestation in WebAuthn registration"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-74909",
-    "severity": "high",
-    "score": 8.1,
-    "vector": "",
-    "summary": "Incomplete fix: percent-encoded semicolon bypasses matrix parameter stripping in PathMatcher",
-    "ranges": [
-      "< 26.4.16",
-      "< 26.6.7",
-      "< 26.7.4"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68276",
-    "description": "Incomplete fix: percent-encoded semicolon bypasses matrix parameter stripping in PathMatcher"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-79651",
-    "severity": "high",
-    "score": 7.5,
-    "vector": "",
-    "summary": "Unauthenticated Denial of Service via Unbounded Locale Caching",
-    "ranges": [
-      "< 26.4.16",
-      "< 26.6.7",
-      "< 26.7.4"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68276",
-    "description": "Unauthenticated Denial of Service via Unbounded Locale Caching"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-79652",
-    "severity": "medium",
-    "score": 5.9,
-    "vector": "",
-    "summary": "Jwt-bearer authorization grant does not enforce consentRequired",
-    "ranges": [
-      "< 26.6.7",
-      "< 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:68277",
-    "description": "Jwt-bearer authorization grant does not enforce consentRequired"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-82965",
-    "severity": "high",
-    "score": 7.5,
-    "vector": "",
-    "summary": "SAML SOAP endpoint DoS via unbounded XML parsing on /realms/{realm}/protocol/saml/resolve",
-    "ranges": [
-      "< 26.4.17",
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95759",
-    "description": "SAML SOAP endpoint DoS via unbounded XML parsing on /realms/{realm}/protocol/saml/resolve"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-82968",
-    "severity": "medium",
-    "score": 6.4,
-    "vector": "",
-    "summary": "Persistent wrong-account linking through null / GitHub identity provider",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.8.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Persistent wrong-account linking through null / GitHub identity provider"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-88770",
-    "severity": "medium",
-    "score": 6.5,
-    "vector": "",
-    "summary": "Device Authorization Grant issues tokens to brute-force-locked accounts (sibling of CVE-2026-9798)",
-    "ranges": [
-      "= 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Device Authorization Grant issues tokens to brute-force-locked accounts (sibling of CVE-2026-9798)"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-89298",
-    "severity": "medium",
-    "score": 4.9,
-    "vector": "",
-    "summary": "Incomplete fix for CVE-2026-89298 - view-clients role allows client secret retrieval via installation providers",
-    "ranges": [
-      "= 26.8.0"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Incomplete fix for CVE-2026-89298 - view-clients role allows client secret retrieval via installation providers"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-92358",
-    "severity": "medium",
-    "score": 6.4,
-    "vector": "",
-    "summary": "Cross-browser fallback proof survives successful account linking and self-service unlink",
-    "ranges": [
-      "= 26.7.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Cross-browser fallback proof survives successful account linking and self-service unlink"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-92855",
-    "severity": "high",
-    "score": 7.4,
-    "vector": "",
-    "summary": "SAML Broker Accepts Holder-of-Key Assertions Without Proof of Key Possession",
-    "ranges": [
-      "< 26.4.17",
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95759",
-    "description": "SAML Broker Accepts Holder-of-Key Assertions Without Proof of Key Possession"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-92856",
-    "severity": "medium",
-    "score": 4.9,
-    "vector": "",
-    "summary": "SAML Identity Broker Ignores `ProxyRestriction`, Allowing Forbidden Downstream Assertion Issuance",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "SAML Identity Broker Ignores `ProxyRestriction`, Allowing Forbidden Downstream Assertion Issuance"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-92857",
-    "severity": "high",
-    "score": 8.1,
-    "vector": "",
-    "summary": "Identity spoofing: a default-allowed DCR protocol mapper writes the reserved sub and aud claims",
-    "ranges": [
-      "< 26.4.17",
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95759",
-    "description": "Identity spoofing: a default-allowed DCR protocol mapper writes the reserved sub and aud claims"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-93998",
-    "severity": "high",
-    "score": 7.4,
-    "vector": "",
-    "summary": "SAML adapter accepts assertions from the wrong configured issuer (adapter/tool component \u2014 not a Keycloak-server version range)",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95759",
-    "description": "SAML adapter accepts assertions from the wrong configured issuer"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-93999",
-    "severity": "medium",
-    "score": 4.2,
-    "vector": "",
-    "summary": "26.7.2: token-exchange refresh continues issuing tokens for a disabled audience client",
-    "ranges": [
-      "= 26.7.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "26.7.2: token-exchange refresh continues issuing tokens for a disabled audience client"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-94000",
-    "severity": "medium",
-    "score": 6.6,
-    "vector": "",
-    "summary": "Privilege escalation: delegated admin to realm-admin via group move (incomplete fix of CVE-2026-94000)",
-    "ranges": [
-      "= 26.8.1",
-      "= 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Privilege escalation: delegated admin to realm-admin via group move (incomplete fix of CVE-2026-94000)"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-94001",
-    "severity": "medium",
-    "score": 6.5,
-    "vector": "",
-    "summary": "Admin credential DELETE bypasses denied reset-password permission",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.8.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Admin credential DELETE bypasses denied reset-password permission"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-94213",
-    "severity": "medium",
-    "score": 4.9,
-    "vector": "",
-    "summary": "Missing user view authorization in the Authorization Services policy evaluation endpoint, possible incomplete fix of CVE-2026-37978",
-    "ranges": [
-      "= 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Missing user view authorization in the Authorization Services policy evaluation endpoint, possible incomplete fix of CVE-2026-37978"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-94215",
-    "severity": "medium",
-    "score": 5.5,
-    "vector": "",
-    "summary": "Cross-realm realm resource read/write via per-request session-level cache in RealmCacheSession",
-    "ranges": [
-      "= 26.7.0"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Cross-realm realm resource read/write via per-request session-level cache in RealmCacheSession"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-94217",
-    "severity": "low",
-    "score": 3.5,
-    "vector": "",
-    "summary": "UMA scope merge across resource owners via name collision in resolveResourcePermission",
-    "ranges": [
-      "= 26.7.0",
-      "= 26.7.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "UMA scope merge across resource owners via name collision in resolveResourcePermission"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-94218",
-    "severity": "low",
-    "score": 3.1,
-    "vector": "",
-    "summary": "2FA setup enforcement bypass via /realms/{realm}/login-actions/restart \u2014 #YWH-PGM40475-254",
-    "ranges": [
-      "= 26.7.0",
-      "= 26.7.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "2FA setup enforcement bypass via /realms/{realm}/login-actions/restart \u2014 #YWH-PGM40475-254"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-95503",
-    "severity": "medium",
-    "score": 6.8,
-    "vector": "",
-    "summary": "Potential KDC spoofing attack when Kerberos password authentication is enabled",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.8.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Potential KDC spoofing attack when Kerberos password authentication is enabled"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-96445",
-    "severity": "medium",
-    "score": 6.8,
-    "vector": "",
-    "summary": "Conditional OTP trusts skip headers on untrusted proxy paths",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.8.1"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Conditional OTP trusts skip headers on untrusted proxy paths"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-96446",
-    "severity": "medium",
-    "score": 4.2,
-    "vector": "",
-    "summary": "Incomplete fix of CVE-2026-96446: PAR single-use bypass via /login-actions/restart",
-    "ranges": [
-      "= 26.8.1",
-      "= 26.7.3"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Incomplete fix of CVE-2026-96446: PAR single-use bypass via /login-actions/restart"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-96447",
-    "severity": "medium",
-    "score": 4.2,
-    "vector": "",
-    "summary": "Stateless token preferred_username fallback enables identity rebinding after client recreation",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Stateless token preferred_username fallback enables identity rebinding after client recreation"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-96448",
-    "severity": "medium",
-    "score": 6.6,
-    "vector": "",
-    "summary": "FGAP v2 composite-blind role mapping lets manage-users assign a wrapper containing realm-admin \u2014 #YWH-PGM40475-256",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "FGAP v2 composite-blind role mapping lets manage-users assign a wrapper containing realm-admin \u2014 #YWH-PGM40475-256"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-96453",
-    "severity": "high",
-    "score": 8,
-    "vector": "",
-    "summary": "Kcadm custom truststores trust arbitrary self-signed certificates (adapter/tool component \u2014 not a Keycloak-server version range)",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95759",
-    "description": "Kcadm custom truststores trust arbitrary self-signed certificates"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-96460",
-    "severity": "medium",
-    "score": 5.4,
-    "vector": "",
-    "summary": "Token from token exchange can have unlimited expiration",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Token from token exchange can have unlimited expiration"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-96547",
-    "severity": "medium",
-    "score": 6.5,
-    "vector": "",
-    "summary": "DCR registration-time claim-path gap: attribute mappers forge realm_access.roles from user-editable fields",
-    "ranges": [
-      "< 26.4.17",
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95759",
-    "description": "DCR registration-time claim-path gap: attribute mappers forge realm_access.roles from user-editable fields"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-97174",
-    "severity": "medium",
-    "score": 6.8,
-    "vector": "",
-    "summary": "CIBA sub parameter injection causes attacker authentication to issue victim tokens \u2014 #YWH-PGM40475-289",
-    "ranges": [
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "CIBA sub parameter injection causes attacker authentication to issue victim tokens \u2014 #YWH-PGM40475-289"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-97175",
-    "severity": "high",
-    "score": 8.8,
-    "vector": "",
-    "summary": "Unverified IdP email auto-linking enables account takeover",
-    "ranges": [
-      "< 26.4.17",
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95759",
-    "description": "Unverified IdP email auto-linking enables account takeover"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-97176",
-    "severity": "medium",
-    "score": 4.2,
-    "vector": "",
-    "summary": "Essential (forced) acr requirement silently bypassed when a browser flow re-evaluates an already active session with no interactive step",
-    "ranges": [
-      "= 26.0.0",
-      "= 26.7.4"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/security/cve/CVE-2026-97176",
-    "description": "Essential (forced) acr requirement silently bypassed when a browser flow re-evaluates an already active session with no interactive step"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-97177",
-    "severity": "medium",
-    "score": 6.6,
-    "vector": "",
-    "summary": "Generic user update bypasses denied reset-password permission",
-    "ranges": [
-      "= 26.7.4"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Generic user update bypasses denied reset-password permission"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-97311",
-    "severity": "medium",
-    "score": 4.3,
-    "vector": "",
-    "summary": "Broken access control in Admin REST API: roles/{role-name}/groups discloses groups the caller cannot view (incomplete fix of the 26.7.2 hardening)",
-    "ranges": [
-      "= 26.7.4"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Broken access control in Admin REST API: roles/{role-name}/groups discloses groups the caller cannot view (incomplete fix of the 26.7.2 hardening)"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-97367",
-    "severity": "medium",
-    "score": 6.4,
-    "vector": "",
-    "summary": "DCR azp+sid claim substitution via User Property mappers allows Account REST victim session takeover \u2014 #YWH-PGM40475-313",
-    "ranges": [
-      "< 26.4.17",
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95759",
-    "description": "DCR azp+sid claim substitution via User Property mappers allows Account REST victim session takeover \u2014 #YWH-PGM40475-313"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-97846",
-    "severity": "medium",
-    "score": 6.8,
-    "vector": "",
-    "summary": "Standard Token Exchange bypasses required mTLS certificate binding and issues an active bearer token when no client certificate is supplied",
-    "ranges": [
-      "= 26.7.4"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95761",
-    "description": "Standard Token Exchange bypasses required mTLS certificate binding and issues an active bearer token when no client certificate is supplied"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-97847",
-    "severity": "high",
-    "score": 7.1,
-    "vector": "",
-    "summary": "Client manager can replace a sessionless token principal and take over the realm \u2014 #YWH-PGM40475-292",
-    "ranges": [
-      "< 26.4.17",
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95759",
-    "description": "Client manager can replace a sessionless token principal and take over the realm \u2014 #YWH-PGM40475-292"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-97848",
-    "severity": "medium",
-    "score": 6.5,
-    "vector": "",
-    "summary": "[SECURITY] Protocol mapper with jsonType=JSON bypasses CVE-2026-16102 fix \u2014 duplicate resource_access claim in access token; forged resource_access in ID token, userinfo and introspection response",
-    "ranges": [
-      "< 26.4.17",
-      "< 26.6.8",
-      "< 26.8.2"
-    ],
-    "cwes": [],
-    "url": "https://access.redhat.com/errata/RHSA-2026:95759",
-    "description": "[SECURITY] Protocol mapper with jsonType=JSON bypasses CVE-2026-16102 fix \u2014 duplicate resource_access claim in access token; forged resource_access in ID token, userinfo and introspection response"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2020-14359",
-    "severity": "high",
-    "score": 7.3,
-    "vector": "",
-    "summary": "A vulnerability was found in all versions of Keycloak Gatekeeper, where on using lower case HTTP headers (via cURL) an attacker can bypass our Gatekeeper",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-14359",
-    "description": "A vulnerability was found in all versions of Keycloak Gatekeeper, where on using lower case HTTP headers (via cURL) an attacker can bypass our Gatekeeper"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-9797",
-    "severity": "medium",
-    "score": 6.5,
-    "vector": "",
-    "summary": "Keycloak: privilege escalation via client authentication manipulation by an authenticated administrator",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-9797",
-    "description": "Keycloak: privilege escalation via client authentication manipulation by an authenticated administrator"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-120984",
-    "severity": "critical",
-    "score": 9.1,
-    "vector": "",
-    "summary": "Keycloak-services: manage-clients to arbitrary code execution through inline javascript policy import",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120984",
-    "description": "Keycloak-services: manage-clients to arbitrary code execution through inline javascript policy import"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-135768",
-    "severity": "medium",
-    "score": 6.8,
-    "vector": "",
-    "summary": "Keycloak-services: policy-selected otp flow accepts password sso",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135768",
-    "description": "Keycloak-services: policy-selected otp flow accepts password sso"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-136451",
-    "severity": "medium",
-    "score": 6.8,
-    "vector": "",
-    "summary": "Keycloak-operator: secret-derived hashes exposed in statefulset metadata and keycloakoidcclient status",
-    "ranges": [],
-    "cwes": [],
-    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136451",
-    "description": "Keycloak-operator: secret-derived hashes exposed in statefulset metadata and keycloakoidcclient status"
-  },
-  {
-    "ghsa": "",
-    "cve": "CVE-2026-114938",
-    "severity": "critical",
-    "score": 9.2,
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "summary": "Java4Shell: OpenJDK Base64 decoder memory corruption enables pre-auth RCE in Keycloak",
-    "ranges": [],
-    "components": ["OpenJDK Base64 decoder"],
-    "cwes": ["CWE-787"],
-    "url": "https://www.keycloak.org/2026/11/java4shell-vulnerability-cve-2026-114938",
-    "description": "CVE-2026-114938 (Java4Shell) is an out-of-bounds write in the accelerated Base64 decoder of affected OpenJDK 17/21/25/27 builds. Keycloak decodes attacker-controlled Base64 before authentication; on x86-64 CPUs exposing AVX-512 VBMI with intrinsics enabled, this permits pre-authentication remote code execution. Keycloak container images 26.8.2-1/-2 bundled an affected OpenJDK 21.0.13 build; fixed builds include 17.0.21.1, 21.0.13.1 and 25.0.5.1."
-  }
+ {
+  "ghsa": "GHSA-jh7q-5mwf-qvhw",
+  "cve": "CVE-2020-10770",
+  "severity": "medium",
+  "score": 5.3,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+  "summary": "Keycloak: blind SSRF via OIDC request_uri parameter",
+  "ranges": [
+   "< 13.0.0"
+  ],
+  "cwes": [
+   "CWE-918"
+  ],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-jh7q-5mwf-qvhw",
+  "description": "A blind server-side request forgery is possible through the request_uri parameter of the OpenID Connect authorization endpoint in Keycloak before 13.0.0."
+ },
+ {
+  "ghsa": "GHSA-g4gc-rh26-m3p5",
+  "cve": "CVE-2024-7260",
+  "severity": "medium",
+  "score": 6.1,
+  "summary": "Keycloak: open redirect on the account page via referrer parameters",
+  "ranges": [
+   "< 24.0.7"
+  ],
+  "cwes": [
+   "CWE-601"
+  ],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-g4gc-rh26-m3p5",
+  "description": "An open redirect is possible on the Keycloak account page through the referrer and referrer_uri parameters before 24.0.7."
+ },
+ {
+  "ghsa": "GHSA-8xj2-47xw-q78c",
+  "cve": "CVE-2020-1724",
+  "severity": "low",
+  "score": 3.1,
+  "summary": "Keycloak: insufficient session expiry in the account manager",
+  "ranges": [
+   "< 9.0.2"
+  ],
+  "cwes": [
+   "CWE-613"
+  ],
+  "url": "https://github.com/keycloak/keycloak/security/advisories/GHSA-8xj2-47xw-q78c",
+  "description": "A flaw was found in Keycloak before 9.0.2 where a user may see data from a previous session in the account manager on a shared browser."
+ },
+ {
+  "ghsa": "GHSA-c85j-3hq2-q6wj",
+  "cve": "CVE-2026-117691",
+  "severity": "critical",
+  "score": 9.1,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+  "summary": "Keycloak: SAML HTTP-Redirect binding signature bypass",
+  "ranges": [
+   ">=26.4.0 <26.8.2"
+  ],
+  "cwes": [
+   "CWE-347"
+  ],
+  "url": "https://github.com/advisories/GHSA-c85j-3hq2-q6wj",
+  "description": "Keycloak processes percent-encoded SAML parameter names while signature verification only checks literal names, allowing an unauthenticated attacker to inject an unsigned SAML message before a legitimately signed one and take over federated users. Fixed in 26.8.2; the 26.6.9 and 26.4.18 backports do not contain the fix."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2018-14655",
+  "severity": "medium",
+  "score": 6.1,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+  "summary": "Keycloak legacy form_post response-mode reflected XSS",
+  "ranges": [
+   "<4.6.0"
+  ],
+  "cwes": [
+   "CWE-79"
+  ],
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-14655",
+  "description": "Legacy Keycloak releases reflect the OAuth state parameter unescaped when response_mode=form_post, allowing script execution on the login/consent page. Fixed in 4.6.0; vendor advisory lists 3.4.3, 4.0.0.Beta2 and 4.3.0 as affected."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-96457",
+  "severity": "high",
+  "score": 7.7,
+  "vector": "",
+  "summary": "Keycloak-services: keycloak-services: group-admin deny bypass via top-level group move",
+  "ranges": [
+   ">=26.8.0 <26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-96457",
+  "description": "A flaw was found in the administrative interface of Keycloak, an identity and access management solution. The issue occurs when Fine-Grained Admin Permissions are used to restrict a group administrator from managing specific sub-groups. Due to an incomplete fix for a previous vulnerability, a restricted administrator can bypass these restrictions by moving a forbidden sub-group to the top level of the hierarchy. This allows the attacker to gain unauthorized control over the groups members, potentially leading to a full takeover of the security realm."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-112201",
+  "severity": "medium",
+  "score": 4.8,
+  "vector": "",
+  "summary": "Keycloak-services: keycloak-services: login-failure upsert trusts mysql/mariadb affected-row count",
+  "ranges": [
+   ">=26.8.0 <26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-112201",
+  "description": "A flaw was found in the login-failure storage component of Keycloak, the identity and access management solution. This issue specifically affects deployments using MySQL or MariaDB databases in a multi-node configuration. When multiple failed login attempts occur simultaneously for the same account, a synchronization error can cause the system to enter a repetitive loop that locks the user's record in the database. This results in legitimate login attempts for that user being blocked and failing with an error. Furthermore, because some failures are not correctly recorded during this loop, the system's brute-force protection may not accurately count all failed attempts."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-109081",
+  "severity": "medium",
+  "score": 6.8,
+  "vector": "",
+  "summary": "Keycloak-services: keycloak-services: injection of roles into realm default-roles via dcr endpoint",
+  "ranges": [
+   "<26.6.8"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "A flaw was found in Keycloak. The Dynamic Client Registration (DCR) endpoint does not properly validate authorization when processing the deprecated defaultRoles field. An authenticated attacker with client creation privileges or an Initial Access Token (IAT) can inject excessive roles into the realm's default roles configuration. This causes clients across the realm to generate bloated access tokens, resulting in performance and memory degradation that can lead to a Denial of Service (DoS)."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-18569",
+  "severity": "low",
+  "score": 3.7,
+  "vector": "",
+  "summary": "Keycloak-services: keycloak-services: oidc backchannel logout accepts unsigned forged logout tokens",
+  "ranges": [
+   "<26.6.8"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "A flaw was found in the backchannel logout endpoint of the keycloak-services component, which is part of the Red Hat Build of Keycloak. This component handles authentication and session management for applications. The issue occurs when an OIDC identity provider is configured to skip signature validation. In this specific setup, the system incorrectly accepts logout requests that have no cryptographic signature. An attacker who knows certain technical details about a user's session can use this flaw to force that user to be logged out, potentially disrupting their work."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2024-0560",
+  "severity": "medium",
+  "score": 6.3,
+  "vector": "",
+  "summary": "Apicast: use_3scale_oidc_issuer_endpoint of token introspection policy isn't compatible with rh-sso 7.5 or later versions",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2024-0560",
+  "description": "A vulnerability was found in 3Scale, when used with Keycloak 15 (or RHSSO 7.5.0) and superiors. When the auth_type is use_3scale_oidc_issuer_endpoint, the Token Introspection policy discovers the Token Introspection endpoint from the token_introspection_endpoint field, but the field was removed on RH-SSO 7.5. As a result, the policy doesn't inspect tokens, it determines that all tokens are valid."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2023-6563",
+  "severity": "high",
+  "score": 7.7,
+  "vector": "",
+  "summary": "Keycloak: offline session token dos",
+  "ranges": [
+   " <21.0.0"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2023:7854",
+  "description": "An unconstrained memory consumption vulnerability was discovered in Keycloak. It can be triggered in environments which have millions of offline tokens (> 500,000 users with each having at least 2 saved sessions). If an attacker creates two or more user sessions and then open the \"consents\" tab of the admin User Interface, the UI attempts to load a huge number of offline client sessions leading to excessive memory and CPU consumption which could potentially crash the entire system."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-9796",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "",
+  "summary": "Keycloak: keycloak: privilege escalation via time-of-check to time-of-use (toctou) vulnerability",
+  "ranges": [
+   "<26.6.6"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:56523",
+  "description": "A flaw was found in Keycloak. An authenticated administrator with the `manage-clients` role can exploit a Time-of-check to time-of-use (TOCTOU) vulnerability in the name-based admin role checks. This allows the attacker to escalate their privileges to `realm-admin` for all users within the realm, granting them extensive control over the system. The composite role relationship persists even after the attacker's own permissions are revoked and across system reboots."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-2366",
+  "severity": "low",
+  "score": 3.1,
+  "vector": "",
+  "summary": "Keycloak: keycloak: information disclosure via authorization bypass in admin api",
+  "ranges": [
+   ">=26.4.0 <26.4.11"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:6477",
+  "description": "A flaw was found in Keycloak. An authorization bypass vulnerability in the Keycloak Admin API allows any authenticated user, even those without administrative privileges, to enumerate the organization memberships of other users. This information disclosure occurs if the attacker knows the victim's unique identifier (UUID) and the Organizations feature is enabled."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-1609",
+  "severity": "high",
+  "score": 8.1,
+  "vector": "",
+  "summary": "Org.keycloak/keycloak-quarkus-server: keycloak: unauthorized access via jwt authorization grant with disabled users",
+  "ranges": [
+   ">=26.5.0 <26.5.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-1609",
+  "description": "A flaw was found in Keycloak. When the JSON Web Token (JWT) authorization grant preview feature is enabled and a user account is disabled, Keycloak fails to validate the user’s disabled status during JWT authorization grant processing. A remote attacker with low privileges can exploit this improper access control vulnerability by presenting a valid assertion token from an external identity provider to obtain a JWT for a disabled user. This allows unauthorized access to sensitive resources."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-3047",
+  "severity": "high",
+  "score": 8.8,
+  "vector": "",
+  "summary": "Org.keycloak.broker.saml: keycloak saml broker: authentication bypass due to disabled saml client completing idp-initiated login",
+  "ranges": [
+   ">=26.2.0 <26.2.14",
+   ">=26.4.0 <26.4.10"
+  ],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/security/advisories",
+  "description": "A flaw was found in org.keycloak.broker.saml. When a disabled Security Assertion Markup Language (SAML) client is configured as an Identity Provider (IdP)-initiated broker landing target, it can still complete the login process and establish a Single Sign-On (SSO) session. This allows a remote attacker to gain unauthorized access to other enabled clients without re-authentication, effectively bypassing security restrictions."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2023-48795",
+  "severity": "medium",
+  "score": 5.9,
+  "vector": "",
+  "summary": "ssh: Prefix truncation attack on Binary Packet Protocol (BPP)",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-48795",
+  "description": "The SSH transport protocol with certain OpenSSH extensions, found in OpenSSH before 9.6 and other products, allows remote attackers to bypass integrity checks such that some packets are omitted (from the extension negotiation message), and a client and server may consequently end up with a connection for which some security features have been downgraded or disabled, aka a Terrapin attack. This occurs because the SSH Binary Packet Protocol (BPP), implemented by these extensions, mishandles the handshake phase and mishandles use of sequence numbers. For example, there is an effective attack against SSH's use of ChaCha20-Poly1305 (and CBC with Encrypt-then-MAC). The bypass occurs in chacha20-poly1305@openssh.com and (if CBC is used) the -etm@openssh.com MAC algorithms. This also affects Maverick Synergy Java SSH API before 3.1.0-SNAPSHOT, Dropbear through 2022.83, Ssh before 5.1.1 in Erlang/OTP, PuTTY before 0.80, AsyncSSH before 2.14.2, golang.org/x/crypto before 0.17.0, libssh before 0.10.6, libssh2 through 1.11.0, Thorn Tech SFTP Gateway before 3.4.6, Tera Term before 5.1, Paramiko before 3.4.0, jsch before 0.2.15, SFTPGo before 2.5.6, Netgate pfSense Plus through 23.09.1, Netgate pfSense CE through 2.7.2, HPN-SSH through 18.2.0, ProFTPD before 1.3.8b (and before 1.3.9rc2), ORYX CycloneSSH before 2.3.4, NetSarang XShell 7 before Build 0144, CrushFTP before 10.6.0, ConnectBot SSH library before 2.2.22, Apache MINA sshd through 2.11.0, sshj through 0.37.0, TinySSH through 20230101, trilead-ssh2 6401, LANCOM LCOS and LANconfig, FileZilla before 3.66.4, Nova before 11.8, PKIX-SSH before 14.4, SecureCRT before 9.4.3, Transmit5 before 5.10.4, Win32-OpenSSH before 9.5.0.0p1-Beta, WinSCP before 6.2.2, Bitvise SSH Server before 9.32, Bitvise SSH Client before 9.33, KiTTY through 0.76.1.13, the net-ssh gem 7.2.0 for Ruby, the mscdex ssh2 module before 1.15.0 for Node.js, the thrussh library before 0.35.1 for Rust, and the Russh crate before 0.40.2 for Rust."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2025-5416",
+  "severity": "low",
+  "score": 2.7,
+  "vector": "",
+  "summary": "Keycloak-core: keycloak environment information",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2025-5416",
+  "description": "A vulnerability has been identified in Keycloak that could lead to unauthorized information disclosure. While it requires an already authenticated user, the /admin/serverinfo endpoint can inadvertently provide sensitive environment information."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2017-7474",
+  "severity": "critical",
+  "score": 9.8,
+  "vector": "",
+  "summary": "keycloak-connect: auth token validity check ignored",
+  "ranges": [],
+  "cwes": [],
+  "url": "http://rhn.redhat.com/errata/RHSA-2017-1203.html",
+  "description": "It was found that the Keycloak Node.js adapter 2.5 - 3.0 did not handle invalid tokens correctly. An attacker could use this flaw to bypass authentication and gain access to restricted information, or to possibly conduct further attacks."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2017-12159",
+  "severity": "high",
+  "score": 7.5,
+  "vector": "",
+  "summary": "keycloak: CSRF token fixation",
+  "ranges": [],
+  "cwes": [],
+  "url": "http://www.securityfocus.com/bid/101601",
+  "description": "It was found that the cookie used for CSRF prevention in Keycloak was not unique to each session. An attacker could use this flaw to gain access to an authenticated user session, leading to possible information disclosure or further attacks."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2017-12158",
+  "severity": "medium",
+  "score": 5.4,
+  "vector": "",
+  "summary": "keycloak: reflected XSS using HOST header",
+  "ranges": [],
+  "cwes": [],
+  "url": "http://www.securityfocus.com/bid/101618",
+  "description": "It was found that Keycloak would accept a HOST header URL in the admin console and use it to determine web resource locations. An attacker could use this flaw against an authenticated user to attain reflected XSS via a malicious server."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2017-12160",
+  "severity": "high",
+  "score": 7.2,
+  "vector": "",
+  "summary": "keycloak: resource privilege extension via access token in oauth",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2017:2904",
+  "description": "It was found that Keycloak oauth would permit an authenticated resource to obtain an access/refresh token pair from the authentication server, permitting indefinite usage in the case of permission revocation. An attacker on an already compromised resource could use this flaw to grant himself continued permissions and possibly conduct further attacks."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2022-2237",
+  "severity": "medium",
+  "score": 6.1,
+  "vector": "",
+  "summary": "Adapter: Open redirect vulnerability in checkSSO",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2097007",
+  "description": "A flaw was found in the Keycloak Node.js Adapter. This flaw allows an attacker to benefit from an Open Redirect vulnerability in the checkSso function."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2021-3637",
+  "severity": "high",
+  "score": 7.5,
+  "vector": "",
+  "summary": "keycloak-model-infinispan: authenticationSessions map in RootAuthenticationSessionEntity grows boundlessly could lead to a DoS attack",
+  "ranges": [
+   " <14.0.0"
+  ],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1979638",
+  "description": "A flaw was found in keycloak-model-infinispan in keycloak versions before 14.0.0 where authenticationSessions map in RootAuthenticationSessionEntity grows boundlessly which could lead to a DoS attack."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2021-3513",
+  "severity": "high",
+  "score": 7.5,
+  "vector": "",
+  "summary": "keycloak: Brute force attack is possible even after the account lockout",
+  "ranges": [
+   " <13.0.0"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2021-3513",
+  "description": "A flaw was found in keycloak where a brute force attack is possible even when the permanent lockout feature is enabled. This is due to a wrong error message displayed when wrong credentials are entered. The highest threat from this vulnerability is to confidentiality."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2021-3461",
+  "severity": "high",
+  "score": 7.1,
+  "vector": "",
+  "summary": "keycloak: Backchannel logout not working when Principal Type is set to Attribute Name for external SAML IDP",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1941565",
+  "description": "A flaw was found in keycloak where keycloak may fail to logout user session if the logout request comes from external SAML identity provider and Principal Type is set to Attribute [Name]."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2021-20222",
+  "severity": "high",
+  "score": 7.5,
+  "vector": "",
+  "summary": "keycloak: reflected XSS attack with referrer in new account console",
+  "ranges": [
+   ">=9.0.0 <13.0.0"
+  ],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1924606",
+  "description": "A flaw was found in keycloak. The new account console in keycloak can allow malicious code to be executed using the referrer URL. The highest threat from this vulnerability is to data confidentiality and integrity as well as system availability."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2020-1758",
+  "severity": "medium",
+  "score": 5.3,
+  "vector": "",
+  "summary": "keycloak: improper verification of certificate with host mismatch could result in information disclosure",
+  "ranges": [
+   " <10.0.0"
+  ],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2020-1758",
+  "description": "A flaw was found in Keycloak in versions before 10.0.0, where it does not perform the TLS hostname verification while sending emails using the SMTP server. This flaw allows an attacker to perform a man-in-the-middle (MITM) attack."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2020-1727",
+  "severity": "medium",
+  "score": 6.4,
+  "vector": "",
+  "summary": "keycloak: missing input validation in IDP authorization URLs",
+  "ranges": [
+   " <9.0.2"
+  ],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2020-1727",
+  "description": "A vulnerability was found in Keycloak before 9.0.2, where every Authorization URL that points to an IDP server lacks proper input validation as it allows a wide range of characters. This flaw allows a malicious to craft deep links that introduce further attack scenarios on affected clients."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2020-1725",
+  "severity": "medium",
+  "score": 5.4,
+  "vector": "",
+  "summary": "keycloak-gatekeeper: improper usage of parsed claims for authorization leads to improper resource access (adapter/tool component — not a Keycloak-server version range)",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1765129",
+  "description": "A flaw was found in keycloak before version 13.0.0. In some scenarios a user still has access to a resource after changing the role mappings in Keycloak and after expiration of the previous access token."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2020-1723",
+  "severity": "medium",
+  "score": 6.1,
+  "vector": "",
+  "summary": "keycloak: logout endpoint /oauth/logout?redirect=url can be abused to redirect logged in users to arbitrary web pages",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1770276",
+  "description": "A flaw was found in Keycloak Gatekeeper (Louketo). The logout endpoint can be abused to redirect logged-in users to arbitrary web pages. Affected versions of Keycloak Gatekeeper (Louketo): 6.0.1, 7.0.0"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2020-1718",
+  "severity": "high",
+  "score": 7.1,
+  "vector": "",
+  "summary": "keycloak: security issue on reset credential flow",
+  "ranges": [
+   " <8.0.0"
+  ],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2020-1718",
+  "description": "A flaw was found in the reset credential flow in all Keycloak versions before 8.0.0. This flaw allows an attacker to gain unauthorized access to the application."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2020-1717",
+  "severity": "low",
+  "score": 2.7,
+  "vector": "",
+  "summary": "Keycloak: A logged in user can do an account email enumeration attack",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1796281",
+  "description": "A flaw was found in Keycloak 7.0.1. A logged in user can do an account email enumeration attack."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2020-1694",
+  "severity": "medium",
+  "score": 4.9,
+  "vector": "",
+  "summary": "keycloak: verify-token-audience support is missing in the NodeJS adapter (adapter/tool component — not a Keycloak-server version range)",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1790759",
+  "description": "A flaw was found in all versions of Keycloak before 10.0.0, where the NodeJS adapter did not support the verify-token-audience. This flaw results in some users having access to sensitive information outside of their permissions."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2020-14366",
+  "severity": "medium",
+  "score": 6.8,
+  "vector": "",
+  "summary": "keycloak: path traversal in resources",
+  "ranges": [
+   " <12.0.0"
+  ],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2020-14366",
+  "description": "A vulnerability was found in keycloak, where path traversal using URL-encoded path segments in the request is possible because the resources endpoint applies a transformation of the url path to the file path. Only few specific folder hierarchies can be exposed by this flaw"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2020-14302",
+  "severity": "medium",
+  "score": 4.9,
+  "vector": "",
+  "summary": "keycloak: reusable \"state\" parameter at redirect_uri endpoint enables possibility of replay attacks",
+  "ranges": [
+   " <13.0.0"
+  ],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1849584",
+  "description": "A flaw was found in Keycloak before 13.0.0 where an external identity provider, after successful authentication, redirects to a Keycloak endpoint that accepts multiple invocations with the use of the same \"state\" parameter. This flaw allows a malicious user to perform replay attacks."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2020-10758",
+  "severity": "high",
+  "score": 7.5,
+  "vector": "",
+  "summary": "keycloak: DoS by sending multiple simultaneous requests with a Content-Length header value greater than actual byte count of request body",
+  "ranges": [
+   " <11.0.1"
+  ],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1843849",
+  "description": "A vulnerability was found in Keycloak before 11.0.1 where DoS attack is possible by sending twenty requests simultaneously to the specified keycloak server, all with a Content-Length header value that exceeds the actual byte count of the request body."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2020-10748",
+  "severity": "medium",
+  "score": 6.1,
+  "vector": "",
+  "summary": "keycloak: top-level navigations to data URLs resulting in XSS are possible (incomplete fix of CVE-2020-1697)",
+  "ranges": [
+   " <7.4.1"
+  ],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1836786",
+  "description": "A flaw was found in Keycloak's data filter, in version 10.0.1, where it allowed the processing of data URLs in some circumstances. This flaw allows an attacker to conduct cross-site scripting or further attacks."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2019-14910",
+  "severity": "critical",
+  "score": 9.8,
+  "vector": "",
+  "summary": "Keycloak: LDAP authentication accepts invalid passwords when using StartTLS",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2019-14910",
+  "description": "A vulnerability was found in keycloak 7.x, when keycloak is configured with LDAP user federation and StartTLS is used instead of SSL/TLS from the LDAP server (ldaps), in this case user authentication succeeds even if invalid password has entered."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2019-14909",
+  "severity": "high",
+  "score": 8.3,
+  "vector": "",
+  "summary": "Keycloak: LDAP authentication accepts invalid passwords with bindType none",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2019-14909",
+  "description": "A vulnerability was found in Keycloak 7.x where the user federation LDAP bind type is none (LDAP anonymous bind), any password, invalid or valid will be accepted."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2019-14832",
+  "severity": "high",
+  "score": 7.5,
+  "vector": "",
+  "summary": "keycloak: cross-realm user access auth bypass",
+  "ranges": [
+   " <7.0.1"
+  ],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2019-14832",
+  "description": "A flaw was found in the Keycloak REST API before version 8.0.0 where it would permit user access from a realm the user was not configured. An authenticated attacker with knowledge of a user id could use this flaw to access unauthorized information or to carry out further attacks."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2019-10169",
+  "severity": "medium",
+  "score": 6.6,
+  "vector": "",
+  "summary": "keycloak: script execution via UMA policy trigger",
+  "ranges": [
+   " <8.0.0"
+  ],
+  "cwes": [],
+  "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2019-10169",
+  "description": "A flaw was found in Keycloak’s user-managed access interface, where it would permit a script to be set in the UMA policy. This flaw allows an authenticated attacker with UMA permissions to configure a malicious script to trigger and execute arbitrary code with the permissions of the user running application."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2019-10157",
+  "severity": "medium",
+  "score": 4.7,
+  "vector": "",
+  "summary": "keycloak: Node.js adapter internal NBF can be manipulated leading to DoS. (adapter/tool component — not a Keycloak-server version range)",
+  "ranges": [],
+  "cwes": [],
+  "url": "http://www.securityfocus.com/bid/108734",
+  "description": "It was found that Keycloak's Node.js adapter before version 4.8.3 did not properly verify the web token received from the server in its backchannel logout . An attacker with local access could use this to construct a malicious web token setting an NBF parameter that could prevent user access indefinitely."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2018-14657",
+  "severity": "high",
+  "score": 8.1,
+  "vector": "",
+  "summary": "keycloak: brute force protection not working for the entire login workflow",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2018:3592",
+  "description": "A flaw was found in Keycloak 4.2.1.Final, 4.3.0.Final. When TOPT enabled, an improper implementation of the Brute Force detection algorithm will not enforce its protection measures."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2017-15112",
+  "severity": "high",
+  "score": 7.8,
+  "vector": "",
+  "summary": "keycloak-httpd-client-install: unsafe use of -p/--admin-password on command line (adapter/tool component — not a Keycloak-server version range)",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2019:2137",
+  "description": "keycloak-httpd-client-install versions before 0.8 allow users to insecurely pass password through command line, leaking it via command history and process info to other local users."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2017-15111",
+  "severity": "medium",
+  "score": 5.5,
+  "vector": "",
+  "summary": "keycloak-httpd-client-install: unsafe /tmp log file in --log-file option in keycloak_cli.py (adapter/tool component — not a Keycloak-server version range)",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2019:2137",
+  "description": "keycloak-httpd-client-install versions before 0.8 insecurely creates temporary file allowing local attackers to overwrite other files via symbolic link."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2016-8627",
+  "severity": "medium",
+  "score": 4.3,
+  "vector": "",
+  "summary": "admin-cli: Potential EAP resource starvation DOS attack via GET requests for server log files",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-8627",
+  "description": "admin-cli before versions 3.0.0.alpha25, 2.2.1.cr2 is vulnerable to an EAP feature to download server log files that allows logs to be available via GET requests making them vulnerable to cross-origin attacks. An attacker could trigger the user's browser to request the log files consuming enough resources that normal server functioning could be impaired."
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2025-14777",
+  "severity": "medium",
+  "score": 6,
+  "vector": "",
+  "summary": "IDOR in realm client creating/deleting",
+  "ranges": [
+   "< 26.4.11",
+   "< 26.5.6"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:6477",
+  "description": "IDOR in realm client creating/deleting"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-0707",
+  "severity": "medium",
+  "score": 5.3,
+  "vector": "",
+  "summary": "ClientRegistrationAuth DoS via malformed Authorization header (CVE-2026-0707 incomplete fix)",
+  "ranges": [
+   "< 26.4.10",
+   "< 26.4.13",
+   "< 26.5.4",
+   "< 26.6.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:3947",
+  "description": "ClientRegistrationAuth DoS via malformed Authorization header (CVE-2026-0707 incomplete fix)"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-101333",
+  "severity": "low",
+  "score": 3.7,
+  "vector": "",
+  "summary": "Unbounded metric series creation via idp tag on broker login endpoint",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.8.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Unbounded metric series creation via idp tag on broker login endpoint"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-103112",
+  "severity": "high",
+  "score": 7.5,
+  "vector": "",
+  "summary": "Account Takeover via Authentication Race",
+  "ranges": [
+   "< 26.4.17",
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "description": "Account Takeover via Authentication Race"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-103884",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "",
+  "summary": "Path traversal via X.509 CRL Distribution Point - client-supplied CRL path escapes $KC_HOME/conf",
+  "ranges": [
+   "= 26.7.4"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Path traversal via X.509 CRL Distribution Point - client-supplied CRL path escapes $KC_HOME/conf"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-105302",
+  "severity": "medium",
+  "score": 5.7,
+  "vector": "",
+  "summary": "26.7.3: User Session Note mapper exposes upstream access tokens to managed clients",
+  "ranges": [
+   "= 26.7.3",
+   "= 26.8.0"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-105302",
+  "description": "26.7.3: User Session Note mapper exposes upstream access tokens to managed clients"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-105305",
+  "severity": "medium",
+  "score": 5.4,
+  "vector": "",
+  "summary": "Device Authorization Grant bypasses per-client minimum.acr.value enforcement",
+  "ranges": [
+   "= 26.7.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Device Authorization Grant bypasses per-client minimum.acr.value enforcement"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-105306",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "",
+  "summary": "Token Introspection Audience Bypass via Dynamic Client Registration",
+  "ranges": [
+   "= 26.4.0",
+   "= 26.8.0"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-105306",
+  "description": "Token Introspection Audience Bypass via Dynamic Client Registration"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-107121",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "",
+  "summary": "SMTP starttls=true permits plaintext credential and message downgrade",
+  "ranges": [
+   "= 26.8.0"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "SMTP starttls=true permits plaintext credential and message downgrade"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-107123",
+  "severity": "medium",
+  "score": 7.5,
+  "vector": "",
+  "summary": "Unauthenticated DoS in Keycloak SAML endpoint",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Unauthenticated DoS in Keycloak SAML endpoint"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-107124",
+  "severity": "medium",
+  "score": 6.4,
+  "vector": "",
+  "summary": "Session takeover by victim logout with injected id_token_hint",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Session takeover by victim logout with injected id_token_hint"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-107602",
+  "severity": "high",
+  "score": 7.5,
+  "vector": "",
+  "summary": "Unauthenticated CPU and worker-pool exhaustion (restart required) via SAML 1.1 KeyInfo parser loop on a legal ds:KeyName",
+  "ranges": [
+   "< 26.4.17",
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "description": "Unauthenticated CPU and worker-pool exhaustion (restart required) via SAML 1.1 KeyInfo parser loop on a legal ds:KeyName"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-107604",
+  "severity": "medium",
+  "score": 4.9,
+  "vector": "",
+  "summary": "Incomplete fix for CVE-2026-89298 - view-clients role allows client secret retrieval via installation providers",
+  "ranges": [
+   "= 26.8.0"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-107604",
+  "description": "Incomplete fix for CVE-2026-89298 - view-clients role allows client secret retrieval via installation providers"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-107623",
+  "severity": "medium",
+  "score": 4.3,
+  "vector": "",
+  "summary": "OIDC DCR read-modify-write silently disables offline token revocation on backchannel logout",
+  "ranges": [
+   "= 26.8.0"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "OIDC DCR read-modify-write silently disables offline token revocation on backchannel logout"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-107889",
+  "severity": "medium",
+  "score": 5.5,
+  "vector": "",
+  "summary": "Stored XSS on the login page via kcSanitize bypass",
+  "ranges": [
+   "= 26.1.3",
+   "= 26.8.0"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Stored XSS on the login page via kcSanitize bypass"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-109082",
+  "severity": "medium",
+  "score": 6.8,
+  "vector": "",
+  "summary": "[SECURITY] CIBA confidential-only contract not enforced — public clients obtain user access tokens end-to-end",
+  "ranges": [
+   "= 26.8.0"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-109082",
+  "description": "[SECURITY] CIBA confidential-only contract not enforced — public clients obtain user access tokens end-to-end"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-110931",
+  "severity": "high",
+  "score": 7.5,
+  "vector": "",
+  "summary": "Unauthenticated single-request JVM termination (OutOfMemoryError) via SAML 1.1 AuthorityBinding parser loop, incomplete fix of CVE-2026-7307",
+  "ranges": [
+   "< 26.4.17",
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "description": "Unauthenticated single-request JVM termination (OutOfMemoryError) via SAML 1.1 AuthorityBinding parser loop, incomplete fix of CVE-2026-7307"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-110932",
+  "severity": "high",
+  "score": 7.5,
+  "vector": "",
+  "summary": "<= 26.8.0 : Unauthenticated persistent disk exhaustion (theme gzip cache)",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "<= 26.8.0 : Unauthenticated persistent disk exhaustion (theme gzip cache)"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-112208",
+  "severity": "high",
+  "score": 8.1,
+  "vector": "",
+  "summary": "Account takeover via stale SSO_AUTH note in Organization identity-first login (reproduced on 26.8.1)",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Account takeover via stale SSO_AUTH note in Organization identity-first login (reproduced on 26.8.1)"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-114232",
+  "severity": "high",
+  "score": 8.1,
+  "vector": "",
+  "summary": "UMA user-managed permission resourceType field not validated — cross-owner resource access — #YWH-PGM40475-306",
+  "ranges": [
+   "< 26.4.17",
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "description": "UMA user-managed permission resourceType field not validated — cross-owner resource access — #YWH-PGM40475-306"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-114438",
+  "severity": "medium",
+  "score": 4.2,
+  "vector": "",
+  "summary": "Update User Locale can bypass required OTP enrollment",
+  "ranges": [
+   "< 26.4.19",
+   "< 26.6.10",
+   "< 26.8.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-114438",
+  "description": "Update User Locale can bypass required OTP enrollment"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-116468",
+  "severity": "medium",
+  "score": 6.6,
+  "vector": "",
+  "summary": "Privilege escalation: delegated admin to realm-admin via group move (incomplete fix of CVE-2026-94000)",
+  "ranges": [
+   "= 26.8.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-116468",
+  "description": "Privilege escalation: delegated admin to realm-admin via group move (incomplete fix of CVE-2026-94000)"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-116470",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "summary": "[Security] Keycloak 26.8.x: SCIM user listing returns all users' PII without per-user VIEW authorization",
+  "ranges": [
+   "= 26.8.0",
+   "= 26.8.1"
+  ],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/issues/54340",
+  "description": "[Security] Keycloak 26.8.x: SCIM user listing returns all users' PII without per-user VIEW authorization"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-117627",
+  "severity": "medium",
+  "score": 5.4,
+  "vector": "",
+  "summary": "JWT Authorization Grant bypasses identity provider login restrictions",
+  "ranges": [
+   "= 26.8.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-117627",
+  "description": "JWT Authorization Grant bypasses identity provider login restrictions"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-117688",
+  "severity": "medium",
+  "score": 5.3,
+  "vector": "",
+  "summary": "Follow-Up of [CVE-2026-117688] [Security] Vault expressions are not scoped per component, so delegated admins can use other components' secrets",
+  "ranges": [
+   "= 26.8.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-117688",
+  "description": "Follow-Up of [CVE-2026-117688] [Security] Vault expressions are not scoped per component, so delegated admins can use other components' secrets"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-117859",
+  "severity": "medium",
+  "score": 5.4,
+  "vector": "",
+  "summary": "Incomplete fix of CVE-2026-96446: PAR single-use bypass via /login-actions/restart",
+  "ranges": [
+   "= 26.8.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-117859",
+  "description": "Incomplete fix of CVE-2026-96446: PAR single-use bypass via /login-actions/restart"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-1180",
+  "severity": "medium",
+  "score": 5.8,
+  "vector": "",
+  "summary": "Blind Server-Side Request Forgery (SSRF) in Keycloak OIDC Dynamic Client Registration via jwks_uri",
+  "ranges": [
+   "< 26.4.11",
+   "< 26.5.6"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:6477",
+  "description": "Blind Server-Side Request Forgery (SSRF) in Keycloak OIDC Dynamic Client Registration via jwks_uri"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-118030",
+  "severity": "medium",
+  "score": 4.2,
+  "vector": "",
+  "summary": "HOTP Race Condition — Single OTP Code Reused for Multiple Concurrent Logins",
+  "ranges": [
+   "= 26.8.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-118030",
+  "description": "HOTP Race Condition — Single OTP Code Reused for Multiple Concurrent Logins"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-118425",
+  "severity": "medium",
+  "score": 6.8,
+  "vector": "",
+  "summary": "Redirect URI Domain Allowlist Bypass",
+  "ranges": [
+   "= 26.8.0"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-118425",
+  "description": "Redirect URI Domain Allowlist Bypass"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-118947",
+  "severity": "medium",
+  "score": 4.3,
+  "vector": "",
+  "summary": "Authorization Bypass via UMA Registration",
+  "ranges": [
+   "= 26.8.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-118947",
+  "description": "Authorization Bypass via UMA Registration"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-118959",
+  "severity": "medium",
+  "score": 5.4,
+  "vector": "",
+  "summary": "Required actions VERIFY_PROFILE and TERMS_AND_CONDITIONS bypassed via kc_action (26.8.1)",
+  "ranges": [
+   "= 26.0.1",
+   "= 26.8.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-118959",
+  "description": "Required actions VERIFY_PROFILE and TERMS_AND_CONDITIONS bypassed via kc_action (26.8.1)"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-119605",
+  "severity": "low",
+  "score": 0,
+  "vector": "",
+  "summary": "Forged authorization code lets any client detach another client's client session (token endpoint)",
+  "ranges": [
+   "= 26.8.1"
+  ],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/issues/54485",
+  "description": "Forged authorization code lets any client detach another client's client session (token endpoint)"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-11986",
+  "severity": "medium",
+  "score": 4.9,
+  "vector": "",
+  "summary": "FGAP v1 allows unassigning any role",
+  "ranges": [
+   "= 26.6.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:50848",
+  "description": "FGAP v1 allows unassigning any role"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-12388",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "",
+  "summary": "IdP mapper admin role escalation",
+  "ranges": [
+   "< 26.6.8"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "IdP mapper admin role escalation"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-125652",
+  "severity": "medium",
+  "score": 6.8,
+  "vector": "",
+  "summary": "Client-level mandatory PKCE is not applied to authorization codes from the login-actions entry point",
+  "ranges": [
+   "= 26.8.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-125652",
+  "description": "Client-level mandatory PKCE is not applied to authorization codes from the login-actions entry point"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-133220",
+  "severity": "medium",
+  "score": 0,
+  "vector": "",
+  "summary": "Consent completion can issue tokens after user is disabled",
+  "ranges": [
+   "= 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/issues/55376",
+  "description": "Consent completion can issue tokens after user is disabled"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-133221",
+  "severity": "medium",
+  "score": 5.4,
+  "vector": "",
+  "summary": "Pending required actions (e.g. CONFIGURE_TOTP) bypassed by a POST to login-actions/consent without session_code",
+  "ranges": [
+   "= 26.8.2",
+   "= 26.8.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-133221",
+  "description": "Pending required actions (e.g. CONFIGURE_TOTP) bypassed by a POST to login-actions/consent without session_code"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-133224",
+  "severity": "medium",
+  "score": 5.4,
+  "vector": "",
+  "summary": "Pre-revocation ID tokens can mint fresh UMA RPTs after realm not-before",
+  "ranges": [
+   "= 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-133224",
+  "description": "Pre-revocation ID tokens can mint fresh UMA RPTs after realm not-before"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-133225",
+  "severity": "medium",
+  "score": 5.4,
+  "vector": "",
+  "summary": "UMA issues fresh RPTs for disabled resource-server clients",
+  "ranges": [
+   "= 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-133225",
+  "description": "UMA issues fresh RPTs for disabled resource-server clients"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-133226",
+  "severity": "medium",
+  "score": 4.3,
+  "vector": "",
+  "summary": "Account resource sharing grants scopes outside the resource definition",
+  "ranges": [
+   "= 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-133226",
+  "description": "Account resource sharing grants scopes outside the resource definition"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-133228",
+  "severity": "medium",
+  "score": 6.8,
+  "vector": "",
+  "summary": "A client's minimum ACR is not applied when the login starts at the credential reset endpoint (Keycloak 26.8.2)",
+  "ranges": [
+   "= 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-133228",
+  "description": "A client's minimum ACR is not applied when the login starts at the credential reset endpoint (Keycloak 26.8.2)"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-133430",
+  "severity": "medium",
+  "score": 5.4,
+  "vector": "",
+  "summary": "Signed assertion in Extensions bypasses adapter LogoutRequest signature validation (adapter/tool component — not a Keycloak-server version range)",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-133430",
+  "description": "Signed assertion in Extensions bypasses adapter LogoutRequest signature validation"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-133435",
+  "severity": "low",
+  "score": 3.7,
+  "vector": "",
+  "summary": "Case-variant realm URLs and client/IdP identifiers may bypass deployment access controls",
+  "ranges": [
+   "= 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-133435",
+  "description": "Case-variant realm URLs and client/IdP identifiers may bypass deployment access controls"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-133536",
+  "severity": "medium",
+  "score": 4.3,
+  "vector": "",
+  "summary": "Disabled client redirect URI configuration still respected for post-logout redirect URIs, leading to open redirects",
+  "ranges": [
+   "<= 26.8.2",
+   "= 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-133536",
+  "description": "Disabled client redirect URI configuration still respected for post-logout redirect URIs, leading to open redirects"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-133537",
+  "severity": "medium",
+  "score": 6.8,
+  "vector": "",
+  "summary": "26.8.2 UMA URI suffix matching authorization bypass",
+  "ranges": [
+   "= 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-133537",
+  "description": "26.8.2 UMA URI suffix matching authorization bypass"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-136703",
+  "severity": "low",
+  "score": 4.3,
+  "vector": "",
+  "summary": "Admin API v2 client PUT reveals client-ID existence to unauthorized callers",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-136703",
+  "description": "Admin API v2 client PUT reveals client-ID existence to unauthorized callers"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-14209",
+  "severity": "medium",
+  "score": 4.3,
+  "vector": "",
+  "summary": "Admin UI Extension `brute-force-user` User Disclosure via `search=id:` under FGAP v2",
+  "ranges": [
+   "< 26.4.14",
+   "< 26.6.5",
+   "< 26.7.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:50846",
+  "description": "Admin UI Extension `brute-force-user` User Disclosure via `search=id:` under FGAP v2"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-14613",
+  "severity": "medium",
+  "score": 4.3,
+  "vector": "",
+  "summary": "26.6.3 Fine-Grained Admin Permissions Bypass via Role Groups Endpoint",
+  "ranges": [
+   "< 26.6.6",
+   "< 26.7.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:56523",
+  "description": "26.6.3 Fine-Grained Admin Permissions Bypass via Role Groups Endpoint"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-14614",
+  "severity": "medium",
+  "score": 5.4,
+  "vector": "",
+  "summary": "26.6.3 Fine-Grained Admin Permissions Bypass in Client Scope Assignment",
+  "ranges": [
+   "< 26.4.14",
+   "< 26.6.5",
+   "< 26.7.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:50846",
+  "description": "26.6.3 Fine-Grained Admin Permissions Bypass in Client Scope Assignment"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-14615",
+  "severity": "medium",
+  "score": 4.3,
+  "vector": "",
+  "summary": "FGAP v2 parent group children endpoint bypasses per-child view permission filter",
+  "ranges": [
+   "< 26.4.14",
+   "< 26.6.5",
+   "< 26.7.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:50846",
+  "description": "FGAP v2 parent group children endpoint bypasses per-child view permission filter"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-14781",
+  "severity": "medium",
+  "score": 4.8,
+  "vector": "",
+  "summary": "OIDC broker applies id_token email_verified to userinfo email, marking unverified addresses as verified",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-14781",
+  "description": "OIDC broker applies id_token email_verified to userinfo email, marking unverified addresses as verified"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-15571",
+  "severity": "medium",
+  "score": 7.3,
+  "vector": "",
+  "summary": "Predictable account-linking hash enables account takeover via malicious oidc client",
+  "ranges": [
+   "< 26.6.6",
+   "< 26.7.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:56523",
+  "description": "Predictable account-linking hash enables account takeover via malicious oidc client"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-15943",
+  "severity": "medium",
+  "score": 5.5,
+  "vector": "",
+  "summary": "OIDC identity provider update reuses masked client secret after token URL changes",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.8.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "OIDC identity provider update reuses masked client secret after token URL changes"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-15945",
+  "severity": "medium",
+  "score": 4.3,
+  "vector": "",
+  "summary": "Group hierarchy search discloses hidden parent groups under FGAP v2",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "Group hierarchy search discloses hidden parent groups under FGAP v2"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-16072",
+  "severity": "medium",
+  "score": 4.9,
+  "vector": "",
+  "summary": "Organization managers can create managed members through stored registration links without manage-users",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "Organization managers can create managed members through stored registration links without manage-users"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-16089",
+  "severity": "medium",
+  "score": 5.4,
+  "vector": "",
+  "summary": "Authorization codes can be retargeted to another client session",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "Authorization codes can be retargeted to another client session"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-16093",
+  "severity": "medium",
+  "score": 5.4,
+  "vector": "",
+  "summary": "Required signed-JWT assertion policy can be bypassed with unsigned assertion headers",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "Required signed-JWT assertion policy can be bypassed with unsigned assertion headers"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-16103",
+  "severity": "medium",
+  "score": 4.3,
+  "vector": "",
+  "summary": "Incomplete fix for CVE-2026-9798 (Keycloak CIBA brute-force lockout bypass at token redemption)",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.7.5"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Incomplete fix for CVE-2026-9798 (Keycloak CIBA brute-force lockout bypass at token redemption)"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-16104",
+  "severity": "medium",
+  "score": 4.3,
+  "vector": "",
+  "summary": "Authenticator config surfaces expose raw reCAPTCHA secrets",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "Authenticator config surfaces expose raw reCAPTCHA secrets"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-16105",
+  "severity": "medium",
+  "score": 4.9,
+  "vector": "",
+  "summary": "Missing per-role authorization on RoleContainerResource composite endpoints",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "Missing per-role authorization on RoleContainerResource composite endpoints"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-16106",
+  "severity": "medium",
+  "score": 4.9,
+  "vector": "",
+  "summary": "Incorrect authorization in admin role-composite deletion allows delegated admin to remove privileged child roles",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "Incorrect authorization in admin role-composite deletion allows delegated admin to remove privileged child roles"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-16108",
+  "severity": "medium",
+  "score": 4.3,
+  "vector": "",
+  "summary": "Realm default-group reads disclose hidden groups under FGAP v2",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "Realm default-group reads disclose hidden groups under FGAP v2"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-17048",
+  "severity": "medium",
+  "score": 5.5,
+  "vector": "",
+  "summary": "Admin REST API Leaks Vault-Resolved Rotated Client Secrets",
+  "ranges": [
+   "< 26.6.6",
+   "< 26.7.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:56523",
+  "description": "Admin REST API Leaks Vault-Resolved Rotated Client Secrets"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-17059",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "",
+  "summary": "Information disclosure: GET /roles/{role}/users returns user PII without the per-user view filter",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "Information disclosure: GET /roles/{role}/users returns user PII without the per-user view filter"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-17526",
+  "severity": "high",
+  "score": 7.2,
+  "vector": "",
+  "summary": "Privilege escalation: the \"impersonation\" role can impersonate a realm administrator",
+  "ranges": [
+   "< 26.4.16",
+   "< 26.6.7",
+   "< 26.7.4"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68276",
+  "description": "Privilege escalation: the \"impersonation\" role can impersonate a realm administrator"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-18201",
+  "severity": "medium",
+  "score": 5.5,
+  "vector": "",
+  "summary": "Generic identity-provider creation can bind brokers to organizations without manage-organizations",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "Generic identity-provider creation can bind brokers to organizations without manage-organizations"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-18203",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "",
+  "summary": "Group policy child-extension matches sibling group path prefixes",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.7.5"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Group policy child-extension matches sibling group path prefixes"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-18206",
+  "severity": "low",
+  "score": 3.7,
+  "vector": "",
+  "summary": "Client policy source-host wildcard domains match non-subdomain suffixes",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.7.5"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Client policy source-host wildcard domains match non-subdomain suffixes"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-18207",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "",
+  "summary": "Source-group condition matches duplicate group names and can skip negative-logic enforcement",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.7.5"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Source-group condition matches duplicate group names and can skip negative-logic enforcement"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-18208",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "",
+  "summary": "Inactive out-of-audience introspection responses can include a signed JWT claim",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.7.5"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Inactive out-of-audience introspection responses can include a signed JWT claim"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-18209",
+  "severity": "low",
+  "score": 3.4,
+  "vector": "",
+  "summary": "Incomplete fix for redirect_uri OIDC response-parameter injection: forbidden-parameter check (commit 18832bca) inspects only the query string, not the URL fragment",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "Incomplete fix for redirect_uri OIDC response-parameter injection: forbidden-parameter check (commit 18832bca) inspects only the query string, not the URL fragment"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-18211",
+  "severity": "medium",
+  "score": 4.2,
+  "vector": "",
+  "summary": "Secure-client-uris localhost exception accepts localhost-prefixed attacker domains",
+  "ranges": [
+   "< 26.7.5"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-18211",
+  "description": "Secure-client-uris localhost exception accepts localhost-prefixed attacker domains"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-18212",
+  "severity": "medium",
+  "score": 7.5,
+  "vector": "",
+  "summary": "SAML Redirect DEFLATE helpers leak native zlib state",
+  "ranges": [
+   "< 26.4.16",
+   "< 26.6.7",
+   "< 26.7.4"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68276",
+  "description": "SAML Redirect DEFLATE helpers leak native zlib state"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-18214",
+  "severity": "medium",
+  "score": 6.8,
+  "vector": "",
+  "summary": "Google external access-token exchange bypasses hosted-domain restriction",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "Google external access-token exchange bypasses hosted-domain restriction"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-18215",
+  "severity": "medium",
+  "score": 6.8,
+  "vector": "",
+  "summary": "Microsoft external access-token exchange bypasses configured tenant",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "Microsoft external access-token exchange bypasses configured tenant"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-18217",
+  "severity": "low",
+  "score": 3.4,
+  "vector": "",
+  "summary": "SAML Redirect Binding Parameter Pollution",
+  "ranges": [
+   "< 26.4.17",
+   "< 26.6.8",
+   "< 26.7.5"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "description": "SAML Redirect Binding Parameter Pollution"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-18218",
+  "severity": "medium",
+  "score": 4.2,
+  "vector": "",
+  "summary": "Client not-before revocation is ignored when realm not-before is older but nonzero",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "Client not-before revocation is ignored when realm not-before is older but nonzero"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-18570",
+  "severity": "medium",
+  "score": 5.4,
+  "vector": "",
+  "summary": "Full-scope-disabled client policy validation can be bypassed by omitting fullScopeAllowed",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "Full-scope-disabled client policy validation can be bypassed by omitting fullScopeAllowed"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-18571",
+  "severity": "medium",
+  "score": 6.6,
+  "vector": "",
+  "summary": "FGAP V2: Group assignment bypass during user creation (POST /users) allows adding unpermitted groups",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "FGAP V2: Group assignment bypass during user creation (POST /users) allows adding unpermitted groups"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-18572",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "",
+  "summary": "UMA claim token can override the authorization time-policy clock",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "UMA claim token can override the authorization time-policy clock"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-18573",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "",
+  "summary": "Client access-type condition evaluates updates against the old client type",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "Client access-type condition evaluates updates against the old client type"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-18967",
+  "severity": "medium",
+  "score": 6.4,
+  "vector": "",
+  "summary": "SAML OneTimeUse Assertion Replay in IdP-Initiated Broker Flow",
+  "ranges": [
+   "< 26.8.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-18967",
+  "description": "SAML OneTimeUse Assertion Replay in IdP-Initiated Broker Flow"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-19607",
+  "severity": "medium",
+  "score": 5.3,
+  "vector": "",
+  "summary": "Username Takeover Leading to Account Lockout",
+  "ranges": [
+   "< 26.4.16",
+   "< 26.6.7",
+   "< 26.7.4"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68276",
+  "description": "Username Takeover Leading to Account Lockout"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-19608",
+  "severity": "medium",
+  "score": 5.3,
+  "vector": "",
+  "summary": "Name-only group claims let same-name groups satisfy path-specific group policies",
+  "ranges": [
+   "< 26.6.8"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Name-only group claims let same-name groups satisfy path-specific group policies"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-19688",
+  "severity": "medium",
+  "score": 6.8,
+  "vector": "",
+  "summary": "Admin API missing audience check",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Admin API missing audience check"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-19729",
+  "severity": "medium",
+  "score": 4.9,
+  "vector": "",
+  "summary": "Incomplete fix for CVE-2026-9083 — relative path traversal still enables filesystem probing in 26.6.4",
+  "ranges": [
+   "= 26.6.4"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68276",
+  "description": "Incomplete fix for CVE-2026-9083 — relative path traversal still enables filesystem probing in 26.6.4"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-4366",
+  "severity": "medium",
+  "score": 5.8,
+  "vector": "",
+  "summary": "Blind Server-Side Request Forgery (SSRF) via HTTP Redirect Handling",
+  "ranges": [
+   "< 26.4.12",
+   "< 26.6.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:19596",
+  "description": "Blind Server-Side Request Forgery (SSRF) via HTTP Redirect Handling"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-4629",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "",
+  "summary": "Privilege escalation via hardcoded role mapper injection in manage-clients",
+  "ranges": [
+   "< 26.4.14",
+   "< 26.7.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:50846",
+  "description": "Privilege escalation via hardcoded role mapper injection in manage-clients"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-6856",
+  "severity": "info",
+  "score": 0,
+  "vector": "",
+  "summary": "Acceptable AAGUID policy bypass via packed self-attestation in WebAuthn registration",
+  "ranges": [
+   "< 26.4.12",
+   "< 26.6.2"
+  ],
+  "cwes": [],
+  "url": "https://github.com/keycloak/keycloak/issues/48388",
+  "description": "Acceptable AAGUID policy bypass via packed self-attestation in WebAuthn registration"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-74909",
+  "severity": "high",
+  "score": 8.1,
+  "vector": "",
+  "summary": "Incomplete fix: percent-encoded semicolon bypasses matrix parameter stripping in PathMatcher",
+  "ranges": [
+   "< 26.4.16",
+   "< 26.6.7",
+   "< 26.7.4"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68276",
+  "description": "Incomplete fix: percent-encoded semicolon bypasses matrix parameter stripping in PathMatcher"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-79651",
+  "severity": "high",
+  "score": 7.5,
+  "vector": "",
+  "summary": "Unauthenticated Denial of Service via Unbounded Locale Caching",
+  "ranges": [
+   "< 26.4.16",
+   "< 26.6.7",
+   "< 26.7.4"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68276",
+  "description": "Unauthenticated Denial of Service via Unbounded Locale Caching"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-79652",
+  "severity": "medium",
+  "score": 5.9,
+  "vector": "",
+  "summary": "Jwt-bearer authorization grant does not enforce consentRequired",
+  "ranges": [
+   "< 26.6.7",
+   "< 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:68277",
+  "description": "Jwt-bearer authorization grant does not enforce consentRequired"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-82965",
+  "severity": "high",
+  "score": 7.5,
+  "vector": "",
+  "summary": "SAML SOAP endpoint DoS via unbounded XML parsing on /realms/{realm}/protocol/saml/resolve",
+  "ranges": [
+   "< 26.4.17",
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "description": "SAML SOAP endpoint DoS via unbounded XML parsing on /realms/{realm}/protocol/saml/resolve"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-82968",
+  "severity": "medium",
+  "score": 6.4,
+  "vector": "",
+  "summary": "Persistent wrong-account linking through null / GitHub identity provider",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.8.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Persistent wrong-account linking through null / GitHub identity provider"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-88770",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "",
+  "summary": "Device Authorization Grant issues tokens to brute-force-locked accounts (sibling of CVE-2026-9798)",
+  "ranges": [
+   "= 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Device Authorization Grant issues tokens to brute-force-locked accounts (sibling of CVE-2026-9798)"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-89298",
+  "severity": "medium",
+  "score": 4.9,
+  "vector": "",
+  "summary": "Incomplete fix for CVE-2026-89298 - view-clients role allows client secret retrieval via installation providers",
+  "ranges": [
+   "= 26.8.0"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Incomplete fix for CVE-2026-89298 - view-clients role allows client secret retrieval via installation providers"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-92358",
+  "severity": "medium",
+  "score": 6.4,
+  "vector": "",
+  "summary": "Cross-browser fallback proof survives successful account linking and self-service unlink",
+  "ranges": [
+   "= 26.7.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Cross-browser fallback proof survives successful account linking and self-service unlink"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-92855",
+  "severity": "high",
+  "score": 7.4,
+  "vector": "",
+  "summary": "SAML Broker Accepts Holder-of-Key Assertions Without Proof of Key Possession",
+  "ranges": [
+   "< 26.4.17",
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "description": "SAML Broker Accepts Holder-of-Key Assertions Without Proof of Key Possession"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-92856",
+  "severity": "medium",
+  "score": 4.9,
+  "vector": "",
+  "summary": "SAML Identity Broker Ignores `ProxyRestriction`, Allowing Forbidden Downstream Assertion Issuance",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "SAML Identity Broker Ignores `ProxyRestriction`, Allowing Forbidden Downstream Assertion Issuance"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-92857",
+  "severity": "high",
+  "score": 8.1,
+  "vector": "",
+  "summary": "Identity spoofing: a default-allowed DCR protocol mapper writes the reserved sub and aud claims",
+  "ranges": [
+   "< 26.4.17",
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "description": "Identity spoofing: a default-allowed DCR protocol mapper writes the reserved sub and aud claims"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-93998",
+  "severity": "high",
+  "score": 7.4,
+  "vector": "",
+  "summary": "SAML adapter accepts assertions from the wrong configured issuer (adapter/tool component — not a Keycloak-server version range)",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "description": "SAML adapter accepts assertions from the wrong configured issuer"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-93999",
+  "severity": "medium",
+  "score": 4.2,
+  "vector": "",
+  "summary": "26.7.2: token-exchange refresh continues issuing tokens for a disabled audience client",
+  "ranges": [
+   "= 26.7.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "26.7.2: token-exchange refresh continues issuing tokens for a disabled audience client"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-94000",
+  "severity": "medium",
+  "score": 6.6,
+  "vector": "",
+  "summary": "Privilege escalation: delegated admin to realm-admin via group move (incomplete fix of CVE-2026-94000)",
+  "ranges": [
+   "= 26.8.1",
+   "= 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Privilege escalation: delegated admin to realm-admin via group move (incomplete fix of CVE-2026-94000)"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-94001",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "",
+  "summary": "Admin credential DELETE bypasses denied reset-password permission",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.8.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Admin credential DELETE bypasses denied reset-password permission"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-94213",
+  "severity": "medium",
+  "score": 4.9,
+  "vector": "",
+  "summary": "Missing user view authorization in the Authorization Services policy evaluation endpoint, possible incomplete fix of CVE-2026-37978",
+  "ranges": [
+   "= 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Missing user view authorization in the Authorization Services policy evaluation endpoint, possible incomplete fix of CVE-2026-37978"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-94215",
+  "severity": "medium",
+  "score": 5.5,
+  "vector": "",
+  "summary": "Cross-realm realm resource read/write via per-request session-level cache in RealmCacheSession",
+  "ranges": [
+   "= 26.7.0"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Cross-realm realm resource read/write via per-request session-level cache in RealmCacheSession"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-94217",
+  "severity": "low",
+  "score": 3.5,
+  "vector": "",
+  "summary": "UMA scope merge across resource owners via name collision in resolveResourcePermission",
+  "ranges": [
+   "= 26.7.0",
+   "= 26.7.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "UMA scope merge across resource owners via name collision in resolveResourcePermission"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-94218",
+  "severity": "low",
+  "score": 3.1,
+  "vector": "",
+  "summary": "2FA setup enforcement bypass via /realms/{realm}/login-actions/restart — #YWH-PGM40475-254",
+  "ranges": [
+   "= 26.7.0",
+   "= 26.7.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "2FA setup enforcement bypass via /realms/{realm}/login-actions/restart — #YWH-PGM40475-254"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-95503",
+  "severity": "medium",
+  "score": 6.8,
+  "vector": "",
+  "summary": "Potential KDC spoofing attack when Kerberos password authentication is enabled",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.8.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Potential KDC spoofing attack when Kerberos password authentication is enabled"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-96445",
+  "severity": "medium",
+  "score": 6.8,
+  "vector": "",
+  "summary": "Conditional OTP trusts skip headers on untrusted proxy paths",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.8.1"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Conditional OTP trusts skip headers on untrusted proxy paths"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-96446",
+  "severity": "medium",
+  "score": 4.2,
+  "vector": "",
+  "summary": "Incomplete fix of CVE-2026-96446: PAR single-use bypass via /login-actions/restart",
+  "ranges": [
+   "= 26.8.1",
+   "= 26.7.3"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Incomplete fix of CVE-2026-96446: PAR single-use bypass via /login-actions/restart"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-96447",
+  "severity": "medium",
+  "score": 4.2,
+  "vector": "",
+  "summary": "Stateless token preferred_username fallback enables identity rebinding after client recreation",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Stateless token preferred_username fallback enables identity rebinding after client recreation"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-96448",
+  "severity": "medium",
+  "score": 6.6,
+  "vector": "",
+  "summary": "FGAP v2 composite-blind role mapping lets manage-users assign a wrapper containing realm-admin — #YWH-PGM40475-256",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "FGAP v2 composite-blind role mapping lets manage-users assign a wrapper containing realm-admin — #YWH-PGM40475-256"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-96453",
+  "severity": "high",
+  "score": 8,
+  "vector": "",
+  "summary": "Kcadm custom truststores trust arbitrary self-signed certificates (adapter/tool component — not a Keycloak-server version range)",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "description": "Kcadm custom truststores trust arbitrary self-signed certificates"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-96460",
+  "severity": "medium",
+  "score": 5.4,
+  "vector": "",
+  "summary": "Token from token exchange can have unlimited expiration",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Token from token exchange can have unlimited expiration"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-96547",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "",
+  "summary": "DCR registration-time claim-path gap: attribute mappers forge realm_access.roles from user-editable fields",
+  "ranges": [
+   "< 26.4.17",
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "description": "DCR registration-time claim-path gap: attribute mappers forge realm_access.roles from user-editable fields"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-97174",
+  "severity": "medium",
+  "score": 6.8,
+  "vector": "",
+  "summary": "CIBA sub parameter injection causes attacker authentication to issue victim tokens — #YWH-PGM40475-289",
+  "ranges": [
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "CIBA sub parameter injection causes attacker authentication to issue victim tokens — #YWH-PGM40475-289"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-97175",
+  "severity": "high",
+  "score": 8.8,
+  "vector": "",
+  "summary": "Unverified IdP email auto-linking enables account takeover",
+  "ranges": [
+   "< 26.4.17",
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "description": "Unverified IdP email auto-linking enables account takeover"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-97176",
+  "severity": "medium",
+  "score": 4.2,
+  "vector": "",
+  "summary": "Essential (forced) acr requirement silently bypassed when a browser flow re-evaluates an already active session with no interactive step",
+  "ranges": [
+   "= 26.0.0",
+   "= 26.7.4"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/security/cve/CVE-2026-97176",
+  "description": "Essential (forced) acr requirement silently bypassed when a browser flow re-evaluates an already active session with no interactive step"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-97177",
+  "severity": "medium",
+  "score": 6.6,
+  "vector": "",
+  "summary": "Generic user update bypasses denied reset-password permission",
+  "ranges": [
+   "= 26.7.4"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Generic user update bypasses denied reset-password permission"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-97311",
+  "severity": "medium",
+  "score": 4.3,
+  "vector": "",
+  "summary": "Broken access control in Admin REST API: roles/{role-name}/groups discloses groups the caller cannot view (incomplete fix of the 26.7.2 hardening)",
+  "ranges": [
+   "= 26.7.4"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Broken access control in Admin REST API: roles/{role-name}/groups discloses groups the caller cannot view (incomplete fix of the 26.7.2 hardening)"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-97367",
+  "severity": "medium",
+  "score": 6.4,
+  "vector": "",
+  "summary": "DCR azp+sid claim substitution via User Property mappers allows Account REST victim session takeover — #YWH-PGM40475-313",
+  "ranges": [
+   "< 26.4.17",
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "description": "DCR azp+sid claim substitution via User Property mappers allows Account REST victim session takeover — #YWH-PGM40475-313"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-97846",
+  "severity": "medium",
+  "score": 6.8,
+  "vector": "",
+  "summary": "Standard Token Exchange bypasses required mTLS certificate binding and issues an active bearer token when no client certificate is supplied",
+  "ranges": [
+   "= 26.7.4"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95761",
+  "description": "Standard Token Exchange bypasses required mTLS certificate binding and issues an active bearer token when no client certificate is supplied"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-97847",
+  "severity": "high",
+  "score": 7.1,
+  "vector": "",
+  "summary": "Client manager can replace a sessionless token principal and take over the realm — #YWH-PGM40475-292",
+  "ranges": [
+   "< 26.4.17",
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "description": "Client manager can replace a sessionless token principal and take over the realm — #YWH-PGM40475-292"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-97848",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "",
+  "summary": "[SECURITY] Protocol mapper with jsonType=JSON bypasses CVE-2026-16102 fix — duplicate resource_access claim in access token; forged resource_access in ID token, userinfo and introspection response",
+  "ranges": [
+   "< 26.4.17",
+   "< 26.6.8",
+   "< 26.8.2"
+  ],
+  "cwes": [],
+  "url": "https://access.redhat.com/errata/RHSA-2026:95759",
+  "description": "[SECURITY] Protocol mapper with jsonType=JSON bypasses CVE-2026-16102 fix — duplicate resource_access claim in access token; forged resource_access in ID token, userinfo and introspection response"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2020-14359",
+  "severity": "high",
+  "score": 7.3,
+  "vector": "",
+  "summary": "A vulnerability was found in all versions of Keycloak Gatekeeper, where on using lower case HTTP headers (via cURL) an attacker can bypass our Gatekeeper",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-14359",
+  "description": "A vulnerability was found in all versions of Keycloak Gatekeeper, where on using lower case HTTP headers (via cURL) an attacker can bypass our Gatekeeper"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-9797",
+  "severity": "medium",
+  "score": 6.5,
+  "vector": "",
+  "summary": "Keycloak: privilege escalation via client authentication manipulation by an authenticated administrator",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-9797",
+  "description": "Keycloak: privilege escalation via client authentication manipulation by an authenticated administrator"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-120984",
+  "severity": "critical",
+  "score": 9.1,
+  "vector": "",
+  "summary": "Keycloak-services: manage-clients to arbitrary code execution through inline javascript policy import",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120984",
+  "description": "Keycloak-services: manage-clients to arbitrary code execution through inline javascript policy import"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-135768",
+  "severity": "medium",
+  "score": 6.8,
+  "vector": "",
+  "summary": "Keycloak-services: policy-selected otp flow accepts password sso",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135768",
+  "description": "Keycloak-services: policy-selected otp flow accepts password sso"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-136451",
+  "severity": "medium",
+  "score": 6.8,
+  "vector": "",
+  "summary": "Keycloak-operator: secret-derived hashes exposed in statefulset metadata and keycloakoidcclient status",
+  "ranges": [],
+  "cwes": [],
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136451",
+  "description": "Keycloak-operator: secret-derived hashes exposed in statefulset metadata and keycloakoidcclient status"
+ },
+ {
+  "ghsa": "",
+  "cve": "CVE-2026-114938",
+  "severity": "critical",
+  "score": 9.2,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+  "summary": "Java4Shell: OpenJDK Base64 decoder memory corruption enables pre-auth RCE in Keycloak",
+  "ranges": [],
+  "components": [
+   "OpenJDK Base64 decoder"
+  ],
+  "cwes": [
+   "CWE-787"
+  ],
+  "url": "https://www.keycloak.org/2026/11/java4shell-vulnerability-cve-2026-114938",
+  "description": "CVE-2026-114938 (Java4Shell) is an out-of-bounds write in the accelerated Base64 decoder of affected OpenJDK 17/21/25/27 builds. Keycloak decodes attacker-controlled Base64 before authentication; on x86-64 CPUs exposing AVX-512 VBMI with intrinsics enabled, this permits pre-authentication remote code execution. Keycloak container images 26.8.2-1/-2 bundled an affected OpenJDK 21.0.13 build; fixed builds include 17.0.21.1, 21.0.13.1 and 25.0.5.1."
+ },
+ {
+  "cve": "CVE-2026-127227",
+  "severity": "critical",
+  "score": 9.6,
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+  "summary": "Keycloak: identity-brokering account takeover via reusable post-broker-login completion state",
+  "ranges": [
+   "< 26.8.3"
+  ],
+  "patched": [
+   "26.8.3"
+  ],
+  "cwes": [
+   "CWE-841"
+  ],
+  "url": "https://github.com/dinosn/CVE-2026-127227",
+  "description": "An attacker with a valid account at an external identity provider, linked to a local user, can log in as any local user of a Keycloak realm up to 26.8.2, including a realm administrator, without the victim's password or MFA and without victim interaction. After the provider's post-broker-login flow completes and sets the auth-session completion flag, the reset-credentials flow can change the selected user on the same authentication session while the flag and flow progress survive; replaying the captured after-post-broker-login URL then finishes the login for the newly selected user. Fixed in Keycloak 26.8.3 / Red Hat build of Keycloak 26.4.19 / RH-SSO 7.6.15 by commit af9472e700d3d63fef7aa6cbebf183c7a19e2890, which also fixes CVE-2026-114461. The embedded range tracks upstream Keycloak releases; Red Hat build of Keycloak 26.4.19 and RH-SSO 7.6.15 are separate fixed product versions."
+ }
 ]

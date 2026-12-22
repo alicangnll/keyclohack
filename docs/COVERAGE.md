@@ -33,7 +33,7 @@ that flag.
 
 ## 1. Module inventory
 
-### 1.1 Native vulnerability checks (16)
+### 1.1 Native vulnerability checks (17)
 
 | Module id | Severity | CVE / class | Active or version-based |
 |-----------|----------|-------------|--------------------------|
@@ -52,9 +52,8 @@ that flag.
 | `core-cve-2024-8883` | medium | CVE-2024-8883 open redirect via localhost redirect_uri | active (benign canary host) |
 | `core-cve-2020-27838` | medium | CVE-2020-27838 client-registration information exposure | active (read-only) |
 | `core-cve-2026-117691` | critical | CVE-2026-117691 SAML HTTP-Redirect signature bypass | version-gated; SAML usage confirmed via admin API before a critical claim |
+| `core-cve-2026-127227` | critical | CVE-2026-127227 post-broker-login completion-state account takeover | version-gated; safe precondition probe (IdP login link + reset-credentials reachable) — lab-verified 26.8.2 vs 26.8.3 |
 | `core-cve-2018-14655` | medium | CVE-2018-14655 legacy form_post state XSS | active with strict executable-reflection check |
-
-### 1.2 Native core checks (16)
 
 `core-keycloak-detected`, `core-oidc-discovery`, `core-client-enumeration`,
 `core-version-fingerprint`, `core-admin-console-reachable`, `core-open-registration`,
@@ -123,6 +122,18 @@ description and impact. They are not vulnerability claims.
 | Hard stops | The chain never fills or submits a password form (after a redirect it may only inspect the rendered page to confirm the flow advanced), never submits password-new/password-confirm, never uses a resolving identifier, never asks Keycloak to send mail and is bounded to fewer than 10 requests. The nuclei template step 8 (actual password set) is deliberately not ported. |
 | Fallback | When the active check is inconclusive (Forgot password disabled, custom theme, throttling, network) and the detected version is inside an affected range, a tentative HIGH finding is emitted stating the active check was inconclusive. The fallback never fires when the active check concluded the realm is safe. |
 | False positives | A patched build renders no selector form on re-entry (or a 200 non-advancing empty POST), so it is classified not vulnerable. Proxy caching is avoided with unique state, nonce and canary values per run. |
+
+### 2.3b Account takeover - CVE-2026-127227 (identity brokering)
+
+| Aspect | Implementation |
+|--------|----------------|
+| Module | `core-cve-2026-127227` (native, critical, CVSS 9.6, CWE-841; fixed upstream in 26.8.3 by commit af9472e7, which also fixes CVE-2026-114461) |
+| Affected | `<26.8.3` — no lower bound: the vendor also shipped 26.4.19 / RH-SSO 7.6.15 fixes as separate product versions |
+| Preconditions | An enabled identity-provider login link on the realm login page (`/broker/{alias}/login`) AND the reset-credentials (Forgot password) flow reachable. The attacker additionally needs a valid external-IdP account linked to a local user — the check never uses any account. |
+| Safe probe | Authorization request (PKCE S256, random state, `account` client first) -> login page scan for enabled IdP anchors -> GET `/realms/{realm}/login-actions/reset-credentials` accepting HTTP 200 with the choose-user form (or a non-redirecting form response) as Forgot-password-enabled. Bounded by the shared flow request budget. |
+| Grading | Version >= 26.8.3: silent. Version in range + both preconditions: CRITICAL/certain. IdP link only (reset probe failed): CRITICAL/tentative (the domain-renaming variant of the same root cause does not need Forgot password). Reset only: HIGH/tentative, name "CVE-2026-127227: affected version, brokering unconfirmed". Neither precondition and version-only: HIGH/tentative fallback. Version unknown: silent unless both preconditions are positively confirmed (CRITICAL/tentative). |
+| Hard stops | No login is ever completed, no victim username is submitted, no broker login is started and no state changes; the probe only reads the anonymous login page and the reset-credentials entry response. |
+| Lab | research/cve/cve-2026-127227-lab.md — the supplied dinosn PoC confirmed the takeover on 26.8.2 (exit 0, token subject = victim) and was refused on 26.8.3 (victim-submission POST 400, no code from the parked completion URL); the check returned CRITICAL/certain and silent respectively. |
 
 ### 2.4 SSRF - CVE-2020-10770
 
@@ -280,7 +291,7 @@ and a per-row detail drawer with the exact prerequisite notes.
 
 Every entry with a version-usable range is covered by `core-cve-database`
 (the generic version-correlation module). Dedicated active/config checks exist
-for 20 CVEs; 4 CVEs have a known public PoC/exploit reference and 2 are lab-verified (CVE-2026-1529, CVE-2026-18963). The matrix also records minimum required access (unauth/user/admin/unknown) for every row. Multi-branch rows with a bare upper bound (for example CVE-2023-6544's < 22.0.10) show an unbounded Min rather than a misleading lower bound from another branch. CISA Vulnrichment enrichment (SSVC exploitation/automatable/technical impact, KEV, ADP CVSS/CWE) is cached in research/cve/vulnrichment.json and exposed through the Can exploit column/filter: ready, check, poc, version or none. Adapter,
+for 21 CVEs; 5 CVEs have a known public PoC/exploit reference and 3 are lab-verified (CVE-2026-1529, CVE-2026-18963, CVE-2026-127227). The matrix also records minimum required access (unauth/user/admin/unknown) for every row. Multi-branch rows with a bare upper bound (for example CVE-2023-6544's < 22.0.10) show an unbounded Min rather than a misleading lower bound from another branch. CISA Vulnrichment enrichment (SSVC exploitation/automatable/technical impact, KEV, ADP CVSS/CWE) is cached in research/cve/vulnrichment.json and exposed through the Can exploit column/filter: ready, check, poc, version or none. Adapter,
 dependency and ungraded entries are marked `DB ~` and are not mapped to
 Keycloak-server versions to avoid false positives. OX Radar and Feedly blocked
 automated access (Cloudflare 403); their CVE population is covered via the other
