@@ -31,10 +31,34 @@ import (
 // so only version + preconditions together produce the critical finding.
 type cve2026127227 struct{ module.Base }
 
-// The vendor shipped fixes for the 26.4 line (RHBK 26.4.19) and the RH-SSO 7.6
-// line (7.6.15) alongside 26.8.3, so the affected set has no lower bound: every
-// Keycloak release below 26.8.3 is in range.
-var cve2026127227Fix = version.MustParse("26.8.3")
+// The vendor shipped the fix on 26.8.3 plus maintained-line backports: upstream
+// 26.6.10 and the Red Hat build of Keycloak 26.4.19 (RH-SSO 7.6.15 is a separate
+// product version line). A release at or above the fix version of its own line is
+// patched; everything else below 26.8.3 is in range.
+var cve2026127227FixLines = []struct {
+	line string // "major.minor" prefix; "" matches every release
+	fix  *version.Version
+}{
+	{"", version.MustParse("26.8.3")},
+	{"26.6", version.MustParse("26.6.10")},
+	{"26.4", version.MustParse("26.4.19")},
+}
+
+// cve2026127227Patched reports whether the detected release carries the fix.
+func cve2026127227Patched(ver *version.Version) bool {
+	if ver == nil {
+		return false
+	}
+	for _, line := range cve2026127227FixLines {
+		if line.line != "" && !strings.HasPrefix(ver.String(), line.line+".") {
+			continue
+		}
+		if ver.GreaterOrEqual(line.fix) {
+			return true
+		}
+	}
+	return false
+}
 
 func (m *cve2026127227) Info() module.Info {
 	return module.Info{
@@ -100,10 +124,10 @@ func (m *cve2026127227) Run(ctx context.Context, tc *module.Context) ([]*model.F
 	probe := m.probe(tc, fl)
 
 	ver := tc.Target.Version
-	if ver != nil && ver.GreaterOrEqual(cve2026127227Fix) {
+	if cve2026127227Patched(ver) {
 		return nil, nil
 	}
-	inRange := ver != nil // every release below 26.8.3 is in range
+	inRange := ver != nil // every unpatched release below the line's fix is in range
 
 	both := len(probe.idpAliases) > 0 && probe.resetReachable
 	idpOnly := len(probe.idpAliases) > 0 && !probe.resetReachable
@@ -125,16 +149,18 @@ func (m *cve2026127227) Run(ctx context.Context, tc *module.Context) ([]*model.F
 			"attacker can redirect the brokered login to any local user; the active check stops here and does not log in.")
 		return []*model.Finding{f}, nil
 	case inRange && idpOnly:
-		// Brokering confirmed, reset flow not reachable: the documented lab path
-		// needs both, but a domain-renaming configuration reaches the same
-		// completion flag. Keep the critical rating with explicit uncertainty.
-		f := tc.NewFinding(m.Info())
+		// Brokering confirmed, reset flow not reachable: the lab-measured variant A
+		// needs both preconditions. The vendor states a domain-renaming variant
+		// reaches the same completion flag without Forgot password, but that path is
+		// not lab-verified here — grade high/tentative instead of critical.
+		f := tc.NewFinding(infoForUnconfirmed(m.Info()))
 		f.Realm = tc.Realm()
 		f.Confidence = model.Tentative
 		attachEvidence(f, probe.resp)
 		f.Evidence = m.evidence(ver, probe, "an enabled identity-provider login link was served but the "+
-			"reset-credentials probe did not confirm Forgot password (HTTP "+itoa(probe.resetStatus)+"); the "+
-			"domain-renaming variant of the same root cause does not need it. Verify the realm configuration manually.")
+			"reset-credentials probe did not confirm Forgot password (HTTP "+itoa(probe.resetStatus)+"). The vendor "+
+			"states a domain-renaming variant reaches the same completion flag without it; confirm the realm "+
+			"configuration manually.")
 		return []*model.Finding{f}, nil
 	case inRange && resetOnly:
 		f := tc.NewFinding(infoForUnconfirmed(m.Info()))
@@ -237,15 +263,22 @@ func probeResetCredentials(fl *checkFlow, tc *module.Context) resetProbe {
 	out.resp = resp
 	out.status = resp.Status
 	if resp.Status == 200 {
-		if form := firstForm(resp.Text()); form != nil && form.Action != "" {
-			if form.Password || formFieldNamed(form, "username") {
-				out.reachable = true
-				return out
-			}
-			out.reason = "reset-credentials page renders a form without a username input"
+		body := resp.Text()
+		form := firstForm(body)
+		if form == nil || form.Action == "" {
+			out.reason = "reset-credentials page returned HTTP 200 without a form"
 			return out
 		}
-		out.reason = "reset-credentials page returned HTTP 200 without a form"
+		// The page must identify itself as the reset-credentials choose-user form.
+		// A misconfigured theme can serve the ordinary login page here; accepting
+		// any username/password form would false-positive (a plain kc-form-login
+		// with an authenticate action is NOT the reset form).
+		if resetFormMarker(body, form) {
+			out.reachable = true
+			return out
+		}
+		out.reason = "reset-credentials page did not render the choose-user reset form " +
+			"(action=" + truncateForReason(form.Action) + ")"
 		return out
 	}
 	if resp.Status >= 300 && resp.Status < 400 && resp.Location() != "" {
@@ -258,6 +291,33 @@ func probeResetCredentials(fl *checkFlow, tc *module.Context) resetProbe {
 	}
 	out.reason = fmt.Sprintf("reset-credentials probe returned HTTP %d", resp.Status)
 	return out
+}
+
+// resetFormMarker reports whether the page renders the reset-credentials
+// choose-user form: either the theme's kc-reset-password-form element or a form
+// action that targets the reset-credentials handler.
+func resetFormMarker(body string, form *htmlForm) bool {
+	if strings.Contains(body, "kc-reset-password-form") {
+		return true
+	}
+	action := strings.ToLower(form.Action)
+	if strings.Contains(action, "reset-credentials") {
+		return true
+	}
+	// SPA themes render no server-side form; the kcContext reset URL counts.
+	return strings.Contains(htmlUnescapeJS(body), "login-actions/reset-credentials") &&
+		formFieldNamed(form, "username")
+}
+
+func truncateForReason(s string) string {
+	if len(s) > 80 {
+		return s[:80] + "..."
+	}
+	return s
+}
+
+func htmlUnescapeJS(s string) string {
+	return strings.NewReplacer("&amp;", "&", "&#38;", "&").Replace(s)
 }
 
 func formFieldNamed(form *htmlForm, name string) bool {
